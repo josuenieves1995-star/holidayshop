@@ -20,7 +20,7 @@
   },
   "products": { "max_per_run": 8, "min_ai_score": 75 },
   "holidays": [
-    { "name": "Halloween",    "date": "2026-10-31", "emoji": "🎃", "collection": "halloween",    "start_listing_days_before": 90 },
+    { "name": "Halloween",    "date": "2026-10-31", "emoji": "🎃", "collection": "halloween",    "start_listing_days_before": 130 },
     { "name": "Thanksgiving", "date": "2026-11-26", "emoji": "🦃", "collection": "thanksgiving", "start_listing_days_before": 60 },
     { "name": "Christmas",    "date": "2026-12-25", "emoji": "🎄", "collection": "christmas",    "start_listing_days_before": 90 },
     { "name": "New Years",    "date": "2027-01-01", "emoji": "🥂", "collection": "new-years",    "start_listing_days_before": 30 },
