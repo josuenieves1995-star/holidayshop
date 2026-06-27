@@ -1,9 +1,10 @@
 {
   "crons": [
-    { "path": "/api/agent", "schedule": "0 6 * * *" }
+    { "path": "/api/agent",    "schedule": "0 6 * * *" },
+    { "path": "/api/ui-agent", "schedule": "0 8 * * *" }
   ],
   "rewrites": [
     { "source": "/api/:path*", "destination": "/api/:path*" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/(.*)",       "destination": "/index.html" }
   ]
 }

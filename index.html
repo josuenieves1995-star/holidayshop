@@ -157,7 +157,7 @@ footer{background:#1a1a2e;padding:24px;margin-top:20px}
 <body>
 
 <!-- PROMO BAR -->
-<div class="promo">🎃 Halloween is coming — FREE SHIPPING on orders $49+ &nbsp;·&nbsp; <b>30-Day Returns</b> &nbsp;·&nbsp; Code <b>SPOOKY26</b></div>
+<div class="promo" id="ui-promo">🎃 Halloween is coming — FREE SHIPPING on orders $49+ &nbsp;·&nbsp; <b>30-Day Returns</b> &nbsp;·&nbsp; Code <b>SPOOKY26</b></div>
 
 <!-- NAV -->
 <nav class="nav">
@@ -198,16 +198,16 @@ footer{background:#1a1a2e;padding:24px;margin-top:20px}
 <!-- HERO -->
 <div class="hero">
   <div class="hero-left">
-    <div class="hero-badge">🔥 Halloween 2026</div>
-    <h1>Scare<br>Season<br><em>Is Here</em></h1>
-    <p>Costumes, decor & party supplies delivered in 3–5 days with full tracking.</p>
+    <div class="hero-badge" id="ui-badge">🔥 Halloween 2026</div>
+    <h1 id="ui-headline">Scare<br>Season<br><em>Is Here</em></h1>
+    <p id="ui-subtext">Costumes, decor & party supplies delivered in 3–5 days with full tracking.</p>
     <div class="hero-btns">
-      <a href="#products" class="btn-primary">Shop Now</a>
-      <a href="#categories" class="btn-outline">Browse All</a>
+      <a href="#products" class="btn-primary" id="ui-cta1">Shop Now</a>
+      <a href="#categories" class="btn-outline" id="ui-cta2">Browse All</a>
     </div>
   </div>
   <div class="hero-right">
-    <span class="hero-emoji">🎃</span>
+    <span class="hero-emoji" id="ui-emoji">🎃</span>
     <div class="countdown">
       <div class="cd-unit"><span class="cd-num" id="cd-d">--</span><span class="cd-label">Days</span></div>
       <span class="cd-sep">:</span>
@@ -501,7 +501,28 @@ function switchHoliday(el, collection) {
   loadProducts(collection || null);
 }
 
+// ─── UI CONFIG — apply AI-generated copy from Redis ──────────────────────────
+async function applyUIConfig() {
+  try {
+    const res = await fetch('/api/ui-config');
+    const { config } = await res.json();
+    if (!config) return;
+
+    if (config.promo_text) {
+      document.getElementById('ui-promo').innerHTML =
+        config.promo_text + (config.promo_code ? ` &nbsp;·&nbsp; Code <b>${config.promo_code}</b>` : '');
+    }
+    if (config.hero_badge)    document.getElementById('ui-badge').textContent = config.hero_badge;
+    if (config.hero_headline) document.getElementById('ui-headline').innerHTML = config.hero_headline.replace(/\n/g,'<br>');
+    if (config.hero_subtext)  document.getElementById('ui-subtext').textContent = config.hero_subtext;
+    if (config.cta_primary)   document.getElementById('ui-cta1').textContent = config.cta_primary;
+    if (config.cta_secondary) document.getElementById('ui-cta2').textContent = config.cta_secondary;
+    if (config.hero_emoji)    document.getElementById('ui-emoji').textContent = config.hero_emoji;
+  } catch(e) { /* keep defaults if config unavailable */ }
+}
+
 // ─── INIT ────────────────────────────────────────────────────────────────────
+applyUIConfig();
 loadProducts('halloween');
 renderCart();
 </script>
