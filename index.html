@@ -157,7 +157,7 @@ footer{background:#1a1a2e;padding:24px;margin-top:20px}
 <body>
 
 <!-- PROMO BAR -->
-<div class="promo">🎃 FREE SHIPPING on orders $49+ &nbsp;·&nbsp; <b>30-Day Returns</b> &nbsp;·&nbsp; All orders tracked &nbsp;·&nbsp; Code <b>SPOOKY26</b></div>
+<div class="promo">🇺🇸 4th of July SALE — FREE SHIPPING on orders $49+ &nbsp;·&nbsp; <b>30-Day Returns</b> &nbsp;·&nbsp; Code <b>JULY4</b></div>
 
 <!-- NAV -->
 <nav class="nav">
@@ -175,14 +175,14 @@ footer{background:#1a1a2e;padding:24px;margin-top:20px}
 
 <!-- DEPT NAV -->
 <nav class="dept">
-  <a class="on" href="#">🎃 Halloween</a>
-  <a href="#">🦃 Thanksgiving</a>
-  <a href="#">🎄 Christmas</a>
-  <a href="#">🥂 New Year's</a>
-  <a href="#">💝 Valentine's</a>
-  <a href="#">🍀 St. Patrick's</a>
-  <a href="#">🐣 Easter</a>
-  <a href="#">🎉 All Holidays</a>
+  <a href="#" onclick="switchHoliday(this,'4th-of-july')">🇺🇸 4th of July</a>
+  <a class="on" href="#" onclick="switchHoliday(this,'halloween')">🎃 Halloween</a>
+  <a href="#" onclick="switchHoliday(this,'thanksgiving')">🦃 Thanksgiving</a>
+  <a href="#" onclick="switchHoliday(this,'christmas')">🎄 Christmas</a>
+  <a href="#" onclick="switchHoliday(this,'new-years')">🥂 New Year's</a>
+  <a href="#" onclick="switchHoliday(this,'valentines')">💝 Valentine's</a>
+  <a href="#" onclick="switchHoliday(this,'st-patricks')">🍀 St. Patrick's</a>
+  <a href="#" onclick="switchHoliday(this,null)">🎉 All Holidays</a>
 </nav>
 
 <!-- FILTER CHIPS -->
@@ -492,23 +492,18 @@ function tick() {
 tick(); setInterval(tick, 60000);
 
 // ─── DEPT NAV — switch holiday collection ────────────────────────────────────
-const holidayMap = {
-  '🎃 Halloween':'halloween','🦃 Thanksgiving':'thanksgiving','🎄 Christmas':'christmas',
-  '🥂 New Year\'s':'new-years','💝 Valentine\'s':'valentines','🍀 St. Patrick\'s':'st-patricks'
-};
-document.querySelectorAll('.dept a').forEach(a => a.addEventListener('click', function(e){
-  e.preventDefault();
-  document.querySelectorAll('.dept a').forEach(x=>x.classList.remove('on'));
-  this.classList.add('on');
+function switchHoliday(el, collection) {
+  event.preventDefault();
+  document.querySelectorAll('.dept a').forEach(x => x.classList.remove('on'));
+  el.classList.add('on');
   activeFilter = 'all';
-  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('on'));
   document.querySelector('.chip')?.classList.add('on');
-  const collection = holidayMap[this.textContent.trim()];
   loadProducts(collection || null);
-}));
+}
 
 // ─── INIT ────────────────────────────────────────────────────────────────────
-loadProducts('halloween');
+loadProducts('4th-of-july');
 renderCart();
 </script>
 </body>
