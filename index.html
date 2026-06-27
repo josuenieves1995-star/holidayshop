@@ -62,18 +62,11 @@ body{font-family:Arial,sans-serif;background:#fff;color:#222;min-height:100vh}
 .section-sub{font-size:10px;color:#aaa;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;margin-top:2px}
 .view-all{font-size:12px;font-weight:700;color:#f97316;text-decoration:none;text-transform:uppercase}
 .cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.cat-card{border-radius:8px;overflow:hidden;cursor:pointer;aspect-ratio:1/1.05;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:14px;transition:transform 0.15s;text-decoration:none}
+.cat-card{border-radius:8px;overflow:hidden;cursor:pointer;aspect-ratio:1/1.1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;transition:transform 0.15s;text-decoration:none;position:relative}
 .cat-card:hover{transform:translateY(-3px)}
-.cat-card.dark{background:#1a1a2e}
-.cat-card.orange{background:#fff7ed;border:2px solid #fed7aa}
-.cat-card.purple{background:#faf5ff;border:2px solid #e9d5ff}
-.cat-card.light{background:#f4f4f4;border:2px solid #eee}
-.cat-emoji{font-size:44px;margin-bottom:8px}
-.cat-name{font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:0.04em;text-align:center}
-.cat-card.dark .cat-name{color:#fff}
-.cat-card.orange .cat-name{color:#c2410c}
-.cat-card.purple .cat-name{color:#7c3aed}
-.cat-card.light .cat-name{color:#1a1a2e}
+.cat-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cat-card-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.72) 0%,rgba(0,0,0,0.1) 60%)}
+.cat-name{position:relative;z-index:2;font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:0.05em;color:#fff;text-align:center;padding:0 8px 14px}
 
 /* FLASH DEAL */
 .flash{margin:0 24px 20px;background:#f97316;border-radius:8px;padding:14px 20px;display:flex;align-items:center;gap:14px}
@@ -84,11 +77,11 @@ body{font-family:Arial,sans-serif;background:#fff;color:#222;min-height:100vh}
 
 /* PRODUCT GRID */
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:0;border-top:1px solid #eee;border-left:1px solid #eee}
-.pcard{border-right:1px solid #eee;border-bottom:1px solid #eee;padding:14px 12px 12px;cursor:pointer;background:#fff;position:relative;display:flex;flex-direction:column}
+.pcard{border-right:1px solid #eee;border-bottom:1px solid #eee;padding:0 0 12px;cursor:pointer;background:#fff;position:relative;display:flex;flex-direction:column}
 .pcard:hover{background:#fafafa}
-.pimg{width:100%;aspect-ratio:1;background:#f8f4ff;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:58px;margin-bottom:10px;position:relative;overflow:hidden}
-.pimg.orange-bg{background:#fff7ed}
-.pimg.green-bg{background:#f0fdf4}
+.pimg{width:100%;aspect-ratio:1;background:#f0f0f0;margin-bottom:10px;position:relative;overflow:hidden}
+.pimg img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.3s}
+.pcard:hover .pimg img{transform:scale(1.04)}
 .pbadge{position:absolute;top:7px;left:7px;font-size:9px;font-weight:900;padding:3px 8px;border-radius:3px;text-transform:uppercase;z-index:1}
 .pb-red{background:#ef4444;color:#fff}
 .pb-green{background:#22c55e;color:#fff}
@@ -233,10 +226,22 @@ footer{background:#1a1a2e;padding:24px;margin-top:20px}
     <div><div class="section-title">Shop by Category</div></div>
   </div>
   <div class="cat-grid">
-    <a class="cat-card dark" href="#" onclick="filterByClick('costume')"><span class="cat-emoji">👻</span><span class="cat-name">Costumes</span></a>
-    <a class="cat-card orange" href="#" onclick="filterByClick('decor')"><span class="cat-emoji">💀</span><span class="cat-name">Decorations</span></a>
-    <a class="cat-card purple" href="#" onclick="filterByClick('fx')"><span class="cat-emoji">🌫</span><span class="cat-name">Special FX</span></a>
-    <a class="cat-card light" href="#" onclick="filterByClick('candy')"><span class="cat-emoji">🍬</span><span class="cat-name">Candy & Treats</span></a>
+    <a class="cat-card" href="#" onclick="filterByClick('costume')">
+      <img src="https://images.unsplash.com/photo-1508361001413-7a9dca21d08a?w=400&q=80" alt="Costumes">
+      <div class="cat-card-overlay"></div><span class="cat-name">Costumes</span>
+    </a>
+    <a class="cat-card" href="#" onclick="filterByClick('decor')">
+      <img src="https://images.unsplash.com/photo-1570913196776-cf88f0855efa?w=400&q=80" alt="Decorations">
+      <div class="cat-card-overlay"></div><span class="cat-name">Decorations</span>
+    </a>
+    <a class="cat-card" href="#" onclick="filterByClick('fx')">
+      <img src="https://images.unsplash.com/photo-1604881988758-f76ad2f7aac1?w=400&q=80" alt="Special FX">
+      <div class="cat-card-overlay"></div><span class="cat-name">Special FX</span>
+    </a>
+    <a class="cat-card" href="#" onclick="filterByClick('prop')">
+      <img src="https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=400&q=80" alt="Props">
+      <div class="cat-card-overlay"></div><span class="cat-name">Props & Accessories</span>
+    </a>
   </div>
 </div>
 
@@ -317,6 +322,16 @@ let activeFilter = 'all';
 let cart = JSON.parse(localStorage.getItem('hs_cart') || '[]');
 let wishlist = JSON.parse(localStorage.getItem('hs_wish') || '[]');
 
+// ─── PRODUCT IMAGES (Unsplash, free) ─────────────────────────────────────────
+const productImages = {
+  costume: 'https://images.unsplash.com/photo-1508361001413-7a9dca21d08a?w=400&q=80',
+  decor:   'https://images.unsplash.com/photo-1570913196776-cf88f0855efa?w=400&q=80',
+  fx:      'https://images.unsplash.com/photo-1604881988758-f76ad2f7aac1?w=400&q=80',
+  prop:    'https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=400&q=80',
+  candy:   'https://images.unsplash.com/photo-1583258292688-d0213dc5a3a8?w=400&q=80',
+  light:   'https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=400&q=80',
+};
+
 // ─── BADGE COLOR MAP ─────────────────────────────────────────────────────────
 const badgeClass = { 'Best Seller':'pb-red', 'Sale':'pb-orange', 'New':'pb-green', 'Fan Fav':'pb-purple', 'Pre-Order':'pb-purple' };
 
@@ -354,20 +369,23 @@ function renderProducts(filter) {
     const savePct = p.was_price ? Math.round((1 - p.price / p.was_price) * 100) : 0;
     const shipText = p.is_preorder ? `Pre-order · Ships in ${p.ship_days} days` : `Ships in ${p.ship_days} days`;
     const wished = wishlist.includes(p.id);
+    const img = productImages[p.category] || productImages['decor'];
     return `
     <div class="pcard">
       <div class="pimg">
+        <img src="${img}" alt="${p.title}" loading="lazy">
         <span class="pbadge ${badge}">${p.badge}</span>
         <button class="pwish ${wished?'on':''}" onclick="toggleWish(this,'${p.id}')" title="Wishlist">${wished?'♥':'♡'}</button>
-        ${p.emoji}
       </div>
-      <div class="pname">${p.title}</div>
-      <div class="ppricing">
-        <span class="pprice">$${p.price.toFixed(2)}</span>
-        ${p.was_price ? `<span class="pwas">$${p.was_price.toFixed(2)}</span><span class="psave">Save ${savePct}%</span>` : ''}
+      <div style="padding:0 12px">
+        <div class="pname">${p.title}</div>
+        <div class="ppricing">
+          <span class="pprice">$${p.price.toFixed(2)}</span>
+          ${p.was_price ? `<span class="pwas">$${p.was_price.toFixed(2)}</span><span class="psave">Save ${savePct}%</span>` : ''}
+        </div>
+        <div class="pship">✓ ${shipText} · ${p.carrier} tracked</div>
+        <button class="padd" onclick="addToCart('${p.id}')">Add to Cart</button>
       </div>
-      <div class="pship">✓ ${shipText} · ${p.carrier} tracked</div>
-      <button class="padd" onclick="addToCart('${p.id}')">Add to Cart</button>
     </div>`;
   }).join('');
 }
