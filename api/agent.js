@@ -52,7 +52,8 @@ async function runAgent() {
         const newProduct = {
           id: `${holiday.collection}-${Date.now()}-${Math.random().toString(36).slice(2,7)}`,
           title: product.title,
-          emoji: product.emoji,
+          image_url: product.image_url || null,
+          cj_pid: product.cj_pid || null,
           category: product.category,
           price: product.price,
           was_price: product.was_price || null,
@@ -64,6 +65,8 @@ async function runAgent() {
           badge: product.badge,
           ai_score: product.ai_score,
           tags: product.tags,
+          cj_rating: product.cj_rating || null,
+          cj_reviews: product.cj_reviews || null,
           holiday: holiday.name,
           holiday_emoji: holiday.emoji,
           holiday_collection: holiday.collection,

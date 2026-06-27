@@ -369,11 +369,11 @@ function renderProducts(filter) {
     const savePct = p.was_price ? Math.round((1 - p.price / p.was_price) * 100) : 0;
     const shipText = p.is_preorder ? `Pre-order · Ships in ${p.ship_days} days` : `Ships in ${p.ship_days} days`;
     const wished = wishlist.includes(p.id);
-    const img = productImages[p.category] || productImages['decor'];
+    const img = p.image_url || productImages[p.category] || productImages['decor'];
     return `
     <div class="pcard">
       <div class="pimg">
-        <img src="${img}" alt="${p.title}" loading="lazy">
+        <img src="${img}" alt="${p.title}" loading="lazy" onerror="this.src=productImages['${p.category}']||productImages['decor']">
         <span class="pbadge ${badge}">${p.badge}</span>
         <button class="pwish ${wished?'on':''}" onclick="toggleWish(this,'${p.id}')" title="Wishlist">${wished?'♥':'♡'}</button>
       </div>
