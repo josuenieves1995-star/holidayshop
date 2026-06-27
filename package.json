@@ -1,0 +1,15 @@
+{
+  "name": "holidayshop",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "vercel dev",
+    "deploy": "vercel --prod",
+    "test-agent": "node -e \"require('./api/agent').runAgent().then(console.log).catch(console.error)\""
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.24.0",
+    "@vercel/kv": "^2.0.0",
+    "stripe": "^14.0.0"
+  }
+}

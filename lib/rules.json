@@ -1,0 +1,30 @@
+{
+  "margins": { "minimum_pct": 55, "target_pct": 65, "maximum_pct": 80 },
+  "shipping": {
+    "max_days_standard": 7,
+    "max_days_preorder": 20,
+    "preorder_days_before_holiday": 10,
+    "blocked_methods": ["ePacket", "postal", "china-post", "hongkong-post"],
+    "approved_carriers": ["USPS", "UPS", "FedEx", "YunExpress", "4PX", "DHL"]
+  },
+  "suppliers": {
+    "priority": ["zendrop", "cjdropshipping", "aliexpress"],
+    "min_rating": 4.4,
+    "min_reviews": 300,
+    "require_tracking": true
+  },
+  "pricing": {
+    "competitor_sources": ["amazon", "spirit_halloween", "party_city"],
+    "undercut_by_pct": 12,
+    "round_to_99": true
+  },
+  "products": { "max_per_run": 8, "min_ai_score": 75 },
+  "holidays": [
+    { "name": "Halloween",    "date": "2026-10-31", "emoji": "🎃", "collection": "halloween",    "start_listing_days_before": 90 },
+    { "name": "Thanksgiving", "date": "2026-11-26", "emoji": "🦃", "collection": "thanksgiving", "start_listing_days_before": 60 },
+    { "name": "Christmas",    "date": "2026-12-25", "emoji": "🎄", "collection": "christmas",    "start_listing_days_before": 90 },
+    { "name": "New Years",    "date": "2027-01-01", "emoji": "🥂", "collection": "new-years",    "start_listing_days_before": 30 },
+    { "name": "Valentines",   "date": "2027-02-14", "emoji": "💝", "collection": "valentines",   "start_listing_days_before": 45 },
+    { "name": "St Patricks",  "date": "2027-03-17", "emoji": "🍀", "collection": "st-patricks",  "start_listing_days_before": 30 }
+  ]
+}
