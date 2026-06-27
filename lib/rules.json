@@ -1,16 +1,16 @@
 {
-  "margins": { "minimum_pct": 55, "target_pct": 65, "maximum_pct": 80 },
+  "margins": { "minimum_pct": 50, "target_pct": 60, "maximum_pct": 80 },
   "shipping": {
-    "max_days_standard": 7,
+    "max_days_standard": 15,
     "max_days_preorder": 20,
     "preorder_days_before_holiday": 10,
     "blocked_methods": ["ePacket", "postal", "china-post", "hongkong-post"],
     "approved_carriers": ["USPS", "UPS", "FedEx", "YunExpress", "4PX", "DHL"]
   },
   "suppliers": {
-    "priority": ["zendrop", "cjdropshipping", "aliexpress"],
-    "min_rating": 4.4,
-    "min_reviews": 300,
+    "priority": ["cjdropshipping"],
+    "min_rating": 4.0,
+    "min_reviews": 50,
     "require_tracking": true
   },
   "pricing": {
@@ -18,9 +18,8 @@
     "undercut_by_pct": 12,
     "round_to_99": true
   },
-  "products": { "max_per_run": 8, "min_ai_score": 75 },
+  "products": { "max_per_run": 8, "min_ai_score": 70 },
   "holidays": [
-    { "name": "4th of July",  "date": "2026-07-04", "emoji": "🇺🇸", "collection": "4th-of-july", "start_listing_days_before": 10 },
     { "name": "Halloween",    "date": "2026-10-31", "emoji": "🎃", "collection": "halloween",    "start_listing_days_before": 130 },
     { "name": "Thanksgiving", "date": "2026-11-26", "emoji": "🦃", "collection": "thanksgiving", "start_listing_days_before": 60 },
     { "name": "Christmas",    "date": "2026-12-25", "emoji": "🎄", "collection": "christmas",    "start_listing_days_before": 90 },
