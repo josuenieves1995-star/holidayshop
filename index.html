@@ -227,19 +227,19 @@ footer{background:#1a1a2e;padding:24px;margin-top:20px}
   </div>
   <div class="cat-grid">
     <a class="cat-card" href="#" onclick="filterByClick('costume')">
-      <img src="https://images.unsplash.com/photo-1508361001413-7a9dca21d08a?w=400&q=80" alt="Costumes">
+      <img src="https://source.unsplash.com/400x400/?halloween,costume" alt="Costumes">
       <div class="cat-card-overlay"></div><span class="cat-name">Costumes</span>
     </a>
     <a class="cat-card" href="#" onclick="filterByClick('decor')">
-      <img src="https://images.unsplash.com/photo-1631779898854-f1c7d1a3f650?w=400&q=80" alt="Decorations">
+      <img src="https://source.unsplash.com/400x400/?halloween,decoration" alt="Decorations">
       <div class="cat-card-overlay"></div><span class="cat-name">Decorations</span>
     </a>
     <a class="cat-card" href="#" onclick="filterByClick('fx')">
-      <img src="https://images.unsplash.com/photo-1509557965875-b88c97052f0e?w=400&q=80" alt="Special FX">
+      <img src="https://source.unsplash.com/400x400/?halloween,spooky" alt="Special FX">
       <div class="cat-card-overlay"></div><span class="cat-name">Special FX</span>
     </a>
     <a class="cat-card" href="#" onclick="filterByClick('prop')">
-      <img src="https://images.unsplash.com/photo-1602523961358-f9f03dd557db?w=400&q=80" alt="Props">
+      <img src="https://source.unsplash.com/400x400/?halloween,skull" alt="Props">
       <div class="cat-card-overlay"></div><span class="cat-name">Props & Accessories</span>
     </a>
   </div>
@@ -322,14 +322,14 @@ let activeFilter = 'all';
 let cart = JSON.parse(localStorage.getItem('hs_cart') || '[]');
 let wishlist = JSON.parse(localStorage.getItem('hs_wish') || '[]');
 
-// ─── PRODUCT IMAGES (Unsplash, free) ─────────────────────────────────────────
+// ─── PRODUCT IMAGES (Unsplash source API — always resolves) ──────────────────
 const productImages = {
-  costume: 'https://images.unsplash.com/photo-1508361001413-7a9dca21d08a?w=400&q=80',
-  decor:   'https://images.unsplash.com/photo-1631779898854-f1c7d1a3f650?w=400&q=80',
-  fx:      'https://images.unsplash.com/photo-1509557965875-b88c97052f0e?w=400&q=80',
-  prop:    'https://images.unsplash.com/photo-1602523961358-f9f03dd557db?w=400&q=80',
-  candy:   'https://images.unsplash.com/photo-1576400883215-7083980b6acb?w=400&q=80',
-  light:   'https://images.unsplash.com/photo-1508361001413-7a9dca21d08a?w=400&q=80',
+  costume: 'https://source.unsplash.com/400x400/?halloween,costume',
+  decor:   'https://source.unsplash.com/400x400/?halloween,decoration',
+  fx:      'https://source.unsplash.com/400x400/?halloween,spooky,fog',
+  prop:    'https://source.unsplash.com/400x400/?halloween,skull,prop',
+  candy:   'https://source.unsplash.com/400x400/?halloween,candy',
+  light:   'https://source.unsplash.com/400x400/?halloween,lights',
 };
 
 // ─── BADGE COLOR MAP ─────────────────────────────────────────────────────────
