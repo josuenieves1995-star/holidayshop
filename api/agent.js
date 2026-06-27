@@ -54,6 +54,7 @@ async function runAgent() {
           title: product.title,
           image_url: product.image_url || null,
           cj_pid: product.cj_pid || null,
+          zd_id: product.zd_id || null,
           category: product.category,
           price: product.price,
           was_price: product.was_price || null,
