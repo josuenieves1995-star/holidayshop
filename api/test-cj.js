@@ -1,7 +1,13 @@
-const { findCJProduct, searchCJProducts } = require('../lib/cj');
-const { getActiveHolidays } = require('../lib/research');
+const { searchCJProducts } = require('../lib/cj');
 const rules = require('../lib/rules.json');
-const Anthropic = require('@anthropic-ai/sdk');
+
+const HOLIDAY_TERMS = [
+  'halloween', 'christmas', 'xmas', 'thanksgiving', 'valentine', 'st patrick',
+  'new year', 'holiday', 'costume', 'skeleton', 'skull', 'witch', 'pumpkin',
+  'ghost', 'spider', 'zombie', 'vampire', 'horror', 'spooky', 'haunted',
+  'candy', 'trick', 'treat', 'bat', 'cauldron', 'graveyard', 'tombstone',
+  'animatronic', 'inflatable', 'fog machine', 'strobe', 'led skull', 'lantern'
+];
 
 module.exports = async function handler(req, res) {
   if (req.headers['authorization'] !== `Bearer ${process.env.AGENT_SECRET}`) {
@@ -9,46 +15,46 @@ module.exports = async function handler(req, res) {
   }
 
   try {
-    // Show active holidays
-    const holidays = getActiveHolidays();
+    const keyword = req.query.q || 'halloween pumpkin';
+    const targetRetailPrice = parseFloat(req.query.price || '24.99');
+    const minMarginPct = rules.margins.minimum_pct;
+    const maxCost = targetRetailPrice * (1 - minMarginPct / 100);
 
-    // Raw CJ search for a keyword
-    const keyword = req.query.q || 'halloween pumpkin decoration';
-    const raw = await searchCJProducts(keyword, 10);
+    const raw = await searchCJProducts(keyword, 20);
 
-    const minMargin = rules.margins.minimum_pct;
-    const testRetailPrice = parseFloat(req.query.price || '24.99');
-    const maxCost = testRetailPrice * (1 - minMargin / 100);
+    const traced = raw.map(p => {
+      const sellPriceRaw = p.sellPrice;
+      const productPriceRaw = p.productPrice;
+      const costStr = sellPriceRaw || productPriceRaw || '999';
+      const cost = parseFloat(costStr);
+      const title = (p.productNameEn || '').toLowerCase();
+      const relevant = HOLIDAY_TERMS.some(t => title.includes(t));
+      const matchedTerm = HOLIDAY_TERMS.find(t => title.includes(t));
 
-    const mapped = raw.map(p => {
-      const costRaw = p.sellPrice || p.productPrice || '';
-      // Take max of range (e.g. "5.64 -- 10.12" → 10.12)
-      const costNum = costRaw.includes('--')
-        ? parseFloat(costRaw.split('--').pop().trim())
-        : parseFloat(costRaw);
       return {
         title: p.productNameEn,
-        costRaw,
-        costUsed: costNum,
-        maxCostAllowed: maxCost,
-        passesMargin: costNum <= maxCost,
+        sellPrice: sellPriceRaw,
+        productPrice: productPriceRaw,
+        costParsed: cost,
+        maxCost,
+        passesMarginFilter: cost > 0 && cost <= maxCost,
+        isRelevant: relevant,
+        matchedTerm,
         image: p.productImage || (p.productImageSet || '').split(',')[0],
-        rating: p.productEvaluation,
-        reviews: p.evaluateNum,
+        wouldPass: cost > 0 && cost <= maxCost && relevant,
       };
     });
 
-    // Also test findCJProduct end-to-end
-    const found = await findCJProduct(keyword, testRetailPrice, minMargin);
+    const passing = traced.filter(t => t.wouldPass);
 
     return res.status(200).json({
-      activeHolidays: holidays.map(h => h.name),
       keyword,
-      testRetailPrice,
-      maxCostAllowed: maxCost,
-      rawCount: raw.length,
-      items: mapped,
-      findCJResult: found,
+      targetRetailPrice,
+      maxCost,
+      minMarginPct,
+      totalResults: raw.length,
+      passing: passing.length,
+      items: traced,
     });
   } catch (err) {
     return res.status(500).json({ error: err.message, stack: err.stack });
