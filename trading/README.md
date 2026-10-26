@@ -21,7 +21,9 @@ trips per 5 trading days. Buying pauses if the $100 drops below $60.
 
 - **GitHub issue "Trade journal ($100 paper bot)"**: one comment per buy and sell with the
   time, the reason, the plan (stop / target / time limit), and for sells the result.
-  Plus a daily recap near the close. Subscribe to the issue for phone notifications.
+  Subscribe to the issue for a phone notification on every trade.
+- **Morning briefing** (before the open) and **end-of-day recap** (near the close) @-mention
+  the repo owner, so GitHub emails and pushes them even without subscribing.
 - `state/journal.csv`: one row per finished trade (entry + exit details) for analysis.
 - **Learning:** the penny agent learns from every exit and retrains daily. The main agent
   adjusts its buy bar from its last 20 trades (pickier when losing, looser when winning).
@@ -31,7 +33,10 @@ trips per 5 trading days. Buying pauses if the $100 drops below $60.
 1. Alpaca paper API keys saved as repo secrets `ALPACA_API_KEY` and `ALPACA_SECRET_KEY`.
 2. `.github/workflows/trading-bot.yml` on the default branch.
 
-**Cost safety:** runs every 30 minutes on weekdays (~15 a day). Each run first checks the
+**Schedule:** a morning prep run at 13:00 UTC (9:00 AM ET in summer, 8:00 AM ET in winter)
+scans penny stocks, retrains, and posts the briefing. Then trading runs every 30 minutes.
+
+**Cost safety:** ~16 runs a weekday. Each run first checks the
 market clock and this month's Actions minutes, and stops in seconds if the market is closed.
 It also stops entirely if the month reaches 1,000 minutes, half of GitHub's 2,000 free
 minutes. Each run has an 8-minute hard timeout.
