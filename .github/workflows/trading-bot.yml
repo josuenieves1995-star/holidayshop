@@ -1,0 +1,71 @@
+name: Trading bot (paper)
+
+on:
+  schedule:
+    # Every 15 min, Mon-Fri, 13:00-20:59 UTC. Covers US market hours in both
+    # summer and winter time; the bot asks Alpaca whether the market is open.
+    - cron: "*/15 13-20 * * 1-5"
+  workflow_dispatch: {}
+
+concurrency:
+  group: trading-bot
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  trade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: trading
+    env:
+      ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+      ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+      ALPACA_MODE: paper
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: trading/requirements.txt
+
+      - name: Install dependencies
+        run: pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements.txt
+
+      # Models, RL weights, watchlist and trade logs carry over between runs.
+      - name: Restore bot state
+        uses: actions/cache/restore@v4
+        with:
+          path: trading/state
+          key: trading-state-${{ github.run_id }}
+          restore-keys: trading-state-
+
+      - name: Main stock agent
+        id: main
+        continue-on-error: true
+        run: python main.py once
+
+      - name: Penny stock agent
+        id: penny
+        continue-on-error: true
+        run: python -m penny.main once
+
+      - name: Account summary
+        if: always()
+        run: python main.py status
+
+      - name: Save bot state
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: trading/state
+          key: trading-state-${{ github.run_id }}
+
+      - name: Fail if an agent crashed
+        if: steps.main.outcome == 'failure' || steps.penny.outcome == 'failure'
+        run: exit 1
