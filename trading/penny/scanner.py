@@ -3,12 +3,15 @@ Scans Alpaca's universe for liquid stocks between $0.50 and $5.
 Returns the top N symbols sorted by volume, descending.
 """
 import time
+from datetime import datetime, timedelta, timezone
 
 from alpaca.trading.client import TradingClient
 from alpaca.trading.requests import GetAssetsRequest
 from alpaca.trading.enums import AssetClass, AssetStatus
 from alpaca.data.historical import StockHistoricalDataClient
-from alpaca.data.requests import StockLatestBarRequest
+from alpaca.data.requests import StockBarsRequest
+from alpaca.data.timeframe import TimeFrame
+from alpaca.data.enums import DataFeed
 
 from penny.config import (
     ALPACA_API_KEY, ALPACA_SECRET_KEY, PAPER, MAIN_WATCHLIST,
@@ -32,33 +35,58 @@ def get_tradeable_symbols() -> list[str]:
     return symbols
 
 
-def _batch_latest_bars(symbols, data_client, batch_size: int = 500) -> dict:
+def _fetch_daily_bars(client, symbols, feed) -> dict:
+    """Most recent daily bar per symbol as {symbol: (close, volume)}."""
+    end = datetime.now(timezone.utc) - timedelta(minutes=20)  # free plan: full-market data must be 15+ min old
+    req = StockBarsRequest(
+        symbol_or_symbols=symbols, timeframe=TimeFrame.Day,
+        start=end - timedelta(days=7), end=end, feed=feed,
+    )
+    out = {}
+    for sym, bars in (client.get_stock_bars(req) or {}).items():
+        if bars:
+            last = bars[-1]
+            out[sym] = (float(last["c"]), int(last["v"]))
+    return out
+
+
+def _batch_daily_bars(symbols, batch_size: int = 200) -> tuple[dict, int]:
+    """Daily bars for all symbols, plus the volume threshold that fits the data feed.
+
+    Uses full-market (SIP) volume when the account allows it. Otherwise falls back to
+    IEX, which only sees ~2-3% of volume, so the threshold is scaled down to match.
+    (The old code used the latest 1-minute bar, so nothing ever passed the volume bar.)
+    """
+    client = StockHistoricalDataClient(ALPACA_API_KEY, ALPACA_SECRET_KEY, raw_data=True)
+    feed, min_volume = DataFeed.SIP, MIN_VOLUME
     result = {}
     for i in range(0, len(symbols), batch_size):
+        batch = symbols[i: i + batch_size]
         try:
-            bars = data_client.get_stock_latest_bar(
-                StockLatestBarRequest(symbol_or_symbols=symbols[i: i + batch_size])
-            )
-            result.update(bars)
+            result.update(_fetch_daily_bars(client, batch, feed))
         except Exception as e:
-            print(f"[Scanner] Batch {i // batch_size} failed: {e}")
+            if feed == DataFeed.SIP:
+                print(f"[Scanner] Full-market data unavailable ({e}); using IEX volume instead.")
+                feed, min_volume = DataFeed.IEX, MIN_VOLUME // 40
+                try:
+                    result.update(_fetch_daily_bars(client, batch, feed))
+                except Exception as e2:
+                    print(f"[Scanner] Batch {i // batch_size} failed: {e2}")
+            else:
+                print(f"[Scanner] Batch {i // batch_size} failed: {e}")
         time.sleep(0.3)
-    return result
+    return result, min_volume
 
 
 def scan_penny_stocks() -> list[str]:
     print("[Scanner] Fetching tradeable symbols...")
-    data_client = StockHistoricalDataClient(ALPACA_API_KEY, ALPACA_SECRET_KEY)
     symbols = get_tradeable_symbols()
-    print(f"[Scanner] {len(symbols)} tradeable symbols. Fetching latest bars...")
+    print(f"[Scanner] {len(symbols)} tradeable symbols. Fetching daily bars...")
 
+    bars, min_volume = _batch_daily_bars(symbols)
     candidates = []
-    for sym, bar in _batch_latest_bars(symbols, data_client).items():
-        try:
-            price, volume = float(bar.close), int(bar.volume)
-        except Exception:
-            continue
-        if MIN_PRICE <= price <= MAX_PRICE and volume >= MIN_VOLUME:
+    for sym, (price, volume) in bars.items():
+        if MIN_PRICE <= price <= MAX_PRICE and volume >= min_volume:
             candidates.append((sym, volume))
 
     candidates.sort(key=lambda x: x[1], reverse=True)
