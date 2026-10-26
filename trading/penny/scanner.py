@@ -16,15 +16,20 @@ from penny.config import (
 )
 
 
-def get_tradeable_symbols(trading_client: TradingClient) -> list[str]:
+def get_tradeable_symbols() -> list[str]:
+    # raw_data: alpaca-py rejects assets on exchanges it doesn't know yet (e.g. TXSE),
+    # so read the plain JSON instead of its typed models.
+    raw_client = TradingClient(ALPACA_API_KEY, ALPACA_SECRET_KEY, paper=PAPER, raw_data=True)
     req = GetAssetsRequest(asset_class=AssetClass.US_EQUITY, status=AssetStatus.ACTIVE)
-    return [
-        a.symbol for a in trading_client.get_all_assets(req)
-        if a.tradable
-        and "." not in a.symbol and "/" not in a.symbol
-        and len(a.symbol) <= 5
-        and a.symbol not in MAIN_WATCHLIST
-    ]
+    symbols = []
+    for a in raw_client.get_all_assets(req):
+        sym = a.get("symbol", "")
+        if (a.get("tradable") and sym
+                and "." not in sym and "/" not in sym
+                and len(sym) <= 5
+                and sym not in MAIN_WATCHLIST):
+            symbols.append(sym)
+    return symbols
 
 
 def _batch_latest_bars(symbols, data_client, batch_size: int = 500) -> dict:
@@ -43,9 +48,8 @@ def _batch_latest_bars(symbols, data_client, batch_size: int = 500) -> dict:
 
 def scan_penny_stocks() -> list[str]:
     print("[Scanner] Fetching tradeable symbols...")
-    trading_client = TradingClient(ALPACA_API_KEY, ALPACA_SECRET_KEY, paper=PAPER)
     data_client = StockHistoricalDataClient(ALPACA_API_KEY, ALPACA_SECRET_KEY)
-    symbols = get_tradeable_symbols(trading_client)
+    symbols = get_tradeable_symbols()
     print(f"[Scanner] {len(symbols)} tradeable symbols. Fetching latest bars...")
 
     candidates = []
