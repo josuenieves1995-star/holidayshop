@@ -12,12 +12,11 @@ MAX_PRICE = 5.0
 MIN_VOLUME = 500_000       # shares traded in the latest daily bar
 TOP_N_STOCKS = 20          # trade the top N by volume each day
 
-# Risk (tighter than the main agent - penny stocks are volatile)
-MAX_POSITION_PCT = 0.05    # 5% of portfolio per trade
-MAX_OPEN_POSITIONS = 2
+# Risk (shares the $100 budget and trade size with the main agent)
+MAX_OPEN_POSITIONS = 4
 STOP_LOSS_PCT = 0.03       # 3% stop loss
 TAKE_PROFIT_PCT = 0.06     # 6% take profit (2:1)
-MAX_DAILY_LOSS_PCT = 0.04  # halt new penny buys if account is down 4% since yesterday
+MAX_HOLD_DAYS = 3          # penny moves are fast; recycle cash quickly
 NO_NEW_ENTRIES_BEFORE_CLOSE_MIN = 15
 
 # RL settings

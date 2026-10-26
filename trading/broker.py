@@ -1,44 +1,36 @@
+import math
+
 from alpaca.trading.client import TradingClient
-from alpaca.trading.requests import MarketOrderRequest, GetOrdersRequest
-from alpaca.trading.enums import OrderSide, TimeInForce, QueryOrderStatus
+from alpaca.trading.requests import MarketOrderRequest
+from alpaca.trading.enums import OrderSide, TimeInForce
 from alpaca.data.historical import StockHistoricalDataClient
 from alpaca.data.requests import StockLatestTradeRequest
 from config import ALPACA_API_KEY, ALPACA_SECRET_KEY, PAPER
+from ledger import new_order_id
 
 
 def get_client() -> TradingClient:
     return TradingClient(ALPACA_API_KEY, ALPACA_SECRET_KEY, paper=PAPER)
 
 
+def get_raw_client() -> TradingClient:
+    """Returns plain dicts; immune to alpaca-py not knowing new field values."""
+    return TradingClient(ALPACA_API_KEY, ALPACA_SECRET_KEY, paper=PAPER, raw_data=True)
+
+
 def get_data_client() -> StockHistoricalDataClient:
     return StockHistoricalDataClient(ALPACA_API_KEY, ALPACA_SECRET_KEY)
 
 
-def get_account(client: TradingClient) -> dict:
-    a = client.get_account()
-    return {
-        "equity": float(a.equity),
-        "last_equity": float(a.last_equity),  # equity at yesterday's close
-        "cash": float(a.cash),
-        "buying_power": float(a.buying_power),
-        "portfolio_value": float(a.portfolio_value),
-    }
-
-
 def market_status(client: TradingClient) -> tuple[bool, float]:
-    """(is_open, minutes_until_close) from Alpaca's clock — no time zone guessing."""
+    """(is_open, minutes_until_close) from Alpaca's clock - no time zone guessing."""
     c = client.get_clock()
-    mins_to_close = (c.next_close - c.timestamp).total_seconds() / 60
-    return bool(c.is_open), mins_to_close
+    return bool(c.is_open), (c.next_close - c.timestamp).total_seconds() / 60
 
 
-def get_positions(client: TradingClient) -> dict:
-    return {p.symbol: p for p in client.get_all_positions()}
-
-
-def open_order_symbols(client: TradingClient) -> set[str]:
-    orders = client.get_orders(GetOrdersRequest(status=QueryOrderStatus.OPEN))
-    return {o.symbol for o in orders}
+def account_qty(raw_client: TradingClient) -> dict[str, float]:
+    """Shares actually held in the account, per symbol."""
+    return {p["symbol"]: float(p["qty"]) for p in raw_client.get_all_positions()}
 
 
 def get_latest_price(symbol: str, data_client: StockHistoricalDataClient) -> float:
@@ -46,23 +38,30 @@ def get_latest_price(symbol: str, data_client: StockHistoricalDataClient) -> flo
     return float(trade[symbol].price)
 
 
-def place_buy_notional(client: TradingClient, symbol: str, dollars: float):
-    """Buy a dollar amount (fractional shares allowed)."""
-    order = MarketOrderRequest(
-        symbol=symbol,
-        notional=round(dollars, 2),
-        side=OrderSide.BUY,
-        time_in_force=TimeInForce.DAY,
-    )
-    return client.submit_order(order)
+def buy(client: TradingClient, agent: str, symbol: str, dollars: float, price: float) -> float:
+    """Buy about `dollars` worth. Uses fractional shares when allowed, else whole shares.
+    Returns the dollars committed (0 if nothing could be bought)."""
+    try:
+        client.submit_order(MarketOrderRequest(
+            symbol=symbol, notional=round(dollars, 2), side=OrderSide.BUY,
+            time_in_force=TimeInForce.DAY, client_order_id=new_order_id(agent, "buy"),
+        ))
+        return round(dollars, 2)
+    except Exception as e:
+        if "fractional" not in str(e).lower():
+            raise
+    shares = math.floor(dollars / price)
+    if shares < 1:
+        return 0.0
+    client.submit_order(MarketOrderRequest(
+        symbol=symbol, qty=shares, side=OrderSide.BUY,
+        time_in_force=TimeInForce.DAY, client_order_id=new_order_id(agent, "buy"),
+    ))
+    return shares * price
 
 
-def place_buy_qty(client: TradingClient, symbol: str, qty: int):
-    order = MarketOrderRequest(
-        symbol=symbol, qty=qty, side=OrderSide.BUY, time_in_force=TimeInForce.DAY,
-    )
-    return client.submit_order(order)
-
-
-def close_position(client: TradingClient, symbol: str):
-    return client.close_position(symbol)
+def sell(client: TradingClient, agent: str, symbol: str, qty: float):
+    client.submit_order(MarketOrderRequest(
+        symbol=symbol, qty=round(qty, 9), side=OrderSide.SELL,
+        time_in_force=TimeInForce.DAY, client_order_id=new_order_id(agent, "sell"),
+    ))

@@ -106,13 +106,28 @@ def has_edge(meta: dict, margin: float = 0.05, min_folds: int = 4) -> bool:
     return beats_on_average and consistent
 
 
-def predict(symbol: str, model, scaler) -> tuple[float, bool]:
-    """Returns (probability of an up-move, ok)."""
+def predict(symbol: str, model, scaler) -> tuple[float, dict | None]:
+    """Returns (probability of a >1% rise within 3 days, latest indicator values) or (0, None)."""
     df = fetch_history(symbol, days=200)
     if df.empty or len(df) < 60:
-        return 0.0, False
+        return 0.0, None
     df = add_features(df)
     if df.empty:
-        return 0.0, False
-    latest = scaler.transform(df[FEATURE_COLS].iloc[-1:].values)
-    return float(model.predict_proba(latest)[0][1]), True
+        return 0.0, None
+    row = df[FEATURE_COLS].iloc[-1]
+    prob = float(model.predict_proba(scaler.transform(row.values.reshape(1, -1)))[0][1])
+    return prob, row.to_dict()
+
+
+def explain(features: dict) -> list[str]:
+    """Plain-English summary of the indicators behind a signal."""
+    f = features
+    rsi = f["rsi"]
+    rsi_note = "oversold" if rsi < 30 else "overbought" if rsi > 70 else "neutral"
+    trend = "above" if f["close_ema21_ratio"] >= 1 else "below"
+    return [
+        f"RSI {rsi:.0f} ({rsi_note})",
+        f"price {abs(f['close_ema21_ratio'] - 1):.1%} {trend} its 21-day average",
+        f"5-day move {f['return_5d']:+.1%}",
+        f"volume {f['vol_ratio']:.1f}x normal",
+    ]

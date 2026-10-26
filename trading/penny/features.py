@@ -67,6 +67,18 @@ def all_states(df: pd.DataFrame) -> np.ndarray:
     return np.stack([state_at(df, i) for i in range(len(df))])
 
 
+def explain(state: np.ndarray) -> list[str]:
+    """Plain-English summary of a state vector (see state_at for the order)."""
+    rsi = state[0] * 100
+    rsi_note = "oversold" if rsi < 30 else "overbought" if rsi > 70 else "neutral"
+    return [
+        f"RSI {rsi:.0f} ({rsi_note})",
+        f"5-day move {state[14]:+.1%}",
+        f"volume {state[11]:.1f}x its 20-day average",
+        f"{abs(state[16]):.1%} below its 20-day high",
+    ]
+
+
 def extract_state(symbol: str) -> np.ndarray | None:
     """Latest state for a symbol, or None if there isn't enough data."""
     df = fetch(symbol)

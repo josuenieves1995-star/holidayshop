@@ -2,10 +2,16 @@ name: Trading bot (paper)
 
 on:
   schedule:
-    # Every 15 min, Mon-Fri, 13:00-20:59 UTC. Covers US market hours in both
-    # summer and winter time; the bot asks Alpaca whether the market is open.
-    - cron: "*/15 13-20 * * 1-5"
-  workflow_dispatch: {}
+    # Every 30 min on weekdays, 13:35-20:35 UTC (covers US market hours in summer and winter).
+    # About 15 runs a day. Closed-market runs stop after a few seconds.
+    - cron: "35 13 * * 1-5"
+    - cron: "5,35 14-20 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Run even if the market is closed (for testing)"
+        type: boolean
+        default: false
 
 concurrency:
   group: trading-bot
@@ -13,11 +19,13 @@ concurrency:
 
 permissions:
   contents: read
+  actions: read     # lets the guard count this month's minutes
+  issues: write     # lets the bots post to the trade journal issue
 
 jobs:
   trade:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 8   # hard ceiling per run so a stuck run can't burn minutes
     defaults:
       run:
         working-directory: trading
@@ -25,20 +33,50 @@ jobs:
       ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
       ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
       ALPACA_MODE: paper
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            trading
+            .github/scripts
+
+      - name: Guard (minutes cap + market hours)
+        id: guard
+        working-directory: .
+        env:
+          FORCE: ${{ inputs.force }}
+          MAX_MONTHLY_MINUTES: "1000"
+        run: python3 .github/scripts/trading_guard.py
 
       - uses: actions/setup-python@v5
+        if: steps.guard.outputs.run == 'true'
+        id: py
         with:
           python-version: "3.12"
-          cache: pip
-          cache-dependency-path: trading/requirements.txt
+
+      # Cache the whole environment (incl. PyTorch) so runs skip the ~45s install.
+      - name: Restore Python environment
+        if: steps.guard.outputs.run == 'true'
+        id: venv
+        uses: actions/cache@v4
+        with:
+          path: ~/venv
+          key: venv-${{ runner.os }}-${{ steps.py.outputs.python-version }}-${{ hashFiles('trading/requirements.txt') }}
 
       - name: Install dependencies
-        run: pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements.txt
+        if: steps.guard.outputs.run == 'true' && steps.venv.outputs.cache-hit != 'true'
+        run: |
+          python -m venv ~/venv
+          ~/venv/bin/pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements.txt
 
-      # Models, RL weights, watchlist and trade logs carry over between runs.
+      - name: Use environment
+        if: steps.guard.outputs.run == 'true'
+        run: echo "$HOME/venv/bin" >> "$GITHUB_PATH"
+
+      # Models, RL weights, journal and learning state carry over between runs.
       - name: Restore bot state
+        if: steps.guard.outputs.run == 'true'
         uses: actions/cache/restore@v4
         with:
           path: trading/state
@@ -47,20 +85,24 @@ jobs:
 
       - name: Main stock agent
         id: main
+        if: steps.guard.outputs.run == 'true'
         continue-on-error: true
         run: python main.py once
 
       - name: Penny stock agent
         id: penny
+        if: steps.guard.outputs.run == 'true'
         continue-on-error: true
         run: python -m penny.main once
 
-      - name: Account summary
-        if: always()
-        run: python main.py status
+      - name: Budget status and daily recap
+        if: steps.guard.outputs.run == 'true'
+        run: |
+          python main.py status
+          python main.py recap
 
       - name: Save bot state
-        if: always()
+        if: always() && steps.guard.outputs.run == 'true'
         uses: actions/cache/save@v4
         with:
           path: trading/state
