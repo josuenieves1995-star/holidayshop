@@ -33,7 +33,7 @@ trips per 5 trading days. Buying pauses if the $100 drops below $60.
 1. Alpaca paper API keys saved as repo secrets `ALPACA_API_KEY` and `ALPACA_SECRET_KEY`.
 2. `.github/workflows/trading-bot.yml` on the default branch.
 
-**Schedule:** a morning prep run at 13:00 UTC (9:00 AM ET in summer, 8:00 AM ET in winter)
+**Schedule:** a morning prep run at 13:07 UTC (9:07 AM ET in summer, 8:07 AM ET in winter)
 scans penny stocks, retrains, and posts the briefing. Then trading runs every 30 minutes.
 
 **Cost safety:** ~16 runs a weekday. Each run first checks the

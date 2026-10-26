@@ -2,13 +2,15 @@ name: Trading bot (paper)
 
 on:
   schedule:
-    # Morning prep at 13:00 UTC on weekdays: 30 min before the open in summer,
-    # 90 min before in winter. Scans, retrains and posts the morning briefing.
-    - cron: "0 13 * * 1-5"
-    # Trading every 30 min on weekdays, 13:35-20:35 UTC (covers market hours year-round).
+    # Off-peak minutes (:07/:37): GitHub delays or drops scheduled runs at busy times
+    # like the top of the hour.
+    # Morning prep at 13:07 UTC on weekdays: ~25 min before the open in summer,
+    # ~85 min before in winter. Scans, retrains and posts the morning briefing.
+    - cron: "7 13 * * 1-5"
+    # Trading every 30 min on weekdays, 13:37-20:37 UTC (covers market hours year-round).
     # Closed-market runs stop after a few seconds.
-    - cron: "35 13 * * 1-5"
-    - cron: "5,35 14-20 * * 1-5"
+    - cron: "37 13 * * 1-5"
+    - cron: "7,37 14-20 * * 1-5"
   workflow_dispatch:
     inputs:
       force:
@@ -55,7 +57,7 @@ jobs:
         env:
           FORCE: ${{ inputs.force }}
           FORCE_PREP: ${{ inputs.prep }}
-          PREP_RUN: ${{ github.event.schedule == '0 13 * * 1-5' }}
+          PREP_RUN: ${{ github.event.schedule == '7 13 * * 1-5' }}
           MAX_MONTHLY_MINUTES: "1000"
         run: python3 .github/scripts/trading_guard.py
 
