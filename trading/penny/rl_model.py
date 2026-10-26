@@ -116,10 +116,11 @@ class DQNAgent:
     # ------------------------------------------------------------------
     def save(self):
         torch.save(self.policy_net.state_dict(), WEIGHTS_PATH)
+        # Plain Python numbers only, so the file loads safely with weights_only=True.
         torch.save({
-            "epsilon": self.epsilon,
-            "steps": self.steps,
-            "episode_rewards": self.episode_rewards[-500:],
+            "epsilon": float(self.epsilon),
+            "steps": int(self.steps),
+            "episode_rewards": [float(r) for r in self.episode_rewards[-500:]],
         }, META_PATH)
 
     def load(self):
@@ -130,8 +131,12 @@ class DQNAgent:
             self.target_net.load_state_dict(self.policy_net.state_dict())
             print("[DQN] Loaded existing model weights.")
         if os.path.exists(META_PATH):
-            meta = torch.load(META_PATH, map_location="cpu", weights_only=True)
-            self.epsilon = meta.get("epsilon", 1.0)
+            try:
+                meta = torch.load(META_PATH, map_location="cpu", weights_only=True)
+            except Exception as e:
+                print(f"[DQN] Couldn't read training stats ({type(e).__name__}); starting them fresh.")
+                return
+            self.epsilon = meta.get("epsilon", EPSILON_START)
             self.steps = meta.get("steps", 0)
             self.episode_rewards = meta.get("episode_rewards", [])
             print(f"[DQN] Resumed: epsilon={self.epsilon:.3f}, steps={self.steps}")

@@ -41,6 +41,12 @@ def print_status():
         lines.append(f"  [{h.agent}] {sym}: ${h.cost:.2f} @ ${h.avg_price:.2f} -> ${px:.2f} ({px / h.avg_price - 1:+.1%})")
     text = "\n".join(lines)
     print(text)
+    try:  # make sure the journal issue exists so it can be subscribed to before the first trade
+        n = journal.ensure_issue()
+        if n:
+            print(f"Trade journal: issue #{n}")
+    except Exception as e:
+        print(f"(couldn't set up journal issue: {e})")
     summary = os.getenv("GITHUB_STEP_SUMMARY")
     if summary:
         with open(summary, "a", encoding="utf-8") as f:

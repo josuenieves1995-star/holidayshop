@@ -64,7 +64,7 @@ def _github(method: str, path: str, body: dict | None = None):
         return json.loads(r.read() or b"null")
 
 
-def _issue_number() -> int | None:
+def ensure_issue() -> int | None:
     saved = _load_json(ISSUE_PATH, {})
     if saved.get("number"):
         return saved["number"]
@@ -95,7 +95,7 @@ def post(text: str):
         with open(summary, "a", encoding="utf-8") as f:
             f.write(text + "\n\n")
     try:
-        n = _issue_number()
+        n = ensure_issue()
         if n:
             _github("POST", f"/issues/{n}/comments", {"body": text})
     except Exception as e:
