@@ -203,23 +203,76 @@ def adapt_threshold(window: int = 20, min_trades: int = 8):
          f"getting {direction}: buy bar {old:.0%} → {new:.0%}.")
 
 
-# ---------------------------------------------------------------- daily recap
-def daily_recap(equity: float, cash: float, open_count: int, day_trades_5d: int):
+# ---------------------------------------------------------------- updates for the owner
+def _mention() -> str:
+    """@-mentioning the owner makes GitHub send them an email + phone notification."""
+    user = os.getenv("NOTIFY_USER", "").strip()
+    return f"@{user} " if user else ""
+
+
+def _all_time_line(rows: list[dict]) -> str:
+    if not rows:
+        return "All time: no finished trades yet"
+    wins = sum(float(r["pnl"]) > 0 for r in rows)
+    return (f"All time: {len(rows)} finished trades, {wins / len(rows):.0%} winners, "
+            f"P&L ${sum(float(r['pnl']) for r in rows):+.2f}")
+
+
+def _positions_lines(positions: list[tuple]) -> list[str]:
+    """positions: (agent, symbol, cost, change_pct)"""
+    if not positions:
+        return ["No open trades."]
+    return [f"- {sym} ({agent}): ${cost:.2f} in, {chg:+.1%}" for agent, sym, cost, chg in positions]
+
+
+def morning_briefing(equity: float, cash: float, positions: list[tuple], penny_watchlist: list[str],
+                     model_note: str):
+    learn = _load_json(LEARN_PATH, {})
+    today = now_et().date().isoformat()
+    if learn.get("briefing_date") == today:
+        return
+    rows = closed_trades()
+    lines = [
+        f"🌅 **Good morning {_mention()}- {now_et():%a %b %d}.** The bots are ready for the 9:30 AM ET open.",
+        f"Budget: **${equity:.2f}** ({equity - 100:+.2f} since the $100 start) | cash ${cash:.2f}",
+        _all_time_line(rows),
+        "",
+        "**Open trades:**", *_positions_lines(positions),
+        "",
+        f"**Today's plan:** stock bot buys when its odds are ≥ {threshold():.0%}. {model_note}",
+        f"Penny stocks on watch: {', '.join(penny_watchlist[:8]) or 'none found'}"
+        + (f" (+{len(penny_watchlist) - 8} more)" if len(penny_watchlist) > 8 else ""),
+    ]
+    post("\n".join(lines))
+    learn["briefing_date"] = today
+    _save_json(LEARN_PATH, learn)
+
+
+def daily_recap(equity: float, cash: float, positions: list[tuple], day_trades_5d: int):
     learn = _load_json(LEARN_PATH, {})
     today = now_et().date().isoformat()
     if learn.get("recap_date") == today:
         return
     rows = closed_trades()
     today_rows = [r for r in rows if r["exit_time"][:10] == today]
-    wins = sum(float(r["pnl"]) > 0 for r in rows)
     buys_today = sum(1 for t in _load_json(OPEN_PATH, {}).values() if t["entry_time"][:10] == today)
+    best = max(today_rows, key=lambda r: float(r["pnl"]), default=None)
+    worst = min(today_rows, key=lambda r: float(r["pnl"]), default=None)
     lines = [
-        f"📊 **Daily recap - {now_et():%a %b %d}**",
-        f"Budget value: **${equity:.2f}** ({equity - 100:+.2f} since start) | cash ${cash:.2f} | {open_count} open",
-        f"Today: {len(today_rows)} closed trade(s), "
-        f"P&L ${sum(float(r['pnl']) for r in today_rows):+.2f}; {buys_today} new position(s) still open",
-        f"All time: {len(rows)} closed, win rate {wins / len(rows):.0%}" if rows else "All time: no closed trades yet",
-        f"Main bot buy bar: {threshold():.0%} | day trades used (5 days): {day_trades_5d}/3",
+        f"📊 **End of day {_mention()}- {now_et():%a %b %d}**",
+        f"Budget: **${equity:.2f}** ({equity - 100:+.2f} since the $100 start) | cash ${cash:.2f}",
+        f"Today: {buys_today} buy(s), {len(today_rows)} sell(s), "
+        f"realized P&L ${sum(float(r['pnl']) for r in today_rows):+.2f}",
+    ]
+    if best is not None and best is not worst:
+        lines.append(f"Best: {best['symbol']} {float(best['pnl_pct']):+.1%} | worst: {worst['symbol']} {float(worst['pnl_pct']):+.1%}")
+    elif best is not None:
+        lines.append(f"Trade: {best['symbol']} {float(best['pnl_pct']):+.1%}")
+    lines += [
+        _all_time_line(rows),
+        "", "**Holding overnight:**", *_positions_lines(positions),
+        "",
+        f"Stock bot buy bar: {threshold():.0%} | day trades used (last 5 days): {day_trades_5d}/3",
     ]
     post("\n".join(lines))
     learn["recap_date"] = today

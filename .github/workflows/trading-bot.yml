@@ -2,14 +2,21 @@ name: Trading bot (paper)
 
 on:
   schedule:
-    # Every 30 min on weekdays, 13:35-20:35 UTC (covers US market hours in summer and winter).
-    # About 15 runs a day. Closed-market runs stop after a few seconds.
+    # Morning prep at 13:00 UTC on weekdays: 30 min before the open in summer,
+    # 90 min before in winter. Scans, retrains and posts the morning briefing.
+    - cron: "0 13 * * 1-5"
+    # Trading every 30 min on weekdays, 13:35-20:35 UTC (covers market hours year-round).
+    # Closed-market runs stop after a few seconds.
     - cron: "35 13 * * 1-5"
     - cron: "5,35 14-20 * * 1-5"
   workflow_dispatch:
     inputs:
       force:
-        description: "Run even if the market is closed (for testing)"
+        description: "Trade even if the market is closed (for testing)"
+        type: boolean
+        default: false
+      prep:
+        description: "Run the morning prep + briefing now"
         type: boolean
         default: false
 
@@ -34,6 +41,7 @@ jobs:
       ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
       ALPACA_MODE: paper
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      NOTIFY_USER: ${{ github.repository_owner }}   # @-mentioned in briefings -> email + push
     steps:
       - uses: actions/checkout@v4
         with:
@@ -46,6 +54,8 @@ jobs:
         working-directory: .
         env:
           FORCE: ${{ inputs.force }}
+          FORCE_PREP: ${{ inputs.prep }}
+          PREP_RUN: ${{ github.event.schedule == '0 13 * * 1-5' }}
           MAX_MONTHLY_MINUTES: "1000"
         run: python3 .github/scripts/trading_guard.py
 
@@ -55,7 +65,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      # Cache the whole environment (incl. PyTorch) so runs skip the ~45s install.
+      # Cache the whole environment (incl. PyTorch) so runs skip the ~60s install.
       - name: Restore Python environment
         if: steps.guard.outputs.run == 'true'
         id: venv
@@ -83,20 +93,34 @@ jobs:
           key: trading-state-${{ github.run_id }}
           restore-keys: trading-state-
 
+      # ---- Morning prep ----
+      - name: Penny prep (scan + retrain)
+        id: penny_prep
+        if: steps.guard.outputs.mode == 'prep'
+        continue-on-error: true
+        run: python -m penny.main prep
+
+      - name: Stock model + morning briefing
+        id: main_prep
+        if: steps.guard.outputs.mode == 'prep'
+        continue-on-error: true
+        run: python main.py prep
+
+      # ---- Trading ----
       - name: Main stock agent
         id: main
-        if: steps.guard.outputs.run == 'true'
+        if: steps.guard.outputs.mode == 'trade'
         continue-on-error: true
         run: python main.py once
 
       - name: Penny stock agent
         id: penny
-        if: steps.guard.outputs.run == 'true'
+        if: steps.guard.outputs.mode == 'trade'
         continue-on-error: true
         run: python -m penny.main once
 
-      - name: Budget status and daily recap
-        if: steps.guard.outputs.run == 'true'
+      - name: Budget status and end-of-day recap
+        if: steps.guard.outputs.mode == 'trade'
         run: |
           python main.py status
           python main.py recap
@@ -109,5 +133,7 @@ jobs:
           key: trading-state-${{ github.run_id }}
 
       - name: Fail if an agent crashed
-        if: steps.main.outcome == 'failure' || steps.penny.outcome == 'failure'
+        if: >-
+          steps.main.outcome == 'failure' || steps.penny.outcome == 'failure' ||
+          steps.main_prep.outcome == 'failure' || steps.penny_prep.outcome == 'failure'
         run: exit 1

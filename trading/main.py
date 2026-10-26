@@ -5,7 +5,8 @@ Usage:
     python main.py once       # run one cycle now (used by the cloud bot)
     python main.py train      # retrain the model now
     python main.py status     # print the $100 budget and open trades
-    python main.py recap      # post the daily recap (only near the close, once per day)
+    python main.py recap      # post the end-of-day recap (only near the close, once per day)
+    python main.py prep       # before the open: refresh the model and post the morning briefing
 """
 import os
 import sys
@@ -53,13 +54,37 @@ def print_status():
             f.write("\n### $100 budget\n```\n" + text + "\n```\n")
 
 
+def _positions(book, prices) -> list[tuple]:
+    return [(h.agent, s, h.cost, prices.get(s, h.avg_price) / h.avg_price - 1)
+            for s, h in book.holdings.items()]
+
+
 def maybe_recap():
-    """Post the daily recap on the last run before the close."""
+    """Post the end-of-day recap on the last run before the close."""
     is_open, mins_to_close = broker.market_status(broker.get_client())
     if not is_open or mins_to_close > 40:
         return
-    book, _, equity = budget_snapshot()
-    journal.daily_recap(equity, book.cash, len(book.holdings), book.day_trades_5d)
+    book, prices, equity = budget_snapshot()
+    journal.daily_recap(equity, book.cash, _positions(book, prices), book.day_trades_5d)
+
+
+def morning_prep():
+    """Before the open: refresh the stock model if due, then post the morning briefing.
+    (The penny agent's scan + retrain runs just before this, in its own step.)"""
+    import model as ml
+    from agent import ensure_model
+    from penny.main import load_watchlist
+
+    was_due = ml.needs_retrain(ml.load_meta())
+    _, _, meta = ensure_model()
+    if meta:
+        note = (f"Stock model {'retrained this morning' if was_due else 'trained ' + meta['trained_at'][:10]}; "
+                f"backtest: {meta['cv_precision_mean']:.0%} of its buy signals rose vs "
+                f"{meta['cv_base_rate']:.0%} for random picks.")
+    else:
+        note = "Stock model couldn't be trained this morning (data problem) - it will retry."
+    book, prices, equity = budget_snapshot()
+    journal.morning_briefing(equity, book.cash, _positions(book, prices), load_watchlist() or [], note)
 
 
 def main():
@@ -73,6 +98,8 @@ def main():
         print_status()
     elif cmd == "recap":
         maybe_recap()
+    elif cmd == "prep":
+        morning_prep()
     elif cmd == "run":
         log_event(f"Stock agent starting ({ALPACA_MODE} mode). Cycle every {CYCLE_MINUTES} min.")
         while True:

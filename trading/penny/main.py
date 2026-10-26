@@ -3,6 +3,7 @@ Penny stock RL trading agent. Runs alongside the main agent on the same account.
 
 Usage (from the trading folder):
     python -m penny.main           # run on a loop (PC mode)
+    python -m penny.main prep      # scan + retrain for the day (morning, cloud bot)
     python -m penny.main once      # prepare the day if needed, then one cycle (cloud bot)
     python -m penny.main train     # scan + retrain the RL model now
     python -m penny.main scan      # just scan and print penny stocks
@@ -74,6 +75,8 @@ def main():
         if os.path.exists(WATCHLIST_FILE):
             os.remove(WATCHLIST_FILE)
         prepare_day(agent)
+    elif cmd == "prep":
+        prepare_day(agent)  # morning: scan + retrain once for the day
     elif cmd == "once":
         wl = prepare_day(agent)
         if wl:

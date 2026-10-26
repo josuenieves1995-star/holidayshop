@@ -2,16 +2,19 @@
 Runs first in every trading-bot job (standard library only, so it's fast).
 Decides whether the rest of the job should run:
   1. Stop if this month's estimated Actions minutes for the repo are near the cap.
-  2. Skip if the stock market is closed (unless the run was started manually with force).
-Writes run=true/false to $GITHUB_OUTPUT.
+  2. mode=trade while the market is open, mode=prep in the ~2 hours before it opens
+     (morning scan, retrain and briefing), otherwise skip.
+Writes mode=trade|prep|skip and run=true|false to $GITHUB_OUTPUT.
 """
 import json
 import math
 import os
+import re
 import urllib.request
 from datetime import datetime, timezone
 
 CAP = int(os.getenv("MAX_MONTHLY_MINUTES", "1000"))
+PREP_WINDOW_MIN = 120  # a run this close before the open does the morning prep
 
 
 def get(url: str, headers: dict) -> dict:
@@ -41,30 +44,44 @@ def minutes_used_this_month() -> int:
         page += 1
 
 
-def market_open() -> bool:
+def market_mode() -> str:
     data = get("https://paper-api.alpaca.markets/v2/clock", {
         "APCA-API-KEY-ID": os.environ["ALPACA_API_KEY"],
         "APCA-API-SECRET-KEY": os.environ["ALPACA_SECRET_KEY"],
     })
-    return bool(data.get("is_open"))
+    if data.get("is_open"):
+        return "trade"
+    if os.getenv("PREP_RUN") != "true":  # only the dedicated morning schedule does prep
+        return "skip"
+    now, next_open = _parse(data["timestamp"]), _parse(data["next_open"])
+    return "prep" if (next_open - now).total_seconds() <= PREP_WINDOW_MIN * 60 else "skip"
+
+
+def _parse(ts: str) -> datetime:
+    """Alpaca timestamps can carry nanoseconds; trim to microseconds for Python."""
+    ts = ts.replace("Z", "+00:00")
+    m = re.match(r"(.*T\d\d:\d\d:\d\d)(\.\d+)?(.*)", ts)
+    frac = (m.group(2) or "")[:7]
+    return datetime.fromisoformat(m.group(1) + frac + m.group(3))
 
 
 def main():
-    run, why = True, ""
     used = minutes_used_this_month()
     if used >= CAP:
-        run, why = False, f"Monthly safety cap reached ({used}/{CAP} min) - bot paused until next month."
-    elif os.getenv("FORCE") == "true":
-        why = "Manual run (forced)."
-    elif not market_open():
-        run, why = False, "Market closed - nothing to do."
+        mode, why = "skip", f"Monthly safety cap reached ({used}/{CAP} min) - bot paused until next month."
     else:
-        why = "Market open."
+        mode = market_mode()
+        if os.getenv("FORCE_PREP") == "true":
+            mode = "prep"
+        elif mode == "skip" and os.getenv("FORCE") == "true":
+            mode = "trade"
+        why = {"trade": "Market open - trading.", "prep": "Before the open - morning prep.",
+               "skip": "Market closed - nothing to do."}[mode]
 
     msg = f"{why} Actions minutes this month: ~{used} of {CAP} cap (GitHub free tier: 2,000)."
     print(msg)
     with open(os.environ["GITHUB_OUTPUT"], "a") as f:
-        f.write(f"run={'true' if run else 'false'}\n")
+        f.write(f"mode={mode}\nrun={'false' if mode == 'skip' else 'true'}\n")
     with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
         f.write(msg + "\n")
 
