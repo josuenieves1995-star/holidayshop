@@ -1,0 +1,226 @@
+"""
+Trade journal: why each trade was entered and exited, and what the bots learn from it.
+
+- state/open_trades.json : entry details for trades still open
+- state/journal.csv      : one row per finished trade (entry + exit), used for learning
+- GitHub issue "Trade journal": a comment per buy/sell + a daily recap (phone friendly)
+"""
+import csv
+import json
+import os
+import urllib.request
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+from config import STATE_DIR, MIN_SIGNAL_CONFIDENCE, CONFIDENCE_BOUNDS
+
+ET = ZoneInfo("America/New_York")
+OPEN_PATH = os.path.join(STATE_DIR, "open_trades.json")
+JOURNAL_PATH = os.path.join(STATE_DIR, "journal.csv")
+LEARN_PATH = os.path.join(STATE_DIR, "learning.json")
+ISSUE_PATH = os.path.join(STATE_DIR, "journal_issue.json")
+ISSUE_TITLE = "Trade journal ($100 paper bot)"
+
+COLUMNS = [
+    "agent", "symbol", "entry_time", "entry_price", "qty", "dollars", "confidence",
+    "entry_reason", "exit_time", "exit_price", "exit_reason", "pnl", "pnl_pct",
+    "hold_hours", "budget_after",
+]
+
+
+def now_et() -> datetime:
+    return datetime.now(ET)
+
+
+def _fmt_time(dt: datetime) -> str:
+    return dt.astimezone(ET).strftime("%a %b %d, %I:%M %p ET")
+
+
+def _load_json(path: str, default):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return default
+
+
+def _save_json(path: str, data):
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=1)
+
+
+# ---------------------------------------------------------------- GitHub issue
+def _github(method: str, path: str, body: dict | None = None):
+    token, repo = os.getenv("GITHUB_TOKEN"), os.getenv("GITHUB_REPOSITORY")
+    if not token or not repo:
+        return None
+    req = urllib.request.Request(
+        f"https://api.github.com/repos/{repo}{path}",
+        data=json.dumps(body).encode() if body is not None else None,
+        method=method,
+        headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"},
+    )
+    with urllib.request.urlopen(req, timeout=20) as r:
+        return json.loads(r.read() or b"null")
+
+
+def ensure_issue() -> int | None:
+    saved = _load_json(ISSUE_PATH, {})
+    if saved.get("number"):
+        return saved["number"]
+    for page in range(1, 6):
+        issues = _github("GET", f"/issues?state=all&per_page=100&page={page}") or []
+        for i in issues:
+            if i.get("title") == ISSUE_TITLE and "pull_request" not in i:
+                _save_json(ISSUE_PATH, {"number": i["number"]})
+                return i["number"]
+        if len(issues) < 100:
+            break
+    created = _github("POST", "/issues", {
+        "title": ISSUE_TITLE,
+        "body": ("Every buy and sell the paper-trading bots make, with the reason, plus a daily recap.\n\n"
+                 "Tap **Subscribe** to get a phone notification for each trade."),
+    })
+    if created:
+        _save_json(ISSUE_PATH, {"number": created["number"]})
+        return created["number"]
+    return None
+
+
+def post(text: str):
+    """Best effort: never let a GitHub hiccup stop trading."""
+    print(text, flush=True)
+    summary = os.getenv("GITHUB_STEP_SUMMARY")
+    if summary:
+        with open(summary, "a", encoding="utf-8") as f:
+            f.write(text + "\n\n")
+    try:
+        n = ensure_issue()
+        if n:
+            _github("POST", f"/issues/{n}/comments", {"body": text})
+    except Exception as e:
+        print(f"(journal post failed: {e})")
+
+
+# ---------------------------------------------------------------- entries/exits
+def record_entry(agent: str, symbol: str, dollars: float, price: float, confidence: float,
+                 reasons: list[str], stop: float, target: float, max_hold_days: int):
+    t = now_et()
+    trades = _load_json(OPEN_PATH, {})
+    trades[symbol] = {
+        "agent": agent, "entry_time": t.isoformat(), "entry_price": price, "dollars": dollars,
+        "confidence": confidence, "entry_reason": "; ".join(reasons),
+    }
+    _save_json(OPEN_PATH, trades)
+    post(
+        f"🟢 **BUY {symbol}** ({agent} bot) - ${dollars:.2f} @ ~${price:.2f}\n"
+        f"🕒 {_fmt_time(t)}\n"
+        f"**Why:** " + "; ".join(reasons) + "\n"
+        f"**Plan:** sell at ${stop:.2f} (stop loss) or ${target:.2f} (take profit), "
+        f"or after {max_hold_days} trading days"
+    )
+
+
+def record_exit(agent: str, symbol: str, qty: float, entry_price: float, exit_price: float,
+                reason: str, opened_at: datetime | None, budget_after: float):
+    t = now_et()
+    trades = _load_json(OPEN_PATH, {})
+    entry = trades.pop(symbol, {})
+    _save_json(OPEN_PATH, trades)
+
+    start = datetime.fromisoformat(entry["entry_time"]) if entry.get("entry_time") else opened_at
+    hold_hours = (t - start).total_seconds() / 3600 if start else 0.0
+    pnl = (exit_price - entry_price) * qty
+    pnl_pct = (exit_price / entry_price - 1) if entry_price else 0.0
+
+    row = {
+        "agent": agent, "symbol": symbol,
+        "entry_time": start.isoformat() if start else "",
+        "entry_price": round(entry_price, 4), "qty": round(qty, 6),
+        "dollars": round(entry.get("dollars", entry_price * qty), 2),
+        "confidence": round(entry.get("confidence", 0.0), 4),
+        "entry_reason": entry.get("entry_reason", "(entered before journal existed)"),
+        "exit_time": t.isoformat(), "exit_price": round(exit_price, 4), "exit_reason": reason,
+        "pnl": round(pnl, 4), "pnl_pct": round(pnl_pct, 4), "hold_hours": round(hold_hours, 1),
+        "budget_after": round(budget_after, 2),
+    }
+    new = not os.path.exists(JOURNAL_PATH)
+    with open(JOURNAL_PATH, "a", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=COLUMNS)
+        if new:
+            w.writeheader()
+        w.writerow(row)
+
+    icon = "✅" if pnl >= 0 else "🔻"
+    held = f"{hold_hours / 24:.1f} days" if hold_hours >= 24 else f"{hold_hours:.1f} hours"
+    post(
+        f"{icon} **SELL {symbol}** ({agent} bot) - {pnl_pct:+.1%} (${pnl:+.2f})\n"
+        f"🕒 {_fmt_time(t)} - held {held}\n"
+        f"**Why:** {reason}\n"
+        f"**Bought because:** {row['entry_reason']}\n"
+        f"**Budget now:** ${budget_after:.2f}"
+    )
+    if agent == "main":
+        adapt_threshold()
+
+
+def closed_trades(agent: str | None = None) -> list[dict]:
+    try:
+        with open(JOURNAL_PATH, encoding="utf-8") as f:
+            rows = list(csv.DictReader(f))
+    except OSError:
+        return []
+    return [r for r in rows if agent is None or r["agent"] == agent]
+
+
+# ---------------------------------------------------------------- learning
+def threshold() -> float:
+    return _load_json(LEARN_PATH, {}).get("main_threshold", MIN_SIGNAL_CONFIDENCE)
+
+
+def adapt_threshold(window: int = 20, min_trades: int = 8):
+    """Learn from results: be pickier after losing streaks, looser after winning ones."""
+    recent = closed_trades("main")[-window:]
+    if len(recent) < min_trades:
+        return
+    win_rate = sum(float(r["pnl"]) > 0 for r in recent) / len(recent)
+    learn = _load_json(LEARN_PATH, {})
+    old = learn.get("main_threshold", MIN_SIGNAL_CONFIDENCE)
+    lo, hi = CONFIDENCE_BOUNDS
+    if win_rate < 0.45:
+        new = min(hi, old + 0.02)
+    elif win_rate > 0.60:
+        new = max(lo, old - 0.01)
+    else:
+        return
+    if abs(new - old) < 1e-9:
+        return
+    new = round(new, 2)
+    learn["main_threshold"] = new
+    _save_json(LEARN_PATH, learn)
+    direction = "pickier" if new > old else "less picky"
+    post(f"🧠 **Learning:** last {len(recent)} stock trades won {win_rate:.0%}, so the main bot is "
+         f"getting {direction}: buy bar {old:.0%} → {new:.0%}.")
+
+
+# ---------------------------------------------------------------- daily recap
+def daily_recap(equity: float, cash: float, open_count: int, day_trades_5d: int):
+    learn = _load_json(LEARN_PATH, {})
+    today = now_et().date().isoformat()
+    if learn.get("recap_date") == today:
+        return
+    rows = closed_trades()
+    today_rows = [r for r in rows if r["exit_time"][:10] == today]
+    wins = sum(float(r["pnl"]) > 0 for r in rows)
+    buys_today = sum(1 for t in _load_json(OPEN_PATH, {}).values() if t["entry_time"][:10] == today)
+    lines = [
+        f"📊 **Daily recap - {now_et():%a %b %d}**",
+        f"Budget value: **${equity:.2f}** ({equity - 100:+.2f} since start) | cash ${cash:.2f} | {open_count} open",
+        f"Today: {len(today_rows)} closed trade(s), "
+        f"P&L ${sum(float(r['pnl']) for r in today_rows):+.2f}; {buys_today} new position(s) still open",
+        f"All time: {len(rows)} closed, win rate {wins / len(rows):.0%}" if rows else "All time: no closed trades yet",
+        f"Main bot buy bar: {threshold():.0%} | day trades used (5 days): {day_trades_5d}/3",
+    ]
+    post("\n".join(lines))
+    learn["recap_date"] = today
+    _save_json(LEARN_PATH, learn)

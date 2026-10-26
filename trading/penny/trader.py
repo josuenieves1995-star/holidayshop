@@ -1,93 +1,72 @@
 """
-Trading loop for penny stocks using the trained DQN agent.
-Stateless between runs: entry prices and the daily loss baseline come from Alpaca.
+Trading loop for penny stocks using the DQN agent, sharing the $100 budget with the main agent.
 """
-import math
-
 import torch
-from alpaca.trading.client import TradingClient
-from alpaca.trading.requests import MarketOrderRequest, GetOrdersRequest
-from alpaca.trading.enums import OrderSide, TimeInForce, QueryOrderStatus
-from alpaca.data.historical import StockHistoricalDataClient
-from alpaca.data.requests import StockLatestTradeRequest
 
+import broker
+import journal
+import ledger as ledger_mod
+import risk
 from penny.config import (
-    ALPACA_API_KEY, ALPACA_SECRET_KEY, PAPER, MAIN_WATCHLIST, MAX_PRICE,
-    MAX_POSITION_PCT, MAX_OPEN_POSITIONS, STOP_LOSS_PCT, TAKE_PROFIT_PCT,
-    MAX_DAILY_LOSS_PCT, NO_NEW_ENTRIES_BEFORE_CLOSE_MIN,
+    MAX_PRICE, MAX_OPEN_POSITIONS, STOP_LOSS_PCT, TAKE_PROFIT_PCT, MAX_HOLD_DAYS,
+    NO_NEW_ENTRIES_BEFORE_CLOSE_MIN,
 )
 from penny.rl_model import DQNAgent
-from penny.features import extract_state
-from penny.logger import log_trade, log_event
+from penny.features import extract_state, explain
+from penny.logger import log_event
+
+AGENT = "penny"
 
 
-def _clients():
-    return (TradingClient(ALPACA_API_KEY, ALPACA_SECRET_KEY, paper=PAPER),
-            StockHistoricalDataClient(ALPACA_API_KEY, ALPACA_SECRET_KEY))
-
-
-def _price(dc: StockHistoricalDataClient, symbol: str) -> float:
-    t = dc.get_stock_latest_trade(StockLatestTradeRequest(symbol_or_symbols=symbol))
-    return float(t[symbol].price)
-
-
-def penny_positions(client: TradingClient) -> dict:
-    """Positions this agent owns: anything outside the main watchlist bought under ~$5."""
-    return {
-        p.symbol: p for p in client.get_all_positions()
-        if p.symbol not in MAIN_WATCHLIST and float(p.avg_entry_price) <= MAX_PRICE
-    }
+def _q_values(agent: DQNAgent, state):
+    with torch.no_grad():
+        t = torch.FloatTensor(state).unsqueeze(0).to(agent.device)
+        return agent.policy_net(t)[0].cpu().numpy()
 
 
 def run_cycle(agent: DQNAgent, watchlist: list[str]):
-    c, dc = _clients()
-    clock = c.get_clock()
-    if not clock.is_open:
+    client, raw, dc = broker.get_client(), broker.get_raw_client(), broker.get_data_client()
+    is_open, mins_to_close = broker.market_status(client)
+    if not is_open:
         log_event("[Penny] Market closed - skipping cycle.")
         return
-    mins_to_close = (clock.next_close - clock.timestamp).total_seconds() / 60
 
-    a = c.get_account()
-    pv, equity, last_equity = float(a.portfolio_value), float(a.equity), float(a.last_equity)
-    log_event(f"[Penny] Portfolio: ${pv:,.2f} | Cash: ${float(a.cash):,.2f}")
-
-    if last_equity > 0 and (last_equity - equity) / last_equity >= MAX_DAILY_LOSS_PCT:
-        log_event("[Penny] Daily loss limit hit - no new trades today.")
-        return
-
-    positions = penny_positions(c)
+    book = ledger_mod.load(raw)
+    held_in_account = broker.account_qty(raw)
     learned = False
 
     # --- EXITS ---
-    for sym, pos in list(positions.items()):
+    for sym, h in book.held_by(AGENT).items():
         try:
-            price = _price(dc, sym)
-            entry = float(pos.avg_entry_price)
-            qty = float(pos.qty)
-            pnl_pct = (price - entry) / entry
-
+            if sym in book.pending:
+                continue
+            price = broker.get_latest_price(sym, dc)
             state = extract_state(sym)
-            action = agent.act(state, training=False) if state is not None else 0
-
-            if pnl_pct <= -STOP_LOSS_PCT:
-                reason = "stop_loss"
-            elif pnl_pct >= TAKE_PROFIT_PCT:
-                reason = "take_profit"
-            elif action == 2:
-                reason = "rl_signal"
-            else:
+            rl_sell = state is not None and agent.act(state, training=False) == 2
+            reason = risk.exit_reason(h, price, STOP_LOSS_PCT, TAKE_PROFIT_PCT, MAX_HOLD_DAYS, rl_sell)
+            if not reason:
+                continue
+            if risk.day_trade_blocked(book, h):
+                log_event(f"[Penny] {sym}: wanted to sell ({reason}) but would exceed 3 day trades in 5 days.")
+                continue
+            qty = min(h.qty, held_in_account.get(sym, 0.0))
+            if qty <= 0:
+                log_event(f"[Penny] {sym}: not in the account anymore - skipping.")
                 continue
 
-            c.close_position(sym)
-            if state is not None:  # feed the real result back to the agent
-                agent.remember(state, 2, pnl_pct * 100, state, True)
+            broker.sell(client, AGENT, sym, qty)
+            if ledger_mod.opened_today(h):
+                book.day_trades_5d += 1
+            book.cash += qty * price
+            del book.holdings[sym]
+
+            # Feed the real result back to the RL agent.
+            if state is not None:
+                agent.remember(state, 2, (price / h.avg_price - 1) * 100, state, True)
                 agent.learn()
                 learned = True
-
-            pnl = (price - entry) * qty
-            log_trade(sym, "SELL", qty, price, pnl=pnl, note=reason)
-            log_event(f"[Penny] SELL {sym} @ ${price:.3f} | {pnl_pct:+.2%} | {reason}")
-            positions.pop(sym, None)
+            prices = {s: hh.avg_price for s, hh in book.holdings.items()}
+            journal.record_exit(AGENT, sym, qty, h.avg_price, price, reason, h.opened_at, book.equity(prices))
         except Exception as e:
             log_event(f"[Penny] Exit error {sym}: {e}")
 
@@ -95,46 +74,45 @@ def run_cycle(agent: DQNAgent, watchlist: list[str]):
         agent.save()
 
     # --- ENTRIES ---
-    if mins_to_close < NO_NEW_ENTRIES_BEFORE_CLOSE_MIN or len(positions) >= MAX_OPEN_POSITIONS:
+    open_count = len(book.held_by(AGENT))
+    equity = book.equity({})
+    if mins_to_close < NO_NEW_ENTRIES_BEFORE_CLOSE_MIN or open_count >= MAX_OPEN_POSITIONS:
         return
 
-    pending = {o.symbol for o in c.get_orders(GetOrdersRequest(status=QueryOrderStatus.OPEN))}
     candidates = []
     for sym in watchlist:
-        if sym in positions or sym in pending:
+        if sym in book.holdings or sym in book.pending:
             continue
         state = extract_state(sym)
         if state is None:
             continue
-        with torch.no_grad():
-            q = agent.policy_net(torch.FloatTensor(state).unsqueeze(0).to(agent.device))[0].cpu().numpy()
+        q = _q_values(agent, state)
         if q.argmax() == 1:  # BUY
-            candidates.append((sym, float(q[1] - max(q[0], q[2]))))  # Q-margin as confidence
+            candidates.append((sym, state, q))
 
     if not candidates:
         log_event("[Penny] No buy signals this cycle.")
-    candidates.sort(key=lambda x: x[1], reverse=True)
+    candidates.sort(key=lambda c: c[2][1] - max(c[2][0], c[2][2]), reverse=True)
 
-    buying_power = float(a.buying_power)
-    for sym, margin in candidates:
-        if len(positions) >= MAX_OPEN_POSITIONS:
+    for sym, state, q in candidates:
+        if open_count >= MAX_OPEN_POSITIONS:
+            break
+        dollars = risk.trade_dollars(book, equity)
+        if dollars <= 0:
+            log_event("[Penny] No budget left for new trades.")
             break
         try:
-            price = _price(dc, sym)
+            price = broker.get_latest_price(sym, dc)
             if price > MAX_PRICE:
                 continue
-            shares = math.floor(min(pv * MAX_POSITION_PCT, buying_power) / price)
-            if shares < 1:
+            spent = broker.buy(client, AGENT, sym, dollars, price)
+            if spent <= 0:
                 continue
-            c.submit_order(MarketOrderRequest(
-                symbol=sym, qty=shares, side=OrderSide.BUY, time_in_force=TimeInForce.DAY,
-            ))
-            positions[sym] = True
-            buying_power -= shares * price
-            log_trade(sym, "BUY", shares, price, confidence=margin)
-            log_event(
-                f"[Penny] BUY {shares}x {sym} @ ${price:.3f} | Q-margin={margin:.3f} "
-                f"| SL=${price * (1 - STOP_LOSS_PCT):.3f} TP=${price * (1 + TAKE_PROFIT_PCT):.3f}"
-            )
+            book.cash -= spent
+            open_count += 1
+            margin = float(q[1] - max(q[0], q[2]))
+            reasons = [f"RL model prefers BUY (score {q[1]:.2f} vs hold {q[0]:.2f} / sell {q[2]:.2f})"] + explain(state)
+            journal.record_entry(AGENT, sym, spent, price, margin, reasons,
+                                 price * (1 - STOP_LOSS_PCT), price * (1 + TAKE_PROFIT_PCT), MAX_HOLD_DAYS)
         except Exception as e:
             log_event(f"[Penny] Buy error {sym}: {e}")

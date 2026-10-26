@@ -1,40 +1,45 @@
-# Trading AI Agents (paper trading)
+# Trading AI Agents ($100 paper budget)
 
-Two bots that trade an **Alpaca paper (fake money) account**:
+Two bots share a **$100 budget** inside an Alpaca **paper (fake money)** account and
+make small $10 trades so they trade often and learn from the results.
 
 - **Main agent** (`main.py`): a machine-learning model picks among 10 large stocks/ETFs
-  (SPY, QQQ, AAPL, MSFT, NVDA, AMD, META, AMZN, TSLA, GOOGL). Buys 10% of the portfolio
-  per trade, up to 5 positions, exits at -3% / +6%.
-- **Penny agent** (`penny/`): a reinforcement-learning (DQN) agent trades the 20 most
-  active stocks between $0.50 and $5. 5% per trade, up to 2 positions, exits at -3% / +6%.
+  (SPY, QQQ, AAPL, MSFT, NVDA, AMD, META, AMZN, TSLA, GOOGL). Up to 6 positions.
+  Exits at -3% / +6% or after 5 trading days.
+- **Penny agent** (`penny/`): a reinforcement-learning (DQN) agent trades the 20 most active
+  stocks between $0.50 and $5 (funds and leveraged ETFs excluded). Up to 4 positions.
+  Exits at -3% / +6%, when the model says sell, or after 3 trading days.
 
-Both stop buying if the account is down 4-5% since yesterday's close.
+## How the $100 works
 
-## Run it in the cloud (no PC needed) and watch from your phone
+Every bot order is tagged (`tb-main-...` / `tb-penny-...`). Each run replays those orders to
+rebuild the bots' cash and holdings, so the rest of the paper account (including anything you
+trade yourself) is ignored. Small-account rules apply: at most 3 same-day buy-and-sell round
+trips per 5 trading days. Buying pauses if the $100 drops below $60.
 
-The workflow in `.github/workflows/trading-bot.yml` runs both agents on GitHub's
-servers every 15 minutes on weekdays.
+## Trade journal and learning
 
-1. **Get paper API keys.** On your phone, open https://app.alpaca.markets, switch to
-   **Paper Trading**, and generate API keys. (If your old keys were ever shared, make new ones.)
-2. **Add them to GitHub.** Repo -> Settings -> Secrets and variables -> Actions ->
-   New repository secret. Add `ALPACA_API_KEY` and `ALPACA_SECRET_KEY`.
-3. **Merge this branch into `main`.** GitHub only runs scheduled workflows from the
-   default branch.
-4. **Test it.** Repo -> Actions -> "Trading bot (paper)" -> Run workflow. The first run
-   takes a few minutes (it trains both models).
+- **GitHub issue "Trade journal ($100 paper bot)"**: one comment per buy and sell with the
+  time, the reason, the plan (stop / target / time limit), and for sells the result.
+  Plus a daily recap near the close. Subscribe to the issue for phone notifications.
+- `state/journal.csv`: one row per finished trade (entry + exit details) for analysis.
+- **Learning:** the penny agent learns from every exit and retrains daily. The main agent
+  adjusts its buy bar from its last 20 trades (pickier when losing, looser when winning).
 
-**Watching it:**
-- **Trades and portfolio:** https://app.alpaca.markets (paper account) in your phone browser.
-- **What the bot was thinking:** GitHub app -> this repo -> Actions -> latest run. Each run's
-  summary lists every decision and the account balance.
+## Cloud setup (already done if the bot is running)
 
-To pause it: Actions -> "Trading bot (paper)" -> ... -> Disable workflow.
+1. Alpaca paper API keys saved as repo secrets `ALPACA_API_KEY` and `ALPACA_SECRET_KEY`.
+2. `.github/workflows/trading-bot.yml` on the default branch.
 
-The workflow always forces `ALPACA_MODE=paper`. Live trading only works on a PC with
-`ALPACA_MODE=live` **and** `ALLOW_LIVE_TRADING=yes` set.
+**Cost safety:** runs every 30 minutes on weekdays (~15 a day). Each run first checks the
+market clock and this month's Actions minutes, and stops in seconds if the market is closed.
+It also stops entirely if the month reaches 1,000 minutes, half of GitHub's 2,000 free
+minutes. Each run has an 8-minute hard timeout.
 
-## Run it on a Windows PC instead
+Test anytime: Actions -> "Trading bot (paper)" -> Run workflow (tick "force" if the market is closed).
+Pause: Actions -> "Trading bot (paper)" -> ... -> Disable workflow.
+
+## Run on a Windows PC instead
 
 ```
 pip install -r requirements.txt
@@ -42,12 +47,7 @@ copy .env.example .env      (then paste your keys into .env)
 start.bat
 ```
 
-Other commands: `python main.py status | once | train`, `python -m penny.main status | once | train | scan`.
+Commands: `python main.py status | once | train | recap`,
+`python -m penny.main status | once | train | scan`.
 
-## Notes
-
-- The main model only buys if it tests better than guessing (`REQUIRE_MODEL_EDGE` in
-  `config.py`). If the logs say "no edge", that's the bot protecting you, not a bug.
-- Models, logs and `trades.csv` live in `state/` (on GitHub, carried between runs by the cache).
-- This is an experiment, not investment advice. Paper trade for a long time before even
-  thinking about real money.
+This is an experiment, not investment advice.

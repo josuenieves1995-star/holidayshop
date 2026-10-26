@@ -20,10 +20,25 @@ if ALPACA_MODE == "live" and os.getenv("ALLOW_LIVE_TRADING", "") != "yes":
 
 PAPER = ALPACA_MODE == "paper"
 
-# Models, logs and trade history live here (cached between cloud runs).
+# Models, logs, journal and learning state live here (cached between cloud runs).
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 STATE_DIR = os.getenv("TRADING_STATE_DIR", os.path.join(BASE_DIR, "state"))
 os.makedirs(STATE_DIR, exist_ok=True)
+
+# ---------------------------------------------------------------------------
+# Budget: the bots act as if this is all the money they have.
+# Their cash and holdings are rebuilt from their own Alpaca orders every run
+# (tagged with ORDER_PREFIX), so other positions in the account are ignored.
+# ---------------------------------------------------------------------------
+BUDGET = 100.0
+TRADE_SIZE = 10.0               # dollars per trade -> up to 10 trades open at once
+MIN_ORDER = 1.0                 # Alpaca's minimum fractional order
+ORDER_PREFIX = "tb"             # client_order_id prefix for bot orders
+LEDGER_START = "2026-10-26T00:00:00Z"  # ignore orders before the budget started
+PAUSE_BELOW_EQUITY = 60.0       # stop buying if the $100 has shrunk below $60
+
+# Small-account rule (pattern day trader): max 3 same-day round trips per 5 trading days.
+MAX_DAY_TRADES = 3
 
 # Stocks the main agent trades. The penny agent never touches these.
 WATCHLIST = [
@@ -31,17 +46,14 @@ WATCHLIST = [
     "AMD", "META", "AMZN", "TSLA", "GOOGL",
 ]
 
-# Risk settings
-MAX_POSITION_PCT = 0.10        # 10% of portfolio per trade (fractional shares)
-MAX_OPEN_POSITIONS = 5         # at most 5 main-agent positions at once
-STOP_LOSS_PCT = 0.03           # exit at -3%
-TAKE_PROFIT_PCT = 0.06         # exit at +6% (2:1 reward/risk)
-MAX_DAILY_LOSS_PCT = 0.05      # halt new trades if account is down 5% since yesterday's close
-MIN_SIGNAL_CONFIDENCE = 0.60   # only buy when the model is 60%+ confident
-REQUIRE_MODEL_EDGE = True      # don't buy at all if the model tests no better than guessing
+# Main agent
+MAIN_MAX_POSITIONS = 6
+STOP_LOSS_PCT = 0.03            # exit at -3%
+TAKE_PROFIT_PCT = 0.06          # exit at +6%
+MAX_HOLD_DAYS = 5               # exit after 5 trading days to free cash for new trades
+MIN_SIGNAL_CONFIDENCE = 0.55    # starting bar; the bot adjusts it from its own results
+CONFIDENCE_BOUNDS = (0.52, 0.70)
+REQUIRE_MODEL_EDGE = False      # learning mode: trade even if backtests don't show an edge
 RETRAIN_INTERVAL_DAYS = 7
-LOOKBACK_DAYS = 730            # 2 years of daily bars for training
+LOOKBACK_DAYS = 730             # 2 years of daily bars for training
 NO_NEW_ENTRIES_BEFORE_CLOSE_MIN = 15
-
-# Local scheduler (PC mode). Market hours come from Alpaca's clock, so time zone doesn't matter.
-CYCLE_MINUTES = 15

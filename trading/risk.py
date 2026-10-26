@@ -1,40 +1,32 @@
-from config import (
-    MAX_POSITION_PCT, MAX_OPEN_POSITIONS,
-    STOP_LOSS_PCT, TAKE_PROFIT_PCT, MAX_DAILY_LOSS_PCT,
-)
+"""Shared exit and sizing rules, used by both bots."""
+from config import TRADE_SIZE, MIN_ORDER, MAX_DAY_TRADES, PAUSE_BELOW_EQUITY
+from ledger import Ledger, Holding, opened_today, trading_days_held
 
 
-def daily_loss_pct(acct: dict) -> float:
-    """Loss since yesterday's close, as a fraction (positive = down)."""
-    last = acct["last_equity"]
-    if last <= 0:
+def exit_reason(h: Holding, price: float, stop_pct: float, target_pct: float,
+                max_hold_days: int, model_says_sell: bool = False) -> str | None:
+    """Why this position should be sold now, or None to keep holding."""
+    change = price / h.avg_price - 1
+    if change <= -stop_pct:
+        return f"stop loss hit ({change:+.1%}, limit -{stop_pct:.0%})"
+    if change >= target_pct:
+        return f"take profit hit ({change:+.1%}, target +{target_pct:.0%})"
+    days = trading_days_held(h.opened_at)
+    if days >= max_hold_days:
+        return f"time limit: held {days} trading days ({change:+.1%}), freeing cash for new trades"
+    if model_says_sell:
+        return f"model switched to SELL ({change:+.1%})"
+    return None
+
+
+def day_trade_blocked(ledger: Ledger, h: Holding) -> bool:
+    """Selling a position bought today is a day trade; small accounts get 3 per 5 days."""
+    return opened_today(h) and ledger.day_trades_5d >= MAX_DAY_TRADES
+
+
+def trade_dollars(ledger: Ledger, equity: float) -> float:
+    """Dollars for the next buy (0 if the bots shouldn't buy)."""
+    if equity < PAUSE_BELOW_EQUITY:
         return 0.0
-    return (last - acct["equity"]) / last
-
-
-def is_daily_loss_limit_hit(acct: dict, limit: float = MAX_DAILY_LOSS_PCT) -> bool:
-    return daily_loss_pct(acct) >= limit
-
-
-def position_dollars(portfolio_value: float, pct: float = MAX_POSITION_PCT) -> float:
-    return portfolio_value * pct
-
-
-def stop_loss_price(entry_price: float, pct: float = STOP_LOSS_PCT) -> float:
-    return round(entry_price * (1 - pct), 4)
-
-
-def take_profit_price(entry_price: float, pct: float = TAKE_PROFIT_PCT) -> float:
-    return round(entry_price * (1 + pct), 4)
-
-
-def should_stop_out(current_price: float, entry_price: float, pct: float = STOP_LOSS_PCT) -> bool:
-    return current_price <= stop_loss_price(entry_price, pct)
-
-
-def should_take_profit(current_price: float, entry_price: float, pct: float = TAKE_PROFIT_PCT) -> bool:
-    return current_price >= take_profit_price(entry_price, pct)
-
-
-def can_open_position(open_count: int, limit: int = MAX_OPEN_POSITIONS) -> bool:
-    return open_count < limit
+    dollars = min(TRADE_SIZE, ledger.cash)
+    return dollars if dollars >= MIN_ORDER else 0.0

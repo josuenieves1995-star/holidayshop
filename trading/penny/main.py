@@ -22,7 +22,7 @@ from penny.trainer import daily_retrain
 from penny.trader import run_cycle
 from penny.logger import log_event
 
-CYCLE_MINUTES = 15
+CYCLE_MINUTES = 30
 
 
 def _today() -> str:

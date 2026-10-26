@@ -1,15 +1,19 @@
 """
-Core trading loop for the main stock agent. Each cycle is self-contained
-(everything it needs comes from Alpaca or the state folder), so it can run
-from a PC loop or as a one-off cloud job.
+Main stock agent: trades the big-stock watchlist with part of the shared $100 budget.
+Each cycle is self-contained, so it can run from a PC loop or as a one-off cloud job.
 """
 import broker
-import risk
+import journal
+import ledger as ledger_mod
 import model as ml
+import risk
 from config import (
-    WATCHLIST, MIN_SIGNAL_CONFIDENCE, REQUIRE_MODEL_EDGE, NO_NEW_ENTRIES_BEFORE_CLOSE_MIN,
+    WATCHLIST, REQUIRE_MODEL_EDGE, NO_NEW_ENTRIES_BEFORE_CLOSE_MIN, MAIN_MAX_POSITIONS,
+    STOP_LOSS_PCT, TAKE_PROFIT_PCT, MAX_HOLD_DAYS,
 )
-from logger import log_trade, log_event
+from logger import log_event
+
+AGENT = "main"
 
 
 def retrain() -> dict:
@@ -18,8 +22,8 @@ def retrain() -> dict:
     if meta:
         log_event(
             f"Retrain complete. Precision {meta['cv_precision_mean']:.3f} "
-            f"vs guessing {meta['cv_base_rate']:.3f} -> "
-            f"{'has an edge' if ml.has_edge(meta) else 'NO edge (buys paused)'}"
+            f"vs guessing {meta['cv_base_rate']:.3f} "
+            f"({'has an edge' if ml.has_edge(meta) else 'no clear edge yet'})"
         )
     return meta
 
@@ -33,8 +37,7 @@ def ensure_model():
 
 
 def run_cycle():
-    """One cycle: check exits on our positions, then look for new entries."""
-    client, data_client = broker.get_client(), broker.get_data_client()
+    client, raw, data_client = broker.get_client(), broker.get_raw_client(), broker.get_data_client()
 
     is_open, mins_to_close = broker.market_status(client)
     if not is_open:
@@ -46,83 +49,83 @@ def run_cycle():
         log_event("No model available (training failed) - skipping.")
         return
 
-    acct = broker.get_account(client)
-    pv = acct["portfolio_value"]
-    log_event(f"Portfolio: ${pv:,.2f} | Cash: ${acct['cash']:,.2f} | "
-              f"Today: {-risk.daily_loss_pct(acct):+.2%}")
-
-    if risk.is_daily_loss_limit_hit(acct):
-        log_event("Daily loss limit hit - no new trades today.")
-        return
-
-    # Only manage the main watchlist; penny positions belong to the penny agent.
-    positions = {s: p for s, p in broker.get_positions(client).items() if s in WATCHLIST}
+    book = ledger_mod.load(raw)
+    held_in_account = broker.account_qty(raw)
+    mine = book.held_by(AGENT)
 
     # --- EXITS ---
-    for symbol, pos in positions.items():
+    for symbol, h in mine.items():
         try:
             price = broker.get_latest_price(symbol, data_client)
-            entry = float(pos.avg_entry_price)
-            qty = float(pos.qty)
-            reason = None
-            if risk.should_stop_out(price, entry):
-                reason = "stop_loss"
-            elif risk.should_take_profit(price, entry):
-                reason = "take_profit"
-            if reason:
-                broker.close_position(client, symbol)
-                pnl = (price - entry) * qty
-                log_trade(symbol, "SELL", qty, price, pnl=pnl, note=reason)
-                log_event(f"SELL {symbol} @ ${price:.2f} ({reason}) | P&L: ${pnl:+.2f}")
+            reason = risk.exit_reason(h, price, STOP_LOSS_PCT, TAKE_PROFIT_PCT, MAX_HOLD_DAYS)
+            if not reason or symbol in book.pending:
+                continue
+            if risk.day_trade_blocked(book, h):
+                log_event(f"{symbol}: wanted to sell ({reason}) but would exceed 3 day trades in 5 days - holding.")
+                continue
+            qty = min(h.qty, held_in_account.get(symbol, 0.0))
+            if qty <= 0:
+                log_event(f"{symbol}: not in the account anymore - skipping.")
+                continue
+            broker.sell(client, AGENT, symbol, qty)
+            if ledger_mod.opened_today(h):
+                book.day_trades_5d += 1
+            book.cash += qty * price
+            del book.holdings[symbol]
+            prices = {s: hh.avg_price for s, hh in book.holdings.items()}
+            journal.record_exit(AGENT, symbol, qty, h.avg_price, price, reason,
+                                h.opened_at, book.equity(prices))
         except Exception as e:
-            log_event(f"Exit check error for {symbol}: {e}")
-
-    positions = {s: p for s, p in broker.get_positions(client).items() if s in WATCHLIST}
+            log_event(f"Exit error for {symbol}: {e}")
 
     # --- ENTRIES ---
+    equity = book.equity({})
+    open_count = len(book.held_by(AGENT))
+    log_event(f"[Stocks] Budget: ${equity:.2f} | cash ${book.cash:.2f} | "
+              f"{open_count} open | buy bar {journal.threshold():.0%}")
+
     if mins_to_close < NO_NEW_ENTRIES_BEFORE_CLOSE_MIN:
         log_event("Close to market close - no new entries.")
         return
     if REQUIRE_MODEL_EDGE and not ml.has_edge(meta):
-        log_event("Model shows no edge over guessing - not buying. (Set REQUIRE_MODEL_EDGE=False to override.)")
+        log_event("Model shows no edge over guessing - not buying.")
         return
-    if not risk.can_open_position(len(positions)):
-        log_event(f"Max positions ({len(positions)}) reached - skipping entry scan.")
+    if open_count >= MAIN_MAX_POSITIONS:
+        log_event(f"Max stock positions ({open_count}) reached.")
         return
 
-    pending = broker.open_order_symbols(client)
+    bar = journal.threshold()
     signals = []
     for symbol in WATCHLIST:
-        if symbol in positions or symbol in pending:
+        if symbol in book.holdings or symbol in book.pending:
             continue
         try:
-            confidence, ok = ml.predict(symbol, model, scaler)
-            if ok and confidence >= MIN_SIGNAL_CONFIDENCE:
-                signals.append((symbol, confidence))
+            prob, features = ml.predict(symbol, model, scaler)
+            if features and prob >= bar:
+                signals.append((symbol, prob, features))
         except Exception as e:
             log_event(f"Prediction error for {symbol}: {e}")
 
     if not signals:
-        log_event("No buy signals this cycle.")
+        log_event(f"No stock signals above {bar:.0%} this cycle.")
     signals.sort(key=lambda x: x[1], reverse=True)
 
-    open_count = len(positions)
-    for symbol, confidence in signals:
-        if not risk.can_open_position(open_count):
+    for symbol, prob, features in signals:
+        if open_count >= MAIN_MAX_POSITIONS:
+            break
+        dollars = risk.trade_dollars(book, equity)
+        if dollars <= 0:
+            log_event("No budget left for new stock trades.")
             break
         try:
-            dollars = min(risk.position_dollars(pv), acct["buying_power"])
-            if dollars < 1:
-                log_event("Out of buying power.")
-                break
             price = broker.get_latest_price(symbol, data_client)
-            broker.place_buy_notional(client, symbol, dollars)
+            spent = broker.buy(client, AGENT, symbol, dollars, price)
+            if spent <= 0:
+                continue
+            book.cash -= spent
             open_count += 1
-            acct["buying_power"] -= dollars
-            log_trade(symbol, "BUY", dollars / price, price, confidence=confidence)
-            log_event(
-                f"BUY ${dollars:,.2f} of {symbol} @ ~${price:.2f} | conf={confidence:.0%} "
-                f"| SL=${risk.stop_loss_price(price):.2f} TP=${risk.take_profit_price(price):.2f}"
-            )
+            reasons = [f"model gives {prob:.0%} odds of a 1%+ rise within 3 days (bar {bar:.0%})"] + ml.explain(features)
+            journal.record_entry(AGENT, symbol, spent, price, prob, reasons,
+                                 price * (1 - STOP_LOSS_PCT), price * (1 + TAKE_PROFIT_PCT), MAX_HOLD_DAYS)
         except Exception as e:
             log_event(f"Buy error for {symbol}: {e}")
