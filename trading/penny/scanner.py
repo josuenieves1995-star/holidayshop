@@ -30,9 +30,21 @@ def get_tradeable_symbols() -> list[str]:
         if (a.get("tradable") and sym
                 and "." not in sym and "/" not in sym
                 and len(sym) <= 5
-                and sym not in MAIN_WATCHLIST):
+                and sym not in MAIN_WATCHLIST
+                and not _is_fund(a.get("name") or "")):
             symbols.append(sym)
     return symbols
+
+
+# Leveraged/inverse ETFs and other funds show up as "cheap, high volume" but
+# lose value over time by design. The penny agent should trade companies.
+_FUND_WORDS = (" etf", " etn", " fund", "leveraged", "inverse",
+               "2x", "3x", "1.5x", "-1x", "proshares", "direxion")
+
+
+def _is_fund(name: str) -> bool:
+    n = name.lower()
+    return any(w in n for w in _FUND_WORDS)
 
 
 def _fetch_daily_bars(client, symbols, feed) -> dict:
