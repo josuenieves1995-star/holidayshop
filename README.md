@@ -1,8 +1,8 @@
-# $100 accounts - updated Tue Oct 27, 09:14 AM ET
+# $100 accounts - updated Tue Oct 27, 09:44 AM ET
 
-**$100 accounts:** 2 up, 1 down, 27 even | best A03 $100.59 | worst A01 $99.89
+**$100 accounts:** 2 up, 3 down, 25 even | best A03 $100.25 | worst A05 $99.57
 
-All 30 accounts together: **$3,000.71** (+0.71) | 0 finished trades
+All 30 accounts together: **$2,999.53** (-0.47) | 2 finished trades, 100% winners
 
 - [accounts.csv](accounts.csv): one row per $100 account
 - [trades.csv](trades.csv): every finished trade, newest first
