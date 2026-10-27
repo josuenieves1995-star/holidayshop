@@ -1,6 +1,4 @@
 Account,Bot,Symbol,Bought,$ in,Buy price,Price now,Value now,Change,Why bought
-A01,main,META,2026-10-26 09:39 AM,9.99,633.356,625.03,9.86,-1.31%,model gives 55% odds of a 1%+ rise within 3 days (bar 55%); RSI 34 (neutral); price 8.9% below its 21-day average; 5-day move -10.2%; volume 0.2x normal
-A02,penny,BTBT,2026-10-27 09:44 AM,99.98,0.913,0.9112,99.79,-0.20%,RL model prefers BUY (score 6.48 vs hold 4.58 / sell 5.78); RSI 20 (oversold); 5-day move +1.1%; volume 0.1x its 20-day average; 48.2% below its 20-day high
-A03,penny,KOS,2026-10-27 09:44 AM,99.99,2.82,2.815,99.81,-0.18%,RL model prefers BUY (score 1.00 vs hold 0.80 / sell 0.86); RSI 61 (neutral); 5-day move +1.8%; volume 0.1x its 20-day average; 4.7% below its 20-day high
-A04,penny,STLA,2026-10-27 09:44 AM,99.99,4.13,4.12,99.75,-0.24%,RL model prefers BUY (score 0.98 vs hold 0.94 / sell 0.94); RSI 38 (neutral); 5-day move -5.0%; volume 0.4x its 20-day average; 12.6% below its 20-day high
-A05,penny,KEEL,2026-10-27 09:44 AM,99.99,2.32,2.31,99.56,-0.43%,RL model prefers BUY (score 3.18 vs hold 2.44 / sell 3.14); RSI 25 (oversold); 5-day move -1.1%; volume 0.1x its 20-day average; 38.3% below its 20-day high
+A01,main,META,2026-10-26 09:39 AM,9.99,633.356,624.965,9.86,-1.32%,model gives 55% odds of a 1%+ rise within 3 days (bar 55%); RSI 34 (neutral); price 8.9% below its 21-day average; 5-day move -10.2%; volume 0.2x normal
+A02,penny,BTBT,2026-10-27 09:44 AM,99.98,0.913,0.9017,98.75,-1.24%,RL model prefers BUY (score 6.48 vs hold 4.58 / sell 5.78); RSI 20 (oversold); 5-day move +1.1%; volume 0.1x its 20-day average; 48.2% below its 20-day high
+A03,penny,KOS,2026-10-27 09:44 AM,99.99,2.82,2.805,99.46,-0.53%,RL model prefers BUY (score 1.00 vs hold 0.80 / sell 0.86); RSI 61 (neutral); 5-day move +1.8%; volume 0.1x its 20-day average; 4.7% below its 20-day high
