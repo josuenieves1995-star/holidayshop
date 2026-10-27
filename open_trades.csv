@@ -1,2 +1,4 @@
 Account,Bot,Symbol,Bought,$ in,Buy price,Price now,Value now,Change,Why bought
-A01,main,META,2026-10-26 09:39 AM,9.99,633.356,624.75,9.85,-1.36%,model gives 55% odds of a 1%+ rise within 3 days (bar 55%); RSI 34 (neutral); price 8.9% below its 21-day average; 5-day move -10.2%; volume 0.2x normal
+A01,main,META,2026-10-26 09:39 AM,9.99,633.356,624.64,9.85,-1.38%,model gives 55% odds of a 1%+ rise within 3 days (bar 55%); RSI 34 (neutral); price 8.9% below its 21-day average; 5-day move -10.2%; volume 0.2x normal
+A06,main,NFLX,2026-10-27 11:41 AM,99.99,62.878,62.865,99.97,-0.02%,model gives 61% odds of a 1%+ rise within 3 days (bar 52%); RSI 32 (neutral); price 8.4% below its 21-day average; 5-day move -8.4%; volume 0.4x normal
+A07,main,INTC,2026-10-27 11:41 AM,99.99,93.308,93.31,99.99,+0.00%,model gives 52% odds of a 1%+ rise within 3 days (bar 52%); RSI 42 (neutral); price 5.2% below its 21-day average; 5-day move +1.8%; volume 0.4x normal
