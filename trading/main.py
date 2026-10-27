@@ -4,7 +4,7 @@ Usage:
     python main.py            # run on a loop (PC mode)
     python main.py once       # run one cycle now (used by the cloud bot)
     python main.py train      # retrain the model now
-    python main.py status     # print the $100 budget and open trades
+    python main.py status     # print the budget pool and open trades
     python main.py recap      # post the end-of-day recap (only near the close, once per day)
     python main.py prep       # before the open: refresh the model and post the morning briefing
 """
@@ -51,7 +51,7 @@ def print_status():
     summary = os.getenv("GITHUB_STEP_SUMMARY")
     if summary:
         with open(summary, "a", encoding="utf-8") as f:
-            f.write("\n### $100 budget\n```\n" + text + "\n```\n")
+            f.write("\n### Budget pool\n```\n" + text + "\n```\n")
 
 
 def _positions(book, prices) -> list[tuple]:
