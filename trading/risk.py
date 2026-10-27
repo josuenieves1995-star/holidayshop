@@ -1,6 +1,8 @@
 """Shared exit and sizing rules, used by both bots."""
-from config import TRADE_SIZE, MIN_ORDER, MAX_DAY_TRADES, PAUSE_BELOW_EQUITY
-from ledger import Ledger, Holding, opened_today, trading_days_held
+from config import (
+    MAX_TRADE, SCALE_UP_AT, MAX_TRADE_AFTER_SCALE, MIN_ORDER, MAX_DAY_TRADES,
+)
+from ledger import Ledger, Account, Holding, opened_today, trading_days_held
 
 
 def exit_reason(h: Holding, price: float, stop_pct: float, target_pct: float,
@@ -13,20 +15,22 @@ def exit_reason(h: Holding, price: float, stop_pct: float, target_pct: float,
         return f"take profit hit ({change:+.1%}, target +{target_pct:.0%})"
     days = trading_days_held(h.opened_at)
     if days >= max_hold_days:
-        return f"time limit: held {days} trading days ({change:+.1%}), freeing cash for new trades"
+        return f"time limit: held {days} trading days ({change:+.1%}), freeing the account for a new trade"
     if model_says_sell:
         return f"model switched to SELL ({change:+.1%})"
     return None
 
 
 def day_trade_blocked(ledger: Ledger, h: Holding) -> bool:
-    """Selling a position bought today is a day trade; small accounts get 3 per 5 days."""
-    return opened_today(h) and ledger.day_trades_5d >= MAX_DAY_TRADES
+    """Selling a position bought today is a day trade; each small account gets 3 per 5 days."""
+    return opened_today(h) and ledger.accounts[h.account].day_trades_5d() >= MAX_DAY_TRADES
 
 
-def trade_dollars(ledger: Ledger, equity: float) -> float:
-    """Dollars for the next buy (0 if the bots shouldn't buy)."""
-    if equity < PAUSE_BELOW_EQUITY:
-        return 0.0
-    dollars = min(TRADE_SIZE, ledger.cash)
-    return dollars if dollars >= MIN_ORDER else 0.0
+def max_trade(acct: Account) -> float:
+    return MAX_TRADE_AFTER_SCALE if acct.cash >= SCALE_UP_AT else MAX_TRADE
+
+
+def trade_dollars(acct: Account) -> float:
+    """Dollars this account can put into its next trade: all of its money, up to the cap."""
+    dollars = min(max_trade(acct), acct.cash)
+    return round(dollars, 2) if dollars >= MIN_ORDER else 0.0

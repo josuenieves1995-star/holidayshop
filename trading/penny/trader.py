@@ -47,26 +47,23 @@ def run_cycle(agent: DQNAgent, watchlist: list[str]):
             if not reason:
                 continue
             if risk.day_trade_blocked(book, h):
-                log_event(f"[Penny] {sym}: wanted to sell ({reason}) but would exceed 3 day trades in 5 days.")
+                log_event(f"[Penny] {sym} ({h.account}): wanted to sell ({reason}) but would exceed "
+                          f"3 day trades in 5 days.")
                 continue
             qty = min(h.qty, held_in_account.get(sym, 0.0))
             if qty <= 0:
                 log_event(f"[Penny] {sym}: not in the account anymore - skipping.")
                 continue
 
-            broker.sell(client, AGENT, sym, qty)
-            if ledger_mod.opened_today(h):
-                book.day_trades_5d += 1
-            book.cash += qty * price
-            del book.holdings[sym]
+            broker.sell(client, AGENT, h.account, sym, qty)
+            balance = book.note_sell(h, price)
 
             # Feed the real result back to the RL agent.
             if state is not None:
                 agent.remember(state, 2, (price / h.avg_price - 1) * 100, state, True)
                 agent.learn()
                 learned = True
-            prices = {s: hh.avg_price for s, hh in book.holdings.items()}
-            journal.record_exit(AGENT, sym, qty, h.avg_price, price, reason, h.opened_at, book.equity(prices))
+            journal.record_exit(AGENT, h.account, sym, qty, h.avg_price, price, reason, h.opened_at, balance)
         except Exception as e:
             log_event(f"[Penny] Exit error {sym}: {e}")
 
@@ -75,7 +72,6 @@ def run_cycle(agent: DQNAgent, watchlist: list[str]):
 
     # --- ENTRIES ---
     open_count = len(book.held_by(AGENT))
-    equity = book.equity({})
     if mins_to_close < NO_NEW_ENTRIES_BEFORE_CLOSE_MIN or open_count >= MAX_OPEN_POSITIONS:
         return
 
@@ -97,22 +93,24 @@ def run_cycle(agent: DQNAgent, watchlist: list[str]):
     for sym, state, q in candidates:
         if open_count >= MAX_OPEN_POSITIONS:
             break
-        dollars = risk.trade_dollars(book, equity)
-        if dollars <= 0:
-            log_event("[Penny] No budget left for new trades.")
+        acct = book.free_account()
+        if acct is None:
+            log_event("[Penny] Every account is busy or out of money - no new trades.")
             break
+        dollars = risk.trade_dollars(acct)
         try:
             price = broker.get_latest_price(sym, dc)
             if price > MAX_PRICE:
                 continue
-            spent = broker.buy(client, AGENT, sym, dollars, price)
+            spent = broker.buy(client, AGENT, acct.id, sym, dollars, price)
             if spent <= 0:
                 continue
-            book.cash -= spent
+            book.note_buy(acct, AGENT, sym, spent)
             open_count += 1
             margin = float(q[1] - max(q[0], q[2]))
             reasons = [f"RL model prefers BUY (score {q[1]:.2f} vs hold {q[0]:.2f} / sell {q[2]:.2f})"] + explain(state)
-            journal.record_entry(AGENT, sym, spent, price, margin, reasons,
-                                 price * (1 - STOP_LOSS_PCT), price * (1 + TAKE_PROFIT_PCT), MAX_HOLD_DAYS)
+            journal.record_entry(AGENT, acct.id, sym, spent, price, margin, reasons,
+                                 price * (1 - STOP_LOSS_PCT), price * (1 + TAKE_PROFIT_PCT), MAX_HOLD_DAYS,
+                                 acct.cash + spent)
         except Exception as e:
             log_event(f"[Penny] Buy error {sym}: {e}")

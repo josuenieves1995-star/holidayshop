@@ -1,21 +1,32 @@
-# Trading AI Agents (paper trading, $100 per trade)
+# Trading AI Agents (paper trading, separate $100 accounts)
 
-Two bots share a **$3,000 pool** inside an Alpaca **paper (fake money)** account and trade
-**$100 per trade**, up to 30 trades at once, so they collect results quickly and learn from them.
+The bots trade an Alpaca **paper (fake money)** account split into **30 separate $100
+accounts** (A01-A30). Each account makes one trade at a time with all of its money, but
+**never more than $100 per trade** (until it grows to $1,000; the bigger size is still to be
+decided). Every account keeps its own gains and losses, so you get many independent $100
+track records to learn from.
 
 - **Main agent** (`main.py`): a machine-learning model trained on 2 years of 30 large
-  stocks/ETFs picks buys among those 30. Up to 15 positions.
-  Exits at -2% / +3% or after 3 trading days.
+  stocks/ETFs. Up to 15 open trades. Exits at -2% / +3% or after 3 trading days.
 - **Penny agent** (`penny/`): a reinforcement-learning (DQN) agent trades the 30 most active
-  stocks between $0.50 and $5 (funds and leveraged ETFs excluded). Up to 15 positions.
+  stocks between $0.50 and $5 (funds and leveraged ETFs excluded). Up to 15 open trades.
   Exits at -3% / +5%, when the model says sell, or after 2 trading days.
 
-## How the pool works
+## The spreadsheet
 
-Every bot order is tagged (`tb-main-...` / `tb-penny-...`). Each run replays those orders to
-rebuild the bots' cash and holdings, so the rest of the paper account (including anything you
-trade yourself) is ignored. Small-account rules apply: at most 3 same-day buy-and-sell round
-trips per 5 trading days. Buying pauses if the pool drops 40% (below $1,800).
+After every run the bot updates CSV files on the **`trading-data`** branch (GitHub shows them
+as tables; they also open in Google Sheets or Excel):
+
+- `accounts.csv`: one row per $100 account - balance, gain/loss, trades, win rate, status
+- `trades.csv`: every finished trade - account, when and why it bought and sold, result
+- `open_trades.csv`: trades still open and what they're worth now
+
+## How the accounts are tracked
+
+Every bot order is tagged with its account (`tb-main-buy-A07-...`). Each run replays those
+orders to rebuild every account, so the rest of the paper account (including anything you
+trade yourself) is ignored. Small-account rule per account: at most 3 same-day buy-and-sell
+round trips per 5 trading days.
 
 ## Trade journal and learning
 

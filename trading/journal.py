@@ -22,9 +22,9 @@ ISSUE_PATH = os.path.join(STATE_DIR, "journal_issue.json")
 ISSUE_TITLE = "Trade journal ($100 paper bot)"
 
 COLUMNS = [
-    "agent", "symbol", "entry_time", "entry_price", "qty", "dollars", "confidence",
+    "account", "agent", "symbol", "entry_time", "entry_price", "qty", "dollars", "confidence",
     "entry_reason", "exit_time", "exit_price", "exit_reason", "pnl", "pnl_pct",
-    "hold_hours", "budget_after",
+    "hold_hours", "account_balance_after",
 ]
 
 
@@ -103,17 +103,19 @@ def post(text: str):
 
 
 # ---------------------------------------------------------------- entries/exits
-def record_entry(agent: str, symbol: str, dollars: float, price: float, confidence: float,
-                 reasons: list[str], stop: float, target: float, max_hold_days: int):
+def record_entry(agent: str, account: str, symbol: str, dollars: float, price: float, confidence: float,
+                 reasons: list[str], stop: float, target: float, max_hold_days: int,
+                 account_balance: float):
     t = now_et()
     trades = _load_json(OPEN_PATH, {})
     trades[symbol] = {
-        "agent": agent, "entry_time": t.isoformat(), "entry_price": price, "dollars": dollars,
-        "confidence": confidence, "entry_reason": "; ".join(reasons),
+        "account": account, "agent": agent, "entry_time": t.isoformat(), "entry_price": price,
+        "dollars": dollars, "confidence": confidence, "entry_reason": "; ".join(reasons),
     }
     _save_json(OPEN_PATH, trades)
     post(
-        f"🟢 **BUY {symbol}** ({agent} bot) - ${dollars:.2f} @ ~${price:.2f}\n"
+        f"🟢 **BUY {symbol}** - account **{account}** (${account_balance:.2f}) puts ${dollars:.2f} "
+        f"in @ ~${price:.2f} ({agent} bot)\n"
         f"🕒 {_fmt_time(t)}\n"
         f"**Why:** " + "; ".join(reasons) + "\n"
         f"**Plan:** sell at ${stop:.2f} (stop loss) or ${target:.2f} (take profit), "
@@ -121,8 +123,26 @@ def record_entry(agent: str, symbol: str, dollars: float, price: float, confiden
     )
 
 
-def record_exit(agent: str, symbol: str, qty: float, entry_price: float, exit_price: float,
-                reason: str, opened_at: datetime | None, budget_after: float):
+def _ensure_journal_columns():
+    """Older journals had no account column; rewrite them in the current layout."""
+    if not os.path.exists(JOURNAL_PATH):
+        return
+    with open(JOURNAL_PATH, encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        if reader.fieldnames == COLUMNS:
+            return
+        rows = list(reader)
+    with open(JOURNAL_PATH, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=COLUMNS, extrasaction="ignore")
+        w.writeheader()
+        for r in rows:
+            r.setdefault("account", "")
+            r.setdefault("account_balance_after", "")
+            w.writerow(r)
+
+
+def record_exit(agent: str, account: str, symbol: str, qty: float, entry_price: float, exit_price: float,
+                reason: str, opened_at: datetime | None, account_balance_after: float):
     t = now_et()
     trades = _load_json(OPEN_PATH, {})
     entry = trades.pop(symbol, {})
@@ -134,7 +154,7 @@ def record_exit(agent: str, symbol: str, qty: float, entry_price: float, exit_pr
     pnl_pct = (exit_price / entry_price - 1) if entry_price else 0.0
 
     row = {
-        "agent": agent, "symbol": symbol,
+        "account": account, "agent": agent, "symbol": symbol,
         "entry_time": start.isoformat() if start else "",
         "entry_price": round(entry_price, 4), "qty": round(qty, 6),
         "dollars": round(entry.get("dollars", entry_price * qty), 2),
@@ -142,8 +162,9 @@ def record_exit(agent: str, symbol: str, qty: float, entry_price: float, exit_pr
         "entry_reason": entry.get("entry_reason", "(entered before journal existed)"),
         "exit_time": t.isoformat(), "exit_price": round(exit_price, 4), "exit_reason": reason,
         "pnl": round(pnl, 4), "pnl_pct": round(pnl_pct, 4), "hold_hours": round(hold_hours, 1),
-        "budget_after": round(budget_after, 2),
+        "account_balance_after": round(account_balance_after, 2),
     }
+    _ensure_journal_columns()
     new = not os.path.exists(JOURNAL_PATH)
     with open(JOURNAL_PATH, "a", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=COLUMNS)
@@ -154,11 +175,11 @@ def record_exit(agent: str, symbol: str, qty: float, entry_price: float, exit_pr
     icon = "✅" if pnl >= 0 else "🔻"
     held = f"{hold_hours / 24:.1f} days" if hold_hours >= 24 else f"{hold_hours:.1f} hours"
     post(
-        f"{icon} **SELL {symbol}** ({agent} bot) - {pnl_pct:+.1%} (${pnl:+.2f})\n"
+        f"{icon} **SELL {symbol}** - account **{account}** {pnl_pct:+.1%} (${pnl:+.2f}) ({agent} bot)\n"
         f"🕒 {_fmt_time(t)} - held {held}\n"
         f"**Why:** {reason}\n"
         f"**Bought because:** {row['entry_reason']}\n"
-        f"**Pool now:** ${budget_after:,.2f}"
+        f"**Account {account} now:** ${account_balance_after:.2f} (started at $100)"
     )
     if agent == "main":
         adapt_threshold()
@@ -219,14 +240,14 @@ def _all_time_line(rows: list[dict]) -> str:
 
 
 def _positions_lines(positions: list[tuple]) -> list[str]:
-    """positions: (agent, symbol, cost, change_pct)"""
+    """positions: (account, agent, symbol, cost, change_pct)"""
     if not positions:
         return ["No open trades."]
-    return [f"- {sym} ({agent}): ${cost:.2f} in, {chg:+.1%}" for agent, sym, cost, chg in positions]
+    return [f"- {acct} {sym} ({agent}): ${cost:.2f} in, {chg:+.1%}" for acct, agent, sym, cost, chg in positions]
 
 
-def morning_briefing(equity: float, cash: float, positions: list[tuple], penny_watchlist: list[str],
-                     model_note: str):
+def morning_briefing(equity: float, cash: float, positions: list[tuple], accounts_line: str,
+                     penny_watchlist: list[str], model_note: str):
     learn = _load_json(LEARN_PATH, {})
     today = now_et().date().isoformat()
     if learn.get("briefing_date") == today:
@@ -236,6 +257,7 @@ def morning_briefing(equity: float, cash: float, positions: list[tuple], penny_w
         f"🌅 **Good morning {_mention()}- {now_et():%a %b %d}.** The bots are ready for the 9:30 AM ET open.",
         f"Pool: **${equity:,.2f}** ({equity - BUDGET:+,.2f} since the ${BUDGET:,.0f} start) | cash ${cash:,.2f}",
         _all_time_line(rows),
+        accounts_line,
         "",
         "**Open trades:**", *_positions_lines(positions),
         "",
@@ -248,7 +270,7 @@ def morning_briefing(equity: float, cash: float, positions: list[tuple], penny_w
     _save_json(LEARN_PATH, learn)
 
 
-def daily_recap(equity: float, cash: float, positions: list[tuple], day_trades_5d: int):
+def daily_recap(equity: float, cash: float, positions: list[tuple], accounts_line: str):
     learn = _load_json(LEARN_PATH, {})
     today = now_et().date().isoformat()
     if learn.get("recap_date") == today:
@@ -270,9 +292,10 @@ def daily_recap(equity: float, cash: float, positions: list[tuple], day_trades_5
         lines.append(f"Trade: {best['symbol']} {float(best['pnl_pct']):+.1%}")
     lines += [
         _all_time_line(rows),
+        accounts_line,
         "", "**Holding overnight:**", *_positions_lines(positions),
         "",
-        f"Stock bot buy bar: {threshold():.0%} | day trades used (last 5 days): {day_trades_5d}/3",
+        f"Stock bot buy bar: {threshold():.0%} | full table: `trading-data` branch → accounts.csv",
     ]
     post("\n".join(lines))
     learn["recap_date"] = today
