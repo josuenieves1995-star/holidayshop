@@ -1,4 +1,4 @@
 Account,Bot,Symbol,Bought,$ in,Buy price,Price now,Value now,Change,Why bought
-A01,main,META,2026-10-26 09:39 AM,9.99,633.356,632.7,9.98,-0.10%,
-A02,penny,BTG,2026-10-26 09:39 AM,9.99,4.73,4.82,10.18,+1.90%,
-A03,penny,OPEN,2026-10-26 10:11 AM,9.99,1.87,1.93,10.31,+3.21%,
+A01,main,META,2026-10-26 09:39 AM,9.99,633.356,626.6751,9.88,-1.05%,model gives 55% odds of a 1%+ rise within 3 days (bar 55%); RSI 34 (neutral); price 8.9% below its 21-day average; 5-day move -10.2%; volume 0.2x normal
+A02,penny,BTG,2026-10-26 09:39 AM,9.99,4.73,4.84,10.22,+2.33%,RL model prefers BUY (score 0.96 vs hold 0.93 / sell 0.88); RSI 32 (neutral); 5-day move -9.3%; volume 0.0x its 20-day average; 12.8% below its 20-day high
+A03,penny,OPEN,2026-10-26 10:11 AM,9.99,1.87,1.98,10.58,+5.88%,RL model prefers BUY (score 0.72 vs hold 0.67 / sell 0.67); RSI 32 (neutral); 5-day move -9.0%; volume 0.3x its 20-day average; 26.6% below its 20-day high
