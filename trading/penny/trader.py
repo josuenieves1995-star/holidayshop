@@ -1,5 +1,5 @@
 """
-Trading loop for penny stocks using the DQN agent, sharing the $100 budget with the main agent.
+Trading loop for penny stocks using the DQN agent, sharing the budget pool with the main agent.
 """
 import torch
 

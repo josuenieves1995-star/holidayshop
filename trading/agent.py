@@ -1,5 +1,5 @@
 """
-Main stock agent: trades the big-stock watchlist with part of the shared $100 budget.
+Main stock agent: trades the big-stock watchlist with part of the shared budget pool.
 Each cycle is self-contained, so it can run from a PC loop or as a one-off cloud job.
 """
 import broker

@@ -67,6 +67,7 @@ def train(symbols: list = WATCHLIST) -> dict:
         "cv_folds_beating_base": int(sum(p > b for p, b in zip(cv_precisions, cv_base_rates))),
         "n_samples": int(len(y)),
         "positive_rate": float(y.mean()),
+        "symbols": list(symbols),
     }
 
     joblib.dump(model, MODEL_PATH)
@@ -92,6 +93,8 @@ def load_meta() -> dict:
 
 def needs_retrain(meta: dict) -> bool:
     if not meta or not os.path.exists(MODEL_PATH):
+        return True
+    if sorted(meta.get("symbols", [])) != sorted(WATCHLIST):  # watchlist changed
         return True
     trained_at = datetime.fromisoformat(meta["trained_at"])
     return datetime.now() - trained_at > timedelta(days=RETRAIN_INTERVAL_DAYS)

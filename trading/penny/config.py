@@ -10,13 +10,13 @@ from config import (  # noqa: E402  reuse parent credentials and state folder
 MIN_PRICE = 0.50
 MAX_PRICE = 5.0
 MIN_VOLUME = 500_000       # shares traded in the latest daily bar
-TOP_N_STOCKS = 20          # trade the top N by volume each day
+TOP_N_STOCKS = 30          # trade the top N by volume each day
 
-# Risk (shares the $100 budget and trade size with the main agent)
-MAX_OPEN_POSITIONS = 4
+# Risk (shares the pool and $100 trade size with the main agent)
+MAX_OPEN_POSITIONS = 15
 STOP_LOSS_PCT = 0.03       # 3% stop loss
-TAKE_PROFIT_PCT = 0.06     # 6% take profit (2:1)
-MAX_HOLD_DAYS = 3          # penny moves are fast; recycle cash quickly
+TAKE_PROFIT_PCT = 0.05     # 5% take profit
+MAX_HOLD_DAYS = 2          # penny moves are fast; recycle cash quickly
 NO_NEW_ENTRIES_BEFORE_CLOSE_MIN = 15
 
 # RL settings

@@ -1,5 +1,5 @@
 """
-The bots' $100 budget, rebuilt from their own Alpaca orders on every run.
+The bots' shared budget pool, rebuilt from their own Alpaca orders on every run.
 
 Every bot order gets a client_order_id like "tb-main-buy-1a2b3c4d". Replaying the
 filled ones gives the bots' cash, open holdings (with cost basis and entry time)

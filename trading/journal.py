@@ -12,7 +12,7 @@ import urllib.request
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-from config import STATE_DIR, MIN_SIGNAL_CONFIDENCE, CONFIDENCE_BOUNDS
+from config import STATE_DIR, MIN_SIGNAL_CONFIDENCE, CONFIDENCE_BOUNDS, BUDGET
 
 ET = ZoneInfo("America/New_York")
 OPEN_PATH = os.path.join(STATE_DIR, "open_trades.json")
@@ -158,7 +158,7 @@ def record_exit(agent: str, symbol: str, qty: float, entry_price: float, exit_pr
         f"🕒 {_fmt_time(t)} - held {held}\n"
         f"**Why:** {reason}\n"
         f"**Bought because:** {row['entry_reason']}\n"
-        f"**Budget now:** ${budget_after:.2f}"
+        f"**Pool now:** ${budget_after:,.2f}"
     )
     if agent == "main":
         adapt_threshold()
@@ -234,7 +234,7 @@ def morning_briefing(equity: float, cash: float, positions: list[tuple], penny_w
     rows = closed_trades()
     lines = [
         f"🌅 **Good morning {_mention()}- {now_et():%a %b %d}.** The bots are ready for the 9:30 AM ET open.",
-        f"Budget: **${equity:.2f}** ({equity - 100:+.2f} since the $100 start) | cash ${cash:.2f}",
+        f"Pool: **${equity:,.2f}** ({equity - BUDGET:+,.2f} since the ${BUDGET:,.0f} start) | cash ${cash:,.2f}",
         _all_time_line(rows),
         "",
         "**Open trades:**", *_positions_lines(positions),
@@ -260,7 +260,7 @@ def daily_recap(equity: float, cash: float, positions: list[tuple], day_trades_5
     worst = min(today_rows, key=lambda r: float(r["pnl"]), default=None)
     lines = [
         f"📊 **End of day {_mention()}- {now_et():%a %b %d}**",
-        f"Budget: **${equity:.2f}** ({equity - 100:+.2f} since the $100 start) | cash ${cash:.2f}",
+        f"Pool: **${equity:,.2f}** ({equity - BUDGET:+,.2f} since the ${BUDGET:,.0f} start) | cash ${cash:,.2f}",
         f"Today: {buys_today} buy(s), {len(today_rows)} sell(s), "
         f"realized P&L ${sum(float(r['pnl']) for r in today_rows):+.2f}",
     ]

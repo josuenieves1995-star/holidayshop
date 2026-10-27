@@ -1,21 +1,21 @@
-# Trading AI Agents ($100 paper budget)
+# Trading AI Agents (paper trading, $100 per trade)
 
-Two bots share a **$100 budget** inside an Alpaca **paper (fake money)** account and
-make small $10 trades so they trade often and learn from the results.
+Two bots share a **$3,000 pool** inside an Alpaca **paper (fake money)** account and trade
+**$100 per trade**, up to 30 trades at once, so they collect results quickly and learn from them.
 
-- **Main agent** (`main.py`): a machine-learning model picks among 10 large stocks/ETFs
-  (SPY, QQQ, AAPL, MSFT, NVDA, AMD, META, AMZN, TSLA, GOOGL). Up to 6 positions.
-  Exits at -3% / +6% or after 5 trading days.
-- **Penny agent** (`penny/`): a reinforcement-learning (DQN) agent trades the 20 most active
-  stocks between $0.50 and $5 (funds and leveraged ETFs excluded). Up to 4 positions.
-  Exits at -3% / +6%, when the model says sell, or after 3 trading days.
+- **Main agent** (`main.py`): a machine-learning model trained on 2 years of 30 large
+  stocks/ETFs picks buys among those 30. Up to 15 positions.
+  Exits at -2% / +3% or after 3 trading days.
+- **Penny agent** (`penny/`): a reinforcement-learning (DQN) agent trades the 30 most active
+  stocks between $0.50 and $5 (funds and leveraged ETFs excluded). Up to 15 positions.
+  Exits at -3% / +5%, when the model says sell, or after 2 trading days.
 
-## How the $100 works
+## How the pool works
 
 Every bot order is tagged (`tb-main-...` / `tb-penny-...`). Each run replays those orders to
 rebuild the bots' cash and holdings, so the rest of the paper account (including anything you
 trade yourself) is ignored. Small-account rules apply: at most 3 same-day buy-and-sell round
-trips per 5 trading days. Buying pauses if the $100 drops below $60.
+trips per 5 trading days. Buying pauses if the pool drops 40% (below $1,800).
 
 ## Trade journal and learning
 
