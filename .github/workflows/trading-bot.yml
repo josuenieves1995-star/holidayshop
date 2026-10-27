@@ -2,15 +2,10 @@ name: Trading bot (paper)
 
 on:
   schedule:
-    # Off-peak minutes (:07/:37): GitHub delays or drops scheduled runs at busy times
-    # like the top of the hour.
-    # Morning prep at 13:07 UTC on weekdays: ~25 min before the open in summer,
-    # ~85 min before in winter. Scans, retrains and posts the morning briefing.
+    # Trading runs are started every 30 min by a Claude scheduled task (GitHub's own
+    # schedule proved unreliable). This morning-prep run stays as a backup; prep only
+    # happens once a day, so a duplicate does nothing.
     - cron: "7 13 * * 1-5"
-    # Trading every 30 min on weekdays, 13:37-20:37 UTC (covers market hours year-round).
-    # Closed-market runs stop after a few seconds.
-    - cron: "37 13 * * 1-5"
-    - cron: "7,37 14-20 * * 1-5"
   workflow_dispatch:
     inputs:
       force:
