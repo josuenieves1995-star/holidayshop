@@ -1,0 +1,162 @@
+"""
+Spreadsheet of the separate $100 accounts, written as CSV files that GitHub shows as
+tables (and that open in Google Sheets / Excel):
+
+- accounts.csv     one row per $100 account: balance, gain/loss, trades, win rate, status
+- trades.csv       every finished trade: which account, when and why it bought and sold, result
+- open_trades.csv  trades still open, with their current value
+- README.md        a short summary that GitHub shows above the files
+
+The numbers come from the Alpaca order history (via ledger.py), so they are always
+complete; the "why" text comes from the journal.
+"""
+import csv
+import os
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+import journal
+import risk
+from config import ACCOUNT_START, NUM_ACCOUNTS, SCALE_UP_AT, MIN_ORDER
+from ledger import Ledger, Account
+
+ET = ZoneInfo("America/New_York")
+
+
+def _t(dt: datetime | None) -> str:
+    return dt.astimezone(ET).strftime("%Y-%m-%d %I:%M %p") if dt else ""
+
+
+def _pct(x: float) -> str:
+    return f"{x:+.2%}"
+
+
+def _status(book: Ledger, acct: Account, balance: float) -> str:
+    if acct.symbol:
+        return f"Trading {acct.symbol}"
+    if acct.reserved:
+        return "Order pending"
+    if acct.cash < MIN_ORDER:
+        return "Out of money"
+    if balance >= SCALE_UP_AT:
+        return f"Hit ${SCALE_UP_AT:,.0f} - ready to size up"
+    return "Waiting for a signal"
+
+
+def account_rows(book: Ledger, prices: dict) -> list[dict]:
+    rows = []
+    for acct in book.accounts.values():
+        bal = book.account_balance(acct, prices)
+        wins = sum(t.pnl > 0 for t in acct.trades)
+        n = len(acct.trades)
+        rows.append({
+            "Account": acct.id,
+            "Balance": round(bal, 2),
+            "Started with": ACCOUNT_START,
+            "Gain/Loss $": round(bal - ACCOUNT_START, 2),
+            "Gain/Loss %": _pct(bal / ACCOUNT_START - 1),
+            "Trades done": n,
+            "Wins": wins,
+            "Losses": n - wins,
+            "Win rate": f"{wins / n:.0%}" if n else "",
+            "Best trade": _pct(max(t.pnl_pct for t in acct.trades)) if n else "",
+            "Worst trade": _pct(min(t.pnl_pct for t in acct.trades)) if n else "",
+            "Max trade size": risk.max_trade(acct),
+            "Status": _status(book, acct, bal),
+        })
+    return rows
+
+
+def accounts_line(book: Ledger, prices: dict) -> str:
+    """One-line summary for the briefing and recap."""
+    rows = account_rows(book, prices)
+    up = [r for r in rows if r["Gain/Loss $"] > 0.005]
+    down = [r for r in rows if r["Gain/Loss $"] < -0.005]
+    best = max(rows, key=lambda r: r["Balance"])
+    worst = min(rows, key=lambda r: r["Balance"])
+    return (f"**$100 accounts:** {len(up)} up, {len(down)} down, {NUM_ACCOUNTS - len(up) - len(down)} even | "
+            f"best {best['Account']} ${best['Balance']:.2f} | worst {worst['Account']} ${worst['Balance']:.2f}")
+
+
+def _reasons_by_trade() -> dict:
+    """(symbol, exit date) -> journal row, to attach the 'why' text to each trade."""
+    out = {}
+    for r in journal.closed_trades():
+        out[(r["symbol"], r["exit_time"][:10])] = r
+    return out
+
+
+def write(book: Ledger, prices: dict, out_dir: str):
+    os.makedirs(out_dir, exist_ok=True)
+
+    accounts = account_rows(book, prices)
+    total_bal = sum(r["Balance"] for r in accounts)
+    total_n = sum(r["Trades done"] for r in accounts)
+    total_w = sum(r["Wins"] for r in accounts)
+    accounts.append({
+        "Account": "TOTAL", "Balance": round(total_bal, 2),
+        "Started with": ACCOUNT_START * NUM_ACCOUNTS,
+        "Gain/Loss $": round(total_bal - ACCOUNT_START * NUM_ACCOUNTS, 2),
+        "Gain/Loss %": _pct(total_bal / (ACCOUNT_START * NUM_ACCOUNTS) - 1),
+        "Trades done": total_n, "Wins": total_w, "Losses": total_n - total_w,
+        "Win rate": f"{total_w / total_n:.0%}" if total_n else "",
+        "Best trade": "", "Worst trade": "", "Max trade size": "", "Status": "",
+    })
+    _write_csv(os.path.join(out_dir, "accounts.csv"), accounts)
+
+    why = _reasons_by_trade()
+    trades = []
+    for t in book.closed:
+        j = why.get((t.symbol, t.closed_at.astimezone(ET).date().isoformat()), {})
+        trades.append({
+            "Account": t.account, "Bot": t.agent, "Symbol": t.symbol,
+            "Bought": _t(t.opened_at), "$ in": round(t.cost, 2),
+            "Buy price": round(t.cost / t.qty, 4) if t.qty else "",
+            "Sold": _t(t.closed_at), "$ out": round(t.proceeds, 2),
+            "Sell price": round(t.proceeds / t.qty, 4) if t.qty else "",
+            "Gain/Loss $": round(t.pnl, 2), "Gain/Loss %": _pct(t.pnl_pct),
+            "Held (hours)": round((t.closed_at - t.opened_at).total_seconds() / 3600, 1) if t.opened_at else "",
+            "Account balance after": round(t.balance_after, 2),
+            "Why bought": j.get("entry_reason", ""), "Why sold": j.get("exit_reason", ""),
+        })
+    trades.reverse()  # newest first
+    _write_csv(os.path.join(out_dir, "trades.csv"), trades, [
+        "Account", "Bot", "Symbol", "Bought", "$ in", "Buy price", "Sold", "$ out", "Sell price",
+        "Gain/Loss $", "Gain/Loss %", "Held (hours)", "Account balance after", "Why bought", "Why sold",
+    ])
+
+    open_meta = journal._load_json(journal.OPEN_PATH, {})
+    opens = []
+    for sym, h in sorted(book.holdings.items(), key=lambda kv: kv[1].account):
+        px = prices.get(sym, h.avg_price)
+        opens.append({
+            "Account": h.account, "Bot": h.agent, "Symbol": sym, "Bought": _t(h.opened_at),
+            "$ in": round(h.cost, 2), "Buy price": round(h.avg_price, 4), "Price now": round(px, 4),
+            "Value now": round(h.qty * px, 2), "Change": _pct(px / h.avg_price - 1),
+            "Why bought": open_meta.get(sym, {}).get("entry_reason", ""),
+        })
+    _write_csv(os.path.join(out_dir, "open_trades.csv"), opens, [
+        "Account", "Bot", "Symbol", "Bought", "$ in", "Buy price", "Price now", "Value now", "Change", "Why bought",
+    ])
+
+    with open(os.path.join(out_dir, "README.md"), "w", encoding="utf-8") as f:
+        f.write(
+            f"# $100 accounts - updated {datetime.now(ET):%a %b %d, %I:%M %p ET}\n\n"
+            f"{accounts_line(book, prices)}\n\n"
+            f"All {NUM_ACCOUNTS} accounts together: **${total_bal:,.2f}** "
+            f"({total_bal - ACCOUNT_START * NUM_ACCOUNTS:+,.2f}) | {total_n} finished trades"
+            + (f", {total_w / total_n:.0%} winners" if total_n else "") + "\n\n"
+            "- [accounts.csv](accounts.csv): one row per $100 account\n"
+            "- [trades.csv](trades.csv): every finished trade, newest first\n"
+            "- [open_trades.csv](open_trades.csv): trades still open\n\n"
+            f"Each account starts with $100 and trades all its money, but never more than $100 per "
+            f"trade, until it grows to ${SCALE_UP_AT:,.0f}.\n"
+        )
+
+
+def _write_csv(path: str, rows: list[dict], columns: list[str] | None = None):
+    columns = columns or (list(rows[0].keys()) if rows else [])
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=columns)
+        w.writeheader()
+        w.writerows(rows)

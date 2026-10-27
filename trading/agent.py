@@ -61,28 +61,24 @@ def run_cycle():
             if not reason or symbol in book.pending:
                 continue
             if risk.day_trade_blocked(book, h):
-                log_event(f"{symbol}: wanted to sell ({reason}) but would exceed 3 day trades in 5 days - holding.")
+                log_event(f"{symbol} ({h.account}): wanted to sell ({reason}) but would exceed "
+                          f"3 day trades in 5 days - holding.")
                 continue
             qty = min(h.qty, held_in_account.get(symbol, 0.0))
             if qty <= 0:
                 log_event(f"{symbol}: not in the account anymore - skipping.")
                 continue
-            broker.sell(client, AGENT, symbol, qty)
-            if ledger_mod.opened_today(h):
-                book.day_trades_5d += 1
-            book.cash += qty * price
-            del book.holdings[symbol]
-            prices = {s: hh.avg_price for s, hh in book.holdings.items()}
-            journal.record_exit(AGENT, symbol, qty, h.avg_price, price, reason,
-                                h.opened_at, book.equity(prices))
+            broker.sell(client, AGENT, h.account, symbol, qty)
+            balance = book.note_sell(h, price)
+            journal.record_exit(AGENT, h.account, symbol, qty, h.avg_price, price, reason,
+                                h.opened_at, balance)
         except Exception as e:
             log_event(f"Exit error for {symbol}: {e}")
 
     # --- ENTRIES ---
-    equity = book.equity({})
     open_count = len(book.held_by(AGENT))
-    log_event(f"[Stocks] Budget: ${equity:.2f} | cash ${book.cash:.2f} | "
-              f"{open_count} open | buy bar {journal.threshold():.0%}")
+    idle = sum(1 for a in book.accounts.values() if not a.busy)
+    log_event(f"[Stocks] {open_count} open | {idle} idle accounts | buy bar {journal.threshold():.0%}")
 
     if mins_to_close < NO_NEW_ENTRIES_BEFORE_CLOSE_MIN:
         log_event("Close to market close - no new entries.")
@@ -113,19 +109,21 @@ def run_cycle():
     for symbol, prob, features in signals:
         if open_count >= MAIN_MAX_POSITIONS:
             break
-        dollars = risk.trade_dollars(book, equity)
-        if dollars <= 0:
-            log_event("No budget left for new stock trades.")
+        acct = book.free_account()
+        if acct is None:
+            log_event("Every account is busy or out of money - no new stock trades.")
             break
+        dollars = risk.trade_dollars(acct)
         try:
             price = broker.get_latest_price(symbol, data_client)
-            spent = broker.buy(client, AGENT, symbol, dollars, price)
+            spent = broker.buy(client, AGENT, acct.id, symbol, dollars, price)
             if spent <= 0:
                 continue
-            book.cash -= spent
+            book.note_buy(acct, AGENT, symbol, spent)
             open_count += 1
             reasons = [f"model gives {prob:.0%} odds of a 1%+ rise within 3 days (bar {bar:.0%})"] + ml.explain(features)
-            journal.record_entry(AGENT, symbol, spent, price, prob, reasons,
-                                 price * (1 - STOP_LOSS_PCT), price * (1 + TAKE_PROFIT_PCT), MAX_HOLD_DAYS)
+            journal.record_entry(AGENT, acct.id, symbol, spent, price, prob, reasons,
+                                 price * (1 - STOP_LOSS_PCT), price * (1 + TAKE_PROFIT_PCT), MAX_HOLD_DAYS,
+                                 acct.cash + spent)
         except Exception as e:
             log_event(f"Buy error for {symbol}: {e}")

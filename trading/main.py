@@ -4,9 +4,10 @@ Usage:
     python main.py            # run on a loop (PC mode)
     python main.py once       # run one cycle now (used by the cloud bot)
     python main.py train      # retrain the model now
-    python main.py status     # print the budget pool and open trades
+    python main.py status     # print the $100 accounts and open trades
     python main.py recap      # post the end-of-day recap (only near the close, once per day)
     python main.py prep       # before the open: refresh the model and post the morning briefing
+    python main.py sheet DIR  # write the $100-accounts spreadsheet (CSV files) into DIR
 """
 import os
 import sys
@@ -16,7 +17,8 @@ import broker
 import journal
 import ledger as ledger_mod
 from agent import run_cycle, retrain
-from config import ALPACA_MODE, BUDGET
+import sheets
+from config import ALPACA_MODE, BUDGET, NUM_ACCOUNTS
 from logger import log_event
 
 CYCLE_MINUTES = 30
@@ -32,14 +34,15 @@ def budget_snapshot():
 def print_status():
     book, prices, equity = budget_snapshot()
     lines = [
-        f"Mode: {ALPACA_MODE} | Budget: ${BUDGET:.0f} start -> ${equity:.2f} now ({equity - BUDGET:+.2f})",
-        f"Cash: ${book.cash:.2f} | Realized P&L: ${book.realized_pnl:+.2f} | "
-        f"Day trades (5 days): {book.day_trades_5d}/3 | Main buy bar: {journal.threshold():.0%}",
+        f"Mode: {ALPACA_MODE} | {NUM_ACCOUNTS} x $100 accounts: ${BUDGET:,.0f} start -> ${equity:,.2f} now "
+        f"({equity - BUDGET:+,.2f})",
+        f"Cash: ${book.cash:,.2f} | Realized P&L: ${book.realized_pnl:+,.2f} | Main buy bar: {journal.threshold():.0%}",
         f"Open bot trades: {len(book.holdings)}",
     ]
-    for sym, h in book.holdings.items():
+    for sym, h in sorted(book.holdings.items(), key=lambda kv: kv[1].account):
         px = prices.get(sym, h.avg_price)
-        lines.append(f"  [{h.agent}] {sym}: ${h.cost:.2f} @ ${h.avg_price:.2f} -> ${px:.2f} ({px / h.avg_price - 1:+.1%})")
+        lines.append(f"  {h.account} [{h.agent}] {sym}: ${h.cost:.2f} @ ${h.avg_price:.2f} -> ${px:.2f} "
+                     f"({px / h.avg_price - 1:+.1%})")
     text = "\n".join(lines)
     print(text)
     try:  # make sure the journal issue exists so it can be subscribed to before the first trade
@@ -51,12 +54,12 @@ def print_status():
     summary = os.getenv("GITHUB_STEP_SUMMARY")
     if summary:
         with open(summary, "a", encoding="utf-8") as f:
-            f.write("\n### Budget pool\n```\n" + text + "\n```\n")
+            f.write("\n### $100 accounts\n```\n" + text + "\n```\n")
 
 
 def _positions(book, prices) -> list[tuple]:
-    return [(h.agent, s, h.cost, prices.get(s, h.avg_price) / h.avg_price - 1)
-            for s, h in book.holdings.items()]
+    return [(h.account, h.agent, s, h.cost, prices.get(s, h.avg_price) / h.avg_price - 1)
+            for s, h in sorted(book.holdings.items(), key=lambda kv: kv[1].account)]
 
 
 def maybe_recap():
@@ -65,7 +68,7 @@ def maybe_recap():
     if not is_open or mins_to_close > 40:
         return
     book, prices, equity = budget_snapshot()
-    journal.daily_recap(equity, book.cash, _positions(book, prices), book.day_trades_5d)
+    journal.daily_recap(equity, book.cash, _positions(book, prices), sheets.accounts_line(book, prices))
 
 
 def morning_prep():
@@ -84,7 +87,8 @@ def morning_prep():
     else:
         note = "Stock model couldn't be trained this morning (data problem) - it will retry."
     book, prices, equity = budget_snapshot()
-    journal.morning_briefing(equity, book.cash, _positions(book, prices), load_watchlist() or [], note)
+    journal.morning_briefing(equity, book.cash, _positions(book, prices), sheets.accounts_line(book, prices),
+                             load_watchlist() or [], note)
 
 
 def main():
@@ -100,6 +104,9 @@ def main():
         maybe_recap()
     elif cmd == "prep":
         morning_prep()
+    elif cmd == "sheet":
+        book, prices, _ = budget_snapshot()
+        sheets.write(book, prices, sys.argv[2] if len(sys.argv) > 2 else os.path.join("state", "sheet"))
     elif cmd == "run":
         log_event(f"Stock agent starting ({ALPACA_MODE} mode). Cycle every {CYCLE_MINUTES} min.")
         while True:

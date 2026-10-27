@@ -38,13 +38,13 @@ def get_latest_price(symbol: str, data_client: StockHistoricalDataClient) -> flo
     return float(trade[symbol].price)
 
 
-def buy(client: TradingClient, agent: str, symbol: str, dollars: float, price: float) -> float:
+def buy(client: TradingClient, agent: str, account: str, symbol: str, dollars: float, price: float) -> float:
     """Buy about `dollars` worth. Uses fractional shares when allowed, else whole shares.
     Returns the dollars committed (0 if nothing could be bought)."""
     try:
         client.submit_order(MarketOrderRequest(
             symbol=symbol, notional=round(dollars, 2), side=OrderSide.BUY,
-            time_in_force=TimeInForce.DAY, client_order_id=new_order_id(agent, "buy"),
+            time_in_force=TimeInForce.DAY, client_order_id=new_order_id(agent, "buy", account),
         ))
         return round(dollars, 2)
     except Exception as e:
@@ -55,13 +55,13 @@ def buy(client: TradingClient, agent: str, symbol: str, dollars: float, price: f
         return 0.0
     client.submit_order(MarketOrderRequest(
         symbol=symbol, qty=shares, side=OrderSide.BUY,
-        time_in_force=TimeInForce.DAY, client_order_id=new_order_id(agent, "buy"),
+        time_in_force=TimeInForce.DAY, client_order_id=new_order_id(agent, "buy", account),
     ))
     return shares * price
 
 
-def sell(client: TradingClient, agent: str, symbol: str, qty: float):
+def sell(client: TradingClient, agent: str, account: str, symbol: str, qty: float):
     client.submit_order(MarketOrderRequest(
         symbol=symbol, qty=round(qty, 9), side=OrderSide.SELL,
-        time_in_force=TimeInForce.DAY, client_order_id=new_order_id(agent, "sell"),
+        time_in_force=TimeInForce.DAY, client_order_id=new_order_id(agent, "sell", account),
     ))

@@ -26,17 +26,20 @@ STATE_DIR = os.getenv("TRADING_STATE_DIR", os.path.join(BASE_DIR, "state"))
 os.makedirs(STATE_DIR, exist_ok=True)
 
 # ---------------------------------------------------------------------------
-# Budget: the bots act as if this is all the money they have.
-# Their cash and holdings are rebuilt from their own Alpaca orders every run
-# (tagged with ORDER_PREFIX), so other positions in the account are ignored.
+# Separate $100 accounts. Each account starts with $100, makes one trade at a time
+# and keeps its own gains/losses, so the bots get many independent $100 track records.
+# Balances are rebuilt from the bots' own tagged Alpaca orders every run, so the rest
+# of the paper account is ignored. See ledger.py and the spreadsheet in sheets.py.
 # ---------------------------------------------------------------------------
-TRADE_SIZE = 100.0              # dollars per trade
-MAX_TOTAL_POSITIONS = 30        # main + penny combined
-BUDGET = TRADE_SIZE * MAX_TOTAL_POSITIONS  # $3,000 pool so 30 trades can be open at once
-MIN_ORDER = 1.0                 # Alpaca's minimum fractional order
+NUM_ACCOUNTS = 30
+ACCOUNT_START = 100.0
+BUDGET = NUM_ACCOUNTS * ACCOUNT_START   # $3,000 across all accounts
+MAX_TRADE = 100.0               # no trade is ever bigger than this...
+SCALE_UP_AT = 1000.0            # ...until an account grows to this balance
+MAX_TRADE_AFTER_SCALE = 100.0   # owner hasn't chosen a bigger size yet, so still $100
+MIN_ORDER = 1.0                 # Alpaca's minimum fractional order; below this an account is out
 ORDER_PREFIX = "tb"             # client_order_id prefix for bot orders
-LEDGER_START = "2026-10-26T00:00:00Z"  # ignore orders before the budget started
-PAUSE_BELOW_EQUITY = BUDGET * 0.6  # stop buying if the pool has lost 40%
+LEDGER_START = "2026-10-26T00:00:00Z"  # ignore orders before the bots started
 
 # Small-account rule (pattern day trader): max 3 same-day round trips per 5 trading days.
 MAX_DAY_TRADES = 3

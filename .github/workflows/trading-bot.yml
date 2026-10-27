@@ -22,7 +22,7 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  contents: read
+  contents: write   # lets the bot save the spreadsheet to the trading-data branch
   actions: read     # lets the guard count this month's minutes
   issues: write     # lets the bots post to the trade journal issue
 
@@ -116,11 +116,35 @@ jobs:
         continue-on-error: true
         run: python -m penny.main once
 
-      - name: Budget status and end-of-day recap
+      - name: Account status and end-of-day recap
         if: steps.guard.outputs.mode == 'trade'
         run: |
           python main.py status
           python main.py recap
+
+      # Spreadsheet of the $100 accounts, saved as CSV files on the trading-data branch
+      # (GitHub shows them as tables; they also open in Google Sheets / Excel).
+      - name: Update spreadsheet (trading-data branch)
+        if: steps.guard.outputs.run == 'true'
+        continue-on-error: true
+        run: |
+          python main.py sheet "$RUNNER_TEMP/sheet"
+          cd "$RUNNER_TEMP"
+          url="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if ! git clone --quiet --depth 1 --branch trading-data "$url" data 2>/dev/null; then
+            mkdir data && cd data && git init -q -b trading-data && git remote add origin "$url" && cd ..
+          fi
+          cp sheet/* data/
+          # Keep Vercel (the shop's host) from building this data-only branch.
+          echo '{"git": {"deploymentEnabled": false}}' > data/vercel.json
+          cd data
+          git config user.name "trading-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -q -m "Update \$100 accounts spreadsheet"
+            git push -q origin trading-data
+          fi
 
       - name: Save bot state
         if: always() && steps.guard.outputs.run == 'true'
