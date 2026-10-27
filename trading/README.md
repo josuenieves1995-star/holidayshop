@@ -2,8 +2,8 @@
 
 The bots trade an Alpaca **paper (fake money)** account split into **30 separate $100
 accounts** (A01-A30). Each account makes one trade at a time with all of its money, but
-**never more than $100 per trade** (until it grows to $1,000; the bigger size is still to be
-decided). Every account keeps its own gains and losses, so you get many independent $100
+**never more than $100 per trade** until it grows to $1,000. From then on a trade can use
+25% of the account's balance (never less than $100). Every account keeps its own gains and losses, so you get many independent $100
 track records to learn from.
 
 - **Main agent** (`main.py`): a machine-learning model trained on 2 years of 30 large

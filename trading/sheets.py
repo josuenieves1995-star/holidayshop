@@ -17,7 +17,7 @@ from zoneinfo import ZoneInfo
 
 import journal
 import risk
-from config import ACCOUNT_START, NUM_ACCOUNTS, SCALE_UP_AT, MIN_ORDER
+from config import ACCOUNT_START, NUM_ACCOUNTS, SCALE_UP_AT, SCALED_TRADE_PCT, MIN_ORDER
 from ledger import Ledger, Account
 
 ET = ZoneInfo("America/New_York")
@@ -39,7 +39,7 @@ def _status(book: Ledger, acct: Account, balance: float) -> str:
     if acct.cash < MIN_ORDER:
         return "Out of money"
     if balance >= SCALE_UP_AT:
-        return f"Hit ${SCALE_UP_AT:,.0f} - ready to size up"
+        return f"Hit ${SCALE_UP_AT:,.0f} - now trades {SCALED_TRADE_PCT:.0%} of balance"
     return "Waiting for a signal"
 
 
@@ -150,7 +150,8 @@ def write(book: Ledger, prices: dict, out_dir: str):
             "- [trades.csv](trades.csv): every finished trade, newest first\n"
             "- [open_trades.csv](open_trades.csv): trades still open\n\n"
             f"Each account starts with $100 and trades all its money, but never more than $100 per "
-            f"trade, until it grows to ${SCALE_UP_AT:,.0f}.\n"
+            f"trade, until it grows to ${SCALE_UP_AT:,.0f}. From then on a trade can use "
+            f"{SCALED_TRADE_PCT:.0%} of the account (at least $100).\n"
         )
 
 

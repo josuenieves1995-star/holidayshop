@@ -1,6 +1,6 @@
 """Shared exit and sizing rules, used by both bots."""
 from config import (
-    MAX_TRADE, SCALE_UP_AT, MAX_TRADE_AFTER_SCALE, MIN_ORDER, MAX_DAY_TRADES,
+    MAX_TRADE, SCALE_UP_AT, SCALED_TRADE_PCT, MIN_ORDER, MAX_DAY_TRADES,
 )
 from ledger import Ledger, Account, Holding, opened_today, trading_days_held
 
@@ -27,7 +27,10 @@ def day_trade_blocked(ledger: Ledger, h: Holding) -> bool:
 
 
 def max_trade(acct: Account) -> float:
-    return MAX_TRADE_AFTER_SCALE if acct.cash >= SCALE_UP_AT else MAX_TRADE
+    """$100 per trade until the account reaches $1,000; then 25% of it (at least $100)."""
+    if acct.cash >= SCALE_UP_AT:
+        return round(max(MAX_TRADE, acct.cash * SCALED_TRADE_PCT), 2)
+    return MAX_TRADE
 
 
 def trade_dollars(acct: Account) -> float:
