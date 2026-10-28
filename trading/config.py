@@ -41,8 +41,10 @@ MIN_ORDER = 1.0                 # Alpaca's minimum fractional order; below this 
 ORDER_PREFIX = "tb"             # client_order_id prefix for bot orders
 LEDGER_START = "2026-10-26T00:00:00Z"  # ignore orders before the bots started
 
-# Small-account rule (pattern day trader): max 3 same-day round trips per 5 trading days.
-MAX_DAY_TRADES = 3
+# Small-account day-trade limit (3 same-day round trips per 5 days). Off while paper trading,
+# so the bots can trade as much as possible while searching for a strategy. Set to 3 to
+# simulate a real account under $25k.
+MAX_DAY_TRADES = None
 
 # Stocks the main agent trades. The penny agent never touches these.
 # 30 liquid large caps/ETFs: more signals to trade and more history to learn from.

@@ -22,7 +22,10 @@ def exit_reason(h: Holding, price: float, stop_pct: float, target_pct: float,
 
 
 def day_trade_blocked(ledger: Ledger, h: Holding) -> bool:
-    """Selling a position bought today is a day trade; each small account gets 3 per 5 days."""
+    """Selling a position bought today is a day trade; a small real account gets 3 per 5 days.
+    Off (MAX_DAY_TRADES = None) while paper trading."""
+    if MAX_DAY_TRADES is None:
+        return False
     return opened_today(h) and ledger.accounts[h.account].day_trades_5d() >= MAX_DAY_TRADES
 
 

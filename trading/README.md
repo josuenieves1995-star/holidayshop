@@ -25,8 +25,8 @@ as tables; they also open in Google Sheets or Excel):
 
 Every bot order is tagged with its account (`tb-main-buy-A07-...`). Each run replays those
 orders to rebuild every account, so the rest of the paper account (including anything you
-trade yourself) is ignored. Small-account rule per account: at most 3 same-day buy-and-sell
-round trips per 5 trading days.
+trade yourself) is ignored. The small-account day-trade limit is off while paper trading
+(`MAX_DAY_TRADES` in `config.py`), so accounts can buy and sell the same day as often as needed.
 
 ## Trade journal and learning
 
