@@ -1,32 +1,32 @@
 Account,Strategy,Balance,Started with,Gain/Loss $,Gain/Loss %,Trades done,Wins,Losses,Win rate,Best trade,Worst trade,Max trade size,Status
-A01,Baseline,100.33,100.0,0.33,+0.33%,3,1,2,33%,+5.78%,-3.51%,100.0,Trading BTBT
-A02,Baseline,96.61,100.0,-3.39,-3.39%,2,1,1,50%,+2.75%,-2.51%,100.0,Trading META
-A03,Baseline,99.54,100.0,-0.46,-0.46%,2,1,1,50%,+4.28%,-1.77%,100.0,Trading INTC
-A04,Baseline,97.47,100.0,-2.53,-2.53%,2,1,1,50%,+0.97%,-3.32%,100.0,Trading BBD
+A01,Baseline,101.19,100.0,1.19,+1.19%,3,1,2,33%,+5.78%,-3.51%,100.0,Trading BTBT
+A02,Baseline,96.71,100.0,-3.29,-3.29%,2,1,1,50%,+2.75%,-2.51%,100.0,Trading META
+A03,Baseline,99.74,100.0,-0.26,-0.26%,2,1,1,50%,+4.28%,-1.77%,100.0,Trading INTC
+A04,Baseline,97.23,100.0,-2.77,-2.77%,2,1,1,50%,+0.97%,-3.32%,100.0,Trading BBD
 A05,Baseline,100.54,100.0,0.54,+0.54%,1,1,0,100%,+0.43%,+0.43%,100.0,Trading SBS
-A06,Baseline,97.9,100.0,-2.1,-2.10%,1,0,1,0%,-2.06%,-2.06%,100.0,Trading NFLX
-A07,Wide exits,101.59,100.0,1.59,+1.59%,0,0,0,,,,100.0,Trading INTC
-A08,Wide exits,101.62,100.0,1.62,+1.62%,1,1,0,100%,+0.36%,+0.36%,100.0,Trading BTBT
-A09,Wide exits,98.46,100.0,-1.54,-1.54%,0,0,0,,,,100.0,Trading ADBE
+A06,Baseline,98.19,100.0,-1.81,-1.81%,1,0,1,0%,-2.06%,-2.06%,100.0,Trading NFLX
+A07,Wide exits,101.79,100.0,1.79,+1.79%,0,0,0,,,,100.0,Trading INTC
+A08,Wide exits,102.51,100.0,2.51,+2.51%,1,1,0,100%,+0.36%,+0.36%,100.0,Trading BTBT
+A09,Wide exits,99.02,100.0,-0.98,-0.98%,0,0,0,,,,100.0,Trading ADBE
 A10,Wide exits,107.88,100.0,7.88,+7.88%,2,1,1,50%,+12.62%,-1.41%,100.0,Trading INTR
 A11,Wide exits,100.61,100.0,0.61,+0.61%,1,0,1,0%,-2.09%,-2.09%,100.0,Trading SBS
-A12,Wide exits,99.29,100.0,-0.71,-0.71%,0,0,0,,,,100.0,Trading CRM
-A13,Quick scalps,100.51,100.0,0.51,+0.51%,2,1,1,50%,+4.75%,-2.63%,100.0,Trading BTBT
+A12,Wide exits,99.37,100.0,-0.63,-0.63%,0,0,0,,,,100.0,Trading CRM
+A13,Quick scalps,101.27,100.0,1.27,+1.27%,3,1,2,33%,+4.75%,-2.63%,100.0,Waiting for a signal
 A14,Quick scalps,96.45,100.0,-3.55,-3.55%,2,0,2,0%,-1.66%,-1.92%,100.0,Waiting for a signal
 A15,Quick scalps,99.78,100.0,-0.22,-0.22%,2,1,1,50%,+2.64%,-2.78%,100.0,Waiting for a signal
 A16,Quick scalps,98.77,100.0,-1.23,-1.23%,1,0,1,0%,-1.23%,-1.23%,100.0,Waiting for a signal
-A17,Quick scalps,99.61,100.0,-0.39,-0.39%,0,0,0,,,,100.0,Trading NFLX
-A18,Quick scalps,100.9,100.0,0.9,+0.90%,0,0,0,,,,100.0,Trading INTC
+A17,Quick scalps,99.92,100.0,-0.08,-0.08%,1,0,1,0%,-0.08%,-0.08%,100.0,Waiting for a signal
+A18,Quick scalps,101.06,100.0,1.06,+1.06%,1,1,0,100%,+1.06%,+1.06%,100.0,Waiting for a signal
 A19,Oversold only,102.09,100.0,2.09,+2.09%,2,1,1,50%,+5.78%,-3.51%,100.0,Waiting for a signal
-A20,Oversold only,96.51,100.0,-3.49,-3.49%,1,0,1,0%,-3.32%,-3.32%,100.0,Trading BBD
+A20,Oversold only,96.27,100.0,-3.73,-3.73%,1,0,1,0%,-3.32%,-3.32%,100.0,Trading BBD
 A21,Oversold only,100.11,100.0,0.11,+0.11%,0,0,0,,,,100.0,Trading SBS
-A22,Oversold only,98.81,100.0,-1.19,-1.19%,0,0,0,,,,100.0,Trading META
-A23,Oversold only,99.61,100.0,-0.39,-0.39%,0,0,0,,,,100.0,Trading NFLX
-A24,Oversold only,98.51,100.0,-1.49,-1.49%,0,0,0,,,,100.0,Trading BTBT
-A25,"Penny, no model sell",100.59,100.0,0.59,+0.59%,2,1,1,50%,+5.78%,-3.51%,100.0,Trading BTBT
-A26,"Penny, no model sell",96.52,100.0,-3.48,-3.48%,1,0,1,0%,-3.32%,-3.32%,100.0,Trading SLNH
+A22,Oversold only,98.92,100.0,-1.08,-1.08%,0,0,0,,,,100.0,Trading META
+A23,Oversold only,99.91,100.0,-0.09,-0.09%,0,0,0,,,,100.0,Trading NFLX
+A24,Oversold only,99.37,100.0,-0.63,-0.63%,0,0,0,,,,100.0,Trading BTBT
+A25,"Penny, no model sell",101.45,100.0,1.45,+1.45%,2,1,1,50%,+5.78%,-3.51%,100.0,Trading BTBT
+A26,"Penny, no model sell",97.44,100.0,-2.56,-2.56%,1,0,1,0%,-3.32%,-3.32%,100.0,Trading SLNH
 A27,"Penny, no model sell",100.11,100.0,0.11,+0.11%,0,0,0,,,,100.0,Trading SBS
-A28,"Penny, no model sell",98.04,100.0,-1.96,-1.96%,0,0,0,,,,100.0,Trading BBD
-A29,"Penny, no model sell",97.38,100.0,-2.62,-2.62%,1,0,1,0%,-3.15%,-3.15%,100.0,Trading JBLU
-A30,"Penny, no model sell",101.97,100.0,1.97,+1.97%,0,0,0,,,,100.0,Trading KEEL
-TOTAL,,2988.11,3000.0,-11.89,-0.40%,29,11,18,38%,,,,
+A28,"Penny, no model sell",97.8,100.0,-2.2,-2.20%,0,0,0,,,,100.0,Trading BBD
+A29,"Penny, no model sell",97.55,100.0,-2.45,-2.45%,1,0,1,0%,-3.15%,-3.15%,100.0,Trading JBLU
+A30,"Penny, no model sell",105.0,100.0,5.0,+5.00%,1,1,0,100%,+5.26%,+5.26%,100.0,Trading KEEL
+TOTAL,,2998.05,3000.0,-1.95,-0.06%,33,13,20,39%,,,,
