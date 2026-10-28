@@ -1,32 +1,32 @@
-Account,Balance,Started with,Gain/Loss $,Gain/Loss %,Trades done,Wins,Losses,Win rate,Best trade,Worst trade,Max trade size,Status
-A01,99.82,100.0,-0.18,-0.18%,0,0,0,,,,100.0,Trading META
-A02,97.77,100.0,-2.23,-2.23%,2,1,1,50%,+2.75%,-2.51%,100.0,Waiting for a signal
-A03,98.65,100.0,-1.35,-1.35%,2,1,1,50%,+4.28%,-1.77%,100.0,Waiting for a signal
-A04,100.97,100.0,0.97,+0.97%,1,1,0,100%,+0.97%,+0.97%,100.0,Waiting for a signal
-A05,100.43,100.0,0.43,+0.43%,1,1,0,100%,+0.43%,+0.43%,100.0,Waiting for a signal
-A06,99.53,100.0,-0.47,-0.47%,0,0,0,,,,100.0,Trading NFLX
-A07,100.71,100.0,0.71,+0.71%,0,0,0,,,,100.0,Trading INTC
-A08,99.27,100.0,-0.73,-0.73%,0,0,0,,,,100.0,Trading GRAB
-A09,98.97,100.0,-1.03,-1.03%,0,0,0,,,,100.0,Trading ADBE
-A10,97.87,100.0,-2.13,-2.13%,1,0,1,0%,-1.41%,-1.41%,100.0,Trading STLA
-A11,98.81,100.0,-1.19,-1.19%,0,0,0,,,,100.0,Trading OPEN
-A12,99.66,100.0,-0.34,-0.34%,0,0,0,,,,100.0,Trading CRM
-A13,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
-A14,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
-A15,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
-A16,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
-A17,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
-A18,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
-A19,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
-A20,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
-A21,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
-A22,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
-A23,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
-A24,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
-A25,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
-A26,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
-A27,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
-A28,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
-A29,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
-A30,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
-TOTAL,2992.46,3000.0,-7.54,-0.25%,7,4,3,57%,,,,
+Account,Strategy,Balance,Started with,Gain/Loss $,Gain/Loss %,Trades done,Wins,Losses,Win rate,Best trade,Worst trade,Max trade size,Status
+A01,Baseline,99.78,100.0,-0.22,-0.22%,0,0,0,,,,100.0,Trading META
+A02,Baseline,97.77,100.0,-2.23,-2.23%,2,1,1,50%,+2.75%,-2.51%,100.0,Waiting for a signal
+A03,Baseline,98.65,100.0,-1.35,-1.35%,2,1,1,50%,+4.28%,-1.77%,100.0,Waiting for a signal
+A04,Baseline,100.97,100.0,0.97,+0.97%,1,1,0,100%,+0.97%,+0.97%,100.0,Waiting for a signal
+A05,Baseline,100.43,100.0,0.43,+0.43%,1,1,0,100%,+0.43%,+0.43%,100.0,Waiting for a signal
+A06,Baseline,99.51,100.0,-0.49,-0.49%,0,0,0,,,,100.0,Trading NFLX
+A07,Wide exits,101.56,100.0,1.56,+1.56%,0,0,0,,,,100.0,Trading INTC
+A08,Wide exits,99.27,100.0,-0.73,-0.73%,0,0,0,,,,100.0,Trading GRAB
+A09,Wide exits,98.78,100.0,-1.22,-1.22%,0,0,0,,,,100.0,Trading ADBE
+A10,Wide exits,99.31,100.0,-0.69,-0.69%,1,0,1,0%,-1.41%,-1.41%,100.0,Trading STLA
+A11,Wide exits,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Trading OPEN
+A12,Wide exits,99.25,100.0,-0.75,-0.75%,0,0,0,,,,100.0,Trading CRM
+A13,Quick scalps,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
+A14,Quick scalps,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
+A15,Quick scalps,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
+A16,Quick scalps,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
+A17,Quick scalps,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
+A18,Quick scalps,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
+A19,Oversold only,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
+A20,Oversold only,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
+A21,Oversold only,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
+A22,Oversold only,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
+A23,Oversold only,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
+A24,Oversold only,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
+A25,"Penny, no model sell",100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
+A26,"Penny, no model sell",100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
+A27,"Penny, no model sell",100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
+A28,"Penny, no model sell",100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
+A29,"Penny, no model sell",100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
+A30,"Penny, no model sell",100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
+TOTAL,,2995.28,3000.0,-4.72,-0.16%,7,4,3,57%,,,,
