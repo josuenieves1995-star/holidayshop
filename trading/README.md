@@ -7,17 +7,35 @@ accounts** (A01-A30). Each account makes one trade at a time with all of its mon
 track records to learn from.
 
 - **Main agent** (`main.py`): a machine-learning model trained on 2 years of 30 large
-  stocks/ETFs. Up to 15 open trades. Exits at -2% / +3% or after 3 trading days.
-- **Penny agent** (`penny/`): a reinforcement-learning (DQN) agent trades the 30 most active
-  stocks between $0.50 and $5 (funds and leveraged ETFs excluded). Up to 15 open trades.
-  Exits at -3% / +5%, when the model says sell, or after 2 trading days.
+  stocks/ETFs decides what to buy.
+- **Penny agent** (`penny/`): a reinforcement-learning (DQN) agent picks among the 30 most
+  active stocks between $0.50 and $5 (funds and leveraged ETFs excluded).
+
+## Strategy experiment
+
+The accounts are split into groups that trade with different rules (`strategies.py`). Each
+buy signal is offered to every group that accepts it, so the groups' results compare their
+rules on the same trades.
+
+| Group | Accounts | Rules |
+|---|---|---|
+| S1 Baseline | A01-A06 | stocks -2%/+3%/3 days, penny -3%/+5%/2 days |
+| S2 Wide exits | A07-A12 | stocks -4%/+8%/5 days, penny -6%/+10%/5 days |
+| S3 Quick scalps | A13-A18 | stocks -1%/+1.5%, penny -1.5%/+2.5%, sold the same day |
+| S4 Oversold only | A19-A24 | baseline exits, buys only when RSI < 35 |
+| S5 Penny, no model sell | A25-A30 | penny only, baseline exits, the model can't trigger sells |
+
+Groups shared by both bots give each bot 3 of their 6 accounts. `strategies.csv` ranks the
+groups; trust a result after ~30+ trades. To test a new idea, edit a group in `strategies.py`
+and move `STRATEGY_START` in `config.py` forward.
 
 ## The spreadsheet
 
 After every run the bot updates CSV files on the **`trading-data`** branch (GitHub shows them
 as tables; they also open in Google Sheets or Excel):
 
-- `accounts.csv`: one row per $100 account - balance, gain/loss, trades, win rate, status
+- `strategies.csv`: the strategy groups ranked by profit, win rate and average gain per trade
+- `accounts.csv`: one row per $100 account - strategy, balance, gain/loss, trades, win rate, status
 - `trades.csv`: every finished trade - account, when and why it bought and sold, result
 - `open_trades.csv`: trades still open and what they're worth now
 

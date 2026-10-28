@@ -40,6 +40,7 @@ SCALED_TRADE_PCT = 0.25         # then a trade can use 25% of the account (never
 MIN_ORDER = 1.0                 # Alpaca's minimum fractional order; below this an account is out
 ORDER_PREFIX = "tb"             # client_order_id prefix for bot orders
 LEDGER_START = "2026-10-26T00:00:00Z"  # ignore orders before the bots started
+STRATEGY_START = "2026-10-28"  # strategies.csv only ranks trades opened on/after this date
 
 # Small-account day-trade limit (3 same-day round trips per 5 days). Off while paper trading,
 # so the bots can trade as much as possible while searching for a strategy. Set to 3 to
@@ -55,11 +56,7 @@ WATCHLIST = [
 ]
 
 # Main agent
-# Tighter exits and shorter holds finish trades faster -> more results to learn from.
-MAIN_MAX_POSITIONS = 15
-STOP_LOSS_PCT = 0.02            # exit at -2%
-TAKE_PROFIT_PCT = 0.03          # exit at +3%
-MAX_HOLD_DAYS = 3               # exit after 3 trading days to recycle cash
+# Exits (stop / target / hold time) are set per strategy group in strategies.py.
 MIN_SIGNAL_CONFIDENCE = 0.52    # starting bar; the bot adjusts it from its own results
 CONFIDENCE_BOUNDS = (0.50, 0.70)
 REQUIRE_MODEL_EDGE = False      # learning mode: trade even if backtests don't show an edge

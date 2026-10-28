@@ -6,15 +6,19 @@ from ledger import Ledger, Account, Holding, opened_today, trading_days_held
 
 
 def exit_reason(h: Holding, price: float, stop_pct: float, target_pct: float,
-                max_hold_days: int, model_says_sell: bool = False) -> str | None:
-    """Why this position should be sold now, or None to keep holding."""
+                max_hold_days: int, model_says_sell: bool = False,
+                mins_to_close: float = 999) -> str | None:
+    """Why this position should be sold now, or None to keep holding.
+    max_hold_days=0 means a same-day trade: sell in the last half hour."""
     change = price / h.avg_price - 1
     if change <= -stop_pct:
-        return f"stop loss hit ({change:+.1%}, limit -{stop_pct:.0%})"
+        return f"stop loss hit ({change:+.1%}, limit -{stop_pct:.1%})"
     if change >= target_pct:
-        return f"take profit hit ({change:+.1%}, target +{target_pct:.0%})"
+        return f"take profit hit ({change:+.1%}, target +{target_pct:.1%})"
     days = trading_days_held(h.opened_at)
-    if days >= max_hold_days:
+    if max_hold_days == 0 and (mins_to_close <= 30 or days >= 1):
+        return f"end of day: same-day strategy sells before the close ({change:+.1%})"
+    if max_hold_days > 0 and days >= max_hold_days:
         return f"time limit: held {days} trading days ({change:+.1%}), freeing the account for a new trade"
     if model_says_sell:
         return f"model switched to SELL ({change:+.1%})"

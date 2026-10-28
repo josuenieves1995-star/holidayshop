@@ -22,7 +22,7 @@ ISSUE_PATH = os.path.join(STATE_DIR, "journal_issue.json")
 ISSUE_TITLE = "Trade journal ($100 paper bot)"
 
 COLUMNS = [
-    "account", "agent", "symbol", "entry_time", "entry_price", "qty", "dollars", "confidence",
+    "account", "strategy", "agent", "symbol", "entry_time", "entry_price", "qty", "dollars", "confidence",
     "entry_reason", "exit_time", "exit_price", "exit_reason", "pnl", "pnl_pct",
     "hold_hours", "account_balance_after",
 ]
@@ -105,22 +105,32 @@ def post(text: str):
 # ---------------------------------------------------------------- entries/exits
 def record_entry(agent: str, account: str, symbol: str, dollars: float, price: float, confidence: float,
                  reasons: list[str], stop: float, target: float, max_hold_days: int,
-                 account_balance: float):
+                 account_balance: float, strategy: str = ""):
     t = now_et()
     trades = _load_json(OPEN_PATH, {})
-    trades[symbol] = {
-        "account": account, "agent": agent, "entry_time": t.isoformat(), "entry_price": price,
+    trades[account] = {
+        "account": account, "strategy": strategy, "agent": agent, "symbol": symbol,
+        "entry_time": t.isoformat(), "entry_price": price,
         "dollars": dollars, "confidence": confidence, "entry_reason": "; ".join(reasons),
     }
     _save_json(OPEN_PATH, trades)
+    hold = "before today's close" if max_hold_days == 0 else f"after {max_hold_days} trading days"
     post(
-        f"🟢 **BUY {symbol}** - account **{account}** (${account_balance:.2f}) puts ${dollars:.2f} "
-        f"in @ ~${price:.2f} ({agent} bot)\n"
+        f"🟢 **BUY {symbol}** - account **{account}** [{strategy}] (${account_balance:.2f}) puts "
+        f"${dollars:.2f} in @ ~${price:.2f} ({agent} bot)\n"
         f"🕒 {_fmt_time(t)}\n"
         f"**Why:** " + "; ".join(reasons) + "\n"
-        f"**Plan:** sell at ${stop:.2f} (stop loss) or ${target:.2f} (take profit), "
-        f"or after {max_hold_days} trading days"
+        f"**Plan:** sell at ${stop:.2f} (stop loss) or ${target:.2f} (take profit), or {hold}"
     )
+
+
+def open_entry(account: str, symbol: str) -> dict:
+    """Entry details for an open trade (newer files are keyed by account, older by symbol)."""
+    trades = _load_json(OPEN_PATH, {})
+    e = trades.get(account)
+    if e and e.get("symbol", symbol) == symbol:
+        return e
+    return trades.get(symbol, {})
 
 
 def _ensure_journal_columns():
@@ -137,15 +147,17 @@ def _ensure_journal_columns():
         w.writeheader()
         for r in rows:
             r.setdefault("account", "")
+            r.setdefault("strategy", "")
             r.setdefault("account_balance_after", "")
             w.writerow(r)
 
 
 def record_exit(agent: str, account: str, symbol: str, qty: float, entry_price: float, exit_price: float,
-                reason: str, opened_at: datetime | None, account_balance_after: float):
+                reason: str, opened_at: datetime | None, account_balance_after: float, strategy: str = ""):
     t = now_et()
     trades = _load_json(OPEN_PATH, {})
-    entry = trades.pop(symbol, {})
+    entry = trades.get(account) if trades.get(account, {}).get("symbol") == symbol else None
+    entry = trades.pop(account) if entry else trades.pop(symbol, {})
     _save_json(OPEN_PATH, trades)
 
     start = datetime.fromisoformat(entry["entry_time"]) if entry.get("entry_time") else opened_at
@@ -154,7 +166,7 @@ def record_exit(agent: str, account: str, symbol: str, qty: float, entry_price: 
     pnl_pct = (exit_price / entry_price - 1) if entry_price else 0.0
 
     row = {
-        "account": account, "agent": agent, "symbol": symbol,
+        "account": account, "strategy": strategy, "agent": agent, "symbol": symbol,
         "entry_time": start.isoformat() if start else "",
         "entry_price": round(entry_price, 4), "qty": round(qty, 6),
         "dollars": round(entry.get("dollars", entry_price * qty), 2),
@@ -175,7 +187,7 @@ def record_exit(agent: str, account: str, symbol: str, qty: float, entry_price: 
     icon = "✅" if pnl >= 0 else "🔻"
     held = f"{hold_hours / 24:.1f} days" if hold_hours >= 24 else f"{hold_hours:.1f} hours"
     post(
-        f"{icon} **SELL {symbol}** - account **{account}** {pnl_pct:+.1%} (${pnl:+.2f}) ({agent} bot)\n"
+        f"{icon} **SELL {symbol}** - account **{account}** [{strategy}] {pnl_pct:+.1%} (${pnl:+.2f}) ({agent} bot)\n"
         f"🕒 {_fmt_time(t)} - held {held}\n"
         f"**Why:** {reason}\n"
         f"**Bought because:** {row['entry_reason']}\n"

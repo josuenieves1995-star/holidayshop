@@ -1,5 +1,5 @@
 """
-Main stock agent: trades the big-stock watchlist with part of the shared budget pool.
+Main stock agent: trades the big-stock watchlist across the strategy groups of $100 accounts.
 Each cycle is self-contained, so it can run from a PC loop or as a one-off cloud job.
 """
 import broker
@@ -7,10 +7,8 @@ import journal
 import ledger as ledger_mod
 import model as ml
 import risk
-from config import (
-    WATCHLIST, REQUIRE_MODEL_EDGE, NO_NEW_ENTRIES_BEFORE_CLOSE_MIN, MAIN_MAX_POSITIONS,
-    STOP_LOSS_PCT, TAKE_PROFIT_PCT, MAX_HOLD_DAYS,
-)
+import strategies
+from config import WATCHLIST, REQUIRE_MODEL_EDGE, NO_NEW_ENTRIES_BEFORE_CLOSE_MIN
 from logger import log_event
 
 AGENT = "main"
@@ -51,34 +49,43 @@ def run_cycle():
 
     book = ledger_mod.load(raw)
     held_in_account = broker.account_qty(raw)
-    mine = book.held_by(AGENT)
+    prices: dict[str, float] = {}
 
-    # --- EXITS ---
-    for symbol, h in mine.items():
+    def price_of(sym: str) -> float:
+        if sym not in prices:
+            prices[sym] = broker.get_latest_price(sym, data_client)
+        return prices[sym]
+
+    # --- EXITS (each account follows its strategy's rules) ---
+    for acct_id, h in list(book.held_by(AGENT).items()):
+        acct = book.accounts[acct_id]
+        if acct.reserved:
+            continue
+        strat = strategies.for_account(acct_id)
+        ex = strat.exits.get(AGENT, strategies.BASE_MAIN)
         try:
-            price = broker.get_latest_price(symbol, data_client)
-            reason = risk.exit_reason(h, price, STOP_LOSS_PCT, TAKE_PROFIT_PCT, MAX_HOLD_DAYS)
-            if not reason or symbol in book.pending:
+            price = price_of(h.symbol)
+            reason = risk.exit_reason(h, price, ex.stop, ex.target, ex.hold_days, mins_to_close=mins_to_close)
+            if not reason:
                 continue
             if risk.day_trade_blocked(book, h):
-                log_event(f"{symbol} ({h.account}): wanted to sell ({reason}) but would exceed "
-                          f"3 day trades in 5 days - holding.")
+                log_event(f"{h.symbol} ({acct_id}): wanted to sell ({reason}) but day-trade limit reached.")
                 continue
-            qty = min(h.qty, held_in_account.get(symbol, 0.0))
+            qty = min(h.qty, held_in_account.get(h.symbol, 0.0))
             if qty <= 0:
-                log_event(f"{symbol}: not in the account anymore - skipping.")
+                log_event(f"{h.symbol}: not in the account anymore - skipping.")
                 continue
-            broker.sell(client, AGENT, h.account, symbol, qty)
+            broker.sell(client, AGENT, acct_id, h.symbol, qty)
+            held_in_account[h.symbol] = held_in_account.get(h.symbol, 0.0) - qty
             balance = book.note_sell(h, price)
-            journal.record_exit(AGENT, h.account, symbol, qty, h.avg_price, price, reason,
-                                h.opened_at, balance)
+            journal.record_exit(AGENT, acct_id, h.symbol, qty, h.avg_price, price, reason,
+                                h.opened_at, balance, strat.name)
         except Exception as e:
-            log_event(f"Exit error for {symbol}: {e}")
+            log_event(f"Exit error for {h.symbol} ({acct_id}): {e}")
 
     # --- ENTRIES ---
-    open_count = len(book.held_by(AGENT))
     idle = sum(1 for a in book.accounts.values() if not a.busy)
-    log_event(f"[Stocks] {open_count} open | {idle} idle accounts | buy bar {journal.threshold():.0%}")
+    log_event(f"[Stocks] {len(book.held_by(AGENT))} open | {idle} idle accounts | buy bar {journal.threshold():.0%}")
 
     if mins_to_close < NO_NEW_ENTRIES_BEFORE_CLOSE_MIN:
         log_event("Close to market close - no new entries.")
@@ -86,15 +93,10 @@ def run_cycle():
     if REQUIRE_MODEL_EDGE and not ml.has_edge(meta):
         log_event("Model shows no edge over guessing - not buying.")
         return
-    if open_count >= MAIN_MAX_POSITIONS:
-        log_event(f"Max stock positions ({open_count}) reached.")
-        return
 
     bar = journal.threshold()
     signals = []
     for symbol in WATCHLIST:
-        if symbol in book.holdings or symbol in book.pending:
-            continue
         try:
             prob, features = ml.predict(symbol, model, scaler)
             if features and prob >= bar:
@@ -106,24 +108,31 @@ def run_cycle():
         log_event(f"No stock signals above {bar:.0%} this cycle.")
     signals.sort(key=lambda x: x[1], reverse=True)
 
+    # Each signal is offered to every strategy group that accepts it, so the groups'
+    # results compare their rules on the same trades.
     for symbol, prob, features in signals:
-        if open_count >= MAIN_MAX_POSITIONS:
-            break
-        acct = book.free_account()
-        if acct is None:
-            log_event("Every account is busy or out of money - no new stock trades.")
-            break
-        dollars = risk.trade_dollars(acct)
-        try:
-            price = broker.get_latest_price(symbol, data_client)
-            spent = broker.buy(client, AGENT, acct.id, symbol, dollars, price)
-            if spent <= 0:
+        for strat in strategies.STRATEGIES:
+            if not strat.accepts(AGENT, features.get("rsi")):
                 continue
-            book.note_buy(acct, AGENT, symbol, spent)
-            open_count += 1
-            reasons = [f"model gives {prob:.0%} odds of a 1%+ rise within 3 days (bar {bar:.0%})"] + ml.explain(features)
-            journal.record_entry(AGENT, acct.id, symbol, spent, price, prob, reasons,
-                                 price * (1 - STOP_LOSS_PCT), price * (1 + TAKE_PROFIT_PCT), MAX_HOLD_DAYS,
-                                 acct.cash + spent)
-        except Exception as e:
-            log_event(f"Buy error for {symbol}: {e}")
+            ex = strat.exits[AGENT]
+            if ex.hold_days == 0 and mins_to_close < 60:
+                continue  # too late in the day to start a same-day trade
+            if symbol in book.symbols_in(strat.accounts):
+                continue
+            acct = book.idle_account(strat.accounts, AGENT, strat.cap(AGENT))
+            if acct is None:
+                continue
+            dollars = risk.trade_dollars(acct)
+            try:
+                price = price_of(symbol)
+                spent = broker.buy(client, AGENT, acct.id, symbol, dollars, price)
+                if spent <= 0:
+                    continue
+                balance_before = acct.cash
+                book.note_buy(acct, AGENT, symbol, spent)
+                reasons = [f"model gives {prob:.0%} odds of a 1%+ rise within 3 days (bar {bar:.0%})"] + ml.explain(features)
+                journal.record_entry(AGENT, acct.id, symbol, spent, price, prob, reasons,
+                                     price * (1 - ex.stop), price * (1 + ex.target), ex.hold_days,
+                                     balance_before, strat.name)
+            except Exception as e:
+                log_event(f"Buy error for {symbol} ({acct.id}): {e}")

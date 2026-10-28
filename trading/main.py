@@ -39,7 +39,8 @@ def print_status():
         f"Cash: ${book.cash:,.2f} | Realized P&L: ${book.realized_pnl:+,.2f} | Main buy bar: {journal.threshold():.0%}",
         f"Open bot trades: {len(book.holdings)}",
     ]
-    for sym, h in sorted(book.holdings.items(), key=lambda kv: kv[1].account):
+    for acct_id, h in sorted(book.holdings.items()):
+        sym = h.symbol
         px = prices.get(sym, h.avg_price)
         lines.append(f"  {h.account} [{h.agent}] {sym}: ${h.cost:.2f} @ ${h.avg_price:.2f} -> ${px:.2f} "
                      f"({px / h.avg_price - 1:+.1%})")
@@ -58,8 +59,8 @@ def print_status():
 
 
 def _positions(book, prices) -> list[tuple]:
-    return [(h.account, h.agent, s, h.cost, prices.get(s, h.avg_price) / h.avg_price - 1)
-            for s, h in sorted(book.holdings.items(), key=lambda kv: kv[1].account)]
+    return [(h.account, h.agent, h.symbol, h.cost, prices.get(h.symbol, h.avg_price) / h.avg_price - 1)
+            for _, h in sorted(book.holdings.items())]
 
 
 def maybe_recap():
@@ -68,7 +69,8 @@ def maybe_recap():
     if not is_open or mins_to_close > 40:
         return
     book, prices, equity = budget_snapshot()
-    journal.daily_recap(equity, book.cash, _positions(book, prices), sheets.accounts_line(book, prices))
+    journal.daily_recap(equity, book.cash, _positions(book, prices),
+                        sheets.accounts_line(book, prices) + "\n" + sheets.strategies_line(book, prices))
 
 
 def morning_prep():
@@ -87,7 +89,8 @@ def morning_prep():
     else:
         note = "Stock model couldn't be trained this morning (data problem) - it will retry."
     book, prices, equity = budget_snapshot()
-    journal.morning_briefing(equity, book.cash, _positions(book, prices), sheets.accounts_line(book, prices),
+    journal.morning_briefing(equity, book.cash, _positions(book, prices),
+                             sheets.accounts_line(book, prices) + "\n" + sheets.strategies_line(book, prices),
                              load_watchlist() or [], note)
 
 
