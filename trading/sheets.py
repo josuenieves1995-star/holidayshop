@@ -129,13 +129,24 @@ def strategies_line(book: Ledger, prices: dict) -> str:
 
 
 def _reasons_by_trade() -> dict:
-    """(account, symbol, exit date) and (symbol, exit date) -> journal row, for the 'why' text."""
-    out = {}
+    """(account, symbol) and symbol -> journal rows, to attach the 'why' text to each trade."""
+    out: dict = {}
     for r in journal.closed_trades():
-        out[(r["symbol"], r["exit_time"][:10])] = r
-        if r.get("account"):
-            out[(r["account"], r["symbol"], r["exit_time"][:10])] = r
+        try:
+            r["_exit"] = datetime.fromisoformat(r["exit_time"])
+        except (KeyError, ValueError):
+            continue
+        out.setdefault((r.get("account", ""), r["symbol"]), []).append(r)
+        out.setdefault(r["symbol"], []).append(r)
     return out
+
+
+def _why_for(why: dict, t) -> dict:
+    """The journal row for this trade: same account and stock, sold closest in time.
+    (An account can trade the same stock more than once a day.)"""
+    rows = why.get((t.account, t.symbol)) or why.get(t.symbol) or []
+    rows = [r for r in rows if abs((r["_exit"] - t.closed_at).total_seconds()) < 3 * 3600]
+    return min(rows, key=lambda r: abs((r["_exit"] - t.closed_at).total_seconds()), default={})
 
 
 def write(book: Ledger, prices: dict, out_dir: str):
@@ -164,8 +175,7 @@ def write(book: Ledger, prices: dict, out_dir: str):
     why = _reasons_by_trade()
     trades = []
     for t in book.closed:
-        day = t.closed_at.astimezone(ET).date().isoformat()
-        j = why.get((t.account, t.symbol, day)) or why.get((t.symbol, day), {})
+        j = _why_for(why, t)
         trades.append({
             "Account": t.account, "Strategy": strategies.for_account(t.account).name,
             "Bot": t.agent, "Symbol": t.symbol,
