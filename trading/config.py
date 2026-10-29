@@ -31,9 +31,9 @@ os.makedirs(STATE_DIR, exist_ok=True)
 # Balances are rebuilt from the bots' own tagged Alpaca orders every run, so the rest
 # of the paper account is ignored. See ledger.py and the spreadsheet in sheets.py.
 # ---------------------------------------------------------------------------
-NUM_ACCOUNTS = 30
+NUM_ACCOUNTS = 60
 ACCOUNT_START = 100.0
-BUDGET = NUM_ACCOUNTS * ACCOUNT_START   # $3,000 across all accounts
+BUDGET = NUM_ACCOUNTS * ACCOUNT_START   # $100 x number of accounts
 MAX_TRADE = 100.0               # no trade is ever bigger than this...
 SCALE_UP_AT = 1000.0            # ...until an account grows to this balance,
 SCALED_TRADE_PCT = 0.25         # then a trade can use 25% of the account (never less than $100)

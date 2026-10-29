@@ -65,3 +65,22 @@ def sell(client: TradingClient, agent: str, account: str, symbol: str, qty: floa
         symbol=symbol, qty=round(qty, 9), side=OrderSide.SELL,
         time_in_force=TimeInForce.DAY, client_order_id=new_order_id(agent, "sell", account),
     ))
+
+
+def buy_bracket(client: TradingClient, agent: str, account: str, symbol: str, qty: int,
+                take_profit: float, stop_loss: float):
+    """Buy whole shares with an attached take-profit and stop-loss: Alpaca sells
+    automatically within seconds of either price being hit, between our runs."""
+    from alpaca.trading.enums import OrderClass
+    from alpaca.trading.requests import TakeProfitRequest, StopLossRequest
+    client.submit_order(MarketOrderRequest(
+        symbol=symbol, qty=qty, side=OrderSide.BUY, time_in_force=TimeInForce.DAY,
+        order_class=OrderClass.BRACKET,
+        take_profit=TakeProfitRequest(limit_price=round(take_profit, 2 if take_profit >= 1 else 4)),
+        stop_loss=StopLossRequest(stop_price=round(stop_loss, 2 if stop_loss >= 1 else 4)),
+        client_order_id=new_order_id(agent, "buy", account),
+    ))
+
+
+def cancel(client: TradingClient, order_id: str):
+    client.cancel_order_by_id(order_id)

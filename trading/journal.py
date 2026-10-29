@@ -105,7 +105,7 @@ def post(text: str):
 # ---------------------------------------------------------------- entries/exits
 def record_entry(agent: str, account: str, symbol: str, dollars: float, price: float, confidence: float,
                  reasons: list[str], stop: float, target: float, max_hold_days: int,
-                 account_balance: float, strategy: str = ""):
+                 account_balance: float, strategy: str = "", hold_minutes: int = 0):
     t = now_et()
     trades = _load_json(OPEN_PATH, {})
     trades[account] = {
@@ -114,7 +114,8 @@ def record_entry(agent: str, account: str, symbol: str, dollars: float, price: f
         "dollars": dollars, "confidence": confidence, "entry_reason": "; ".join(reasons),
     }
     _save_json(OPEN_PATH, trades)
-    hold = "before today's close" if max_hold_days == 0 else f"after {max_hold_days} trading days"
+    hold = (f"after {hold_minutes} minutes" if hold_minutes else
+            "before today's close" if max_hold_days == 0 else f"after {max_hold_days} trading days")
     post(
         f"🟢 **BUY {symbol}** - account **{account}** [{strategy}] (${account_balance:.2f}) puts "
         f"${dollars:.2f} in @ ~${price:.2f} ({agent} bot)\n"

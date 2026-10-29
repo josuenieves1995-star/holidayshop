@@ -116,6 +116,12 @@ jobs:
         continue-on-error: true
         run: python -m penny.main once
 
+      - name: Fast-trading accounts (in and out within an hour)
+        id: fast
+        if: steps.guard.outputs.mode == 'trade'
+        continue-on-error: true
+        run: python fast.py once
+
       - name: Account status and end-of-day recap
         if: steps.guard.outputs.mode == 'trade'
         run: |
@@ -162,6 +168,6 @@ jobs:
 
       - name: Fail if an agent crashed
         if: >-
-          steps.main.outcome == 'failure' || steps.penny.outcome == 'failure' ||
+          steps.main.outcome == 'failure' || steps.penny.outcome == 'failure' || steps.fast.outcome == 'failure' ||
           steps.main_prep.outcome == 'failure' || steps.penny_prep.outcome == 'failure'
         run: exit 1

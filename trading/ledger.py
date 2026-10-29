@@ -63,6 +63,7 @@ class Holding:
     qty: float = 0.0
     cost: float = 0.0
     opened_at: datetime | None = None
+    leg_ids: list = field(default_factory=list)   # open auto-exit orders (fast trades' brackets)
 
     @property
     def avg_price(self) -> float:
@@ -177,12 +178,16 @@ def _raw_client() -> TradingClient:
     return TradingClient(ALPACA_API_KEY, ALPACA_SECRET_KEY, paper=PAPER, raw_data=True)
 
 
+_OPEN_STATUSES = {"new", "accepted", "held", "pending_new", "partially_filled", "accepted_for_bidding"}
+
+
 def _bot_orders(client: TradingClient, status: QueryOrderStatus) -> list[dict]:
-    """All bot orders since LEDGER_START, oldest first."""
+    """All bot orders since LEDGER_START, oldest first. The take-profit / stop-loss legs of
+    bracket orders are listed too, carrying their parent's tag (so they map to its account)."""
     orders, after = [], _ts(LEDGER_START)
     while True:
         batch = client.get_orders(GetOrdersRequest(
-            status=status, after=after, direction=Sort.ASC, limit=500, nested=False,
+            status=status, after=after, direction=Sort.ASC, limit=500, nested=True,
         ))
         if not batch:
             break
@@ -190,7 +195,14 @@ def _bot_orders(client: TradingClient, status: QueryOrderStatus) -> list[dict]:
         if len(batch) < 500:
             break
         after = _ts(batch[-1]["submitted_at"])
-    return [o for o in orders if _agent_of(o.get("client_order_id"))]
+    out = []
+    for o in orders:
+        if not _agent_of(o.get("client_order_id")):
+            continue
+        out.append(o)
+        for leg in o.get("legs") or []:
+            out.append(dict(leg, client_order_id=o["client_order_id"], _leg=True))
+    return out
 
 
 def _business_days_ago(n: int) -> datetime:
@@ -207,7 +219,8 @@ def load(client: TradingClient | None = None) -> Ledger:
     accounts = {i: Account(i) for i in account_ids()}
     book = Ledger(accounts=accounts)
 
-    filled = [o for o in _bot_orders(client, QueryOrderStatus.CLOSED) if float(o.get("filled_qty") or 0) > 0]
+    closed = _bot_orders(client, QueryOrderStatus.CLOSED)
+    filled = [o for o in closed if float(o.get("filled_qty") or 0) > 0]
     filled.sort(key=lambda o: o.get("filled_at") or o["submitted_at"])
 
     for o in filled:
@@ -255,6 +268,14 @@ def load(client: TradingClient | None = None) -> Ledger:
                 acct.day_trades.append(when.astimezone(ET).date())
             acct.symbol = None
             del book.holdings[h.account]
+
+    # Auto-exit legs still waiting to trigger (their parent buy already filled).
+    for o in closed:
+        if o.get("_leg") and o.get("status") in _OPEN_STATUSES:
+            acct_id = _account_of(o["client_order_id"])
+            h = book.holdings.get(acct_id) if acct_id else None
+            if h is not None and h.symbol == o["symbol"]:
+                h.leg_ids.append(o["id"])
 
     # Orders that haven't filled yet keep their account busy and their money set aside.
     for o in _bot_orders(client, QueryOrderStatus.OPEN):
