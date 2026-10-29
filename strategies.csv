@@ -1,6 +1,12 @@
 Rank,Strategy,Rules,Accounts,Finished trades,Win rate,Avg gain per trade,Avg $ per trade,Total profit $,Open trades,Open trades now $,Enough data?
-1,S2 Wide exits,main: -4.0%/+8.0%/5d; penny: -6.0%/+10.0%/5d | penny model can sell,A07-A12,1,100%,+2.42%,2.38,2.38,6,-9.3,need 29 more trades
-2,S4 Oversold only,"main: -2.0%/+3.0%/3d; penny: -3.0%/+5.0%/2d | buys only if RSI < 35, penny model can sell",A19-A24,7,14%,-1.65%,-1.63,-11.38,6,-3.04,need 23 more trades
-3,S1 Baseline,main: -2.0%/+3.0%/3d; penny: -3.0%/+5.0%/2d | penny model can sell,A01-A06,9,11%,-2.39%,-2.3,-20.74,6,-0.88,need 21 more trades
-4,S3 Quick scalps,main: -1.0%/+1.5%/same day; penny: -1.5%/+2.5%/same day | penny model can sell,A13-A18,18,17%,-1.25%,-1.24,-22.36,4,-1.06,need 12 more trades
-5,"S5 Penny, no model sell",penny: -3.0%/+5.0%/2d | penny model can't sell,A25-A30,14,21%,-2.10%,-2.03,-28.35,6,-4.38,need 16 more trades
+1,S2 Wide exits,main: -4.0%/+8.0%/5d; penny: -6.0%/+10.0%/5d | penny model can sell,A07-A12,2,50%,+0.70%,0.68,1.36,6,-6.64,need 28 more trades
+2,S4 Oversold only,"main: -2.0%/+3.0%/3d; penny: -3.0%/+5.0%/2d | buys only if RSI < 35, penny model can sell",A19-A24,8,12%,-1.64%,-1.6,-12.78,6,-0.1,need 22 more trades
+3,S1 Baseline,main: -2.0%/+3.0%/3d; penny: -3.0%/+5.0%/2d | penny model can sell,A01-A06,11,9%,-2.39%,-2.31,-25.38,6,1.8,need 19 more trades
+4,S3 Quick scalps,main: -1.0%/+1.5%/same day; penny: -1.5%/+2.5%/same day | penny model can sell,A13-A18,22,14%,-1.18%,-1.17,-25.8,0,0,need 8 more trades
+5,"S5 Penny, no model sell",penny: -3.0%/+5.0%/2d | penny model can't sell,A25-A30,15,20%,-2.21%,-2.13,-32.02,6,-1.64,need 15 more trades
+6,W1 Swing trend,main: -5.0%/+10.0%/10d,A31-A35,0,,,,0,2,-0.17,need 30 more trades
+7,W2 Swing pullback,main: -5.0%/+8.0%/10d | buys only if RSI < 35,A36-A40,0,,,,0,1,-0.12,need 30 more trades
+8,W3 Swing penny,penny: -8.0%/+15.0%/7d | penny model can't sell,A41-A45,0,,,,0,5,-0.75,need 30 more trades
+9,F1 Fast momentum,fast: -0.4%/+0.6%/60 min | buys big stocks above today's VWAP that rose 0.3%+ in the last 15 min,A46-A50,0,,,,0,0,0,need 30 more trades
+10,F2 Fast dip bounce,fast: -0.4%/+0.6%/60 min | buys big stocks whose 5-minute RSI dropped below 30,A51-A55,0,,,,0,0,0,need 30 more trades
+11,F3 Fast penny momentum,fast: -1.5%/+2.0%/60 min | buys penny stocks up 1%+ in the last 15 min on above-average volume,A56-A60,0,,,,0,0,0,need 30 more trades
