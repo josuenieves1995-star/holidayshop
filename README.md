@@ -1,10 +1,10 @@
-# $100 accounts - updated Thu Oct 29, 09:26 AM ET
+# $100 accounts - updated Thu Oct 29, 10:02 AM ET
 
-**Leading strategy:** S5 Penny, no model sell - 5 trades, 40% wins, $+0.88 | trailing: S3 Quick scalps $-2.75
+**Leading strategy:** S2 Wide exits - 1 trades, 100% wins, $+2.38 | trailing: S5 Penny, no model sell $-11.17
 
-**$100 accounts:** 14 up, 16 down, 0 even | best A10 $108.71 | worst A26 $92.84
+**$100 accounts:** 8 up, 22 down, 0 even | best A10 $109.30 | worst A26 $91.61
 
-All 30 accounts together: **$2,979.13** (-20.87) | 33 finished trades, 39% winners
+All 30 accounts together: **$2,968.00** (-32.00) | 45 finished trades, 33% winners
 
 - [strategies.csv](strategies.csv): **strategy groups ranked by profit** (trades opened since 2026-10-28; trust a result after 30+ trades)
 - [accounts.csv](accounts.csv): one row per $100 account
