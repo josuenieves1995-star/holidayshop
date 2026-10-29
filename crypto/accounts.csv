@@ -1,7 +1,7 @@
 Account,Strategy,Balance,Gain/Loss $,Gain/Loss %,Trades done,Wins,Win rate,Status
 C01,Trend following,99.51,-0.49,-0.49%,0,0,,Holding LTC/USD
-C02,Trend following,99.63,-0.37,-0.37%,0,0,,Holding LINK/USD
-C03,Trend following,99.78,-0.22,-0.22%,0,0,,Holding UNI/USD
+C02,Trend following,99.18,-0.82,-0.82%,0,0,,Holding LINK/USD
+C03,Trend following,98.78,-1.22,-1.22%,0,0,,Holding UNI/USD
 C04,Trend following,100.0,0.0,+0.00%,0,0,,Waiting for a signal
 C05,Trend following,100.0,0.0,+0.00%,0,0,,Waiting for a signal
 C06,Trend following,100.0,0.0,+0.00%,0,0,,Waiting for a signal
@@ -25,7 +25,37 @@ C23,Momentum leaders,100.0,0.0,+0.00%,0,0,,Waiting for a signal
 C24,Momentum leaders,100.0,0.0,+0.00%,0,0,,Waiting for a signal
 C25,Buy & hold (benchmark),100.56,0.56,+0.56%,0,0,,Holding BTC/USD
 C26,Buy & hold (benchmark),100.58,0.58,+0.58%,0,0,,Holding BTC/USD
-C27,Buy & hold (benchmark),100.62,0.62,+0.62%,0,0,,Holding ETH/USD
-C28,Buy & hold (benchmark),100.65,0.65,+0.65%,0,0,,Holding ETH/USD
-C29,Buy & hold (benchmark),100.46,0.46,+0.46%,0,0,,Holding SOL/USD
-C30,Buy & hold (benchmark),100.46,0.46,+0.46%,0,0,,Holding SOL/USD
+C27,Buy & hold (benchmark),100.18,0.18,+0.18%,0,0,,Holding ETH/USD
+C28,Buy & hold (benchmark),100.21,0.21,+0.21%,0,0,,Holding ETH/USD
+C29,Buy & hold (benchmark),99.67,-0.33,-0.33%,0,0,,Holding SOL/USD
+C30,Buy & hold (benchmark),99.67,-0.33,-0.33%,0,0,,Holding SOL/USD
+C31,Swing trend,99.82,-0.18,-0.18%,0,0,,Holding BCH/USD
+C32,Swing trend,99.27,-0.73,-0.73%,0,0,,Holding UNI/USD
+C33,Swing trend,98.92,-1.08,-1.08%,0,0,,Holding SHIB/USD
+C34,Swing trend,98.87,-1.13,-1.13%,0,0,,Holding DOGE/USD
+C35,Swing trend,100.0,0.0,+0.00%,0,0,,Waiting for a signal
+C36,Swing big dip,100.0,0.0,+0.00%,0,0,,Waiting for a signal
+C37,Swing big dip,100.0,0.0,+0.00%,0,0,,Waiting for a signal
+C38,Swing big dip,100.0,0.0,+0.00%,0,0,,Waiting for a signal
+C39,Swing big dip,100.0,0.0,+0.00%,0,0,,Waiting for a signal
+C40,Swing big dip,100.0,0.0,+0.00%,0,0,,Waiting for a signal
+C41,Swing momentum,99.86,-0.14,-0.14%,0,0,,Holding BCH/USD
+C42,Swing momentum,100.0,0.0,+0.00%,0,0,,Waiting for a signal
+C43,Swing momentum,100.0,0.0,+0.00%,0,0,,Waiting for a signal
+C44,Swing momentum,100.0,0.0,+0.00%,0,0,,Waiting for a signal
+C45,Swing momentum,100.0,0.0,+0.00%,0,0,,Waiting for a signal
+C46,Fast momentum,99.71,-0.29,-0.29%,0,0,,Holding LTC/USD
+C47,Fast momentum,99.5,-0.5,-0.50%,0,0,,Holding DOT/USD
+C48,Fast momentum,100.0,0.0,+0.00%,0,0,,Waiting for a signal
+C49,Fast momentum,100.0,0.0,+0.00%,0,0,,Waiting for a signal
+C50,Fast momentum,100.0,0.0,+0.00%,0,0,,Waiting for a signal
+C51,Fast dip bounce,100.0,0.0,+0.00%,0,0,,Waiting for a signal
+C52,Fast dip bounce,100.0,0.0,+0.00%,0,0,,Waiting for a signal
+C53,Fast dip bounce,100.0,0.0,+0.00%,0,0,,Waiting for a signal
+C54,Fast dip bounce,100.0,0.0,+0.00%,0,0,,Waiting for a signal
+C55,Fast dip bounce,100.0,0.0,+0.00%,0,0,,Waiting for a signal
+C56,Fast breakout,99.71,-0.29,-0.29%,0,0,,Holding LTC/USD
+C57,Fast breakout,100.03,0.03,+0.03%,0,0,,Holding AAVE/USD
+C58,Fast breakout,99.52,-0.48,-0.48%,0,0,,Holding DOT/USD
+C59,Fast breakout,100.0,0.0,+0.00%,0,0,,Waiting for a signal
+C60,Fast breakout,100.0,0.0,+0.00%,0,0,,Waiting for a signal
