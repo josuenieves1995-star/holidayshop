@@ -1,10 +1,10 @@
-# $100 accounts - updated Thu Oct 29, 11:22 AM ET
+# $100 accounts - updated Thu Oct 29, 12:00 PM ET
 
-**Leading strategy:** S2 Wide exits - 1 trades, 100% wins, $+2.38 | trailing: S5 Penny, no model sell $-11.17
+**Leading strategy:** S2 Wide exits - 1 trades, 100% wins, $+2.38 | trailing: S5 Penny, no model sell $-18.30
 
-**$100 accounts:** 8 up, 21 down, 1 even | best A10 $107.99 | worst A26 $88.71
+**$100 accounts:** 13 up, 17 down, 0 even | best A10 $108.47 | worst A26 $85.08
 
-All 30 accounts together: **$2,956.76** (-43.24) | 48 finished trades, 31% winners
+All 30 accounts together: **$2,952.90** (-47.10) | 51 finished trades, 29% winners
 
 - [strategies.csv](strategies.csv): **strategy groups ranked by profit** (trades opened since 2026-10-28; trust a result after 30+ trades)
 - [accounts.csv](accounts.csv): one row per $100 account
