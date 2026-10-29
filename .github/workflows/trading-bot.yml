@@ -134,17 +134,22 @@ jobs:
           if ! git clone --quiet --depth 1 --branch trading-data "$url" data 2>/dev/null; then
             mkdir data && cd data && git init -q -b trading-data && git remote add origin "$url" && cd ..
           fi
-          cp sheet/* data/
-          # Keep Vercel (the shop's host) from building this data-only branch.
-          echo '{"git": {"deploymentEnabled": false}}' > data/vercel.json
           cd data
           git config user.name "trading-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          if ! git diff --cached --quiet; then
+          # The crypto bot also writes to this branch; retry if it pushed first.
+          for attempt in 1 2 3 4; do
+            cp "$RUNNER_TEMP"/sheet/* .
+            # Keep Vercel (the shop's host) from building this data-only branch.
+            echo '{"git": {"deploymentEnabled": false}}' > vercel.json
+            git add -A -- . ':!crypto'
+            git diff --cached --quiet && break
             git commit -q -m "Update \$100 accounts spreadsheet"
-            git push -q origin trading-data
-          fi
+            git push -q origin trading-data && break
+            git reset -q --hard HEAD~1
+            git pull -q --rebase origin trading-data
+            sleep $((attempt * 3))
+          done
 
       - name: Save bot state
         if: always() && steps.guard.outputs.run == 'true'
