@@ -1,5 +1,5 @@
 Account,Strategy,Balance,Gain/Loss $,Gain/Loss %,Trades done,Wins,Win rate,Status
-C01,Trend following,100.48,0.48,+0.48%,0,0,,Holding LTC/USD
+C01,Trend following,98.08,-1.92,-1.92%,0,0,,Holding LTC/USD
 C02,Trend following,100.0,0.0,+0.00%,0,0,,Waiting for a signal
 C03,Trend following,100.0,0.0,+0.00%,0,0,,Waiting for a signal
 C04,Trend following,100.0,0.0,+0.00%,0,0,,Waiting for a signal
@@ -23,9 +23,9 @@ C21,Momentum leaders,100.0,0.0,+0.00%,0,0,,Waiting for a signal
 C22,Momentum leaders,100.0,0.0,+0.00%,0,0,,Waiting for a signal
 C23,Momentum leaders,100.0,0.0,+0.00%,0,0,,Waiting for a signal
 C24,Momentum leaders,100.0,0.0,+0.00%,0,0,,Waiting for a signal
-C25,Buy & hold (benchmark),99.48,-0.52,-0.52%,0,0,,Holding BTC/USD
-C26,Buy & hold (benchmark),99.49,-0.51,-0.51%,0,0,,Holding BTC/USD
-C27,Buy & hold (benchmark),98.78,-1.22,-1.22%,0,0,,Holding ETH/USD
-C28,Buy & hold (benchmark),98.81,-1.19,-1.19%,0,0,,Holding ETH/USD
-C29,Buy & hold (benchmark),98.9,-1.1,-1.10%,0,0,,Holding SOL/USD
-C30,Buy & hold (benchmark),98.9,-1.1,-1.10%,0,0,,Holding SOL/USD
+C25,Buy & hold (benchmark),99.88,-0.12,-0.12%,0,0,,Holding BTC/USD
+C26,Buy & hold (benchmark),99.89,-0.11,-0.11%,0,0,,Holding BTC/USD
+C27,Buy & hold (benchmark),100.2,0.2,+0.20%,0,0,,Holding ETH/USD
+C28,Buy & hold (benchmark),100.23,0.23,+0.23%,0,0,,Holding ETH/USD
+C29,Buy & hold (benchmark),99.68,-0.32,-0.32%,0,0,,Holding SOL/USD
+C30,Buy & hold (benchmark),99.68,-0.32,-0.32%,0,0,,Holding SOL/USD

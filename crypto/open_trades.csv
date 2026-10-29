@@ -1,8 +1,8 @@
 Account,Strategy,Coin,Bought,$ in,Value now (after fee),Change,Why bought
-C01,Trend following,LTC/USD,2026-10-28 10:58 PM,97.83,98.31,+0.49%,"uptrend: price +0.5% vs 50h avg, 20h avg above 50h avg, +1.0% over 24h"
-C25,Buy & hold (benchmark),BTC/USD,2026-10-28 10:58 PM,98.07,97.55,-0.53%,benchmark: buy and hold to compare the strategies against
-C26,Buy & hold (benchmark),BTC/USD,2026-10-28 10:58 PM,98.05,97.55,-0.52%,benchmark: buy and hold to compare the strategies against
-C27,Buy & hold (benchmark),ETH/USD,2026-10-28 10:58 PM,98.09,96.86,-1.25%,benchmark: buy and hold to compare the strategies against
-C28,Buy & hold (benchmark),ETH/USD,2026-10-28 10:58 PM,98.06,96.86,-1.22%,benchmark: buy and hold to compare the strategies against
-C29,Buy & hold (benchmark),SOL/USD,2026-10-28 10:58 PM,98.06,96.96,-1.12%,benchmark: buy and hold to compare the strategies against
-C30,Buy & hold (benchmark),SOL/USD,2026-10-28 10:58 PM,98.06,96.96,-1.12%,benchmark: buy and hold to compare the strategies against
+C01,Trend following,LTC/USD,2026-10-28 10:58 PM,97.83,95.91,-1.96%,"uptrend: price +0.5% vs 50h avg, 20h avg above 50h avg, +1.0% over 24h"
+C25,Buy & hold (benchmark),BTC/USD,2026-10-28 10:58 PM,98.07,97.95,-0.13%,benchmark: buy and hold to compare the strategies against
+C26,Buy & hold (benchmark),BTC/USD,2026-10-28 10:58 PM,98.05,97.95,-0.11%,benchmark: buy and hold to compare the strategies against
+C27,Buy & hold (benchmark),ETH/USD,2026-10-28 10:58 PM,98.09,98.29,+0.21%,benchmark: buy and hold to compare the strategies against
+C28,Buy & hold (benchmark),ETH/USD,2026-10-28 10:58 PM,98.06,98.29,+0.24%,benchmark: buy and hold to compare the strategies against
+C29,Buy & hold (benchmark),SOL/USD,2026-10-28 10:58 PM,98.06,97.74,-0.33%,benchmark: buy and hold to compare the strategies against
+C30,Buy & hold (benchmark),SOL/USD,2026-10-28 10:58 PM,98.06,97.74,-0.33%,benchmark: buy and hold to compare the strategies against
