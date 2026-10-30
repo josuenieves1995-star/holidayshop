@@ -1,3 +1,4 @@
 Account,Strategy,Coin,Bought,$ in,Sold,$ out,Gain/Loss $,Gain/Loss %,Held (hours),Account balance after,Why bought,Why sold
+C12,Dip buying,DOT/USD,2026-10-29 07:57 PM,98.05,2026-10-30 01:52 AM,101.68,3.63,+3.71%,5.9,103.63,"oversold: 1h RSI 28, -10.1% over 24h","take profit hit (+3.9% after fees, target +3.0%)"
 C03,Trend following,UNI/USD,2026-10-29 02:29 PM,98.11,2026-10-29 07:57 PM,87.38,-10.73,-10.93%,5.5,89.27,"uptrend: price +1.0% vs 50h avg, 20h avg above 50h avg, +0.0% over 24h","stop loss hit (-10.7% after fees, limit -3.0%)"
 C01,Trend following,LTC/USD,2026-10-28 10:58 PM,97.83,2026-10-29 07:57 PM,92.07,-5.76,-5.89%,21.0,94.24,"uptrend: price +0.5% vs 50h avg, 20h avg above 50h avg, +1.0% over 24h","stop loss hit (-4.6% after fees, limit -3.0%)"
