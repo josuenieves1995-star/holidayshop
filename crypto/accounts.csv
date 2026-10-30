@@ -5,11 +5,11 @@ C03,Trend following,89.27,-10.73,-10.73%,1,0,0%,Waiting for a signal
 C04,Trend following,100.0,0.0,+0.00%,0,0,,Waiting for a signal
 C05,Trend following,100.0,0.0,+0.00%,0,0,,Waiting for a signal
 C06,Trend following,100.0,0.0,+0.00%,0,0,,Waiting for a signal
-C07,Dip buying,100.27,0.27,+0.27%,0,0,,Holding BTC/USD
-C08,Dip buying,102.03,2.03,+2.03%,0,0,,Holding SOL/USD
-C09,Dip buying,100.31,0.31,+0.31%,0,0,,Holding SHIB/USD
-C10,Dip buying,100.99,0.99,+0.99%,0,0,,Holding XRP/USD
-C11,Dip buying,101.46,1.46,+1.46%,0,0,,Holding AVAX/USD
+C07,Dip buying,98.76,-1.24,-1.24%,0,0,,Holding BTC/USD
+C08,Dip buying,100.76,0.76,+0.76%,0,0,,Holding SOL/USD
+C09,Dip buying,101.19,1.19,+1.19%,0,0,,Holding SHIB/USD
+C10,Dip buying,100.3,0.3,+0.30%,0,0,,Holding XRP/USD
+C11,Dip buying,100.96,0.96,+0.96%,0,0,,Holding AVAX/USD
 C12,Dip buying,103.63,3.63,+3.63%,1,1,100%,Waiting for a signal
 C13,Breakouts,100.0,0.0,+0.00%,0,0,,Waiting for a signal
 C14,Breakouts,100.0,0.0,+0.00%,0,0,,Waiting for a signal
@@ -23,9 +23,9 @@ C21,Momentum leaders,100.0,0.0,+0.00%,0,0,,Waiting for a signal
 C22,Momentum leaders,100.0,0.0,+0.00%,0,0,,Waiting for a signal
 C23,Momentum leaders,100.0,0.0,+0.00%,0,0,,Waiting for a signal
 C24,Momentum leaders,100.0,0.0,+0.00%,0,0,,Waiting for a signal
-C25,Buy & hold (benchmark),97.76,-2.24,-2.24%,0,0,,Holding BTC/USD
-C26,Buy & hold (benchmark),97.78,-2.22,-2.22%,0,0,,Holding BTC/USD
-C27,Buy & hold (benchmark),96.63,-3.37,-3.37%,0,0,,Holding ETH/USD
-C28,Buy & hold (benchmark),96.66,-3.34,-3.34%,0,0,,Holding ETH/USD
-C29,Buy & hold (benchmark),97.59,-2.41,-2.41%,0,0,,Holding SOL/USD
-C30,Buy & hold (benchmark),97.59,-2.41,-2.41%,0,0,,Holding SOL/USD
+C25,Buy & hold (benchmark),96.29,-3.71,-3.71%,0,0,,Holding BTC/USD
+C26,Buy & hold (benchmark),96.31,-3.69,-3.69%,0,0,,Holding BTC/USD
+C27,Buy & hold (benchmark),96.05,-3.95,-3.95%,0,0,,Holding ETH/USD
+C28,Buy & hold (benchmark),96.08,-3.92,-3.92%,0,0,,Holding ETH/USD
+C29,Buy & hold (benchmark),96.38,-3.62,-3.62%,0,0,,Holding SOL/USD
+C30,Buy & hold (benchmark),96.38,-3.62,-3.62%,0,0,,Holding SOL/USD
