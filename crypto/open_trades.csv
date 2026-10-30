@@ -1,13 +1,18 @@
 Account,Strategy,Coin,Bought,$ in,Value now (after fee),Change,Why bought
-C02,Trend following,LINK/USD,2026-10-29 02:29 PM,0.25,0.23,-5.76%,
-C07,Dip buying,BTC/USD,2026-10-29 07:57 PM,98.08,95.78,-2.34%,"oversold: 1h RSI 28, -4.3% over 24h"
-C08,Dip buying,SOL/USD,2026-10-29 07:57 PM,98.07,95.87,-2.25%,"oversold: 1h RSI 29, -6.8% over 24h"
-C09,Dip buying,SHIB/USD,2026-10-29 07:57 PM,98.04,99.23,+1.21%,"oversold: 1h RSI 26, -6.8% over 24h"
-C10,Dip buying,XRP/USD,2026-10-29 07:57 PM,97.97,97.73,-0.25%,"oversold: 1h RSI 28, -7.0% over 24h"
-C11,Dip buying,AVAX/USD,2026-10-29 07:57 PM,97.9,99.02,+1.15%,"oversold: 1h RSI 29, -8.3% over 24h"
-C25,Buy & hold (benchmark),BTC/USD,2026-10-28 10:58 PM,98.07,93.33,-4.84%,benchmark: buy and hold to compare the strategies against
-C26,Buy & hold (benchmark),BTC/USD,2026-10-28 10:58 PM,98.05,93.33,-4.82%,benchmark: buy and hold to compare the strategies against
-C27,Buy & hold (benchmark),ETH/USD,2026-10-28 10:58 PM,98.09,94.18,-3.98%,benchmark: buy and hold to compare the strategies against
-C28,Buy & hold (benchmark),ETH/USD,2026-10-28 10:58 PM,98.06,94.18,-3.95%,benchmark: buy and hold to compare the strategies against
-C29,Buy & hold (benchmark),SOL/USD,2026-10-28 10:58 PM,98.06,91.61,-6.58%,benchmark: buy and hold to compare the strategies against
-C30,Buy & hold (benchmark),SOL/USD,2026-10-28 10:58 PM,98.06,91.61,-6.58%,benchmark: buy and hold to compare the strategies against
+C02,Trend following,LINK/USD,2026-10-29 02:29 PM,0.25,0.24,-3.13%,
+C04,Trend following,BCH/USD,2026-10-30 07:50 PM,97.87,96.91,-0.98%,"uptrend: price +3.1% vs 50h avg, 20h avg above 50h avg, +7.6% over 24h"
+C07,Dip buying,BTC/USD,2026-10-29 07:57 PM,98.08,96.64,-1.47%,"oversold: 1h RSI 28, -4.3% over 24h"
+C08,Dip buying,SOL/USD,2026-10-29 07:57 PM,98.07,98.17,+0.10%,"oversold: 1h RSI 29, -6.8% over 24h"
+C09,Dip buying,SHIB/USD,2026-10-29 07:57 PM,98.04,100.49,+2.50%,"oversold: 1h RSI 26, -6.8% over 24h"
+C10,Dip buying,XRP/USD,2026-10-29 07:57 PM,97.97,98.96,+1.01%,"oversold: 1h RSI 28, -7.0% over 24h"
+C11,Dip buying,AVAX/USD,2026-10-29 07:57 PM,97.9,99.91,+2.05%,"oversold: 1h RSI 29, -8.3% over 24h"
+C13,Breakouts,LINK/USD,2026-10-30 07:50 PM,98.08,97.29,-0.81%,breakout: price +0.52% above its 24h high
+C19,Momentum leaders,UNI/USD,2026-10-30 07:50 PM,98.09,98.06,-0.03%,momentum leader: +10.2% over 24h (top 3 coins)
+C20,Momentum leaders,AAVE/USD,2026-10-30 07:50 PM,98.1,97.06,-1.05%,momentum leader: +8.5% over 24h (top 3 coins)
+C21,Momentum leaders,LINK/USD,2026-10-30 07:50 PM,98.13,97.29,-0.85%,momentum leader: +7.8% over 24h (top 3 coins)
+C25,Buy & hold (benchmark),BTC/USD,2026-10-28 10:58 PM,98.07,94.17,-3.98%,benchmark: buy and hold to compare the strategies against
+C26,Buy & hold (benchmark),BTC/USD,2026-10-28 10:58 PM,98.05,94.17,-3.96%,benchmark: buy and hold to compare the strategies against
+C27,Buy & hold (benchmark),ETH/USD,2026-10-28 10:58 PM,98.09,94.69,-3.46%,benchmark: buy and hold to compare the strategies against
+C28,Buy & hold (benchmark),ETH/USD,2026-10-28 10:58 PM,98.06,94.69,-3.43%,benchmark: buy and hold to compare the strategies against
+C29,Buy & hold (benchmark),SOL/USD,2026-10-28 10:58 PM,98.06,93.81,-4.34%,benchmark: buy and hold to compare the strategies against
+C30,Buy & hold (benchmark),SOL/USD,2026-10-28 10:58 PM,98.06,93.81,-4.34%,benchmark: buy and hold to compare the strategies against
