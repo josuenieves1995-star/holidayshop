@@ -1,4 +1,5 @@
 Account,Strategy,Coin,Bought,$ in,Sold,$ out,Gain/Loss $,Gain/Loss %,Held (hours),Account balance after,Why bought,Why sold
+C04,Trend following,BCH/USD,2026-10-30 07:50 PM,97.87,2026-10-31 07:24 PM,94.05,-3.82,-3.91%,23.6,96.18,"uptrend: price +3.1% vs 50h avg, 20h avg above 50h avg, +7.6% over 24h","stop loss hit (-3.6% after fees, limit -3.0%)"
 C09,Dip buying,SHIB/USD,2026-10-29 07:57 PM,98.04,2026-10-31 01:45 AM,98.85,0.81,+0.83%,29.8,100.81,"oversold: 1h RSI 26, -6.8% over 24h",time limit: held 30h (+2.1% after fees)
 C08,Dip buying,SOL/USD,2026-10-29 07:57 PM,98.07,2026-10-31 01:45 AM,97.99,-0.09,-0.09%,29.8,99.91,"oversold: 1h RSI 29, -6.8% over 24h",time limit: held 30h (-0.2% after fees)
 C07,Dip buying,BTC/USD,2026-10-29 07:57 PM,98.08,2026-10-31 01:45 AM,96.7,-1.38,-1.40%,29.8,98.62,"oversold: 1h RSI 28, -4.3% over 24h",time limit: held 30h (-1.5% after fees)
