@@ -1,4 +1,8 @@
 Account,Strategy,Coin,Bought,$ in,Sold,$ out,Gain/Loss $,Gain/Loss %,Held (hours),Account balance after,Why bought,Why sold
+C09,Dip buying,SHIB/USD,2026-10-29 07:57 PM,98.04,2026-10-31 01:45 AM,98.85,0.81,+0.83%,29.8,100.81,"oversold: 1h RSI 26, -6.8% over 24h",time limit: held 30h (+2.1% after fees)
+C08,Dip buying,SOL/USD,2026-10-29 07:57 PM,98.07,2026-10-31 01:45 AM,97.99,-0.09,-0.09%,29.8,99.91,"oversold: 1h RSI 29, -6.8% over 24h",time limit: held 30h (-0.2% after fees)
+C07,Dip buying,BTC/USD,2026-10-29 07:57 PM,98.08,2026-10-31 01:45 AM,96.7,-1.38,-1.40%,29.8,98.62,"oversold: 1h RSI 28, -4.3% over 24h",time limit: held 30h (-1.5% after fees)
+C02,Trend following,LINK/USD,2026-10-29 02:29 PM,0.25,2026-10-31 01:45 AM,0.24,-0.01,-3.30%,35.3,90.22,,"stop loss hit (-3.0% after fees, limit -3.0%)"
 C12,Dip buying,DOT/USD,2026-10-29 07:57 PM,98.05,2026-10-30 01:52 AM,101.68,3.63,+3.71%,5.9,103.63,"oversold: 1h RSI 28, -10.1% over 24h","take profit hit (+3.9% after fees, target +3.0%)"
 C03,Trend following,UNI/USD,2026-10-29 02:29 PM,98.11,2026-10-29 07:57 PM,87.38,-10.73,-10.93%,5.5,89.27,"uptrend: price +1.0% vs 50h avg, 20h avg above 50h avg, +0.0% over 24h","stop loss hit (-10.7% after fees, limit -3.0%)"
 C01,Trend following,LTC/USD,2026-10-28 10:58 PM,97.83,2026-10-29 07:57 PM,92.07,-5.76,-5.89%,21.0,94.24,"uptrend: price +0.5% vs 50h avg, 20h avg above 50h avg, +1.0% over 24h","stop loss hit (-4.6% after fees, limit -3.0%)"
