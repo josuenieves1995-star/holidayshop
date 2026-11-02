@@ -1,19 +1,19 @@
 Account,Strategy,Coin,Bought,$ in,Value now (after fee),Change,Why bought
-C01,Trend following,AVAX/USD,2026-11-01 08:28 AM,89.18,86.98,-2.46%,"uptrend: price +1.6% vs 50h avg, 20h avg above 50h avg, +3.2% over 24h"
-C02,Trend following,LINK/USD,2026-10-31 01:45 AM,88.43,86.69,-1.96%,"uptrend: price +1.0% vs 50h avg, 20h avg above 50h avg, +3.4% over 24h"
-C03,Trend following,LTC/USD,2026-11-01 08:28 AM,87.36,85.29,-2.37%,"uptrend: price +0.3% vs 50h avg, 20h avg above 50h avg, +1.7% over 24h"
-C04,Trend following,ETH/USD,2026-11-01 08:28 AM,94.32,93.89,-0.46%,"uptrend: price +0.2% vs 50h avg, 20h avg above 50h avg, +0.6% over 24h"
-C05,Trend following,UNI/USD,2026-10-31 01:45 AM,98.14,100.73,+2.63%,"uptrend: price +0.2% vs 50h avg, 20h avg above 50h avg, +3.3% over 24h"
-C06,Trend following,AAVE/USD,2026-10-31 08:36 AM,98.06,96.95,-1.13%,"uptrend: price +3.9% vs 50h avg, 20h avg above 50h avg, +6.9% over 24h"
-C10,Dip buying,XRP/USD,2026-10-29 07:57 PM,0.24,0.25,+0.69%,
-C13,Breakouts,UNI/USD,2026-11-01 01:09 AM,98.09,96.65,-1.47%,breakout: price +0.97% above its 24h high
-C15,Breakouts,BTC/USD,2026-11-01 01:09 AM,98.05,97.7,-0.35%,breakout: price +0.09% above its 24h high
-C19,Momentum leaders,UNI/USD,2026-10-30 07:50 PM,98.09,98.61,+0.53%,momentum leader: +10.2% over 24h (top 3 coins)
-C20,Momentum leaders,AAVE/USD,2026-10-30 07:50 PM,98.1,100.91,+2.86%,momentum leader: +8.5% over 24h (top 3 coins)
-C21,Momentum leaders,LINK/USD,2026-10-30 07:50 PM,98.13,96.01,-2.15%,momentum leader: +7.8% over 24h (top 3 coins)
-C25,Buy & hold (benchmark),BTC/USD,2026-10-28 10:58 PM,98.07,95.2,-2.93%,benchmark: buy and hold to compare the strategies against
-C26,Buy & hold (benchmark),BTC/USD,2026-10-28 10:58 PM,98.05,95.2,-2.91%,benchmark: buy and hold to compare the strategies against
-C27,Buy & hold (benchmark),ETH/USD,2026-10-28 10:58 PM,98.09,95.67,-2.46%,benchmark: buy and hold to compare the strategies against
-C28,Buy & hold (benchmark),ETH/USD,2026-10-28 10:58 PM,98.06,95.67,-2.43%,benchmark: buy and hold to compare the strategies against
-C29,Buy & hold (benchmark),SOL/USD,2026-10-28 10:58 PM,98.06,91.51,-6.68%,benchmark: buy and hold to compare the strategies against
-C30,Buy & hold (benchmark),SOL/USD,2026-10-28 10:58 PM,98.06,91.51,-6.68%,benchmark: buy and hold to compare the strategies against
+C01,Trend following,AVAX/USD,2026-11-01 08:28 AM,89.18,87.2,-2.22%,"uptrend: price +1.6% vs 50h avg, 20h avg above 50h avg, +3.2% over 24h"
+C02,Trend following,LINK/USD,2026-10-31 01:45 AM,88.43,87.43,-1.13%,"uptrend: price +1.0% vs 50h avg, 20h avg above 50h avg, +3.4% over 24h"
+C03,Trend following,LTC/USD,2026-11-01 08:28 AM,87.36,86.55,-0.93%,"uptrend: price +0.3% vs 50h avg, 20h avg above 50h avg, +1.7% over 24h"
+C04,Trend following,ETH/USD,2026-11-01 08:28 AM,94.32,95.42,+1.16%,"uptrend: price +0.2% vs 50h avg, 20h avg above 50h avg, +0.6% over 24h"
+C05,Trend following,UNI/USD,2026-10-31 01:45 AM,98.14,102.08,+4.02%,"uptrend: price +0.2% vs 50h avg, 20h avg above 50h avg, +3.3% over 24h"
+C06,Trend following,AAVE/USD,2026-10-31 08:36 AM,98.06,97.8,-0.27%,"uptrend: price +3.9% vs 50h avg, 20h avg above 50h avg, +6.9% over 24h"
+C10,Dip buying,XRP/USD,2026-10-29 07:57 PM,0.24,0.25,+1.25%,
+C13,Breakouts,UNI/USD,2026-11-01 01:09 AM,98.09,97.95,-0.14%,breakout: price +0.97% above its 24h high
+C15,Breakouts,BTC/USD,2026-11-01 01:09 AM,98.05,98.14,+0.09%,breakout: price +0.09% above its 24h high
+C19,Momentum leaders,UNI/USD,2026-10-30 07:50 PM,98.09,99.94,+1.89%,momentum leader: +10.2% over 24h (top 3 coins)
+C20,Momentum leaders,AAVE/USD,2026-10-30 07:50 PM,98.1,101.79,+3.76%,momentum leader: +8.5% over 24h (top 3 coins)
+C21,Momentum leaders,LINK/USD,2026-10-30 07:50 PM,98.13,96.82,-1.33%,momentum leader: +7.8% over 24h (top 3 coins)
+C25,Buy & hold (benchmark),BTC/USD,2026-10-28 10:58 PM,98.07,95.63,-2.49%,benchmark: buy and hold to compare the strategies against
+C26,Buy & hold (benchmark),BTC/USD,2026-10-28 10:58 PM,98.05,95.63,-2.48%,benchmark: buy and hold to compare the strategies against
+C27,Buy & hold (benchmark),ETH/USD,2026-10-28 10:58 PM,98.09,97.23,-0.87%,benchmark: buy and hold to compare the strategies against
+C28,Buy & hold (benchmark),ETH/USD,2026-10-28 10:58 PM,98.06,97.23,-0.84%,benchmark: buy and hold to compare the strategies against
+C29,Buy & hold (benchmark),SOL/USD,2026-10-28 10:58 PM,98.06,92.77,-5.39%,benchmark: buy and hold to compare the strategies against
+C30,Buy & hold (benchmark),SOL/USD,2026-10-28 10:58 PM,98.06,92.77,-5.39%,benchmark: buy and hold to compare the strategies against

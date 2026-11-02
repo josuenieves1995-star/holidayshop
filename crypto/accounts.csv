@@ -1,31 +1,31 @@
 Account,Strategy,Balance,Gain/Loss $,Gain/Loss %,Trades done,Wins,Win rate,Status
-C01,Trend following,89.28,-10.72,-10.72%,2,0,0%,Holding AVAX/USD
-C02,Trend following,88.48,-11.52,-11.52%,1,0,0%,Holding LINK/USD
-C03,Trend following,87.2,-12.8,-12.80%,1,0,0%,Holding LTC/USD
-C04,Trend following,95.74,-4.26,-4.26%,1,0,0%,Holding ETH/USD
-C05,Trend following,102.59,2.59,+2.59%,0,0,,Holding UNI/USD
-C06,Trend following,98.89,-1.11,-1.11%,0,0,,Holding AAVE/USD
+C01,Trend following,89.5,-10.5,-10.50%,2,0,0%,Holding AVAX/USD
+C02,Trend following,89.21,-10.79,-10.79%,1,0,0%,Holding LINK/USD
+C03,Trend following,88.46,-11.54,-11.54%,1,0,0%,Holding LTC/USD
+C04,Trend following,97.27,-2.73,-2.73%,1,0,0%,Holding ETH/USD
+C05,Trend following,103.94,3.94,+3.94%,0,0,,Holding UNI/USD
+C06,Trend following,99.74,-0.26,-0.26%,0,0,,Holding AAVE/USD
 C07,Dip buying,98.62,-1.38,-1.38%,1,0,0%,Waiting for a signal
 C08,Dip buying,99.91,-0.09,-0.09%,1,0,0%,Waiting for a signal
 C09,Dip buying,100.81,0.81,+0.81%,1,1,100%,Waiting for a signal
-C10,Dip buying,100.04,0.04,+0.04%,0,0,,Holding XRP/USD
+C10,Dip buying,100.05,0.05,+0.05%,0,0,,Holding XRP/USD
 C11,Dip buying,101.89,1.89,+1.89%,1,1,100%,Waiting for a signal
 C12,Dip buying,103.63,3.63,+3.63%,1,1,100%,Waiting for a signal
-C13,Breakouts,99.86,-0.14,-0.14%,1,1,100%,Holding UNI/USD
+C13,Breakouts,101.17,1.17,+1.17%,1,1,100%,Holding UNI/USD
 C14,Breakouts,101.69,1.69,+1.69%,1,1,100%,Waiting for a signal
-C15,Breakouts,99.65,-0.35,-0.35%,0,0,,Holding BTC/USD
+C15,Breakouts,100.09,0.09,+0.09%,0,0,,Holding BTC/USD
 C16,Breakouts,100.0,0.0,+0.00%,0,0,,Waiting for a signal
 C17,Breakouts,100.0,0.0,+0.00%,0,0,,Waiting for a signal
 C18,Breakouts,100.0,0.0,+0.00%,0,0,,Waiting for a signal
-C19,Momentum leaders,100.52,0.52,+0.52%,0,0,,Holding UNI/USD
-C20,Momentum leaders,102.81,2.81,+2.81%,0,0,,Holding AAVE/USD
-C21,Momentum leaders,97.89,-2.11,-2.11%,0,0,,Holding LINK/USD
+C19,Momentum leaders,101.85,1.85,+1.85%,0,0,,Holding UNI/USD
+C20,Momentum leaders,103.69,3.69,+3.69%,0,0,,Holding AAVE/USD
+C21,Momentum leaders,98.7,-1.3,-1.30%,0,0,,Holding LINK/USD
 C22,Momentum leaders,96.31,-3.69,-3.69%,1,0,0%,Waiting for a signal
 C23,Momentum leaders,96.2,-3.8,-3.80%,1,0,0%,Waiting for a signal
 C24,Momentum leaders,100.0,0.0,+0.00%,0,0,,Waiting for a signal
-C25,Buy & hold (benchmark),97.13,-2.87,-2.87%,0,0,,Holding BTC/USD
-C26,Buy & hold (benchmark),97.15,-2.85,-2.85%,0,0,,Holding BTC/USD
-C27,Buy & hold (benchmark),97.58,-2.42,-2.42%,0,0,,Holding ETH/USD
-C28,Buy & hold (benchmark),97.61,-2.39,-2.39%,0,0,,Holding ETH/USD
-C29,Buy & hold (benchmark),93.45,-6.55,-6.55%,0,0,,Holding SOL/USD
-C30,Buy & hold (benchmark),93.45,-6.55,-6.55%,0,0,,Holding SOL/USD
+C25,Buy & hold (benchmark),97.55,-2.45,-2.45%,0,0,,Holding BTC/USD
+C26,Buy & hold (benchmark),97.57,-2.43,-2.43%,0,0,,Holding BTC/USD
+C27,Buy & hold (benchmark),99.14,-0.86,-0.86%,0,0,,Holding ETH/USD
+C28,Buy & hold (benchmark),99.17,-0.83,-0.83%,0,0,,Holding ETH/USD
+C29,Buy & hold (benchmark),94.71,-5.29,-5.29%,0,0,,Holding SOL/USD
+C30,Buy & hold (benchmark),94.71,-5.29,-5.29%,0,0,,Holding SOL/USD
