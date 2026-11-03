@@ -1,6 +1,6 @@
 Rank,Strategy,Rules,Accounts,Finished trades,Win rate,Avg gain per trade,Avg $ per trade,Total profit $,Open trades,Open trades now $,Enough data?
-1,S4 Oversold only,"main: -2.0%/+3.0%/3d; penny: -3.0%/+5.0%/2d | buys only if RSI < 35, penny model can sell",A19-A24,29,28%,-1.40%,-1.39,-40.31,5,8.27,need 1 more trades
-2,S2 Wide exits,main: -4.0%/+8.0%/5d; penny: -6.0%/+10.0%/5d | penny model can sell,A07-A12,16,25%,-2.73%,-2.66,-42.57,5,1.85,need 14 more trades
-3,S1 Baseline,main: -2.0%/+3.0%/3d; penny: -3.0%/+5.0%/2d | penny model can sell,A01-A06,40,30%,-1.42%,-1.39,-55.67,4,0.23,yes
-4,"S5 Penny, no model sell",penny: -3.0%/+5.0%/2d | penny model can't sell,A25-A30,40,25%,-1.46%,-1.45,-58.2,6,9.94,yes
-5,S3 Quick scalps,main: -1.0%/+1.5%/same day; penny: -1.5%/+2.5%/same day | penny model can sell,A13-A18,68,16%,-1.17%,-1.09,-73.91,4,1.45,yes
+1,S4 Oversold only,"main: -2.0%/+3.0%/3d; penny: -3.0%/+5.0%/2d | buys only if RSI < 35, penny model can sell",A19-A24,31,32%,-0.96%,-0.97,-30.19,5,1.7,yes
+2,S2 Wide exits,main: -4.0%/+8.0%/5d; penny: -6.0%/+10.0%/5d | penny model can sell,A07-A12,16,25%,-2.73%,-2.66,-42.57,5,0.98,need 14 more trades
+3,"S5 Penny, no model sell",penny: -3.0%/+5.0%/2d | penny model can't sell,A25-A30,41,27%,-1.29%,-1.32,-54.03,6,5.34,yes
+4,S1 Baseline,main: -2.0%/+3.0%/3d; penny: -3.0%/+5.0%/2d | penny model can sell,A01-A06,40,30%,-1.42%,-1.39,-55.67,4,-1.11,yes
+5,S3 Quick scalps,main: -1.0%/+1.5%/same day; penny: -1.5%/+2.5%/same day | penny model can sell,A13-A18,69,17%,-1.11%,-1.04,-71.44,4,-5.2,yes
