@@ -1,10 +1,10 @@
-# $100 accounts - updated Tue Nov 03, 11:42 AM ET
+# $100 accounts - updated Tue Nov 03, 12:12 PM ET
 
-**Leading strategy:** S2 Wide exits - 15 trades, 27% wins, $-35.23 | trailing: S3 Quick scalps $-67.95
+**Leading strategy:** S4 Oversold only - 29 trades, 28% wins, $-40.31 | trailing: S3 Quick scalps $-70.51
 
-**$100 accounts:** 6 up, 24 down, 0 even | best A29 $107.55 | worst A07 $65.13
+**$100 accounts:** 5 up, 25 down, 0 even | best A17 $104.38 | worst A07 $65.34
 
-All 30 accounts together: **$2,744.26** (-255.74) | 201 finished trades, 25% winners
+All 30 accounts together: **$2,734.84** (-265.16) | 205 finished trades, 25% winners
 
 - [strategies.csv](strategies.csv): **strategy groups ranked by profit** (trades opened since 2026-10-28; trust a result after 30+ trades)
 - [accounts.csv](accounts.csv): one row per $100 account
