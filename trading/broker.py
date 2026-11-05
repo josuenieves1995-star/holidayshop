@@ -65,3 +65,49 @@ def sell(client: TradingClient, agent: str, account: str, symbol: str, qty: floa
         symbol=symbol, qty=round(qty, 9), side=OrderSide.SELL,
         time_in_force=TimeInForce.DAY, client_order_id=new_order_id(agent, "sell", account),
     ))
+
+
+def _px(p: float) -> float:
+    return round(p, 2 if p >= 1 else 4)
+
+
+def buy_protected(client: TradingClient, agent: str, account: str, symbol: str, dollars: float,
+                  price: float, stop_price: float, target_price: float) -> tuple[float, bool]:
+    """Buy with the stop loss and take profit placed at Alpaca, which watches the price
+    every second and sells the moment either is hit (between our 30-minute runs).
+    Needs whole shares; when those would leave too much of the money unused (pricey
+    stocks), buys fractional shares without protection instead.
+    Returns (dollars committed, protected)."""
+    shares = math.floor(dollars / price)
+    if shares < 1 or shares * price < 0.8 * dollars:
+        return buy(client, agent, account, symbol, dollars, price), False
+    from alpaca.trading.enums import OrderClass
+    from alpaca.trading.requests import TakeProfitRequest, StopLossRequest
+    client.submit_order(MarketOrderRequest(
+        symbol=symbol, qty=shares, side=OrderSide.BUY, time_in_force=TimeInForce.GTC,
+        order_class=OrderClass.BRACKET,
+        take_profit=TakeProfitRequest(limit_price=_px(target_price)),
+        stop_loss=StopLossRequest(stop_price=_px(stop_price)),
+        client_order_id=new_order_id(agent, "buy", account),
+    ))
+    return shares * price, True
+
+
+def release_legs(raw_client: TradingClient, leg_ids: list[str]) -> bool:
+    """Cancel a trade's Alpaca stop/target orders so the bot can sell it itself.
+    False if one of them already sold (then the bot must not sell too)."""
+    import time
+    for leg in leg_ids:
+        try:
+            raw_client.cancel_order_by_id(leg)
+        except Exception:
+            pass  # cancelling one leg cancels its partner; or it already filled
+    for _ in range(5):
+        statuses = [raw_client.get_order_by_id(leg)["status"] for leg in leg_ids]
+        if any(s in ("filled", "partially_filled") for s in statuses):
+            return False
+        if all(s in ("canceled", "expired", "rejected", "replaced") for s in statuses):
+            time.sleep(1)  # give Alpaca a moment to free the shares
+            return True
+        time.sleep(1)
+    return False

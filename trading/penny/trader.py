@@ -45,6 +45,16 @@ def run_cycle(agent: DQNAgent, watchlist: list[str]):
             states[sym] = extract_state(sym)
         return states[sym]
 
+    def learn_from_auto_exit(t, change):
+        nonlocal learned
+        state = state_of(t.symbol)
+        if state is not None:
+            agent.remember(state, 2, change * 100, state, True)
+            agent.learn()
+            learned = True
+
+    journal.record_auto_exits(book, AGENT, learn_from_auto_exit)
+
     # --- EXITS (each account follows its strategy's rules) ---
     for acct_id, h in list(book.held_by(AGENT).items()):
         acct = book.accounts[acct_id]
@@ -59,6 +69,8 @@ def run_cycle(agent: DQNAgent, watchlist: list[str]):
             reason = risk.exit_reason(h, price, ex.stop, ex.target, ex.hold_days, rl_sell, mins_to_close)
             if not reason:
                 continue
+            if h.protected and reason.startswith(("stop loss", "take profit")):
+                continue  # Alpaca's own order sells this one
             if risk.day_trade_blocked(book, h):
                 log_event(f"[Penny] {h.symbol} ({acct_id}): wanted to sell ({reason}) but day-trade limit reached.")
                 continue
@@ -67,6 +79,9 @@ def run_cycle(agent: DQNAgent, watchlist: list[str]):
                 log_event(f"[Penny] {h.symbol}: not in the account anymore - skipping.")
                 continue
 
+            if h.protected and not broker.release_legs(raw, h.leg_ids):
+                log_event(f"[Penny] {h.symbol} ({acct_id}): couldn't release Alpaca's stop/target orders (or they just sold) - checking next run.")
+                continue
             broker.sell(client, AGENT, acct_id, h.symbol, qty)
             held_in_account[h.symbol] = held_in_account.get(h.symbol, 0.0) - qty
             balance = book.note_sell(h, price)
@@ -122,13 +137,16 @@ def run_cycle(agent: DQNAgent, watchlist: list[str]):
                 price = price_of(sym)
                 if price > MAX_PRICE:
                     break
-                spent = broker.buy(client, AGENT, acct.id, sym, dollars, price)
+                spent, protected = broker.buy_protected(client, AGENT, acct.id, sym, dollars, price,
+                                                        price * (1 - ex.stop), price * (1 + ex.target))
                 if spent <= 0:
                     continue
                 balance_before = acct.cash
                 book.note_buy(acct, AGENT, sym, spent)
                 margin = float(q[1] - max(q[0], q[2]))
                 reasons = [f"RL model prefers BUY (score {q[1]:.2f} vs hold {q[0]:.2f} / sell {q[2]:.2f})"] + explain(state)
+                if protected:
+                    reasons.append("stop loss and take profit are placed at Alpaca, which sells within seconds of either")
                 journal.record_entry(AGENT, acct.id, sym, spent, price, margin, reasons,
                                      price * (1 - ex.stop), price * (1 + ex.target), ex.hold_days,
                                      balance_before, strat.name)

@@ -49,6 +49,7 @@ def run_cycle():
 
     book = ledger_mod.load(raw)
     held_in_account = broker.account_qty(raw)
+    journal.record_auto_exits(book, AGENT)
     prices: dict[str, float] = {}
 
     def price_of(sym: str) -> float:
@@ -68,12 +69,17 @@ def run_cycle():
             reason = risk.exit_reason(h, price, ex.stop, ex.target, ex.hold_days, mins_to_close=mins_to_close)
             if not reason:
                 continue
+            if h.protected and reason.startswith(("stop loss", "take profit")):
+                continue  # Alpaca's own order sells this one
             if risk.day_trade_blocked(book, h):
                 log_event(f"{h.symbol} ({acct_id}): wanted to sell ({reason}) but day-trade limit reached.")
                 continue
             qty = min(h.qty, held_in_account.get(h.symbol, 0.0))
             if qty <= 0:
                 log_event(f"{h.symbol}: not in the account anymore - skipping.")
+                continue
+            if h.protected and not broker.release_legs(raw, h.leg_ids):
+                log_event(f"{h.symbol} ({acct_id}): couldn't release Alpaca's stop/target orders (or they just sold) - checking next run.")
                 continue
             broker.sell(client, AGENT, acct_id, h.symbol, qty)
             held_in_account[h.symbol] = held_in_account.get(h.symbol, 0.0) - qty
@@ -127,12 +133,15 @@ def run_cycle():
             dollars = risk.trade_dollars(acct)
             try:
                 price = price_of(symbol)
-                spent = broker.buy(client, AGENT, acct.id, symbol, dollars, price)
+                spent, protected = broker.buy_protected(client, AGENT, acct.id, symbol, dollars, price,
+                                                        price * (1 - ex.stop), price * (1 + ex.target))
                 if spent <= 0:
                     continue
                 balance_before = acct.cash
                 book.note_buy(acct, AGENT, symbol, spent)
                 reasons = [f"model gives {prob:.0%} odds of a 1%+ rise within 3 days (bar {bar:.0%})"] + ml.explain(features)
+                if protected:
+                    reasons.append("stop loss and take profit are placed at Alpaca, which sells within seconds of either")
                 journal.record_entry(AGENT, acct.id, symbol, spent, price, prob, reasons,
                                      price * (1 - ex.stop), price * (1 + ex.target), ex.hold_days,
                                      balance_before, strat.name)
