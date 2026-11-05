@@ -110,9 +110,11 @@ def run_cycle():
 
     # Each signal is offered to every strategy group that accepts it, so the groups'
     # results compare their rules on the same trades.
+    now_mins = strategies.et_minutes()
     for symbol, prob, features in signals:
+        info = {"rsi": features.get("rsi"), "d5": features.get("return_5d"), "mins": now_mins}
         for strat in strategies.STRATEGIES:
-            if not strat.accepts(AGENT, features.get("rsi")):
+            if not strat.accepts(AGENT, info):
                 continue
             ex = strat.exits[AGENT]
             if ex.hold_days == 0 and mins_to_close < 60:

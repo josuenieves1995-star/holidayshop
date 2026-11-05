@@ -102,10 +102,12 @@ def run_cycle(agent: DQNAgent, watchlist: list[str]):
     candidates.sort(key=lambda c: c[2][1] - max(c[2][0], c[2][2]), reverse=True)
 
     # Each signal is offered to every strategy group that trades penny stocks.
+    now_mins = strategies.et_minutes()
     for sym, state, q in candidates:
-        rsi = float(state[0]) * 100
+        info = {"rsi": float(state[0]) * 100, "d5": float(state[14]),
+                "qmargin": float(q[1] - max(q[0], q[2])), "mins": now_mins}
         for strat in strategies.STRATEGIES:
-            if not strat.accepts(AGENT, rsi):
+            if not strat.accepts(AGENT, info):
                 continue
             ex = strat.exits[AGENT]
             if ex.hold_days == 0 and mins_to_close < 60:

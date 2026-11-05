@@ -84,6 +84,13 @@ def accounts_line(book: Ledger, prices: dict) -> str:
 MIN_TRADES_TO_TRUST = 30
 
 
+def _strategy_label(t) -> str:
+    """Group name for a finished trade; trades from before the current test say so."""
+    if t.opened_at and t.opened_at.astimezone(ET).date().isoformat() < STRATEGY_START:
+        return f"Earlier test (before {STRATEGY_START})"
+    return strategies.for_account(t.account).name
+
+
 def strategy_rows(book: Ledger, prices: dict) -> list[dict]:
     """Strategy groups ranked by total profit on trades opened since STRATEGY_START."""
     rows = []
@@ -177,7 +184,7 @@ def write(book: Ledger, prices: dict, out_dir: str):
     for t in book.closed:
         j = _why_for(why, t)
         trades.append({
-            "Account": t.account, "Strategy": strategies.for_account(t.account).name,
+            "Account": t.account, "Strategy": _strategy_label(t),
             "Bot": t.agent, "Symbol": t.symbol,
             "Bought": _t(t.opened_at), "$ in": round(t.cost, 2),
             "Buy price": round(t.cost / t.qty, 4) if t.qty else "",
