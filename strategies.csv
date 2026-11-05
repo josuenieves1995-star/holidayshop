@@ -1,6 +1,6 @@
 Rank,Strategy,Rules,Accounts,Finished trades,Win rate,Avg gain per trade,Avg $ per trade,Total profit $,Open trades,Open trades now $,Enough data?
-1,C0 Control (old baseline),main: -2.0%/+3.0%/3d; penny: -3.0%/+5.0%/2d | penny model can sell,A01-A06,0,,,,0,5,-2.86,need 30 more trades
-2,P1 Pullback,"main: -2.0%/+3.0%/3d; penny: -3.0%/+5.0%/2d | buys only if 5-day move -12% to -3%, after 10:30 ET, penny model can sell",A07-A12,0,,,,0,3,-2.2,need 30 more trades
-3,"P2 Pullback, wide exits","main: -4.0%/+8.0%/5d; penny: -6.0%/+10.0%/5d | buys only if 5-day move -12% to -3%, after 10:30 ET, penny model can sell",A13-A18,0,,,,0,5,-4.75,need 30 more trades
-4,"P3 Penny pullback, low score","penny: -6.0%/+10.0%/5d | buys only if 5-day move -12% to -3%, penny model score margin < 0.3, after 10:30 ET, penny model can sell",A19-A24,0,,,,0,4,-7.51,need 30 more trades
-5,"P4 Penny low score, no extremes","penny: -3.0%/+5.0%/2d | buys only if 5-day move -20% to +5%, penny model score margin < 0.3, after 10:30 ET, penny model can't sell",A25-A30,0,,,,0,6,-2.24,need 30 more trades
+1,C0 Control (old baseline),main: -2.0%/+3.0%/3d; penny: -3.0%/+5.0%/2d | penny model can sell,A01-A06,0,,,,0,6,0.96,need 30 more trades
+2,P1 Pullback,"main: -2.0%/+3.0%/3d; penny: -3.0%/+5.0%/2d | buys only if 5-day move -12% to -3%, after 10:30 ET, penny model can sell",A07-A12,0,,,,0,3,0.03,need 30 more trades
+3,"P2 Pullback, wide exits","main: -4.0%/+8.0%/5d; penny: -6.0%/+10.0%/5d | buys only if 5-day move -12% to -3%, after 10:30 ET, penny model can sell",A13-A18,0,,,,0,5,-1.0,need 30 more trades
+4,"P3 Penny pullback, low score","penny: -6.0%/+10.0%/5d | buys only if 5-day move -12% to -3%, penny model score margin < 0.3, after 10:30 ET, penny model can sell",A19-A24,0,,,,0,4,-4.42,need 30 more trades
+5,"P4 Penny low score, no extremes","penny: -3.0%/+5.0%/2d | buys only if 5-day move -20% to +5%, penny model score margin < 0.3, after 10:30 ET, penny model can't sell",A25-A30,0,,,,0,6,6.82,need 30 more trades

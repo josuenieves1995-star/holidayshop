@@ -1,10 +1,10 @@
-# $100 accounts - updated Thu Nov 05, 02:12 PM ET
+# $100 accounts - updated Thu Nov 05, 02:41 PM ET
 
 **Strategies:** no finished trades under the strategy test yet
 
-**$100 accounts:** 2 up, 28 down, 0 even | best A10 $116.40 | worst A07 $55.08
+**$100 accounts:** 2 up, 28 down, 0 even | best A10 $117.43 | worst A18 $55.26
 
-All 30 accounts together: **$2,478.10** (-521.90) | 318 finished trades, 24% winners
+All 30 accounts together: **$2,500.02** (-499.98) | 318 finished trades, 24% winners
 
 - [strategies.csv](strategies.csv): **strategy groups ranked by profit** (trades opened since 2026-11-06; trust a result after 30+ trades)
 - [accounts.csv](accounts.csv): one row per $100 account
