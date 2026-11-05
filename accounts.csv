@@ -1,32 +1,32 @@
 Account,Strategy,Balance,Started with,Gain/Loss $,Gain/Loss %,Trades done,Wins,Losses,Win rate,Best trade,Worst trade,Max trade size,Status
-A01,Baseline,91.51,100.0,-8.49,-8.49%,14,6,8,43%,+6.75%,-5.05%,100.0,Waiting for a signal
-A02,Baseline,80.53,100.0,-19.47,-19.47%,13,4,9,31%,+10.53%,-6.43%,100.0,Trading AMD
-A03,Baseline,71.82,100.0,-28.18,-28.18%,10,1,9,10%,+4.28%,-8.59%,100.0,Trading JBLU
-A04,Baseline,73.32,100.0,-26.68,-26.68%,12,3,9,25%,+7.82%,-7.93%,100.0,Trading KOS
-A05,Baseline,80.32,100.0,-19.68,-19.68%,11,3,8,27%,+5.24%,-6.80%,100.0,Trading CMTG
-A06,Baseline,82.63,100.0,-17.37,-17.37%,10,2,8,20%,+4.01%,-5.52%,100.0,Trading INTC
-A07,Wide exits,55.11,100.0,-44.89,-44.89%,4,0,4,0%,-4.26%,-29.85%,100.0,Trading JBLU
-A08,Wide exits,83.86,100.0,-16.14,-16.14%,7,3,4,43%,+12.46%,-9.87%,100.0,Trading CMTG
-A09,Wide exits,60.89,100.0,-39.11,-39.11%,7,0,7,0%,-2.35%,-11.83%,100.0,Trading KOS
-A10,Wide exits,117.16,100.0,17.16,+17.16%,6,3,3,50%,+19.70%,-6.67%,100.0,Trading AMD
-A11,Wide exits,91.52,100.0,-8.48,-8.48%,8,3,5,38%,+11.64%,-9.79%,100.0,Waiting for a signal
-A12,Wide exits,95.83,100.0,-4.17,-4.17%,2,1,1,50%,+1.60%,-4.85%,100.0,Trading INTC
-A13,Quick scalps,77.53,100.0,-22.47,-22.47%,17,3,14,18%,+4.75%,-4.29%,100.0,Trading KOS
-A14,Quick scalps,69.34,100.0,-30.66,-30.66%,16,1,15,6%,+2.32%,-3.92%,100.0,Trading AMD
-A15,Quick scalps,92.41,100.0,-7.59,-7.59%,16,5,11,31%,+2.75%,-4.22%,100.0,Waiting for a signal
-A16,Quick scalps,85.78,100.0,-14.22,-14.22%,15,2,13,13%,+1.32%,-2.39%,100.0,Trading INTC
-A17,Quick scalps,91.25,100.0,-8.75,-8.75%,16,4,12,25%,+10.66%,-5.05%,100.0,Trading JBLU
-A18,Quick scalps,59.47,100.0,-40.53,-40.53%,16,1,15,6%,+1.06%,-8.29%,100.0,Trading CMTG
-A19,Oversold only,90.18,100.0,-9.82,-9.82%,8,2,6,25%,+5.78%,-5.45%,100.0,Trading INTC
-A20,Oversold only,78.74,100.0,-21.26,-21.26%,9,2,7,22%,+0.36%,-4.59%,100.0,Waiting for a signal
-A21,Oversold only,117.08,100.0,17.08,+17.08%,8,3,5,38%,+19.98%,-8.23%,100.0,Trading DNN
-A22,Oversold only,90.31,100.0,-9.69,-9.69%,7,2,5,29%,+4.01%,-3.52%,100.0,Trading AMD
-A23,Oversold only,90.1,100.0,-9.9,-9.90%,4,2,2,50%,+5.42%,-7.65%,100.0,Trading KOS
-A24,Oversold only,99.39,100.0,-0.61,-0.61%,8,4,4,50%,+7.25%,-6.47%,100.0,Waiting for a signal
-A25,"Penny, no model sell",80.23,100.0,-19.77,-19.77%,9,2,7,22%,+7.25%,-7.02%,100.0,Trading JBLU
-A26,"Penny, no model sell",73.31,100.0,-26.69,-26.69%,10,2,8,20%,+5.30%,-7.93%,100.0,Trading KOS
-A27,"Penny, no model sell",92.48,100.0,-7.52,-7.52%,10,2,8,20%,+21.31%,-9.36%,100.0,Trading DNN
-A28,"Penny, no model sell",83.06,100.0,-16.94,-16.94%,9,2,7,22%,+7.91%,-6.80%,100.0,Trading CMTG
-A29,"Penny, no model sell",93.38,100.0,-6.62,-6.62%,11,4,7,36%,+10.53%,-4.52%,100.0,Trading GERN
-A30,"Penny, no model sell",80.22,100.0,-19.78,-19.78%,11,4,7,36%,+7.26%,-10.50%,100.0,Trading INO
-TOTAL,,2528.76,3000.0,-471.24,-15.71%,304,76,228,25%,,,,
+A01,Control (old baseline),91.36,100.0,-8.64,-8.64%,14,6,8,43%,+6.75%,-5.05%,100.0,Trading MU
+A02,Control (old baseline),82.25,100.0,-17.75,-17.75%,13,4,9,31%,+10.53%,-6.43%,100.0,Trading AMD
+A03,Control (old baseline),72.23,100.0,-27.77,-27.77%,10,1,9,10%,+4.28%,-8.59%,100.0,Trading JBLU
+A04,Control (old baseline),72.17,100.0,-27.83,-27.83%,12,3,9,25%,+7.82%,-7.93%,100.0,Trading KOS
+A05,Control (old baseline),77.25,100.0,-22.75,-22.75%,11,3,8,27%,+5.24%,-6.80%,100.0,Trading CMTG
+A06,Control (old baseline),84.92,100.0,-15.08,-15.08%,10,2,8,20%,+4.01%,-5.52%,100.0,Trading INTC
+A07,Pullback,55.35,100.0,-44.65,-44.65%,5,0,5,0%,-4.26%,-29.85%,100.0,Trading NIO
+A08,Pullback,80.66,100.0,-19.34,-19.34%,7,3,4,43%,+12.46%,-9.87%,100.0,Trading CMTG
+A09,Pullback,59.93,100.0,-40.07,-40.07%,7,0,7,0%,-2.35%,-11.83%,100.0,Trading KOS
+A10,Pullback,119.28,100.0,19.28,+19.28%,6,3,3,50%,+19.70%,-6.67%,100.0,Trading AMD
+A11,Pullback,91.52,100.0,-8.48,-8.48%,8,3,5,38%,+11.64%,-9.79%,100.0,Waiting for a signal
+A12,Pullback,98.48,100.0,-1.52,-1.52%,2,1,1,50%,+1.60%,-4.85%,100.0,Trading INTC
+A13,"Pullback, wide exits",76.3,100.0,-23.7,-23.70%,17,3,14,18%,+4.75%,-4.29%,100.0,Trading KOS
+A14,"Pullback, wide exits",70.81,100.0,-29.19,-29.19%,16,1,15,6%,+2.32%,-3.92%,100.0,Trading AMD
+A15,"Pullback, wide exits",92.41,100.0,-7.59,-7.59%,16,5,11,31%,+2.75%,-4.22%,100.0,Waiting for a signal
+A16,"Pullback, wide exits",88.16,100.0,-11.84,-11.84%,15,2,13,13%,+1.32%,-2.39%,100.0,Trading INTC
+A17,"Pullback, wide exits",91.77,100.0,-8.23,-8.23%,16,4,12,25%,+10.66%,-5.05%,100.0,Trading JBLU
+A18,"Pullback, wide exits",57.2,100.0,-42.8,-42.80%,16,1,15,6%,+1.06%,-8.29%,100.0,Trading CMTG
+A19,"Penny pullback, low score",92.68,100.0,-7.32,-7.32%,8,2,6,25%,+5.78%,-5.45%,100.0,Trading INTC
+A20,"Penny pullback, low score",78.74,100.0,-21.26,-21.26%,9,2,7,22%,+0.36%,-4.59%,100.0,Waiting for a signal
+A21,"Penny pullback, low score",117.82,100.0,17.82,+17.82%,8,3,5,38%,+19.98%,-8.23%,100.0,Trading DNN
+A22,"Penny pullback, low score",92.23,100.0,-7.77,-7.77%,7,2,5,29%,+4.01%,-3.52%,100.0,Trading AMD
+A23,"Penny pullback, low score",88.68,100.0,-11.32,-11.32%,4,2,2,50%,+5.42%,-7.65%,100.0,Trading KOS
+A24,"Penny pullback, low score",99.39,100.0,-0.61,-0.61%,8,4,4,50%,+7.25%,-6.47%,100.0,Trading NIO
+A25,"Penny low score, no extremes",80.69,100.0,-19.31,-19.31%,9,2,7,22%,+7.25%,-7.02%,100.0,Trading JBLU
+A26,"Penny low score, no extremes",72.16,100.0,-27.84,-27.84%,11,2,9,18%,+5.30%,-7.93%,100.0,Trading NIO
+A27,"Penny low score, no extremes",93.16,100.0,-6.84,-6.84%,10,2,8,20%,+21.31%,-9.36%,100.0,Trading DNN
+A28,"Penny low score, no extremes",79.88,100.0,-20.12,-20.12%,9,2,7,22%,+7.91%,-6.80%,100.0,Trading CMTG
+A29,"Penny low score, no extremes",89.23,100.0,-10.77,-10.77%,12,4,8,33%,+10.53%,-6.83%,100.0,Waiting for a signal
+A30,"Penny low score, no extremes",80.22,100.0,-19.78,-19.78%,11,4,7,36%,+7.26%,-10.50%,100.0,Trading INO
+TOTAL,,2526.93,3000.0,-473.07,-15.77%,307,76,231,25%,,,,
