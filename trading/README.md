@@ -1,7 +1,7 @@
 # Trading AI Agents (paper trading, separate $100 accounts)
 
-The bots trade an Alpaca **paper (fake money)** account split into **60 separate $100
-accounts** (A01-A60). Each account makes one trade at a time with all of its money, but
+The bots trade an Alpaca **paper (fake money)** account split into **30 separate $100
+accounts** (A01-A30). Each account makes one trade at a time with all of its money, but
 **never more than $100 per trade** until it grows to $1,000. From then on a trade can use
 25% of the account's balance (never less than $100). Every account keeps its own gains and losses, so you get many independent $100
 track records to learn from.
@@ -24,17 +24,6 @@ rules on the same trades.
 | S3 Quick scalps | A13-A18 | stocks -1%/+1.5%, penny -1.5%/+2.5%, sold the same day |
 | S4 Oversold only | A19-A24 | baseline exits, buys only when RSI < 35 |
 | S5 Penny, no model sell | A25-A30 | penny only, baseline exits, the model can't trigger sells |
-| **Swing** W1 Swing trend | A31-A35 | stocks -5%/+10%, hold up to 10 days |
-| W2 Swing pullback | A36-A40 | stocks, only when RSI < 35, -5%/+8%, up to 10 days |
-| W3 Swing penny | A41-A45 | penny -8%/+15%, up to 7 days, the model can't trigger sells |
-| **Fast** F1 Fast momentum | A46-A50 | above today's VWAP and up 0.3%+ in 15 min; -0.4%/+0.6%, max 60 min |
-| F2 Fast dip bounce | A51-A55 | 5-minute RSI below 30; -0.4%/+0.6%, max 60 min |
-| F3 Fast penny momentum | A56-A60 | penny up 1%+ in 15 min on 1.2x volume; -1.5%/+2%, max 60 min |
-
-Fast groups (`fast.py`) buy whole shares with **bracket orders**: Alpaca itself sells within
-seconds of the target or stop price, between runs. Trades still open after 60 minutes (or in
-the last 15 minutes of the day) are sold at the next 30-minute run. Because bracket orders
-need whole shares, fast accounts can only trade stocks priced under their balance (~$100).
 
 Groups shared by both bots give each bot 3 of their 6 accounts. `strategies.csv` ranks the
 groups; trust a result after ~30+ trades. To test a new idea, edit a group in `strategies.py`
