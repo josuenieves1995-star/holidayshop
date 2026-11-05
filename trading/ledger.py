@@ -63,6 +63,12 @@ class Holding:
     qty: float = 0.0
     cost: float = 0.0
     opened_at: datetime | None = None
+    leg_ids: list = field(default_factory=list)   # open stop/target orders at Alpaca
+
+    @property
+    def protected(self) -> bool:
+        """Alpaca holds this trade's stop loss and take profit."""
+        return bool(self.leg_ids)
 
     @property
     def avg_price(self) -> float:
@@ -80,6 +86,7 @@ class ClosedTrade:
     cost: float
     proceeds: float
     balance_after: float
+    auto_exit: str | None = None   # "stop" / "target" when Alpaca's own order sold it
 
     @property
     def pnl(self) -> float:
@@ -177,12 +184,17 @@ def _raw_client() -> TradingClient:
     return TradingClient(ALPACA_API_KEY, ALPACA_SECRET_KEY, paper=PAPER, raw_data=True)
 
 
-def _bot_orders(client: TradingClient, status: QueryOrderStatus) -> list[dict]:
-    """All bot orders since LEDGER_START, oldest first."""
+_OPEN_STATUSES = {"new", "accepted", "held", "pending_new", "partially_filled", "accepted_for_bidding",
+                  "pending_cancel", "pending_replace", "calculated"}
+
+
+def _bot_orders(client: TradingClient, status: QueryOrderStatus = QueryOrderStatus.ALL) -> list[dict]:
+    """All bot orders since LEDGER_START, oldest first. The stop/target legs of bracket
+    orders are listed too, carrying their parent's tag so they map to its account."""
     orders, after = [], _ts(LEDGER_START)
     while True:
         batch = client.get_orders(GetOrdersRequest(
-            status=status, after=after, direction=Sort.ASC, limit=500, nested=False,
+            status=status, after=after, direction=Sort.ASC, limit=500, nested=True,
         ))
         if not batch:
             break
@@ -190,7 +202,15 @@ def _bot_orders(client: TradingClient, status: QueryOrderStatus) -> list[dict]:
         if len(batch) < 500:
             break
         after = _ts(batch[-1]["submitted_at"])
-    return [o for o in orders if _agent_of(o.get("client_order_id"))]
+    out, seen = [], set()
+    for o in orders:
+        if not _agent_of(o.get("client_order_id")) or o["id"] in seen:
+            continue
+        seen.add(o["id"])
+        out.append(o)
+        for leg in o.get("legs") or []:
+            out.append(dict(leg, client_order_id=o["client_order_id"], _leg=True))
+    return out
 
 
 def _business_days_ago(n: int) -> datetime:
@@ -207,7 +227,9 @@ def load(client: TradingClient | None = None) -> Ledger:
     accounts = {i: Account(i) for i in account_ids()}
     book = Ledger(accounts=accounts)
 
-    filled = [o for o in _bot_orders(client, QueryOrderStatus.CLOSED) if float(o.get("filled_qty") or 0) > 0]
+    orders = _bot_orders(client)
+    filled = [o for o in orders
+              if o.get("status") not in _OPEN_STATUSES and float(o.get("filled_qty") or 0) > 0]
     filled.sort(key=lambda o: o.get("filled_at") or o["submitted_at"])
 
     for o in filled:
@@ -250,14 +272,24 @@ def load(client: TradingClient | None = None) -> Ledger:
             acct.trades.append(ClosedTrade(
                 h.account, h.agent, sym, h.opened_at, when, sell_qty,
                 cost + h.cost, sell_qty * px, acct.cash,
+                ("stop" if "stop" in (o.get("type") or "") else "target") if o.get("_leg") else None,
             ))
             if h.opened_at and h.opened_at.astimezone(ET).date() == when.astimezone(ET).date():
                 acct.day_trades.append(when.astimezone(ET).date())
             acct.symbol = None
             del book.holdings[h.account]
 
+    # Stop/target orders still waiting at Alpaca (their buy already filled).
+    for o in orders:
+        if o.get("_leg") and o.get("status") in _OPEN_STATUSES:
+            h = book.holdings.get(_account_of(o["client_order_id"]) or "")
+            if h is not None and h.symbol == o["symbol"]:
+                h.leg_ids.append(o["id"])
+
     # Orders that haven't filled yet keep their account busy and their money set aside.
-    for o in _bot_orders(client, QueryOrderStatus.OPEN):
+    for o in orders:
+        if o.get("_leg") or o.get("status") not in _OPEN_STATUSES:
+            continue
         acct = accounts.get(_account_of(o["client_order_id"]) or "")
         if acct is None:
             continue

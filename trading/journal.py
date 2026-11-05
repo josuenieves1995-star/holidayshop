@@ -9,7 +9,7 @@ import csv
 import json
 import os
 import urllib.request
-from datetime import datetime
+from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
 from config import STATE_DIR, MIN_SIGNAL_CONFIDENCE, CONFIDENCE_BOUNDS, BUDGET
@@ -153,8 +153,9 @@ def _ensure_journal_columns():
 
 
 def record_exit(agent: str, account: str, symbol: str, qty: float, entry_price: float, exit_price: float,
-                reason: str, opened_at: datetime | None, account_balance_after: float, strategy: str = ""):
-    t = now_et()
+                reason: str, opened_at: datetime | None, account_balance_after: float, strategy: str = "",
+                when: datetime | None = None):
+    t = when.astimezone(now_et().tzinfo) if when else now_et()
     trades = _load_json(OPEN_PATH, {})
     entry = trades.get(account) if trades.get(account, {}).get("symbol") == symbol else None
     entry = trades.pop(account) if entry else trades.pop(symbol, {})
@@ -312,3 +313,35 @@ def daily_recap(equity: float, cash: float, positions: list[tuple], accounts_lin
     post("\n".join(lines))
     learn["recap_date"] = today
     _save_json(LEARN_PATH, learn)
+
+
+def record_auto_exits(book, agent: str, on_exit=None):
+    """Log trades that Alpaca's own stop/target orders sold since the last run, the same
+    way the bot logs its own sales. on_exit(trade, change) lets the bot learn from them."""
+    import strategies
+    for acct_id, e in list(_load_json(OPEN_PATH, {}).items()):
+        acct = book.accounts.get(acct_id)
+        if e.get("agent") != agent or acct is None or acct.symbol == e.get("symbol"):
+            continue
+        start = datetime.fromisoformat(e["entry_time"]) if e.get("entry_time") else None
+        t = next((t for t in reversed(acct.trades) if t.symbol == e.get("symbol") and t.auto_exit
+                  and (start is None or t.closed_at >= start - timedelta(minutes=10))), None)
+        if t is None:
+            continue
+        strat = strategies.for_account(acct_id)
+        buy, sell = t.cost / t.qty, t.proceeds / t.qty
+        change = sell / buy - 1
+        ex = strat.exits.get(agent)
+        if t.auto_exit == "stop":
+            reason = f"stop loss hit ({change:+.1%}, limit -{ex.stop:.1%}) - sold by Alpaca within seconds" if ex \
+                else f"stop loss hit ({change:+.1%}) - sold by Alpaca"
+        else:
+            reason = f"take profit hit ({change:+.1%}, target +{ex.target:.1%}) - sold by Alpaca within seconds" if ex \
+                else f"take profit hit ({change:+.1%}) - sold by Alpaca"
+        try:
+            record_exit(agent, acct_id, t.symbol, t.qty, buy, sell, reason, t.opened_at,
+                        t.balance_after, strat.name, when=t.closed_at)
+            if on_exit:
+                on_exit(t, change)
+        except Exception as err:
+            print(f"Could not log Alpaca exit for {t.symbol} ({acct_id}): {err}")

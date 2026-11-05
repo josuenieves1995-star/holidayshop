@@ -51,6 +51,12 @@ orders to rebuild every account, so the rest of the paper account (including any
 trade yourself) is ignored. The small-account day-trade limit is off while paper trading
 (`MAX_DAY_TRADES` in `config.py`), so accounts can buy and sell the same day as often as needed.
 
+**Stops and targets at Alpaca:** when a buy gets whole shares (almost always for penny stocks),
+the stop loss and take profit are placed at Alpaca with it. Alpaca watches the price every
+second and sells the moment either is hit, so stops no longer overshoot between the 30-minute
+runs. The next run logs those sales and learns from them. Time-limit and model sells cancel
+those orders first. Pricey stocks the $100 can't buy whole shares of are still checked every run.
+
 ## Trade journal and learning
 
 - **GitHub issue "Trade journal ($100 paper bot)"**: one comment per buy and sell with the
