@@ -17,13 +17,18 @@ The accounts are split into groups that trade with different rules (`strategies.
 buy signal is offered to every group that accepts it, so the groups' results compare their
 rules on the same trades.
 
+Round 2 (from Nov 6) is built on the first ~300 trades. Pullbacks bought after 10:30 AM won
+50-60%, against 25% overall. Quick scalps lost in every setting and were dropped.
+
 | Group | Accounts | Rules |
 |---|---|---|
-| S1 Baseline | A01-A06 | stocks -2%/+3%/3 days, penny -3%/+5%/2 days |
-| S2 Wide exits | A07-A12 | stocks -4%/+8%/5 days, penny -6%/+10%/5 days |
-| S3 Quick scalps | A13-A18 | stocks -1%/+1.5%, penny -1.5%/+2.5%, sold the same day |
-| S4 Oversold only | A19-A24 | baseline exits, buys only when RSI < 35 |
-| S5 Penny, no model sell | A25-A30 | penny only, baseline exits, the model can't trigger sells |
+| C0 Control | A01-A06 | the old baseline, unfiltered, to measure any improvement against |
+| P1 Pullback | A07-A12 | buys only after a 3-12% 5-day dip, after 10:30 AM; baseline exits |
+| P2 Pullback, wide exits | A13-A18 | same buys; stocks -4%/+8%/5 days, penny -6%/+10%/5 days |
+| P3 Penny pullback, low score | A19-A24 | penny only: pullback + model only mildly sure (margin < 0.3), after 10:30; wide exits |
+| P4 Penny low score | A25-A30 | penny only: margin < 0.3, 5-day move -20% to +5%, after 10:30; baseline exits, model can't sell |
+
+Baseline exits: stocks -2%/+3%/3 days, penny -3%/+5%/2 days.
 
 Groups shared by both bots give each bot 3 of their 6 accounts. `strategies.csv` ranks the
 groups; trust a result after ~30+ trades. To test a new idea, edit a group in `strategies.py`
