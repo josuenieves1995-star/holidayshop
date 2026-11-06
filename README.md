@@ -1,10 +1,10 @@
-# $100 accounts - updated Fri Nov 06, 11:16 AM ET
+# $100 accounts - updated Fri Nov 06, 11:42 AM ET
 
-**Leading strategy:** C0 Control (old baseline) - 2 trades, 0% wins, $-8.74
+**Leading strategy:** C0 Control (old baseline) - 3 trades, 33% wins, $-7.40
 
-**$100 accounts:** 4 up, 26 down, 0 even | best A10 $125.08 | worst A18 $55.26
+**$100 accounts:** 4 up, 26 down, 0 even | best A10 $125.31 | worst A18 $55.26
 
-All 30 accounts together: **$2,552.98** (-447.02) | 341 finished trades, 27% winners
+All 30 accounts together: **$2,564.82** (-435.18) | 342 finished trades, 27% winners
 
 - [strategies.csv](strategies.csv): **strategy groups ranked by profit** (trades opened since 2026-11-06; trust a result after 30+ trades)
 - [accounts.csv](accounts.csv): one row per $100 account
