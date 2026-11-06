@@ -1,6 +1,6 @@
 Rank,Strategy,Rules,Accounts,Finished trades,Win rate,Avg gain per trade,Avg $ per trade,Total profit $,Open trades,Open trades now $,Enough data?
-1,P1 Pullback,"main: -2.0%/+3.0%/3d; penny: -3.0%/+5.0%/2d | buys only if 5-day move -12% to -3%, after 10:30 ET, penny model can sell",A07-A12,1,0%,-2.93%,-2.87,-2.87,3,1.11,need 29 more trades
-2,"P3 Penny pullback, low score","penny: -6.0%/+10.0%/5d | buys only if 5-day move -12% to -3%, penny model score margin < 0.3, after 10:30 ET, penny model can sell",A19-A24,3,0%,-1.40%,-1.14,-3.43,4,-1.13,need 27 more trades
-3,"P4 Penny low score, no extremes","penny: -3.0%/+5.0%/2d | buys only if 5-day move -20% to +5%, penny model score margin < 0.3, after 10:30 ET, penny model can't sell",A25-A30,2,0%,-3.07%,-2.53,-5.05,6,1.02,need 28 more trades
-4,C0 Control (old baseline),main: -2.0%/+3.0%/3d; penny: -3.0%/+5.0%/2d | penny model can sell,A01-A06,5,20%,-4.02%,-3.23,-16.17,5,3.52,need 25 more trades
-5,"P2 Pullback, wide exits","main: -4.0%/+8.0%/5d; penny: -6.0%/+10.0%/5d | buys only if 5-day move -12% to -3%, after 10:30 ET, penny model can sell",A13-A18,0,,,,0,5,11.53,need 30 more trades
+1,"P2 Pullback, wide exits","main: -4.0%/+8.0%/5d; penny: -6.0%/+10.0%/5d | buys only if 5-day move -12% to -3%, after 10:30 ET, penny model can sell",A13-A18,1,0%,-1.67%,-1.24,-1.24,5,15.21,need 29 more trades
+2,P1 Pullback,"main: -2.0%/+3.0%/3d; penny: -3.0%/+5.0%/2d | buys only if 5-day move -12% to -3%, after 10:30 ET, penny model can sell",A07-A12,1,0%,-2.93%,-2.87,-2.87,3,2.47,need 29 more trades
+3,"P3 Penny pullback, low score","penny: -6.0%/+10.0%/5d | buys only if 5-day move -12% to -3%, penny model score margin < 0.3, after 10:30 ET, penny model can sell",A19-A24,4,0%,-1.47%,-1.22,-4.87,4,1.5,need 26 more trades
+4,"P4 Penny low score, no extremes","penny: -3.0%/+5.0%/2d | buys only if 5-day move -20% to +5%, penny model score margin < 0.3, after 10:30 ET, penny model can't sell",A25-A30,2,0%,-3.07%,-2.53,-5.05,6,3.42,need 28 more trades
+5,C0 Control (old baseline),main: -2.0%/+3.0%/3d; penny: -3.0%/+5.0%/2d | penny model can sell,A01-A06,6,33%,-2.72%,-2.21,-13.24,5,3.79,need 24 more trades
