@@ -1,10 +1,10 @@
-# $100 accounts - updated Fri Nov 06, 02:56 PM ET
+# $100 accounts - updated Fri Nov 06, 03:12 PM ET
 
-**Leading strategy:** P2 Pullback, wide exits - 1 trades, 0% wins, $-1.24 | trailing: C0 Control (old baseline) $-13.24
+**Leading strategy:** P2 Pullback, wide exits - 2 trades, 0% wins, $-2.08 | trailing: C0 Control (old baseline) $-13.24
 
-**$100 accounts:** 3 up, 27 down, 0 even | best A10 $128.30 | worst A18 $55.65
+**$100 accounts:** 3 up, 27 down, 0 even | best A10 $128.53 | worst A18 $55.59
 
-All 30 accounts together: **$2,546.23** (-453.77) | 353 finished trades, 26% winners
+All 30 accounts together: **$2,548.86** (-451.14) | 356 finished trades, 26% winners
 
 - [strategies.csv](strategies.csv): **strategy groups ranked by profit** (trades opened since 2026-11-06; trust a result after 30+ trades)
 - [accounts.csv](accounts.csv): one row per $100 account
