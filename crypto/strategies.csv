@@ -1,6 +1,6 @@
 Rank,Strategy,Rules,Accounts,Group return,Finished trades,Win rate,Avg gain per trade,Take profits,Total profit $,Open trades,Edge?
-1,X1 Momentum scalp,"buy coins up 0.3%+ in 15 min and above their 1h average; take profit +0.8%, stop -0.8% (after fees)",C01-C06,+0.00%,0,,,0,0,0,too early (0/30 trades)
-2,X2 Dip scalp,"buy coins whose 5-minute RSI drops below 30; take profit +0.8%, stop -1.0% (after fees)",C07-C12,-0.11%,0,,,0,0,3,too early (0/30 trades)
+1,X2 Dip scalp,"buy coins whose 5-minute RSI drops below 30; take profit +0.8%, stop -1.0% (after fees)",C07-C12,+0.11%,1,100%,+0.80%,1,0.78,2,too early (1/30 trades)
+2,X1 Momentum scalp,"buy coins up 0.3%+ in 15 min and above their 1h average; take profit +0.8%, stop -0.8% (after fees)",C01-C06,+0.00%,0,,,0,0,0,too early (0/30 trades)
 3,X3 Breakout scalp,"buy when price breaks above its last-hour high; take profit +1.0%, stop -0.8% (after fees)",C13-C18,+0.00%,0,,,0,0,0,too early (0/30 trades)
 4,"X4 Momentum, bigger target","same buys as X1, aiming higher; take profit +1.5%, stop -1.2% (after fees)",C19-C24,+0.00%,0,,,0,0,0,too early (0/30 trades)
 5,X5 Follow the best,"uses whichever buy rule (X1-X4) has the best average return so far; take profit +1.0%, stop -1.0% (after fees)",C25-C30,+0.00%,0,,,0,0,0,too early (0/30 trades)

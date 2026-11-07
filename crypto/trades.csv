@@ -1,1 +1,2 @@
 Account,Strategy,Coin,Bought,$ in,Sold,$ out,Gain/Loss $,Gain/Loss %,Held (hours),Account balance after,Why bought,Why sold
+C09,Dip scalp,AVAX/USD,2026-11-07 10:43 AM,97.93,2026-11-07 11:03 AM,98.71,0.78,+0.80%,0.3,100.78,"dip: 5-minute RSI 29, -0.42% in 15 min","take profit hit (+0.80% after fees, target +0.8%) - sold by Alpaca's order the moment the price got there"
