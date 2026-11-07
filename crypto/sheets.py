@@ -73,8 +73,10 @@ def summary_lines(book: Ledger, prices: dict) -> list[str]:
     lines = [f"All {NUM_ACCOUNTS} crypto accounts: **${total:,.2f}** ({total - start:+,.2f}, "
              f"{total / start - 1:+.2%}) | X5 is following {leader.key} ({why})"]
     for r in rows:
-        lines.append(f"- {r['Strategy']}: {r['Avg gain per trade'] or '-'} avg, "
-                     f"{r['Finished trades']} trades, {r['Win rate'] or '-'} wins - {r['Edge?']}")
+        lines.append(f"- {r['Strategy']} ({len(strategies.by_key(r['Strategy'].split()[0]).accounts)} accounts, {r['Accounts']}, {r['Open trades']} in a trade now): "
+                     f"{r['Avg gain per trade'] or '-'} avg, {r['Finished trades']} trades, "
+                     f"{r['Win rate'] or '-'} wins - {r['Edge?']}")
+    lines.append("Each account's balance: accounts.csv in the crypto folder of the trading-data branch.")
     return lines
 
 
