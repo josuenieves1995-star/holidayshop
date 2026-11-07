@@ -17,6 +17,10 @@ The accounts are split into groups that trade with different rules (`strategies.
 buy signal is offered to every group that accepts it, so the groups' results compare their
 rules on the same trades.
 
+**Round 3 (from Nov 9):** P1-P4 only buy when Alpaca can hold the stop loss and take
+profit (whole shares), exit only on those, and the penny model can't sell. A 10-day limit is
+only a safety net, so time-based sells don't muddy the results. C0 keeps the old rules.
+
 Round 2 (from Nov 6) is built on the first ~300 trades. Pullbacks bought after 10:30 AM won
 50-60%, against 25% overall. Quick scalps lost in every setting and were dropped.
 
@@ -74,13 +78,13 @@ those orders first. Pricey stocks the $100 can't buy whole shares of are still c
 2. `.github/workflows/trading-bot.yml` on the default branch.
 
 **Schedule (weekdays, ET):** a Claude scheduled task starts the morning prep at 9:10 AM
-(scan, retrain, briefing) and a trading run every 30 minutes from 9:40 AM to 3:40 PM.
+(scan, retrain, briefing) and a trading run every 15 minutes from 9:40 AM to 3:55 PM.
 GitHub's own schedule only runs a backup morning prep at 13:07 UTC.
 
-**Cost safety:** ~14 runs a weekday. Each run first checks the
-market clock and this month's Actions minutes, and stops in seconds if the market is closed.
-It also stops entirely if the month reaches 1,000 minutes, half of GitHub's 2,000 free
-minutes. Each run has an 8-minute hard timeout.
+**Cost safety:** ~26 runs a weekday (~820 minutes a month), plus the crypto bot's hourly runs
+(~720). Each run first checks the market clock and this month's Actions minutes, and stops in
+seconds if the market is closed. The stock bot stops entirely if the month reaches 1,800
+minutes and crypto at 1,600, under GitHub's 2,000 free minutes. Each run has an 8-minute hard timeout.
 
 Test anytime: Actions -> "Trading bot (paper)" -> Run workflow (tick "force" if the market is closed).
 Pause: Actions -> "Trading bot (paper)" -> ... -> Disable workflow.

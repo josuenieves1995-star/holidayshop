@@ -1,7 +1,7 @@
 """
 Crypto spreadsheet (CSV files GitHub shows as tables), saved to trading-data/crypto/:
 
-- strategies.csv   groups ranked, with the key question answered: does it beat buy & hold?
+- strategies.csv   scalping groups ranked by average gain per trade (after fees)
 - accounts.csv     one row per $100 account
 - trades.csv       every finished trade with when/why it bought and sold
 - open_trades.csv  trades still open
@@ -35,36 +35,31 @@ def _group_return(book: Ledger, st, prices: dict) -> float:
 
 
 def strategy_rows(book: Ledger, prices: dict) -> list[dict]:
-    bench_ret = _group_return(book, strategies.BENCHMARK, prices)
     rows = []
     for st in strategies.STRATEGIES:
-        is_bench = st is strategies.BENCHMARK
         trades = [t for a in st.accounts for t in book.accounts[a].trades
                   if t.opened_at and t.opened_at.astimezone(ET).date().isoformat() >= STRATEGY_START]
         n, wins = len(trades), sum(t.pnl > 0 for t in trades)
         total = sum(t.pnl for t in trades)
-        ret = _group_return(book, st, prices)
-        if is_bench:
-            verdict = "benchmark"
-        elif n < MIN_TRADES:
+        avg = sum(t.pnl_pct for t in trades) / n if n else 0.0
+        if n < MIN_TRADES:
             verdict = f"too early ({n}/{MIN_TRADES} trades)"
-        elif total > 0 and ret > bench_ret:
-            verdict = "YES - profitable and beats buy & hold"
         elif total > 0:
-            verdict = "profitable, but buy & hold did better"
+            verdict = "YES - profitable after fees"
         else:
             verdict = "no - losing money"
         rows.append({
             "Rank": 0, "Strategy": f"{st.key} {st.name}", "Rules": st.describe(),
             "Accounts": f"{st.accounts[0]}-{st.accounts[-1]}",
-            "Group return": _pct(ret), "vs buy & hold": "" if is_bench else _pct(ret - bench_ret),
+            "Group return": _pct(_group_return(book, st, prices)),
             "Finished trades": n, "Win rate": f"{wins / n:.0%}" if n else "",
-            "Avg gain per trade": _pct(sum(t.pnl_pct for t in trades) / n) if n else "",
+            "Avg gain per trade": _pct(avg) if n else "",
+            "Take profits": sum(1 for t in trades if t.auto_exit or t.pnl_pct >= st.target - 0.001),
             "Total profit $": round(total, 2),
             "Open trades": sum(1 for a in st.accounts if a in book.holdings),
-            "Edge?": verdict, "_ret": ret,
+            "Edge?": verdict, "_score": avg if n else -1.0,
         })
-    rows.sort(key=lambda r: r["_ret"], reverse=True)
+    rows.sort(key=lambda r: r["_score"], reverse=True)
     for i, r in enumerate(rows, 1):
         r["Rank"] = i
     return rows
@@ -74,13 +69,11 @@ def summary_lines(book: Ledger, prices: dict) -> list[str]:
     total = book.equity(prices)
     start = ACCOUNT_START * NUM_ACCOUNTS
     rows = strategy_rows(book, prices)
-    bench = next(r for r in rows if r["Edge?"] == "benchmark")
+    leader, why = strategies.best_group(book, STRATEGY_START)
     lines = [f"All {NUM_ACCOUNTS} crypto accounts: **${total:,.2f}** ({total - start:+,.2f}, "
-             f"{total / start - 1:+.2%}) | buy & hold benchmark {bench['Group return']}"]
+             f"{total / start - 1:+.2%}) | X5 is following {leader.key} ({why})"]
     for r in rows:
-        if r is bench:
-            continue
-        lines.append(f"- {r['Strategy']}: {r['Group return']} ({r['vs buy & hold']} vs hold), "
+        lines.append(f"- {r['Strategy']}: {r['Avg gain per trade'] or '-'} avg, "
                      f"{r['Finished trades']} trades, {r['Win rate'] or '-'} wins - {r['Edge?']}")
     return lines
 
@@ -139,8 +132,8 @@ def write(book: Ledger, prices: dict, out_dir: str):
     with open(os.path.join(out_dir, "README.md"), "w", encoding="utf-8") as f:
         f.write(f"# Crypto $100 accounts - updated {datetime.now(ET):%a %b %d, %I:%M %p ET}\n\n"
                 + "\n".join(summary_lines(book, prices)) + "\n\n"
-                "- [strategies.csv](strategies.csv): **does any strategy have an edge?** "
-                f"(needs {MIN_TRADES}+ trades, a profit, and to beat buy & hold)\n"
+                "- [strategies.csv](strategies.csv): **which scalping rule earns the most per trade?** "
+                f"(needs {MIN_TRADES}+ trades and a profit after fees)\n"
                 "- [accounts.csv](accounts.csv) · [trades.csv](trades.csv) · [open_trades.csv](open_trades.csv)\n\n"
                 f"All numbers include a {FEE:.2%} fee per buy and per sell.\n")
 

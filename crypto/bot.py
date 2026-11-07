@@ -1,12 +1,15 @@
 """
-One crypto trading cycle: check every open trade against its strategy's exits, then let
-each strategy group buy the coins its rule picks. Crypto trades 24/7, so there's no
-market-hours check. Self-contained, so it runs as a one-off cloud job.
+One crypto scalping cycle (runs every hour, 24/7):
+  1. log trades Alpaca's take-profit orders sold since the last run,
+  2. check every open trade's stop loss (and the 24h safety limit),
+  3. let each strategy group buy the coins its rule picks on 5-minute bars,
+  4. place each new trade's take profit at Alpaca, so it fills the moment it's reached.
 """
 import math
+import time
 
 from alpaca.trading.client import TradingClient
-from alpaca.trading.requests import MarketOrderRequest, GetAssetsRequest
+from alpaca.trading.requests import MarketOrderRequest, LimitOrderRequest, GetAssetsRequest
 from alpaca.trading.enums import OrderSide, TimeInForce, AssetClass, AssetStatus
 from alpaca.data.historical import CryptoHistoricalDataClient
 from alpaca.data.requests import CryptoLatestTradeRequest
@@ -16,7 +19,7 @@ import ledger as L
 import signals
 import strategies
 from config import (
-    ALPACA_API_KEY, ALPACA_SECRET_KEY, PAPER, UNIVERSE, BENCHMARK_COINS,
+    ALPACA_API_KEY, ALPACA_SECRET_KEY, PAPER, UNIVERSE, STRATEGY_START,
     MAX_TRADE, SCALE_UP_AT, SCALED_TRADE_PCT, MIN_ORDER, FEE,
 )
 
@@ -40,26 +43,63 @@ def trade_dollars(acct: L.Account) -> float:
 
 
 def exit_reason(st: strategies.Strategy, h: L.Holding, price: float) -> str | None:
-    if st.hold_hours == 0:
-        return None  # benchmark: buy and hold
     change = h.value(price) / h.cost - 1  # after fees
     if change <= -st.stop:
-        return f"stop loss hit ({change:+.1%} after fees, limit -{st.stop:.1%})"
+        return f"stop loss hit ({change:+.2%} after fees, limit -{st.stop:.1%})"
     if change >= st.target:
-        return f"take profit hit ({change:+.1%} after fees, target +{st.target:.1%})"
+        return f"take profit hit ({change:+.2%} after fees, target +{st.target:.1%})"
     hours = L.hours_held(h)
     if hours >= st.hold_hours:
-        return f"time limit: held {hours:.0f}h ({change:+.1%} after fees)"
+        return f"safety time limit: held {hours:.0f}h ({change:+.2%} after fees)"
     return None
 
 
 def _order(client: TradingClient, strategy: str, side: str, account: str, symbol: str,
            notional: float | None = None, qty: float | None = None):
-    client.submit_order(MarketOrderRequest(
+    return client.submit_order(MarketOrderRequest(
         symbol=symbol, side=OrderSide.BUY if side == "buy" else OrderSide.SELL,
         notional=notional, qty=qty, time_in_force=TimeInForce.GTC,
         client_order_id=L.new_order_id(strategy, side, account),
     ))
+
+
+def tp_price(avg_cost_per_coin: float, target: float) -> float:
+    """Sell price that gives `target` after both fees (the cost already includes the buy fee)."""
+    p = avg_cost_per_coin * (1 + target) / (1 - FEE)
+    return float(f"{p:.6g}")
+
+
+def place_tp(client: TradingClient, st: strategies.Strategy, account: str, symbol: str,
+             qty: float, avg_cost_per_coin: float) -> bool:
+    qty = math.floor(qty * 1e9) / 1e9
+    if qty <= 0:
+        return False
+    try:
+        client.submit_order(LimitOrderRequest(
+            symbol=symbol, qty=qty, side=OrderSide.SELL, time_in_force=TimeInForce.GTC,
+            limit_price=tp_price(avg_cost_per_coin, st.target),
+            client_order_id=L.new_order_id(st.key, "tp", account),
+        ))
+        return True
+    except Exception as e:
+        print(f"[Crypto] Take-profit order failed {account} {symbol}: {e}")
+        return False
+
+
+def release_tp(raw: TradingClient, order_id: str) -> bool:
+    """Cancel a take-profit order so the bot can sell. False if it already sold."""
+    try:
+        raw.cancel_order_by_id(order_id)
+    except Exception:
+        pass
+    for _ in range(5):
+        status = raw.get_order_by_id(order_id)["status"]
+        if status in ("filled", "partially_filled"):
+            return False
+        if status in ("canceled", "expired", "rejected"):
+            return True
+        time.sleep(1)
+    return False
 
 
 def run_cycle() -> tuple:
@@ -67,28 +107,42 @@ def run_cycle() -> tuple:
     raw = L.raw_client()
     universe = tradable_universe(raw)
     book = L.load(raw)
+    journal.record_auto_exits(book)
     held = L.account_qty(raw)
+    free = dict(held)  # coins not tied up in take-profit orders
+    for h in book.holdings.values():
+        if h.tp_id:
+            free[h.symbol] = free.get(h.symbol, 0.0) - h.tp_qty
 
     sigs = signals.fetch_signals(universe)
     prices = latest_prices(sorted(set(universe) | {h.symbol for h in book.holdings.values()}))
     print(f"[Crypto] {len(universe)} coins | {len(book.holdings)} open trades | "
           f"{sum(1 for a in book.accounts.values() if not a.busy)} idle accounts")
 
-    # --- EXITS ---
+    # --- EXITS: stop loss and safety limit (the take profit waits at Alpaca) ---
     for acct_id, h in list(book.holdings.items()):
         if book.accounts[acct_id].reserved or h.symbol not in prices:
             continue
         st = strategies.for_account(acct_id)
         reason = exit_reason(st, h, prices[h.symbol])
-        if not reason:
+        if not reason or (h.tp_id and reason.startswith("take profit")):
+            tp_qty = min(h.qty, free.get(h.symbol, 0.0))
+            if not h.tp_id and place_tp(client, st, acct_id, h.symbol, tp_qty, h.avg_price):
+                free[h.symbol] = free.get(h.symbol, 0.0) - tp_qty
             continue
-        qty = math.floor(min(h.qty, held.get(h.symbol, 0.0)) * 1e9) / 1e9
+        if h.tp_id:
+            if not release_tp(raw, h.tp_id):
+                print(f"[Crypto] {acct_id} {h.symbol}: take profit filled or couldn't be cancelled - checking next run.")
+                continue
+            free[h.symbol] = free.get(h.symbol, 0.0) + h.tp_qty
+            time.sleep(1)
+        qty = math.floor(min(h.qty, free.get(h.symbol, 0.0)) * 1e9) / 1e9
         if qty <= 0:
             print(f"[Crypto] {acct_id} {h.symbol}: not in the Alpaca account - skipping.")
             continue
         try:
             _order(client, st.key, "sell", acct_id, h.symbol, qty=qty)
-            held[h.symbol] = held.get(h.symbol, 0.0) - qty
+            free[h.symbol] = free.get(h.symbol, 0.0) - qty
             cost, proceeds = h.cost, h.value(prices[h.symbol])
             balance = book.note_sell(h, prices[h.symbol])
             journal.record_exit(acct_id, st.name, h.symbol, cost, proceeds, prices[h.symbol],
@@ -96,26 +150,25 @@ def run_cycle() -> tuple:
         except Exception as e:
             print(f"[Crypto] Sell error {acct_id} {h.symbol}: {e}")
 
-    # --- ENTRIES ---
-    leaders = signals.momentum_leaders(sigs)
-    plans = []  # (strategy, account-chooser, symbol, reason)
-    bench = strategies.BENCHMARK
-    for acct_id, coin in zip(bench.accounts, BENCHMARK_COINS):
-        acct = book.accounts[acct_id]
-        if not acct.busy and not acct.trades and coin in prices:
-            plans.append((bench, acct, coin, "benchmark: buy and hold to compare the strategies against"))
+    # --- ENTRIES: every group takes every coin its rule picks, while it has idle accounts ---
+    leader, leader_why = strategies.best_group(book, STRATEGY_START)
+    plans = []
+    ranked = sorted(sigs.items(), key=lambda kv: kv[1]["fast"]["ret15"], reverse=True)
     for st in strategies.STRATEGIES:
-        if st is bench:
-            continue
-        for sym, sig in sorted(sigs.items(), key=lambda kv: kv[1]["ret24"], reverse=True):
-            why = strategies.wants(st, sig, leaders)
-            if why and sym not in book.symbols_in(st.accounts):
-                acct = book.idle_account(st.accounts)
-                if acct is None:
-                    break
-                plans.append((st, acct, sym, why))
-                acct.symbol = sym  # hold the slot while planning
+        rule = leader.rule if st.rule == "best" else st.rule
+        for sym, sig in ranked:
+            why = strategies.wants(rule, sig)
+            if not why or sym in book.symbols_in(st.accounts):
+                continue
+            acct = book.idle_account(st.accounts)
+            if acct is None:
+                break
+            if st.rule == "best":
+                why = f"{why} (rule copied from {leader_why})"
+            plans.append((st, acct, sym, why))
+            acct.symbol = sym  # hold the slot while planning
 
+    bought = []
     for st, acct, sym, why in plans:
         acct.symbol = None
         dollars = trade_dollars(acct)
@@ -125,12 +178,36 @@ def run_cycle() -> tuple:
         notional = math.floor(dollars / (1 + FEE) * 100) / 100  # leave room for the buy fee
         try:
             balance_before = acct.cash
-            _order(client, st.key, "buy", acct.id, sym, notional=notional)
+            order = _order(client, st.key, "buy", acct.id, sym, notional=notional)
             book.note_buy(acct, sym, dollars)
             journal.record_entry(acct.id, st.name, sym, dollars, price, why,
                                  st.stop, st.target, st.hold_hours, balance_before)
+            bought.append((st, acct.id, sym, str(order.id)))
         except Exception as e:
             print(f"[Crypto] Buy error {acct.id} {sym}: {e}")
+
+    # --- TAKE PROFITS for the new trades, placed at Alpaca as soon as each buy fills ---
+    if bought:
+        filled = []
+        for st, acct_id, sym, oid in bought:
+            for _ in range(5):
+                o = raw.get_order_by_id(oid)
+                if o["status"] == "filled":
+                    filled.append((st, acct_id, sym, float(o["filled_qty"]), float(o["filled_avg_price"])))
+                    break
+                time.sleep(1)
+        if filled:
+            time.sleep(1)
+            free = L.account_qty(raw)
+            for h in L.load(raw).holdings.values():
+                if h.tp_id:
+                    free[h.symbol] = free.get(h.symbol, 0.0) - h.tp_qty
+            for st, acct_id, sym, qty, px in filled:
+                qty = min(qty, free.get(sym, 0.0))
+                if place_tp(client, st, acct_id, sym, qty, px * (1 + FEE)):
+                    free[sym] = free.get(sym, 0.0) - qty
+        if len(filled) < len(bought):
+            print(f"[Crypto] {len(bought) - len(filled)} buys not filled yet - their take profits go in next run.")
 
     if not plans:
         print("[Crypto] No buy signals this cycle.")

@@ -34,7 +34,7 @@ SCALE_UP_AT = 1000.0
 SCALED_TRADE_PCT = 0.25
 MIN_ORDER = 1.0
 ORDER_PREFIX = "cb"
-LEDGER_START = "2026-11-07T00:00:00Z"  # fresh start when crypto moved back here
+LEDGER_START = "2026-11-07T09:09:00Z"  # fresh start for the scalping groups
 
 # Trading fee assumed per buy and per sell (Alpaca's crypto taker fee for small accounts).
 # Applied in the bookkeeping so results reflect what a real account would pay.
@@ -46,8 +46,6 @@ UNIVERSE = [
     "LTC/USD", "BCH/USD", "DOT/USD", "UNI/USD", "AAVE/USD", "SHIB/USD",
 ]
 
-# Strategies compare against these held coins (the "just buy and hold" benchmark).
-BENCHMARK_COINS = ["BTC/USD", "BTC/USD", "ETH/USD", "ETH/USD", "SOL/USD", "SOL/USD"]
 
 # strategies.csv only ranks trades opened on/after this date.
 STRATEGY_START = "2026-11-07"

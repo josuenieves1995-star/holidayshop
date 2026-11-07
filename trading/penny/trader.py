@@ -138,7 +138,8 @@ def run_cycle(agent: DQNAgent, watchlist: list[str]):
                 if price > MAX_PRICE:
                     break
                 spent, protected = broker.buy_protected(client, AGENT, acct.id, sym, dollars, price,
-                                                        price * (1 - ex.stop), price * (1 + ex.target))
+                                                        price * (1 - ex.stop), price * (1 + ex.target),
+                                                        allow_unprotected=not strat.protected_only)
                 if spent <= 0:
                     continue
                 balance_before = acct.cash

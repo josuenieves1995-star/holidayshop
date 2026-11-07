@@ -72,14 +72,19 @@ def _px(p: float) -> float:
 
 
 def buy_protected(client: TradingClient, agent: str, account: str, symbol: str, dollars: float,
-                  price: float, stop_price: float, target_price: float) -> tuple[float, bool]:
+                  price: float, stop_price: float, target_price: float,
+                  allow_unprotected: bool = True) -> tuple[float, bool]:
     """Buy with the stop loss and take profit placed at Alpaca, which watches the price
     every second and sells the moment either is hit (between our 30-minute runs).
     Needs whole shares; when those would leave too much of the money unused (pricey
     stocks), buys fractional shares without protection instead.
+    With allow_unprotected=False it uses any whole number of shares, or doesn't buy.
     Returns (dollars committed, protected)."""
     shares = math.floor(dollars / price)
-    if shares < 1 or shares * price < 0.8 * dollars:
+    if not allow_unprotected:
+        if shares < 1:
+            return 0.0, False
+    elif shares < 1 or shares * price < 0.8 * dollars:
         return buy(client, agent, account, symbol, dollars, price), False
     from alpaca.trading.enums import OrderClass
     from alpaca.trading.requests import TakeProfitRequest, StopLossRequest

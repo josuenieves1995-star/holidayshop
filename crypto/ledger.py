@@ -45,6 +45,11 @@ def _is_bot(coid: str) -> bool:
     return _parts(coid)[0] == ORDER_PREFIX
 
 
+def _side_of(coid: str) -> str | None:
+    p = _parts(coid)
+    return p[2] if len(p) >= 5 else None
+
+
 def _account_of(coid: str) -> str | None:
     p = _parts(coid)
     return p[3] if len(p) >= 5 and _ACCOUNT_RE.match(p[3]) else None
@@ -61,6 +66,8 @@ class Holding:
     qty: float = 0.0
     cost: float = 0.0              # dollars paid including the buy fee
     opened_at: datetime | None = None
+    tp_id: str | None = None        # take-profit order waiting at Alpaca
+    tp_qty: float = 0.0
 
     @property
     def avg_price(self) -> float:
@@ -81,6 +88,7 @@ class ClosedTrade:
     cost: float
     proceeds: float
     balance_after: float
+    auto_exit: str | None = None   # "target" when Alpaca's take-profit order sold it
 
     @property
     def pnl(self) -> float:
@@ -193,16 +201,24 @@ def load(client: TradingClient | None = None) -> Ledger:
             h.cost -= cost
             h.qty -= sell_qty
             acct.cash += proceeds
-            # A leftover worth under a cent is rounding dust: treat the trade as closed.
-            if h.qty <= EPS or h.qty * px < 0.01:
+            # A leftover worth under a cent, or under 1% of the coins, is rounding / fee
+            # dust: treat the trade as closed.
+            if h.qty <= EPS or h.qty * px < 0.01 or h.qty < 0.01 * (h.qty + sell_qty):
                 acct.trades.append(ClosedTrade(acct_id, sym, h.opened_at, when, sell_qty,
-                                               cost + h.cost, proceeds, acct.cash))
+                                               cost + h.cost, proceeds, acct.cash,
+                                               "target" if _side_of(o["client_order_id"]) == "tp" else None))
                 acct.symbol = None
                 del book.holdings[acct_id]
 
     for o in _bot_orders(client, QueryOrderStatus.OPEN):
         acct = accounts.get(_account_of(o["client_order_id"]) or "")
         if acct is None:
+            continue
+        if _side_of(o["client_order_id"]) == "tp":
+            # A take profit waiting at Alpaca: the trade stays open and the bot still checks its stop.
+            h = book.holdings.get(acct.id)
+            if h is not None and h.symbol == pair(o["symbol"]):
+                h.tp_id, h.tp_qty = o["id"], float(o.get("qty") or 0)
             continue
         acct.reserved = True
         if o["side"] == "buy":
