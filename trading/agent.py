@@ -134,7 +134,8 @@ def run_cycle():
             try:
                 price = price_of(symbol)
                 spent, protected = broker.buy_protected(client, AGENT, acct.id, symbol, dollars, price,
-                                                        price * (1 - ex.stop), price * (1 + ex.target))
+                                                        price * (1 - ex.stop), price * (1 + ex.target),
+                                                        allow_unprotected=not strat.protected_only)
                 if spent <= 0:
                     continue
                 balance_before = acct.cash

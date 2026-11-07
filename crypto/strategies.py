@@ -1,9 +1,15 @@
 """
-Crypto strategy experiment. The 30 accounts are split into groups that each test one
-idea. Every idea is a simple, explainable rule on 1-hour price bars, so if one shows an
-edge it's clear what it is and it can be carried to a real account.
+Crypto scalping experiment. The 30 accounts are split into 5 groups of 6. Each group
+buys on a short-term rule (5-minute price bars) and exits on a take profit or a stop
+loss. The take profit is placed at Alpaca right after the buy, so it fills the moment
+the price gets there, even between runs. The stop is checked every run (Alpaca has no
+stop + target pair for crypto). A 24-hour limit only frees an account that got stuck.
 
-A strategy only has an edge if it beats C5, which just buys and holds coins.
+Targets and stops are measured after the 0.25% fee per buy and per sell (0.5% a round
+trip), so a +0.8% target needs the price to rise about 1.3%.
+
+X5 learns from the others: it uses the buy rule with the best average return so far.
+
 To try a new idea, change a group here and move STRATEGY_START in config.py forward.
 """
 from dataclasses import dataclass
@@ -15,14 +21,13 @@ class Strategy:
     name: str
     idea: str
     accounts: tuple
-    stop: float          # sell at this loss
-    target: float        # sell at this gain
-    hold_hours: int      # sell after this long (0 = never: buy and hold)
+    rule: str            # buy rule: "momentum", "dip", "breakout" or "best" (follow the leader)
+    stop: float          # sell at this loss (after fees)
+    target: float        # sell at this gain (after fees)
+    hold_hours: float = 24   # safety limit only
 
     def describe(self) -> str:
-        if self.hold_hours == 0:
-            return f"{self.idea}; never sells"
-        return f"{self.idea}; exits -{self.stop:.1%} / +{self.target:.1%} / {self.hold_hours}h"
+        return f"{self.idea}; take profit +{self.target:.1%}, stop -{self.stop:.1%} (after fees)"
 
 
 def _accts(first: int, last: int) -> tuple:
@@ -30,36 +35,61 @@ def _accts(first: int, last: int) -> tuple:
 
 
 STRATEGIES = [
-    Strategy("C1", "Trend following", "buy coins in an uptrend (price > 50h avg, 20h avg > 50h avg, up over 24h)",
-             _accts(1, 6), stop=0.03, target=0.06, hold_hours=48),
-    Strategy("C2", "Dip buying", "buy oversold coins (1h RSI below 30)",
-             _accts(7, 12), stop=0.03, target=0.03, hold_hours=24),
-    Strategy("C3", "Breakouts", "buy when price breaks above its 24h high",
-             _accts(13, 18), stop=0.025, target=0.05, hold_hours=24),
-    Strategy("C4", "Momentum leaders", "buy the 3 strongest coins of the last 24h (if up 2%+)",
-             _accts(19, 24), stop=0.04, target=0.08, hold_hours=72),
-    Strategy("C5", "Buy & hold (benchmark)", "hold BTC, ETH and SOL",
-             _accts(25, 30), stop=1.0, target=1e9, hold_hours=0),
+    Strategy("X1", "Momentum scalp", "buy coins up 0.3%+ in 15 min and above their 1h average",
+             _accts(1, 6), "momentum", stop=0.008, target=0.008),
+    Strategy("X2", "Dip scalp", "buy coins whose 5-minute RSI drops below 30",
+             _accts(7, 12), "dip", stop=0.010, target=0.008),
+    Strategy("X3", "Breakout scalp", "buy when price breaks above its last-hour high",
+             _accts(13, 18), "breakout", stop=0.008, target=0.010),
+    Strategy("X4", "Momentum, bigger target", "same buys as X1, aiming higher",
+             _accts(19, 24), "momentum", stop=0.012, target=0.015),
+    Strategy("X5", "Follow the best", "uses whichever buy rule (X1-X4) has the best average return so far",
+             _accts(25, 30), "best", stop=0.010, target=0.010),
 ]
 
-BENCHMARK = STRATEGIES[-1]
+LEARNERS = [s for s in STRATEGIES if s.rule != "best"]
+MIN_TRADES_TO_FOLLOW = 5
 _BY_ACCOUNT = {a: s for s in STRATEGIES for a in s.accounts}
+_BY_KEY = {s.key: s for s in STRATEGIES}
 
 
 def for_account(account_id: str) -> Strategy:
     return _BY_ACCOUNT[account_id]
 
 
-def wants(strategy: Strategy, sig: dict, leaders: list) -> str | None:
-    """Why this strategy would buy the coin described by `sig`, or None."""
-    k = strategy.key
-    if k == "C1" and sig["close"] > sig["ema50"] and sig["ema20"] > sig["ema50"] and sig["ret24"] > 0:
-        return (f"uptrend: price {sig['close'] / sig['ema50'] - 1:+.1%} vs 50h avg, "
-                f"20h avg above 50h avg, {sig['ret24']:+.1%} over 24h")
-    if k == "C2" and sig["rsi"] < 30:
-        return f"oversold: 1h RSI {sig['rsi']:.0f}, {sig['ret24']:+.1%} over 24h"
-    if k == "C3" and sig["close"] > sig["high24"]:
-        return f"breakout: price {sig['close'] / sig['high24'] - 1:+.2%} above its 24h high"
-    if k == "C4" and sig["symbol"] in leaders:
-        return f"momentum leader: {sig['ret24']:+.1%} over 24h (top 3 coins)"
+def by_key(key: str) -> Strategy:
+    return _BY_KEY[key]
+
+
+def best_group(book, since: str) -> tuple[Strategy, str]:
+    """The X1-X4 group with the best average return over its last 20 trades (at least 5),
+    and a short note on why. Before any has 5 trades, X1."""
+    from zoneinfo import ZoneInfo
+    et = ZoneInfo("America/New_York")
+    scores = []
+    for st in LEARNERS:
+        trades = sorted((t for a in st.accounts for t in book.accounts[a].trades
+                         if t.opened_at and t.opened_at.astimezone(et).date().isoformat() >= since),
+                        key=lambda t: t.closed_at)[-20:]
+        if len(trades) >= MIN_TRADES_TO_FOLLOW:
+            avg = sum(t.pnl_pct for t in trades) / len(trades)
+            wins = sum(t.pnl > 0 for t in trades) / len(trades)
+            scores.append((avg, st, f"{st.key} leads: {avg:+.2%} avg over its last {len(trades)} trades, {wins:.0%} wins"))
+    if not scores:
+        return LEARNERS[0], f"no group has {MIN_TRADES_TO_FOLLOW} trades yet - using X1"
+    _, st, why = max(scores, key=lambda s: s[0])
+    return st, why
+
+
+def wants(rule: str, sig: dict) -> str | None:
+    """Why this buy rule would buy the coin described by `sig`, or None."""
+    f = sig.get("fast")
+    if not f:
+        return None
+    if rule == "momentum" and f["ret15"] >= 0.003 and f["close"] > f["ema12"]:
+        return f"momentum: {f['ret15']:+.2%} in 15 min, above its 1h average"
+    if rule == "dip" and f["rsi5"] < 30:
+        return f"dip: 5-minute RSI {f['rsi5']:.0f}, {f['ret15']:+.2%} in 15 min"
+    if rule == "breakout" and f["close"] > f["high60"]:
+        return f"breakout: {f['close'] / f['high60'] - 1:+.2%} above its last-hour high"
     return None

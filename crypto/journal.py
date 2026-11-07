@@ -6,10 +6,10 @@ import csv
 import json
 import os
 import urllib.request
-from datetime import datetime
+from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
-from config import STATE_DIR
+from config import STATE_DIR, FEE
 
 ET = ZoneInfo("America/New_York")
 OPEN_PATH = os.path.join(STATE_DIR, "open_trades.json")
@@ -100,16 +100,16 @@ def record_entry(account: str, strategy: str, symbol: str, dollars: float, price
     trades[account] = {"symbol": symbol, "strategy": strategy, "entry_time": t.isoformat(),
                        "entry_price": price, "dollars": dollars, "entry_reason": reason}
     _save(OPEN_PATH, trades)
-    plan = ("hold (benchmark, never sells)" if hold_hours == 0 else
-            f"sell at ${price * (1 - stop):,.6g} (stop) or ${price * (1 + target):,.6g} (target), "
-            f"or after {hold_hours}h")
+    plan = (f"take profit +{target:.1%} after fees (order waits at Alpaca), "
+            f"stop loss -{stop:.1%} after fees (checked every hour), safety limit {hold_hours:.0f}h")
     post(f"🟢 **BUY {symbol}** - account **{account}** [{strategy}] (${balance:.2f}) puts ${dollars:.2f} in "
          f"@ ~${price:,.6g}\n🕒 {_fmt(t)}\n**Why:** {reason}\n**Plan:** {plan}")
 
 
 def record_exit(account: str, strategy: str, symbol: str, cost: float, proceeds: float, price: float,
-                reason: str, opened_at: datetime | None, balance_after: float):
-    t = now_et()
+                reason: str, opened_at: datetime | None, balance_after: float,
+                when: datetime | None = None):
+    t = when.astimezone(now_et().tzinfo) if when else now_et()
     trades = _load(OPEN_PATH, {})
     entry = trades.pop(account, {}) if trades.get(account, {}).get("symbol") == symbol else {}
     _save(OPEN_PATH, trades)
@@ -167,3 +167,25 @@ def daily_recap(lines: list[str]):
     post(f"📊 **{title} {mention}- {now:%a %b %d}**\n" + "\n".join(lines))
     meta[key] = today
     _save(META_PATH, meta)
+
+
+def record_auto_exits(book):
+    """Log trades that Alpaca's take-profit orders sold since the last run."""
+    import strategies
+    for acct_id, e in list(_load(OPEN_PATH, {}).items()):
+        acct = book.accounts.get(acct_id)
+        if acct is None or acct.symbol == e.get("symbol"):
+            continue
+        start = datetime.fromisoformat(e["entry_time"]) if e.get("entry_time") else None
+        t = next((t for t in reversed(acct.trades) if t.symbol == e.get("symbol") and t.auto_exit
+                  and (start is None or t.closed_at >= start - timedelta(minutes=10))), None)
+        if t is None:
+            continue
+        st = strategies.for_account(acct_id)
+        try:
+            record_exit(acct_id, st.name, t.symbol, t.cost, t.proceeds, t.proceeds / t.qty / (1 - FEE),
+                        f"take profit hit ({t.pnl_pct:+.2%} after fees, target +{st.target:.1%}) - "
+                        f"sold by Alpaca's order the moment the price got there",
+                        t.opened_at, t.balance_after, when=t.closed_at)
+        except Exception as err:
+            print(f"Could not log take profit for {t.symbol} ({acct_id}): {err}")

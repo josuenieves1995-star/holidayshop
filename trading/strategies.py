@@ -3,6 +3,9 @@ Strategy experiment: the 30 accounts are split into groups, and each group trade
 with different rules. The same buy signal can be taken by several groups at once,
 so their results compare the rules directly. strategies.csv ranks the groups.
 
+Round 3 (from Nov 9): same groups, but P1-P4 only buy when Alpaca can hold the stop loss
+and take profit, exit only on those (10-day safety limit), and the penny model can't sell.
+
 Round 2 (from Nov 6): built on the first 300 trades. Winners were pullbacks (5-day
 move -12% to -3%) bought after 10:30 AM, and for penny stocks, buys the model was
 only mildly sure of. Quick scalps lost in every setting and were dropped. C0 keeps
@@ -76,6 +79,7 @@ class Strategy:
     entry: Entry = ANY                   # buy filters
     rl_sell: bool = True                 # penny: also sell when its model says SELL
     per_bot: dict = field(default_factory=dict)  # bot -> max accounts it may use in this group
+    protected_only: bool = True          # only buy when Alpaca can hold the stop + target (whole shares)
 
     @property
     def bots(self) -> tuple:
@@ -91,6 +95,8 @@ class Strategy:
             extra.append("buys only if " + self.entry.describe())
         if "penny" in self.exits:
             extra.append("penny model can sell" if self.rl_sell else "penny model can't sell")
+        if self.protected_only:
+            extra.append("stop + target held at Alpaca")
         return "; ".join(parts) + (" | " + ", ".join(extra) if extra else "")
 
     def cap(self, bot: str) -> int:
@@ -109,21 +115,30 @@ BASE_MAIN = Exits(stop=0.02, target=0.03, hold_days=3)
 BASE_PENNY = Exits(stop=0.03, target=0.05, hold_days=2)
 WIDE_MAIN = Exits(stop=0.04, target=0.08, hold_days=5)
 WIDE_PENNY = Exits(stop=0.06, target=0.10, hold_days=5)
+
+# Round 3 groups exit on their stop or target, held at Alpaca. The 10-day limit is only a
+# safety net, so time-based sells don't muddy the results.
+SAFETY_DAYS = 10
+P_MAIN = Exits(stop=0.02, target=0.03, hold_days=SAFETY_DAYS)
+P_PENNY = Exits(stop=0.03, target=0.05, hold_days=SAFETY_DAYS)
+P_WIDE_MAIN = Exits(stop=0.04, target=0.08, hold_days=SAFETY_DAYS)
+P_WIDE_PENNY = Exits(stop=0.06, target=0.10, hold_days=SAFETY_DAYS)
 SPLIT = {"main": 3, "penny": 3}   # groups shared by both bots: 3 accounts each
 
 PULLBACK = Entry(d5_min=-0.12, d5_max=-0.03, after=630)
 
 STRATEGIES = [
     Strategy("C0", "Control (old baseline)", _accts(1, 6),
-             {"main": BASE_MAIN, "penny": BASE_PENNY}, per_bot=SPLIT),
+             {"main": BASE_MAIN, "penny": BASE_PENNY}, per_bot=SPLIT, protected_only=False),
     Strategy("P1", "Pullback", _accts(7, 12),
-             {"main": BASE_MAIN, "penny": BASE_PENNY}, PULLBACK, per_bot=SPLIT),
+             {"main": P_MAIN, "penny": P_PENNY}, PULLBACK, rl_sell=False, per_bot=SPLIT),
     Strategy("P2", "Pullback, wide exits", _accts(13, 18),
-             {"main": WIDE_MAIN, "penny": WIDE_PENNY}, PULLBACK, per_bot=SPLIT),
+             {"main": P_WIDE_MAIN, "penny": P_WIDE_PENNY}, PULLBACK, rl_sell=False, per_bot=SPLIT),
     Strategy("P3", "Penny pullback, low score", _accts(19, 24),
-             {"penny": WIDE_PENNY}, Entry(d5_min=-0.12, d5_max=-0.03, qmargin_max=0.3, after=630)),
+             {"penny": P_WIDE_PENNY}, Entry(d5_min=-0.12, d5_max=-0.03, qmargin_max=0.3, after=630),
+             rl_sell=False),
     Strategy("P4", "Penny low score, no extremes", _accts(25, 30),
-             {"penny": BASE_PENNY}, Entry(d5_min=-0.20, d5_max=0.05, qmargin_max=0.3, after=630),
+             {"penny": P_PENNY}, Entry(d5_min=-0.20, d5_max=0.05, qmargin_max=0.3, after=630),
              rl_sell=False),
 ]
 

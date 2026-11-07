@@ -2,9 +2,9 @@ name: Crypto bot (paper)
 
 on:
   schedule:
-    # Every 2 hours, around the clock (crypto trades 24/7). Off-peak minute so GitHub
-    # is less likely to delay or drop runs. ~360 runs a month.
-    - cron: "17 */2 * * *"
+    # Every hour, around the clock (crypto trades 24/7). Off-peak minute so GitHub
+    # is less likely to delay or drop runs. ~720 runs a month, ~1 billed minute each.
+    - cron: "17 * * * *"
   workflow_dispatch: {}
 
 concurrency:
@@ -36,14 +36,14 @@ jobs:
             crypto
             .github/scripts
 
-      # Crypto stops at 900 minutes for the whole repo, leaving room for the stock bot
-      # (which stops at 1,000). GitHub's free tier is 2,000.
+      # Crypto stops at 1,600 minutes for the whole repo, leaving room for the stock bot
+      # (which stops at 1,800). GitHub's free tier is 2,000. Expected use is ~1,550.
       - name: Guard (minutes cap)
         id: guard
         working-directory: .
         env:
           ALWAYS_OPEN: "true"
-          MAX_MONTHLY_MINUTES: "900"
+          MAX_MONTHLY_MINUTES: "1600"
         run: python3 .github/scripts/trading_guard.py
 
       - uses: actions/setup-python@v5
