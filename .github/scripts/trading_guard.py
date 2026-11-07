@@ -2,8 +2,9 @@
 Runs first in every trading-bot job (standard library only, so it's fast).
 Decides whether the rest of the job should run:
   1. Stop if this month's estimated Actions minutes for the repo are near the cap.
-  2. mode=trade while the market is open, mode=prep in the ~2 hours before it opens
-     (morning scan, retrain and briefing), otherwise skip.
+  2. mode=trade while the market is open (always, with ALWAYS_OPEN=true for crypto),
+     mode=prep in the ~2 hours before it opens (morning scan, retrain and briefing),
+     otherwise skip.
 Writes mode=trade|prep|skip and run=true|false to $GITHUB_OUTPUT.
 """
 import json
@@ -45,6 +46,8 @@ def minutes_used_this_month() -> int:
 
 
 def market_mode() -> str:
+    if os.getenv("ALWAYS_OPEN") == "true":  # crypto trades 24/7: no clock check needed
+        return "trade"
     data = get("https://paper-api.alpaca.markets/v2/clock", {
         "APCA-API-KEY-ID": os.environ["ALPACA_API_KEY"],
         "APCA-API-SECRET-KEY": os.environ["ALPACA_SECRET_KEY"],
