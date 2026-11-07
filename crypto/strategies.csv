@@ -1,0 +1,6 @@
+Rank,Strategy,Rules,Accounts,Group return,vs buy & hold,Finished trades,Win rate,Avg gain per trade,Total profit $,Open trades,Edge?
+1,C2 Dip buying,buy oversold coins (1h RSI below 30); exits -3.0% / +3.0% / 24h,C07-C12,+0.00%,+0.47%,0,,,0,0,too early (0/30 trades)
+2,C3 Breakouts,buy when price breaks above its 24h high; exits -2.5% / +5.0% / 24h,C13-C18,+0.00%,+0.47%,0,,,0,0,too early (0/30 trades)
+3,C4 Momentum leaders,buy the 3 strongest coins of the last 24h (if up 2%+); exits -4.0% / +8.0% / 72h,C19-C24,+0.00%,+0.47%,0,,,0,0,too early (0/30 trades)
+4,C1 Trend following,"buy coins in an uptrend (price > 50h avg, 20h avg > 50h avg, up over 24h); exits -3.0% / +6.0% / 48h",C01-C06,-0.06%,+0.41%,0,,,0,1,too early (0/30 trades)
+5,C5 Buy & hold (benchmark),"hold BTC, ETH and SOL; never sells",C25-C30,-0.47%,,0,,,0,6,benchmark
