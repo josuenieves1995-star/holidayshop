@@ -137,14 +137,12 @@ jobs:
           cd data
           git config user.name "trading-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          # Retry if another run pushed first. Crypto moved to the Cryptonium repo, so its
-          # old folder on this branch is removed.
+          # The crypto bot also writes to this branch; retry if it pushed first.
           for attempt in 1 2 3 4; do
             cp "$RUNNER_TEMP"/sheet/* .
             # Keep Vercel (the shop's host) from building this data-only branch.
             echo '{"git": {"deploymentEnabled": false}}' > vercel.json
-            git rm -r -q --ignore-unmatch crypto
-            git add -A
+            git add -A -- . ':!crypto'
             git diff --cached --quiet && break
             git commit -q -m "Update \$100 accounts spreadsheet"
             git push -q origin trading-data && break
