@@ -1,55 +1,84 @@
 """
-Crypto scalping experiment. The 30 accounts are split into 5 groups of 6. Each group
-buys on a short-term rule (5-minute price bars) and exits on a take profit or a stop
-loss. The take profit is placed at Alpaca right after the buy, so it fills the moment
-the price gets there, even between runs. The stop is checked every run (Alpaca has no
-stop + target pair for crypto). A 24-hour limit only frees an account that got stuck.
+Crypto scalping experiment: 30 separate $100 accounts, each with its own buy trigger
+and its own take profit / stop loss, so every account is its own test.
 
-Targets and stops are measured after the 0.25% fee per buy and per sell (0.5% a round
-trip), so a +0.8% target needs the price to rise about 1.3%.
+- C01-C08 momentum: buy when a coin is up at least X% in 15 minutes (5-minute bars)
+- C09-C16 dip: buy when the 5-minute RSI drops below X
+- C17-C24 breakout: buy when price breaks X% above its last-hour high
+- C25-C30 followers: C25 copies the account with the best average return so far,
+  C26 the second best, and so on (an account needs 3 finished plays to be copied)
 
-X5 learns from the others: it uses the buy rule with the best average return so far.
+Each family pairs 4 trigger levels with a small and a big take profit / stop. The take
+profit is placed at Alpaca right after the buy, so it fills the moment the price gets
+there; the stop is checked every hourly run. Targets and stops are after the 0.25% fee
+per buy and per sell. A 24-hour limit only frees an account that got stuck.
 
-To try a new idea, change a group here and move STRATEGY_START in config.py forward.
+To try new levels, edit the lists below and move STRATEGY_START in config.py forward.
 """
 from dataclasses import dataclass
+from zoneinfo import ZoneInfo
+
+ET = ZoneInfo("America/New_York")
+MIN_PLAYS_TO_COPY = 3
 
 
 @dataclass(frozen=True)
 class Strategy:
-    key: str
+    key: str             # short id used in order tags, e.g. "M01" (no dashes)
     name: str
-    idea: str
-    accounts: tuple
-    rule: str            # buy rule: "momentum", "dip", "breakout" or "best" (follow the leader)
-    stop: float          # sell at this loss (after fees)
-    target: float        # sell at this gain (after fees)
+    accounts: tuple      # the one account that trades it
+    rule: str            # "momentum", "dip", "breakout" or "follow"
+    level: float         # trigger level for the rule (follow: rank to copy, 1 = best)
+    stop: float = 0.0    # sell at this loss (after fees)
+    target: float = 0.0  # sell at this gain (after fees)
     hold_hours: float = 24   # safety limit only
 
+    @property
+    def account(self) -> str:
+        return self.accounts[0]
+
+    def trigger(self) -> str:
+        if self.rule == "momentum":
+            return f"up {self.level:.2%}+ in 15 min, above its 1h average"
+        if self.rule == "dip":
+            return f"5-minute RSI below {self.level:.0f}"
+        if self.rule == "breakout":
+            return f"{self.level:.1%}+ above its last-hour high"
+        return f"copies the #{self.level:.0f} best account"
+
     def describe(self) -> str:
-        return f"{self.idea}; take profit +{self.target:.1%}, stop -{self.stop:.1%} (after fees)"
+        if self.rule == "follow":
+            return f"{self.trigger()} (its trigger, take profit and stop)"
+        return f"buys when {self.trigger()}; take profit +{self.target:.1%}, stop -{self.stop:.1%} (after fees)"
 
 
-def _accts(first: int, last: int) -> tuple:
-    return tuple(f"C{i:02d}" for i in range(first, last + 1))
+SMALL, BIG = (0.008, 0.008), (0.015, 0.012)   # (target, stop)
+DIP_SMALL, DIP_BIG = (0.008, 0.010), (0.015, 0.015)
+BRK_SMALL, BRK_BIG = (0.010, 0.008), (0.015, 0.012)
 
 
-STRATEGIES = [
-    Strategy("X1", "Momentum scalp", "buy coins up 0.3%+ in 15 min and above their 1h average",
-             _accts(1, 6), "momentum", stop=0.008, target=0.008),
-    Strategy("X2", "Dip scalp", "buy coins whose 5-minute RSI drops below 30",
-             _accts(7, 12), "dip", stop=0.010, target=0.008),
-    Strategy("X3", "Breakout scalp", "buy when price breaks above its last-hour high",
-             _accts(13, 18), "breakout", stop=0.008, target=0.010),
-    Strategy("X4", "Momentum, bigger target", "same buys as X1, aiming higher",
-             _accts(19, 24), "momentum", stop=0.012, target=0.015),
-    Strategy("X5", "Follow the best", "uses whichever buy rule (X1-X4) has the best average return so far",
-             _accts(25, 30), "best", stop=0.010, target=0.010),
-]
+def _family(rule: str, first: int, levels: list, pairs: tuple, label) -> list:
+    out, n = [], first
+    for pair in pairs:
+        for lv in levels:
+            target, stop = pair
+            key = f"{rule[0].upper()}{n:02d}"
+            out.append(Strategy(key, f"{label(lv)} · +{target:.1%}/-{stop:.1%}", (f"C{n:02d}",),
+                                rule, lv, stop, target))
+            n += 1
+    return out
 
-LEARNERS = [s for s in STRATEGIES if s.rule != "best"]
-MIN_TRADES_TO_FOLLOW = 5
-_BY_ACCOUNT = {a: s for s in STRATEGIES for a in s.accounts}
+
+STRATEGIES = (
+    _family("momentum", 1, [0.001, 0.0015, 0.002, 0.003], (SMALL, BIG), lambda v: f"Momentum {v:.2%}")
+    + _family("dip", 9, [25, 30, 35, 40], (DIP_SMALL, DIP_BIG), lambda v: f"Dip RSI<{v:.0f}")
+    + _family("breakout", 17, [0.0, 0.001, 0.002, 0.003], (BRK_SMALL, BRK_BIG), lambda v: f"Breakout {v:.1%}")
+    + [Strategy(f"F{n:02d}", f"Follow #{rank} best", (f"C{n:02d}",), "follow", rank)
+       for rank, n in enumerate(range(25, 31), start=1)]
+)
+
+TRADERS = [s for s in STRATEGIES if s.rule != "follow"]
+_BY_ACCOUNT = {s.account: s for s in STRATEGIES}
 _BY_KEY = {s.key: s for s in STRATEGIES}
 
 
@@ -57,39 +86,54 @@ def for_account(account_id: str) -> Strategy:
     return _BY_ACCOUNT[account_id]
 
 
-def by_key(key: str) -> Strategy:
-    return _BY_KEY[key]
+def by_key(key: str) -> Strategy | None:
+    return _BY_KEY.get(key)
 
 
-def best_group(book, since: str) -> tuple[Strategy, str]:
-    """The X1-X4 group with the best average return over its last 20 trades (at least 5),
-    and a short note on why. Before any has 5 trades, X1."""
-    from zoneinfo import ZoneInfo
-    et = ZoneInfo("America/New_York")
-    scores = []
-    for st in LEARNERS:
-        trades = sorted((t for a in st.accounts for t in book.accounts[a].trades
-                         if t.opened_at and t.opened_at.astimezone(et).date().isoformat() >= since),
-                        key=lambda t: t.closed_at)[-20:]
-        if len(trades) >= MIN_TRADES_TO_FOLLOW:
-            avg = sum(t.pnl_pct for t in trades) / len(trades)
-            wins = sum(t.pnl > 0 for t in trades) / len(trades)
-            scores.append((avg, st, f"{st.key} leads: {avg:+.2%} avg over its last {len(trades)} trades, {wins:.0%} wins"))
-    if not scores:
-        return LEARNERS[0], f"no group has {MIN_TRADES_TO_FOLLOW} trades yet - using X1"
-    _, st, why = max(scores, key=lambda s: s[0])
-    return st, why
+def for_holding(h) -> Strategy:
+    """The rules an open trade follows: a follower keeps the rules it copied when it bought."""
+    copied = by_key(getattr(h, "key", None) or "")
+    return copied if copied and copied.rule != "follow" else for_account(h.account)
 
 
-def wants(rule: str, sig: dict) -> str | None:
-    """Why this buy rule would buy the coin described by `sig`, or None."""
+def _plays(book, st: Strategy, since: str) -> list:
+    return [t for t in book.accounts[st.account].trades
+            if t.opened_at and t.opened_at.astimezone(ET).date().isoformat() >= since]
+
+
+def ranked(book, since: str) -> list:
+    """(avg return, win rate, plays, strategy) for accounts with 3+ plays, best first."""
+    out = []
+    for st in TRADERS:
+        plays = _plays(book, st, since)[-20:]
+        if len(plays) >= MIN_PLAYS_TO_COPY:
+            out.append((sum(t.pnl_pct for t in plays) / len(plays),
+                        sum(t.pnl > 0 for t in plays) / len(plays), len(plays), st))
+    return sorted(out, key=lambda r: r[0], reverse=True)
+
+
+DEFAULT_COPIES = ["M01", "D10", "B17", "M05", "D14", "B21"]   # until enough plays exist
+
+
+def copy_target(follower: Strategy, ranking: list) -> tuple[Strategy, str]:
+    """Which account's rules a follower uses now, and why."""
+    rank = int(follower.level)
+    if len(ranking) >= rank:
+        avg, wins, n, st = ranking[rank - 1]
+        return st, f"copying {st.account} ({st.name}): #{rank} best, {avg:+.2%} avg over {n} plays, {wins:.0%} wins"
+    st = by_key(DEFAULT_COPIES[rank - 1])
+    return st, f"copying {st.account} ({st.name}) until accounts have {MIN_PLAYS_TO_COPY}+ plays"
+
+
+def wants(st: Strategy, sig: dict) -> str | None:
+    """Why this account's trigger would buy the coin described by `sig`, or None."""
     f = sig.get("fast")
     if not f:
         return None
-    if rule == "momentum" and f["ret15"] >= 0.003 and f["close"] > f["ema12"]:
-        return f"momentum: {f['ret15']:+.2%} in 15 min, above its 1h average"
-    if rule == "dip" and f["rsi5"] < 30:
-        return f"dip: 5-minute RSI {f['rsi5']:.0f}, {f['ret15']:+.2%} in 15 min"
-    if rule == "breakout" and f["close"] > f["high60"]:
-        return f"breakout: {f['close'] / f['high60'] - 1:+.2%} above its last-hour high"
+    if st.rule == "momentum" and f["ret15"] >= st.level and f["close"] > f["ema12"]:
+        return f"momentum: {f['ret15']:+.2%} in 15 min (trigger {st.level:.2%}), above its 1h average"
+    if st.rule == "dip" and f["rsi5"] < st.level:
+        return f"dip: 5-minute RSI {f['rsi5']:.0f} (trigger <{st.level:.0f}), {f['ret15']:+.2%} in 15 min"
+    if st.rule == "breakout" and f["close"] > f["high60"] * (1 + st.level):
+        return f"breakout: {f['close'] / f['high60'] - 1:+.2%} above its last-hour high (trigger {st.level:.1%})"
     return None

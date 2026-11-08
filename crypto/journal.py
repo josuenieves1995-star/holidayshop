@@ -182,9 +182,10 @@ def record_auto_exits(book):
                   and (start is None or t.closed_at >= start - timedelta(minutes=10))), None)
         if t is None:
             continue
-        st = strategies.for_account(acct_id)
+        st = strategies.by_key(t.key or "") or strategies.for_account(acct_id)
         try:
-            record_exit(acct_id, st.name, t.symbol, t.cost, t.proceeds, t.proceeds / t.qty / (1 - FEE),
+            record_exit(acct_id, strategies.for_account(acct_id).name, t.symbol, t.cost, t.proceeds,
+                        t.proceeds / t.qty / (1 - FEE),
                         f"take profit hit ({t.pnl_pct:+.2%} after fees, target +{st.target:.1%}) - "
                         f"sold by Alpaca's order the moment the price got there",
                         t.opened_at, t.balance_after, when=t.closed_at)

@@ -123,7 +123,7 @@ def run_cycle() -> tuple:
     for acct_id, h in list(book.holdings.items()):
         if book.accounts[acct_id].reserved or h.symbol not in prices:
             continue
-        st = strategies.for_account(acct_id)
+        st = strategies.for_holding(h)
         reason = exit_reason(st, h, prices[h.symbol])
         if not reason or (h.tp_id and reason.startswith("take profit")):
             tp_qty = min(h.qty, free.get(h.symbol, 0.0))
@@ -150,26 +150,24 @@ def run_cycle() -> tuple:
         except Exception as e:
             print(f"[Crypto] Sell error {acct_id} {h.symbol}: {e}")
 
-    # --- ENTRIES: every group takes every coin its rule picks, while it has idle accounts ---
-    leader, leader_why = strategies.best_group(book, STRATEGY_START)
+    # --- ENTRIES: each account has its own trigger; followers copy the best accounts ---
+    ranking = strategies.ranked(book, STRATEGY_START)
     plans = []
-    ranked = sorted(sigs.items(), key=lambda kv: kv[1]["fast"]["ret15"], reverse=True)
+    ranked_sigs = sorted(sigs.items(), key=lambda kv: kv[1]["fast"]["ret15"], reverse=True)
     for st in strategies.STRATEGIES:
-        rule = leader.rule if st.rule == "best" else st.rule
-        for sym, sig in ranked:
-            why = strategies.wants(rule, sig)
-            if not why or sym in book.symbols_in(st.accounts):
-                continue
-            acct = book.idle_account(st.accounts)
-            if acct is None:
+        acct = book.accounts[st.account]
+        if acct.busy or acct.cash < MIN_ORDER:
+            continue
+        rules, note = (strategies.copy_target(st, ranking) if st.rule == "follow" else (st, ""))
+        for sym, sig in ranked_sigs:
+            why = strategies.wants(rules, sig)
+            if why:
+                plans.append((rules, acct, sym, f"{why} ({note})" if note else why, st.name))
+                acct.symbol = sym  # hold the slot while planning
                 break
-            if st.rule == "best":
-                why = f"{why} (rule copied from {leader_why})"
-            plans.append((st, acct, sym, why))
-            acct.symbol = sym  # hold the slot while planning
 
     bought = []
-    for st, acct, sym, why in plans:
+    for st, acct, sym, why, label in plans:
         acct.symbol = None
         dollars = trade_dollars(acct)
         price = prices.get(sym)
@@ -180,7 +178,7 @@ def run_cycle() -> tuple:
             balance_before = acct.cash
             order = _order(client, st.key, "buy", acct.id, sym, notional=notional)
             book.note_buy(acct, sym, dollars)
-            journal.record_entry(acct.id, st.name, sym, dollars, price, why,
+            journal.record_entry(acct.id, label, sym, dollars, price, why,
                                  st.stop, st.target, st.hold_hours, balance_before)
             bought.append((st, acct.id, sym, str(order.id)))
         except Exception as e:
