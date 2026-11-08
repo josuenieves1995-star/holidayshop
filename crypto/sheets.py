@@ -90,6 +90,27 @@ def account_rows(book: Ledger, prices: dict) -> list[dict]:
     return rows
 
 
+def learning_lines() -> list[str]:
+    """Signal vs fallback plays, and each rule family, from the journal."""
+    rows = [r for r in journal.closed_trades() if (r.get("entry_time") or "")[:10] >= STRATEGY_START]
+
+    def stat(label, rs):
+        if not rs:
+            return f"- {label}: no plays yet"
+        pnl = [float(r["pnl_pct"]) for r in rs]
+        return (f"- {label}: {len(rs)} plays, {sum(p > 0 for p in pnl) / len(rs):.0%} wins, "
+                f"{sum(pnl) / len(rs):+.2%} avg")
+
+    met = [r for r in rows if r.get("entry_reason", "").startswith("trigger met")]
+    fallback = [r for r in rows if r.get("entry_reason", "").startswith("trigger not met")]
+    out = [stat("Trigger met", met), stat("Trigger not met (closest coin)", fallback)]
+    for fam in ("momentum", "dip", "breakout"):
+        out.append(stat(fam.capitalize(), [r for r in rows if f"- {fam}:" in r.get("entry_reason", "")
+                                           or (r.get("entry_reason", "").startswith("trigger not met")
+                                               and fam in r.get("strategy", "").lower())]))
+    return out
+
+
 def summary_lines(book: Ledger, prices: dict) -> list[str]:
     total = book.equity(prices)
     start = ACCOUNT_START * NUM_ACCOUNTS
@@ -114,6 +135,7 @@ def summary_lines(book: Ledger, prices: dict) -> list[str]:
     for st in strategies.STRATEGIES:
         if st.rule == "follow":
             lines.append(f"- {st.account} {st.name}: {strategies.copy_target(st, ranking)[1]}")
+    lines += ["", "**What's working** (plays since " + STRATEGY_START + "):"] + learning_lines()
     lines.append("Every play with why it bought and sold: trades.csv in the crypto folder of the trading-data branch.")
     return lines
 
