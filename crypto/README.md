@@ -19,6 +19,10 @@ run (Alpaca has no stop + target pair for crypto). A 24-hour limit only frees a 
 | C17-C20, C21-C24 Breakout | 0.0% / 0.1% / 0.2% / 0.3% above its last-hour high | +1.0%/-0.8%, then +1.5%/-1.2% |
 | C25-C30 Followers | C25 copies the best account so far (3+ plays), C26 the 2nd best, ... C30 the 6th | the copied account's |
 
+Every idle account buys on every run: the coin that meets its trigger if one does, otherwise
+the coin closest to its trigger (marked "trigger not met" in the journal, so the two can be
+compared). Accounts with the same rule spread across different coins.
+
 Fees are 0.5% a round trip, so a +0.8% target needs about a 1.3% rise. The summary and
 `accounts.csv` list every account; `strategies.csv` ranks them by average gain per play.
 To test new levels, edit `strategies.py` and move `STRATEGY_START` in `config.py`.
