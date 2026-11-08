@@ -137,3 +137,38 @@ def wants(st: Strategy, sig: dict) -> str | None:
     if st.rule == "breakout" and f["close"] > f["high60"] * (1 + st.level):
         return f"breakout: {f['close'] / f['high60'] - 1:+.2%} above its last-hour high (trigger {st.level:.1%})"
     return None
+
+
+def _score(rule: str, f: dict) -> float:
+    """How close a coin is to this rule's trigger (higher = closer)."""
+    if rule == "momentum":
+        return f["ret15"]
+    if rule == "dip":
+        return -f["rsi5"]
+    return f["close"] / f["high60"] - 1   # breakout
+
+
+def choose(st: Strategy, sigs: dict, taken: set) -> tuple[str | None, str]:
+    """The coin this account buys now, and why. Every idle account buys something: a coin
+    that meets its trigger if there is one, otherwise the coin closest to it. Coins already
+    picked by the same rule this run are skipped when there's another choice, so accounts
+    spread across coins instead of all making the same trade."""
+    cands = sorted(((_score(st.rule, s["fast"]), sym, s) for sym, s in sigs.items() if s.get("fast")),
+                   key=lambda c: c[0], reverse=True)
+    if not cands:
+        return None, ""
+    met = [c for c in cands if wants(st, c[2])]
+    pool = met or cands
+    pick = next((c for c in pool if c[1] not in taken), pool[0])
+    _, sym, sig = pick
+    why = wants(st, sig)
+    if why:
+        return sym, f"trigger met - {why}"
+    f = sig["fast"]
+    if st.rule == "momentum":
+        best = f"{f['ret15']:+.2%} in 15 min (trigger {st.level:.2%})"
+    elif st.rule == "dip":
+        best = f"5-minute RSI {f['rsi5']:.0f} (trigger <{st.level:.0f})"
+    else:
+        best = f"{f['close'] / f['high60'] - 1:+.2%} vs its last-hour high (trigger {st.level:.1%})"
+    return sym, f"trigger not met - closest coin for this rule: {best}"

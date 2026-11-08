@@ -150,21 +150,22 @@ def run_cycle() -> tuple:
         except Exception as e:
             print(f"[Crypto] Sell error {acct_id} {h.symbol}: {e}")
 
-    # --- ENTRIES: each account has its own trigger; followers copy the best accounts ---
+    # --- ENTRIES: every idle account buys every run. Its own trigger picks the coin when it
+    # fires; otherwise the coin closest to the trigger (labelled, so both can be compared).
+    # Followers copy the best accounts' rules.
     ranking = strategies.ranked(book, STRATEGY_START)
-    plans = []
-    ranked_sigs = sorted(sigs.items(), key=lambda kv: kv[1]["fast"]["ret15"], reverse=True)
+    plans, taken = [], {}
     for st in strategies.STRATEGIES:
         acct = book.accounts[st.account]
         if acct.busy or acct.cash < MIN_ORDER:
             continue
         rules, note = (strategies.copy_target(st, ranking) if st.rule == "follow" else (st, ""))
-        for sym, sig in ranked_sigs:
-            why = strategies.wants(rules, sig)
-            if why:
-                plans.append((rules, acct, sym, f"{why} ({note})" if note else why, st.name))
-                acct.symbol = sym  # hold the slot while planning
-                break
+        fam = taken.setdefault(rules.rule, set())
+        sym, why = strategies.choose(rules, sigs, fam)
+        if sym:
+            fam.add(sym)
+            plans.append((rules, acct, sym, f"{why} ({note})" if note else why, st.name))
+            acct.symbol = sym  # hold the slot while planning
 
     bought = []
     for st, acct, sym, why, label in plans:
