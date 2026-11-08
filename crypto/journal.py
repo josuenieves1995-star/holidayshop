@@ -150,22 +150,23 @@ def open_entry(account: str, symbol: str) -> dict:
     return e if e.get("symbol") == symbol else {}
 
 
+SLOTS = {1: "night", 7: "morning", 13: "afternoon", 19: "evening"}  # summary hours, ET
+
+
 def daily_recap(lines: list[str]):
-    """Twice a day (crypto trades 24/7): a morning summary from 7 AM ET and an evening
-    one from 8 PM ET. Each @-mentions the owner so GitHub emails and pushes it."""
+    """A summary every 6 hours (crypto trades 24/7): from 1 AM, 7 AM, 1 PM and 7 PM ET.
+    Each @-mentions the owner so GitHub emails it; a Claude task also pushes it to the phone."""
     meta = _load(META_PATH, {})
     now = now_et()
-    today = now.date().isoformat()
-    if 7 <= now.hour < 12 and meta.get("morning_date") != today:
-        key, title = "morning_date", "Crypto morning summary"
-    elif now.hour >= 20 and meta.get("recap_date") != today:
-        key, title = "recap_date", "Crypto evening recap"
-    else:
+    start = max(h for h in SLOTS if h <= now.hour) if now.hour >= 1 else 19
+    day = now.date() if now.hour >= 1 else now.date() - timedelta(days=1)
+    key = f"{day.isoformat()}-{start:02d}"
+    if meta.get("summary_slot") == key:
         return
     user = os.getenv("NOTIFY_USER", "").strip()
     mention = f"@{user} " if user else ""
-    post(f"📊 **{title} {mention}- {now:%a %b %d}**\n" + "\n".join(lines))
-    meta[key] = today
+    post(f"📊 **Crypto {SLOTS[start]} summary {mention}- {now:%a %b %d, %I:%M %p} ET**\n" + "\n".join(lines))
+    meta["summary_slot"] = key
     _save(META_PATH, meta)
 
 

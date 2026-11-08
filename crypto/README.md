@@ -32,13 +32,14 @@ To test a new idea, change a group in `strategies.py` and move `STRATEGY_START` 
 - Spreadsheet: `crypto/` folder on the **`trading-data`** branch (`strategies.csv`,
   `accounts.csv`, `trades.csv`, `open_trades.csv`).
 - Journal: GitHub issue **"Crypto trade journal ($100 paper bot)"**, one comment per trade and
-  a morning summary (from 7 AM ET) and an evening recap (from 8 PM ET) that @-mention the repo
-  owner (email + push).
+  a summary every 6 hours (1 AM, 7 AM, 1 PM, 7 PM ET) that @-mentions the repo owner. A Claude
+  scheduled task pushes each summary to the phone.
 
 ## How it runs
 
-`.github/workflows/crypto-bot.yml` runs every hour around the clock (~720 runs a month, about
-1 billed minute each). Each run logs take profits Alpaca filled, checks stops, buys new
+A Claude scheduled task starts `.github/workflows/crypto-bot.yml` every hour at :17 around the
+clock (~720 runs a month, about 1 billed minute each). GitHub's own hourly schedule skipped
+most runs, so it's off. Each run logs take profits Alpaca filled, checks stops, buys new
 signals, places their take profits, and updates the spreadsheet. It stops for the month if
 the repo's Actions minutes reach 1,600 (the stock bot stops at 1,800; free tier is 2,000).
 Orders are tagged `cb-...`, so the stock bot and the crypto bot never touch each other's trades.

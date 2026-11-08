@@ -1,10 +1,8 @@
 name: Crypto bot (paper)
 
 on:
-  schedule:
-    # Every hour, around the clock (crypto trades 24/7). Off-peak minute so GitHub
-    # is less likely to delay or drop runs. ~720 runs a month, ~1 billed minute each.
-    - cron: "17 * * * *"
+  # Started every hour at :17 by a Claude scheduled task (GitHub's own schedule skipped most
+  # runs). ~720 runs a month, ~1 billed minute each.
   workflow_dispatch: {}
 
 concurrency:
