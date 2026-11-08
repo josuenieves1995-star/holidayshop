@@ -1,4 +1,4 @@
-# Crypto $100 accounts - updated Sat Nov 07, 07:43 PM ET
+# Crypto $100 accounts - updated Sun Nov 08, 01:51 AM ET
 
 All 30 crypto accounts: **$3,002.10** (+2.10, +0.07%) | X5 is following X1 (no group has 5 trades yet - using X1)
 - X2 Dip scalp (6 accounts, C07-C12, 0 in a trade now): +0.72% avg, 3 trades, 100% wins - too early (3/30 trades)
