@@ -49,14 +49,14 @@ def strategy_rows(book: Ledger, prices: dict) -> list[dict]:
         else:
             verdict = "no - losing money"
         rows.append({
-            "Rank": 0, "Strategy": f"{st.key} {st.name}", "Rules": st.describe(),
-            "Accounts": f"{st.accounts[0]}-{st.accounts[-1]}",
+            "Rank": 0, "Strategy": st.name, "Rules": st.describe(),
+            "Account": st.account,
             "Group return": _pct(_group_return(book, st, prices)),
             "Finished trades": n, "Win rate": f"{wins / n:.0%}" if n else "",
             "Avg gain per trade": _pct(avg) if n else "",
-            "Take profits": sum(1 for t in trades if t.auto_exit or t.pnl_pct >= st.target - 0.001),
+            "Take profits": sum(1 for t in trades if t.auto_exit),
             "Total profit $": round(total, 2),
-            "Open trades": sum(1 for a in st.accounts if a in book.holdings),
+            "Open now": "yes" if st.account in book.holdings else "",
             "Edge?": verdict, "_score": avg if n else -1.0,
         })
     rows.sort(key=lambda r: r["_score"], reverse=True)
@@ -94,7 +94,6 @@ def summary_lines(book: Ledger, prices: dict) -> list[str]:
     total = book.equity(prices)
     start = ACCOUNT_START * NUM_ACCOUNTS
     rows = strategy_rows(book, prices)
-    leader, why = strategies.best_group(book, STRATEGY_START)
     lines = [f"All {NUM_ACCOUNTS} crypto accounts: **${total:,.2f}** ({total - start:+,.2f}, "
              f"{total / start - 1:+.2%}) | {sum(len(a.trades) for a in book.accounts.values())} plays finished",
              "", "| Account | Rule | Balance | Gain | Plays | Wins | Now |", "|---|---|---|---|---|---|---|"]
@@ -107,10 +106,14 @@ def summary_lines(book: Ledger, prices: dict) -> list[str]:
         for t in reversed(recent):
             lines.append(f"- {t.account} {t.symbol}: {t.pnl_pct:+.2%} (${t.pnl:+.2f}), "
                          f"sold {_t(t.closed_at)[11:]} ET" + (" by its take profit" if t.auto_exit else ""))
-    lines += ["", f"**Rules compared** (X5 copies the best; now {leader.key} - {why}):"]
-    for r in rows:
-        lines.append(f"- {r['Strategy']}: {r['Avg gain per trade'] or '-'} avg, {r['Finished trades']} plays, "
-                     f"{r['Win rate'] or '-'} wins")
+    ranking = strategies.ranked(book, STRATEGY_START)
+    lines += ["", "**Best accounts so far** (3+ plays):"]
+    lines += [f"- {st.account} {st.name}: {avg:+.2%} avg, {n} plays, {wins:.0%} wins"
+              for avg, wins, n, st in ranking[:5]] or ["- none yet"]
+    lines += ["", "**Followers now:**"]
+    for st in strategies.STRATEGIES:
+        if st.rule == "follow":
+            lines.append(f"- {st.account} {st.name}: {strategies.copy_target(st, ranking)[1]}")
     lines.append("Every play with why it bought and sold: trades.csv in the crypto folder of the trading-data branch.")
     return lines
 

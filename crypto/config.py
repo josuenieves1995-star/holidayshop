@@ -48,4 +48,4 @@ UNIVERSE = [
 
 
 # strategies.csv only ranks trades opened on/after this date.
-STRATEGY_START = "2026-11-07"
+STRATEGY_START = "2026-11-08"

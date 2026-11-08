@@ -66,6 +66,7 @@ class Holding:
     qty: float = 0.0
     cost: float = 0.0              # dollars paid including the buy fee
     opened_at: datetime | None = None
+    key: str | None = None          # rules it bought under (a follower keeps the rules it copied)
     tp_id: str | None = None        # take-profit order waiting at Alpaca
     tp_qty: float = 0.0
 
@@ -89,6 +90,7 @@ class ClosedTrade:
     proceeds: float
     balance_after: float
     auto_exit: str | None = None   # "target" when Alpaca's take-profit order sold it
+    key: str | None = None         # rules it bought under
 
     @property
     def pnl(self) -> float:
@@ -188,7 +190,8 @@ def load(client: TradingClient | None = None) -> Ledger:
 
         if o["side"] == "buy":
             if h is None or h.symbol != sym:
-                h = book.holdings[acct_id] = Holding(sym, acct_id, opened_at=when)
+                h = book.holdings[acct_id] = Holding(sym, acct_id, opened_at=when,
+                                                     key=_parts(o["client_order_id"])[1])
                 acct.symbol = sym
             cost = qty * px * (1 + FEE)
             h.qty += qty
@@ -206,7 +209,8 @@ def load(client: TradingClient | None = None) -> Ledger:
             if h.qty <= EPS or h.qty * px < 0.01 or h.qty < 0.01 * (h.qty + sell_qty):
                 acct.trades.append(ClosedTrade(acct_id, sym, h.opened_at, when, sell_qty,
                                                cost + h.cost, proceeds, acct.cash,
-                                               "target" if _side_of(o["client_order_id"]) == "tp" else None))
+                                               "target" if _side_of(o["client_order_id"]) == "tp" else None,
+                                               h.key))
                 acct.symbol = None
                 del book.holdings[acct_id]
 

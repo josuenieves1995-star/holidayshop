@@ -5,27 +5,23 @@ learning which rule earns the most. Same setup as the stock bot in `../trading`:
 (C01-C30, fresh $100 start on Nov 7 2026), one trade at a time each, never more than $100 per trade (25% of the balance once
 an account reaches $1,000). All results include a **0.25% fee per buy and per sell**.
 
-## Scalping experiment (`strategies.py`, from Nov 7)
+## Scalping experiment (`strategies.py`, from Nov 8)
 
-Every group buys on 5-minute price bars and exits on a **take profit** or a **stop loss**
-(measured after fees). The take profit is placed at Alpaca right after the buy, so it fills
-the moment the price gets there, even between runs. The stop is checked every hourly run
-(Alpaca has no stop + target pair for crypto). A 24-hour limit only frees a stuck account.
+Every one of the 30 accounts is its own test, with its own buy trigger (5-minute price bars)
+and its own take profit / stop loss (after fees). The take profit is placed at Alpaca right
+after the buy, so it fills the moment the price gets there. The stop is checked every hourly
+run (Alpaca has no stop + target pair for crypto). A 24-hour limit only frees a stuck account.
 
-| Group | Accounts | Buys when | Take profit / stop |
-|---|---|---|---|
-| X1 Momentum scalp | C01-C06 | up 0.3%+ in 15 min and above its 1-hour average | +0.8% / -0.8% |
-| X2 Dip scalp | C07-C12 | 5-minute RSI below 30 | +0.8% / -1.0% |
-| X3 Breakout scalp | C13-C18 | price breaks above its last-hour high | +1.0% / -0.8% |
-| X4 Momentum, bigger target | C19-C24 | same as X1 | +1.5% / -1.2% |
-| X5 Follow the best | C25-C30 | whichever rule (X1-X4) has the best average return over its last 20 trades | +1.0% / -1.0% |
+| Accounts | Trigger levels | Take profit / stop |
+|---|---|---|
+| C01-C04, C05-C08 Momentum | up 0.10% / 0.15% / 0.20% / 0.30% in 15 min, above its 1h average | +0.8%/-0.8%, then +1.5%/-1.2% |
+| C09-C12, C13-C16 Dip | 5-minute RSI below 25 / 30 / 35 / 40 | +0.8%/-1.0%, then +1.5%/-1.5% |
+| C17-C20, C21-C24 Breakout | 0.0% / 0.1% / 0.2% / 0.3% above its last-hour high | +1.0%/-0.8%, then +1.5%/-1.2% |
+| C25-C30 Followers | C25 copies the best account so far (3+ plays), C26 the 2nd best, ... C30 the 6th | the copied account's |
 
-Every group takes every coin its rule picks while it has an idle account, so there are as
-many plays as possible. Fees are 0.5% a round trip, so a +0.8% target needs about a 1.3% rise.
-
-Coins: BTC, ETH, SOL, DOGE, XRP, AVAX, LINK, LTC, BCH, DOT, UNI, AAVE, SHIB (USD pairs).
-`strategies.csv` ranks the groups by average gain per trade; trust a result after 30+ trades.
-To test a new idea, change a group in `strategies.py` and move `STRATEGY_START` in `config.py`.
+Fees are 0.5% a round trip, so a +0.8% target needs about a 1.3% rise. The summary and
+`accounts.csv` list every account; `strategies.csv` ranks them by average gain per play.
+To test new levels, edit `strategies.py` and move `STRATEGY_START` in `config.py`.
 
 ## Where to see it
 
