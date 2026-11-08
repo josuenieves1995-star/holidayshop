@@ -65,18 +65,53 @@ def strategy_rows(book: Ledger, prices: dict) -> list[dict]:
     return rows
 
 
+def account_rows(book: Ledger, prices: dict) -> list[dict]:
+    """One row per $100 account, each tracked on its own."""
+    rows = []
+    for a in book.accounts.values():
+        bal = book.balance(a, prices)
+        n, wins = len(a.trades), sum(t.pnl > 0 for t in a.trades)
+        h = book.holdings.get(a.id)
+        if h:
+            px = prices.get(h.symbol, h.avg_price)
+            status = f"Holding {h.symbol} ({h.value(px) / h.cost - 1:+.2%})"
+        else:
+            status = "Order pending" if a.reserved else "Waiting for a signal"
+        rows.append({
+            "Account": a.id, "Rule": strategies.for_account(a.id).name, "Balance": round(bal, 2),
+            "Started with": ACCOUNT_START, "Gain/Loss $": round(bal - ACCOUNT_START, 2),
+            "Gain/Loss %": _pct(bal / ACCOUNT_START - 1),
+            "Trades done": n, "Wins": wins, "Losses": n - wins,
+            "Win rate": f"{wins / n:.0%}" if n else "",
+            "Best trade": _pct(max(t.pnl_pct for t in a.trades)) if n else "",
+            "Worst trade": _pct(min(t.pnl_pct for t in a.trades)) if n else "",
+            "Status": status,
+        })
+    return rows
+
+
 def summary_lines(book: Ledger, prices: dict) -> list[str]:
     total = book.equity(prices)
     start = ACCOUNT_START * NUM_ACCOUNTS
     rows = strategy_rows(book, prices)
     leader, why = strategies.best_group(book, STRATEGY_START)
     lines = [f"All {NUM_ACCOUNTS} crypto accounts: **${total:,.2f}** ({total - start:+,.2f}, "
-             f"{total / start - 1:+.2%}) | X5 is following {leader.key} ({why})"]
+             f"{total / start - 1:+.2%}) | {sum(len(a.trades) for a in book.accounts.values())} plays finished",
+             "", "| Account | Rule | Balance | Gain | Plays | Wins | Now |", "|---|---|---|---|---|---|---|"]
+    for r in account_rows(book, prices):
+        lines.append(f"| {r['Account']} | {r['Rule']} | ${r['Balance']:.2f} | {r['Gain/Loss %']} | "
+                     f"{r['Trades done']} | {r['Wins']} | {r['Status']} |")
+    recent = book.closed[-10:]
+    if recent:
+        lines += ["", "**Latest plays:**"]
+        for t in reversed(recent):
+            lines.append(f"- {t.account} {t.symbol}: {t.pnl_pct:+.2%} (${t.pnl:+.2f}), "
+                         f"sold {_t(t.closed_at)[11:]} ET" + (" by its take profit" if t.auto_exit else ""))
+    lines += ["", f"**Rules compared** (X5 copies the best; now {leader.key} - {why}):"]
     for r in rows:
-        lines.append(f"- {r['Strategy']} ({len(strategies.by_key(r['Strategy'].split()[0]).accounts)} accounts, {r['Accounts']}, {r['Open trades']} in a trade now): "
-                     f"{r['Avg gain per trade'] or '-'} avg, {r['Finished trades']} trades, "
-                     f"{r['Win rate'] or '-'} wins - {r['Edge?']}")
-    lines.append("Each account's balance: accounts.csv in the crypto folder of the trading-data branch.")
+        lines.append(f"- {r['Strategy']}: {r['Avg gain per trade'] or '-'} avg, {r['Finished trades']} plays, "
+                     f"{r['Win rate'] or '-'} wins")
+    lines.append("Every play with why it bought and sold: trades.csv in the crypto folder of the trading-data branch.")
     return lines
 
 
@@ -87,17 +122,7 @@ def write(book: Ledger, prices: dict, out_dir: str):
     cols = [c for c in rows[0] if not c.startswith("_")]
     _csv(os.path.join(out_dir, "strategies.csv"), [{c: r[c] for c in cols} for r in rows], cols)
 
-    accts = []
-    for a in book.accounts.values():
-        bal = book.balance(a, prices)
-        n, wins = len(a.trades), sum(t.pnl > 0 for t in a.trades)
-        h = book.holdings.get(a.id)
-        accts.append({
-            "Account": a.id, "Strategy": strategies.for_account(a.id).name, "Balance": round(bal, 2),
-            "Gain/Loss $": round(bal - ACCOUNT_START, 2), "Gain/Loss %": _pct(bal / ACCOUNT_START - 1),
-            "Trades done": n, "Wins": wins, "Win rate": f"{wins / n:.0%}" if n else "",
-            "Status": f"Holding {h.symbol}" if h else ("Order pending" if a.reserved else "Waiting for a signal"),
-        })
+    accts = account_rows(book, prices)
     _csv(os.path.join(out_dir, "accounts.csv"), accts)
 
     why = {}
