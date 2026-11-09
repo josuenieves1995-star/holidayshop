@@ -6,7 +6,7 @@ A 0.25% fee per buy and per sell is charged in the bookkeeping (config.FEE).
 import re
 import uuid
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import datetime, timedelta
 
 from alpaca.trading.client import TradingClient
 from alpaca.trading.requests import GetOrdersRequest
@@ -156,17 +156,21 @@ def raw_client() -> TradingClient:
 
 
 def _bot_orders(client: TradingClient, status: QueryOrderStatus) -> list[dict]:
-    orders, after = [], _ts(LEDGER_START)
+    orders, seen, after = [], set(), _ts(LEDGER_START)
     while True:
         batch = client.get_orders(GetOrdersRequest(
             status=status, after=after, direction=Sort.ASC, limit=500, nested=False,
         ))
         if not batch:
             break
-        orders.extend(batch)
-        if len(batch) < 500:
+        new = [o for o in batch if o["id"] not in seen]
+        seen.update(o["id"] for o in new)
+        orders.extend(new)
+        if len(batch) < 500 or not new:
             break
-        after = _ts(batch[-1]["submitted_at"])
+        # Alpaca's "after" is exclusive and the bots send many orders in the same second, so
+        # step back a second (duplicates are dropped above) or orders on the page edge are missed.
+        after = _ts(batch[-1]["submitted_at"]) - timedelta(seconds=1)
     return [o for o in orders if _is_bot(o.get("client_order_id"))]
 
 
@@ -213,6 +217,11 @@ def load(client: TradingClient | None = None) -> Ledger:
                                                h.key))
                 acct.symbol = None
                 del book.holdings[acct_id]
+        elif o["side"] == "sell":
+            # A sale of a coin the books lost track of (e.g. after a missed order): the money
+            # still belongs to this account, so credit it.
+            acct.cash += qty * px * (1 - FEE)
+            print(f"[Crypto] {acct_id}: credited an untracked {sym} sale (${qty * px:.2f})")
 
     for o in _bot_orders(client, QueryOrderStatus.OPEN):
         acct = accounts.get(_account_of(o["client_order_id"]) or "")
