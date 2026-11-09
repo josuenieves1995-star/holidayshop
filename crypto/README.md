@@ -1,51 +1,51 @@
-# Crypto $100 accounts - updated Sun Nov 08, 08:18 PM ET
+# Crypto $100 accounts - updated Sun Nov 08, 09:18 PM ET
 
-All 30 crypto accounts: **$2,867.76** (-132.24, -4.41%) | 175 plays finished
+All 30 crypto accounts: **$2,870.08** (-129.92, -4.33%) | 179 plays finished
 
 | Account | Rule | Balance | Gain | Plays | Wins | Now |
 |---|---|---|---|---|---|---|
-| C01 | Momentum 0.10% · +0.8%/-0.8% | $91.93 | -8.07% | 13 | 6 | Holding LTC/USD (+0.09%) |
-| C02 | Momentum 0.15% · +0.8%/-0.8% | $95.09 | -4.91% | 6 | 3 | Holding SHIB/USD (-2.28%) |
-| C03 | Momentum 0.20% · +0.8%/-0.8% | $91.36 | -8.64% | 7 | 2 | Holding BTC/USD (-0.55%) |
-| C04 | Momentum 0.30% · +0.8%/-0.8% | $92.85 | -7.15% | 6 | 2 | Holding AAVE/USD (-1.29%) |
-| C05 | Momentum 0.10% · +1.5%/-1.2% | $95.84 | -4.16% | 4 | 1 | Holding ETH/USD (-0.59%) |
-| C06 | Momentum 0.15% · +1.5%/-1.2% | $98.83 | -1.17% | 5 | 3 | Holding BCH/USD (+0.41%) |
-| C07 | Momentum 0.20% · +1.5%/-1.2% | $100.21 | +0.21% | 7 | 5 | Holding DOT/USD (-0.37%) |
-| C08 | Momentum 0.30% · +1.5%/-1.2% | $97.72 | -2.28% | 5 | 2 | Holding LTC/USD (+0.76%) |
-| C09 | Dip RSI<25 · +0.8%/-1.0% | $98.45 | -1.55% | 10 | 7 | Holding ETH/USD (-0.54%) |
-| C10 | Dip RSI<30 · +0.8%/-1.0% | $100.33 | +0.33% | 7 | 5 | Holding XRP/USD (+0.06%) |
-| C11 | Dip RSI<35 · +0.8%/-1.0% | $98.90 | -1.10% | 10 | 7 | Holding ETH/USD (-0.59%) |
-| C12 | Dip RSI<40 · +0.8%/-1.0% | $98.43 | -1.57% | 10 | 7 | Holding XRP/USD (+0.00%) |
-| C13 | Dip RSI<25 · +1.5%/-1.5% | $98.83 | -1.17% | 2 | 1 | Holding ETH/USD (-0.51%) |
-| C14 | Dip RSI<30 · +1.5%/-1.5% | $98.56 | -1.44% | 3 | 2 | Holding ETH/USD (-0.51%) |
-| C15 | Dip RSI<35 · +1.5%/-1.5% | $98.37 | -1.63% | 4 | 2 | Holding DOGE/USD (-0.60%) |
-| C16 | Dip RSI<40 · +1.5%/-1.5% | $93.73 | -6.27% | 2 | 0 | Holding XRP/USD (-0.81%) |
-| C17 | Breakout 0.0% · +1.0%/-0.8% | $95.03 | -4.97% | 2 | 0 | Holding BTC/USD (-0.00%) |
-| C18 | Breakout 0.1% · +1.0%/-0.8% | $86.60 | -13.40% | 6 | 0 | Holding SHIB/USD (-2.32%) |
-| C19 | Breakout 0.2% · +1.0%/-0.8% | $93.05 | -6.95% | 4 | 1 | Holding BTC/USD (-0.55%) |
-| C20 | Breakout 0.3% · +1.0%/-0.8% | $95.28 | -4.72% | 7 | 2 | Holding BTC/USD (-0.30%) |
-| C21 | Breakout 0.0% · +1.5%/-1.2% | $94.57 | -5.43% | 3 | 1 | Holding LTC/USD (+0.80%) |
-| C22 | Breakout 0.1% · +1.5%/-1.2% | $99.26 | -0.74% | 3 | 2 | Holding SOL/USD (-1.19%) |
-| C23 | Breakout 0.2% · +1.5%/-1.2% | $94.46 | -5.54% | 5 | 2 | Holding LTC/USD (+0.08%) |
-| C24 | Breakout 0.3% · +1.5%/-1.2% | $92.57 | -7.43% | 2 | 0 | Holding XRP/USD (-0.79%) |
-| C25 | Follow #1 best | $96.53 | -3.47% | 6 | 3 | Holding BTC/USD (-0.35%) |
-| C26 | Follow #2 best | $98.44 | -1.56% | 12 | 9 | Holding BCH/USD (+0.44%) |
-| C27 | Follow #3 best | $94.81 | -5.19% | 7 | 3 | Holding LINK/USD (-0.50%) |
-| C28 | Follow #4 best | $88.08 | -11.92% | 9 | 4 | Holding AVAX/USD (+0.01%) |
-| C29 | Follow #5 best | $93.12 | -6.88% | 4 | 1 | Holding LTC/USD (+0.73%) |
-| C30 | Follow #6 best | $96.53 | -3.47% | 4 | 3 | Holding BTC/USD (-0.55%) |
+| C01 | Momentum 0.10% · +0.8%/-0.8% | $91.22 | -8.78% | 13 | 6 | Holding LTC/USD (-0.70%) |
+| C02 | Momentum 0.15% · +0.8%/-0.8% | $92.96 | -7.04% | 7 | 3 | Holding DOGE/USD (-0.90%) |
+| C03 | Momentum 0.20% · +0.8%/-0.8% | $91.60 | -8.40% | 7 | 2 | Holding BTC/USD (-0.28%) |
+| C04 | Momentum 0.30% · +0.8%/-0.8% | $94.48 | -5.52% | 7 | 3 | Holding XRP/USD (-0.32%) |
+| C05 | Momentum 0.10% · +1.5%/-1.2% | $96.57 | -3.43% | 4 | 1 | Holding ETH/USD (+0.19%) |
+| C06 | Momentum 0.15% · +1.5%/-1.2% | $98.55 | -1.45% | 5 | 3 | Holding BCH/USD (+0.12%) |
+| C07 | Momentum 0.20% · +1.5%/-1.2% | $100.41 | +0.41% | 7 | 5 | Holding DOT/USD (-0.16%) |
+| C08 | Momentum 0.30% · +1.5%/-1.2% | $96.97 | -3.03% | 5 | 2 | Holding LTC/USD (-0.03%) |
+| C09 | Dip RSI<25 · +0.8%/-1.0% | $99.21 | -0.79% | 10 | 7 | Holding ETH/USD (+0.24%) |
+| C10 | Dip RSI<30 · +0.8%/-1.0% | $100.37 | +0.37% | 7 | 5 | Holding XRP/USD (+0.09%) |
+| C11 | Dip RSI<35 · +0.8%/-1.0% | $99.66 | -0.34% | 10 | 7 | Holding ETH/USD (+0.19%) |
+| C12 | Dip RSI<40 · +0.8%/-1.0% | $98.46 | -1.54% | 10 | 7 | Holding XRP/USD (+0.04%) |
+| C13 | Dip RSI<25 · +1.5%/-1.5% | $99.59 | -0.41% | 2 | 1 | Holding ETH/USD (+0.27%) |
+| C14 | Dip RSI<30 · +1.5%/-1.5% | $99.31 | -0.69% | 3 | 2 | Holding ETH/USD (+0.27%) |
+| C15 | Dip RSI<35 · +1.5%/-1.5% | $98.93 | -1.07% | 4 | 2 | Holding DOGE/USD (-0.03%) |
+| C16 | Dip RSI<40 · +1.5%/-1.5% | $93.76 | -6.24% | 2 | 0 | Holding XRP/USD (-0.77%) |
+| C17 | Breakout 0.0% · +1.0%/-0.8% | $95.28 | -4.72% | 2 | 0 | Holding BTC/USD (+0.26%) |
+| C18 | Breakout 0.1% · +1.0%/-0.8% | $84.59 | -15.41% | 7 | 0 | Holding ETH/USD (-0.57%) |
+| C19 | Breakout 0.2% · +1.0%/-0.8% | $93.29 | -6.71% | 4 | 1 | Holding BTC/USD (-0.29%) |
+| C20 | Breakout 0.3% · +1.0%/-0.8% | $95.53 | -4.47% | 7 | 2 | Holding BTC/USD (-0.03%) |
+| C21 | Breakout 0.0% · +1.5%/-1.2% | $93.84 | -6.16% | 3 | 1 | Holding LTC/USD (+0.01%) |
+| C22 | Breakout 0.1% · +1.5%/-1.2% | $101.04 | +1.04% | 3 | 2 | Holding SOL/USD (+0.62%) |
+| C23 | Breakout 0.2% · +1.5%/-1.2% | $93.73 | -6.27% | 5 | 2 | Holding LTC/USD (-0.71%) |
+| C24 | Breakout 0.3% · +1.5%/-1.2% | $92.61 | -7.39% | 2 | 0 | Holding XRP/USD (-0.76%) |
+| C25 | Follow #1 best | $96.79 | -3.21% | 6 | 3 | Holding BTC/USD (-0.08%) |
+| C26 | Follow #2 best | $98.16 | -1.84% | 12 | 9 | Holding BCH/USD (+0.15%) |
+| C27 | Follow #3 best | $95.43 | -4.57% | 7 | 3 | Holding LINK/USD (+0.16%) |
+| C28 | Follow #4 best | $88.54 | -11.46% | 10 | 5 | Holding BCH/USD (-0.25%) |
+| C29 | Follow #5 best | $92.41 | -7.59% | 4 | 1 | Holding LTC/USD (-0.06%) |
+| C30 | Follow #6 best | $96.78 | -3.22% | 4 | 3 | Holding BTC/USD (-0.28%) |
 
 **Latest plays:**
+- C18 SHIB/USD: -4.01% ($-3.63), sold 09:18 PM ET
+- C02 SHIB/USD: -3.62% ($-3.50), sold 09:18 PM ET
+- C04 AAVE/USD: +0.80% ($+0.74), sold 08:29 PM ET by its take profit
+- C28 AVAX/USD: +0.80% ($+0.69), sold 08:27 PM ET by its take profit
 - C18 SHIB/USD: -4.18% ($-3.88), sold 08:18 PM ET
 - C03 SHIB/USD: -3.85% ($-3.67), sold 08:18 PM ET
 - C05 BTC/USD: -1.31% ($-1.24), sold 08:18 PM ET
 - C23 AAVE/USD: +1.50% ($+1.36), sold 08:07 PM ET by its take profit
 - C04 SOL/USD: +0.80% ($+0.73), sold 08:06 PM ET by its take profit
 - C30 SOL/USD: +0.80% ($+0.76), sold 08:06 PM ET by its take profit
-- C02 AAVE/USD: +0.80% ($+0.75), sold 08:00 PM ET by its take profit
-- C15 AVAX/USD: +1.50% ($+1.43), sold 07:59 PM ET by its take profit
-- C07 AVAX/USD: +1.50% ($+1.46), sold 07:59 PM ET by its take profit
-- C01 UNI/USD: +0.80% ($+0.72), sold 07:47 PM ET by its take profit
 
 **Best accounts so far** (3+ plays):
 - C22 Breakout 0.1% · +1.5%/-1.2%: +0.15% avg, 3 plays, 67% wins
@@ -64,10 +64,10 @@ All 30 crypto accounts: **$2,867.76** (-132.24, -4.41%) | 175 plays finished
 
 **What's working** (plays since 2026-11-08):
 - Trigger met: 66 plays, 53% wins, -0.51% avg
-- Trigger not met (closest coin): 106 plays, 45% wins, -0.91% avg
-- Momentum: 60 plays, 42% wins, -0.86% avg
+- Trigger not met (closest coin): 110 plays, 45% wins, -0.90% avg
+- Momentum: 62 plays, 42% wins, -0.86% avg
 - Dip: 63 plays, 56% wins, -0.64% avg
-- Breakout: 34 plays, 24% wins, -1.50% avg
+- Breakout: 35 plays, 23% wins, -1.53% avg
 Every play with why it bought and sold: trades.csv in the crypto folder of the trading-data branch.
 
 - [strategies.csv](strategies.csv): **which scalping rule earns the most per trade?** (needs 30+ trades and a profit after fees)
