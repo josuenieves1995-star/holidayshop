@@ -31,9 +31,9 @@ To test new levels, edit `strategies.py` and move `STRATEGY_START` in `config.py
 
 - Spreadsheet: `crypto/` folder on the **`trading-data`** branch (`strategies.csv`,
   `accounts.csv`, `trades.csv`, `open_trades.csv`).
-- Journal: GitHub issue **"Crypto trade journal ($100 paper bot)"**, one comment per trade and
-  a summary every 6 hours (1 AM, 7 AM, 1 PM, 7 PM ET) that @-mentions the repo owner. A Claude
-  scheduled task pushes each summary to the phone.
+- Journal: GitHub issue **"Crypto trade journal ($100 paper bot)"**, one comment per trade.
+- Summaries: GitHub issue **"Crypto summaries ($100 paper bot)"**, a summary every 6 hours
+  (1 AM, 7 AM, 1 PM, 7 PM ET) that @-mentions the repo owner. Subscribe to it for notifications.
 
 ## How it runs
 
