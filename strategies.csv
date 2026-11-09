@@ -1,6 +1,6 @@
 Rank,Strategy,Rules,Accounts,Finished trades,Win rate,Avg gain per trade,Avg $ per trade,Total profit $,Open trades,Open trades now $,Enough data?
-1,C0 Control (old baseline),main: -2.0%/+3.0%/3d; penny: -3.0%/+5.0%/2d | penny model can sell,A01-A06,5,20%,-2.05%,-1.51,-7.53,3,1.37,need 25 more trades
-2,P1 Pullback,"main: -2.0%/+3.0%/10d; penny: -3.0%/+5.0%/10d | buys only if 5-day move -12% to -3%, after 10:30 ET, penny model can't sell, stop + target held at Alpaca",A07-A12,0,,,,0,2,-1.55,need 30 more trades
-3,"P2 Pullback, wide exits","main: -4.0%/+8.0%/10d; penny: -6.0%/+10.0%/10d | buys only if 5-day move -12% to -3%, after 10:30 ET, penny model can't sell, stop + target held at Alpaca",A13-A18,0,,,,0,3,9.81,need 30 more trades
-4,"P3 Penny pullback, low score","penny: -6.0%/+10.0%/10d | buys only if 5-day move -12% to -3%, penny model score margin < 0.3, after 10:30 ET, penny model can't sell, stop + target held at Alpaca",A19-A24,0,,,,0,5,26.67,need 30 more trades
-5,"P4 Penny low score, no extremes","penny: -3.0%/+5.0%/10d | buys only if 5-day move -20% to +5%, penny model score margin < 0.3, after 10:30 ET, penny model can't sell, stop + target held at Alpaca",A25-A30,0,,,,0,4,0.57,need 30 more trades
+1,C0 Control (old baseline),main: -2.0%/+3.0%/3d; penny: -3.0%/+5.0%/2d | penny model can sell,A01-A06,6,17%,-2.20%,-1.64,-9.87,3,2.12,need 24 more trades
+2,P1 Pullback,"main: -2.0%/+3.0%/10d; penny: -3.0%/+5.0%/10d | buys only if 5-day move -12% to -3%, after 10:30 ET, penny model can't sell, stop + target held at Alpaca",A07-A12,0,,,,0,2,-2.78,need 30 more trades
+3,"P2 Pullback, wide exits","main: -4.0%/+8.0%/10d; penny: -6.0%/+10.0%/10d | buys only if 5-day move -12% to -3%, after 10:30 ET, penny model can't sell, stop + target held at Alpaca",A13-A18,0,,,,0,3,1.03,need 30 more trades
+4,"P3 Penny pullback, low score","penny: -6.0%/+10.0%/10d | buys only if 5-day move -12% to -3%, penny model score margin < 0.3, after 10:30 ET, penny model can't sell, stop + target held at Alpaca",A19-A24,0,,,,0,4,20.17,need 30 more trades
+5,"P4 Penny low score, no extremes","penny: -3.0%/+5.0%/10d | buys only if 5-day move -20% to +5%, penny model score margin < 0.3, after 10:30 ET, penny model can't sell, stop + target held at Alpaca",A25-A30,0,,,,0,5,1.67,need 30 more trades
