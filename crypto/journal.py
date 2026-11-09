@@ -54,7 +54,7 @@ def _github(method: str, path: str, body: dict | None = None):
         return json.loads(r.read() or b"null")
 
 
-SUMMARY_TITLE = "Crypto summaries ($100 paper bot)"
+STOCK_ISSUE_TITLE = "Trade journal ($100 paper bot)"
 
 
 def ensure_issue(title: str = ISSUE_TITLE, key: str = "issue", body: str | None = None) -> int | None:
@@ -89,11 +89,8 @@ def post(text: str, summary_issue: bool = False):
         with open(summary, "a", encoding="utf-8") as f:
             f.write(text + "\n\n")
     try:
-        n = (ensure_issue(SUMMARY_TITLE, "summary_issue",
-                          "Only the crypto summaries (every 6 hours: 1 AM, 7 AM, 1 PM, 7 PM ET), so they're "
-                          "easy to find. Every single trade is in the crypto trade journal issue.\n\n"
-                          "Tap **Subscribe** to get a notification for each summary.")
-             if summary_issue else ensure_issue())
+        # Summaries go to the stock bot's trade journal, the issue the owner follows.
+        n = ensure_issue(STOCK_ISSUE_TITLE, "stock_issue") if summary_issue else ensure_issue()
         if n:
             _github("POST", f"/issues/{n}/comments", {"body": text})
     except Exception as e:
@@ -168,13 +165,13 @@ def daily_recap(lines: list[str]):
     start = max(h for h in SLOTS if h <= now.hour) if now.hour >= 1 else 19
     day = now.date() if now.hour >= 1 else now.date() - timedelta(days=1)
     key = f"{day.isoformat()}-{start:02d}"
-    if meta.get("summary_slot") == key:
+    if meta.get("brief_slot") == key:
         return
     user = os.getenv("NOTIFY_USER", "").strip()
     mention = f"@{user} " if user else ""
-    post(f"📊 **Crypto {SLOTS[start]} summary {mention}- {now:%a %b %d, %I:%M %p} ET**\n" + "\n".join(lines),
+    post(f"📊 Crypto {SLOTS[start]} update {mention}- {now:%a %b %d, %I:%M %p} ET\n" + "\n".join(lines),
          summary_issue=True)
-    meta["summary_slot"] = key
+    meta["brief_slot"] = key
     _save(META_PATH, meta)
 
 

@@ -26,7 +26,7 @@ def main():
     if cmd == "once":
         bot.run_cycle()
         book, prices = snapshot()
-        journal.daily_recap(sheets.summary_lines(book, prices))
+        journal.daily_recap(sheets.brief_lines(book, prices))
     elif cmd == "status":
         book, prices = snapshot()
         text = "\n".join(sheets.summary_lines(book, prices))

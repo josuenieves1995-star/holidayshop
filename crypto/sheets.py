@@ -111,6 +111,52 @@ def learning_lines() -> list[str]:
     return out
 
 
+def brief_lines(book: Ledger, prices: dict, hours: float = 6) -> list[str]:
+    """Short update in the same style as the stock bot's end-of-day post."""
+    from datetime import timedelta, timezone
+    now = datetime.now(timezone.utc)
+    cutoff = now - timedelta(hours=hours)
+    total, start = book.equity(prices), ACCOUNT_START * NUM_ACCOUNTS
+    cash = sum(a.cash for a in book.accounts.values())
+    closed = book.closed
+    recent = [t for t in closed if t.closed_at >= cutoff]
+    buys = sum(1 for t in closed if t.opened_at and t.opened_at >= cutoff) + \
+        sum(1 for h in book.holdings.values() if h.opened_at and h.opened_at >= cutoff)
+    lines = [f"Pool: ${total:,.2f} ({total - start:+,.2f} since the ${start:,.0f} start) | cash ${cash:,.2f}",
+             f"Last {hours:.0f} hours: {buys} buy(s), {len(recent)} sell(s), realized P&L "
+             f"${sum(t.pnl for t in recent):+,.2f}"]
+    if recent:
+        b, w = max(recent, key=lambda t: t.pnl_pct), min(recent, key=lambda t: t.pnl_pct)
+        lines.append(f"Best: {b.account} {b.symbol} {b.pnl_pct:+.1%} | worst: {w.account} {w.symbol} {w.pnl_pct:+.1%}")
+    if closed:
+        wins = sum(t.pnl > 0 for t in closed)
+        lines.append(f"All time: {len(closed)} finished plays, {wins / len(closed):.0%} winners, "
+                     f"P&L ${sum(t.pnl for t in closed):+,.2f}")
+    rows = account_rows(book, prices)
+    up = sum(r["Gain/Loss $"] > 0.005 for r in rows)
+    down = sum(r["Gain/Loss $"] < -0.005 for r in rows)
+    best, worst = max(rows, key=lambda r: r["Balance"]), min(rows, key=lambda r: r["Balance"])
+    lines.append(f"$100 accounts: {up} up, {down} down, {len(rows) - up - down} even | "
+                 f"best {best['Account']} ${best['Balance']:.2f} ({best['Rule']}) | "
+                 f"worst {worst['Account']} ${worst['Balance']:.2f} ({worst['Rule']})")
+    ranking = strategies.ranked(book, STRATEGY_START)
+    if ranking:
+        avg, wr, n, st = ranking[0]
+        lines.append(f"Leading: {st.account} {st.name} - {n} plays, {wr:.0%} wins, {avg:+.2%} avg"
+                     + (f" | trailing: {ranking[-1][3].account} {ranking[-1][3].name} {ranking[-1][0]:+.2%} avg"
+                        if len(ranking) > 1 else ""))
+    met = learning_lines()[:2]
+    lines += ["Signals: " + " / ".join(m.lstrip("- ") for m in met)]
+    if book.holdings:
+        lines += ["", "Holding now:"]
+        for acct_id, h in sorted(book.holdings.items()):
+            px = prices.get(h.symbol, h.avg_price)
+            lines.append(f"{acct_id} {h.symbol} ({strategies.for_account(acct_id).name}): "
+                         f"${h.cost:.2f} in, {h.value(px) / h.cost - 1:+.1%}")
+    lines += ["", "Full table: trading-data branch → crypto/accounts.csv · every play: crypto/trades.csv"]
+    return lines
+
+
 def summary_lines(book: Ledger, prices: dict) -> list[str]:
     total = book.equity(prices)
     start = ACCOUNT_START * NUM_ACCOUNTS
