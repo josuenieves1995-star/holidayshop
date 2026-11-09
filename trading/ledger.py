@@ -191,17 +191,21 @@ _OPEN_STATUSES = {"new", "accepted", "held", "pending_new", "partially_filled", 
 def _bot_orders(client: TradingClient, status: QueryOrderStatus = QueryOrderStatus.ALL) -> list[dict]:
     """All bot orders since LEDGER_START, oldest first. The stop/target legs of bracket
     orders are listed too, carrying their parent's tag so they map to its account."""
-    orders, after = [], _ts(LEDGER_START)
+    orders, seen, after = [], set(), _ts(LEDGER_START)
     while True:
         batch = client.get_orders(GetOrdersRequest(
             status=status, after=after, direction=Sort.ASC, limit=500, nested=True,
         ))
         if not batch:
             break
-        orders.extend(batch)
-        if len(batch) < 500:
+        new = [o for o in batch if o["id"] not in seen]
+        seen.update(o["id"] for o in new)
+        orders.extend(new)
+        if len(batch) < 500 or not new:
             break
-        after = _ts(batch[-1]["submitted_at"])
+        # Alpaca's "after" is exclusive and the bots send many orders in the same second, so
+        # step back a second (duplicates are dropped above) or orders on the page edge are missed.
+        after = _ts(batch[-1]["submitted_at"]) - timedelta(seconds=1)
     out, seen = [], set()
     for o in orders:
         if not _agent_of(o.get("client_order_id")) or o["id"] in seen:
