@@ -54,39 +54,46 @@ def _github(method: str, path: str, body: dict | None = None):
         return json.loads(r.read() or b"null")
 
 
-def ensure_issue() -> int | None:
+SUMMARY_TITLE = "Crypto summaries ($100 paper bot)"
+
+
+def ensure_issue(title: str = ISSUE_TITLE, key: str = "issue", body: str | None = None) -> int | None:
     meta = _load(META_PATH, {})
-    if meta.get("issue"):
-        return meta["issue"]
+    if meta.get(key):
+        return meta[key]
     for page in range(1, 6):
         issues = _github("GET", f"/issues?state=all&per_page=100&page={page}") or []
         for i in issues:
-            if i.get("title") == ISSUE_TITLE and "pull_request" not in i:
-                meta["issue"] = i["number"]
+            if i.get("title") == title and "pull_request" not in i:
+                meta[key] = i["number"]
                 _save(META_PATH, meta)
                 return i["number"]
         if len(issues) < 100:
             break
     created = _github("POST", "/issues", {
-        "title": ISSUE_TITLE,
-        "body": ("Every buy and sell the crypto paper-trading bot makes, with the reason, plus a daily recap.\n\n"
-                 "Tap **Subscribe** to get a phone notification for each trade."),
+        "title": title,
+        "body": body or ("Every buy and sell the crypto paper-trading bot makes, with the reason.\n\n"
+                         "Tap **Subscribe** to get a phone notification for each trade."),
     })
     if created:
-        meta["issue"] = created["number"]
+        meta[key] = created["number"]
         _save(META_PATH, meta)
         return created["number"]
     return None
 
 
-def post(text: str):
+def post(text: str, summary_issue: bool = False):
     print(text, flush=True)
     summary = os.getenv("GITHUB_STEP_SUMMARY")
     if summary:
         with open(summary, "a", encoding="utf-8") as f:
             f.write(text + "\n\n")
     try:
-        n = ensure_issue()
+        n = (ensure_issue(SUMMARY_TITLE, "summary_issue",
+                          "Only the crypto summaries (every 6 hours: 1 AM, 7 AM, 1 PM, 7 PM ET), so they're "
+                          "easy to find. Every single trade is in the crypto trade journal issue.\n\n"
+                          "Tap **Subscribe** to get a notification for each summary.")
+             if summary_issue else ensure_issue())
         if n:
             _github("POST", f"/issues/{n}/comments", {"body": text})
     except Exception as e:
@@ -165,7 +172,8 @@ def daily_recap(lines: list[str]):
         return
     user = os.getenv("NOTIFY_USER", "").strip()
     mention = f"@{user} " if user else ""
-    post(f"📊 **Crypto {SLOTS[start]} summary {mention}- {now:%a %b %d, %I:%M %p} ET**\n" + "\n".join(lines))
+    post(f"📊 **Crypto {SLOTS[start]} summary {mention}- {now:%a %b %d, %I:%M %p} ET**\n" + "\n".join(lines),
+         summary_issue=True)
     meta["summary_slot"] = key
     _save(META_PATH, meta)
 
