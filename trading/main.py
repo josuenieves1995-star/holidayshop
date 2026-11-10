@@ -8,6 +8,7 @@ Usage:
     python main.py recap      # post the end-of-day recap (only near the close, once per day)
     python main.py prep       # before the open: refresh the model and post the morning briefing
     python main.py sheet DIR  # write the $100-accounts spreadsheet (CSV files) into DIR
+    python main.py evolve     # weekly: promote the best strategy into the weakest group (Mondays)
 """
 import os
 import sys
@@ -107,6 +108,9 @@ def main():
         maybe_recap()
     elif cmd == "prep":
         morning_prep()
+    elif cmd == "evolve":
+        import evolution
+        print(evolution.evolve(ledger_mod.load(broker.get_raw_client()), force="force" in sys.argv))
     elif cmd == "sheet":
         book, prices, _ = budget_snapshot()
         sheets.write(book, prices, sys.argv[2] if len(sys.argv) > 2 else os.path.join("state", "sheet"))

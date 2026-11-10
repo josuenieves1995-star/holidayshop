@@ -90,6 +90,19 @@ jobs:
           key: trading-state-${{ github.run_id }}
           restore-keys: trading-state-
 
+      # Promoted strategy rules (evolution.py) are kept on the trading-data branch.
+      - name: Load promoted strategy rules
+        if: steps.guard.outputs.run == 'true'
+        run: |
+          if curl -sf -H "Authorization: Bearer ${GITHUB_TOKEN}" -H "Accept: application/vnd.github.raw" \
+               "https://api.github.com/repos/${GITHUB_REPOSITORY}/contents/evolution.json?ref=trading-data" \
+               -o "$RUNNER_TEMP/evolution.json"; then
+            mkdir -p state && mv "$RUNNER_TEMP/evolution.json" state/evolution.json
+            echo "Loaded promoted rules"
+          else
+            echo "No promoted rules yet"
+          fi
+
       # ---- Morning prep ----
       - name: Penny prep (scan + retrain)
         id: penny_prep
@@ -102,6 +115,12 @@ jobs:
         if: steps.guard.outputs.mode == 'prep'
         continue-on-error: true
         run: python main.py prep
+
+      # Mondays: if a group has earned it, the weakest group copies the best one (+1 tweak).
+      - name: Weekly strategy promotion
+        if: steps.guard.outputs.mode == 'prep'
+        continue-on-error: true
+        run: python main.py evolve
 
       # ---- Trading ----
       - name: Main stock agent
