@@ -1,10 +1,10 @@
-# $100 accounts - updated Tue Nov 10, 09:20 AM ET
+# $100 accounts - updated Tue Nov 10, 09:42 AM ET
 
-**Strategies:** no finished trades under the strategy test yet
+**Leading strategy:** C0 Control (old baseline) - 2 trades, 50% wins, $-4.75 | trailing: P4 Penny low score, no extremes $-9.51
 
-**$100 accounts:** 4 up, 26 down, 0 even | best A10 $131.12 | worst A18 $55.11
+**$100 accounts:** 4 up, 26 down, 0 even | best A10 $131.12 | worst A18 $54.94
 
-All 30 accounts together: **$2,570.63** (-429.37) | 368 finished trades, 29% winners
+All 30 accounts together: **$2,558.83** (-441.17) | 377 finished trades, 28% winners
 
 - [strategies.csv](strategies.csv): **strategy groups ranked by profit** (trades opened since 2026-11-09; trust a result after 30+ trades)
 - [accounts.csv](accounts.csv): one row per $100 account
