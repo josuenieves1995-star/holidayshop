@@ -1,10 +1,10 @@
-# $100 accounts - updated Mon Nov 09, 03:56 PM ET
+# $100 accounts - updated Tue Nov 10, 09:20 AM ET
 
-**Leading strategy:** P4 Penny low score, no extremes - 1 trades, 0% wins, $-2.47 | trailing: C0 Control (old baseline) $-13.19
+**Strategies:** no finished trades under the strategy test yet
 
-**$100 accounts:** 6 up, 24 down, 0 even | best A10 $131.12 | worst A18 $56.24
+**$100 accounts:** 4 up, 26 down, 0 even | best A10 $131.12 | worst A18 $55.11
 
-All 30 accounts together: **$2,607.26** (-392.74) | 388 finished trades, 29% winners
+All 30 accounts together: **$2,570.63** (-429.37) | 368 finished trades, 29% winners
 
 - [strategies.csv](strategies.csv): **strategy groups ranked by profit** (trades opened since 2026-11-09; trust a result after 30+ trades)
 - [accounts.csv](accounts.csv): one row per $100 account
@@ -12,3 +12,7 @@ All 30 accounts together: **$2,607.26** (-392.74) | 388 finished trades, 29% win
 - [open_trades.csv](open_trades.csv): trades still open
 
 Each account starts with $100 and trades all its money, but never more than $100 per trade, until it grows to $1,000. From then on a trade can use 25% of the account (at least $100).
+
+## Strategy promotions
+Every Monday, if the best group has 30+ trades and beats the control (C0), the weakest group copies its rules with one tweak.
+- none yet
