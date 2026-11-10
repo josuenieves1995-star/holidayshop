@@ -38,6 +38,21 @@ Groups shared by both bots give each bot 3 of their 6 accounts. `strategies.csv`
 groups; trust a result after ~30+ trades. To test a new idea, edit a group in `strategies.py`
 and move `STRATEGY_START` in `config.py` forward.
 
+## Building on the winners (`evolution.py`)
+
+Every Monday's morning prep checks the groups. If the best P group has **30+ finished trades**
+under its current rules and beats the control (C0), the **weakest** P group (15+ trades, unchanged
+for 2+ weeks) copies the winner's rules with **one tweak**, in turn:
+- a 1.5x higher take profit
+- a 25% tighter stop
+- buying only after 11:30 AM
+- a narrower dip
+- a 25% lower take profit
+
+That group's ranking restarts that day. C0 never changes, so improvement is always measured
+against the old rules. Each check is posted on the trade journal issue. The rules are saved
+in `evolution.json` on the `trading-data` branch and listed in its README.
+
 ## The spreadsheet
 
 After every run the bot updates CSV files on the **`trading-data`** branch (GitHub shows them

@@ -14,7 +14,9 @@ the old baseline rules as a control, so any improvement shows up against it.
 To try a new idea, change a group's rules here (and bump STRATEGY_START in config.py
 so the ranking only counts trades made under the new rules).
 """
-from dataclasses import dataclass, field
+import json
+import os
+from dataclasses import dataclass, field, replace
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
@@ -80,6 +82,7 @@ class Strategy:
     rl_sell: bool = True                 # penny: also sell when its model says SELL
     per_bot: dict = field(default_factory=dict)  # bot -> max accounts it may use in this group
     protected_only: bool = True          # only buy when Alpaca can hold the stop + target (whole shares)
+    since: str = ""                      # date these rules started (ranking counts trades from here)
 
     @property
     def bots(self) -> tuple:
@@ -141,6 +144,57 @@ STRATEGIES = [
              {"penny": P_PENNY}, Entry(d5_min=-0.20, d5_max=0.05, qmargin_max=0.3, after=630),
              rl_sell=False),
 ]
+
+# ---- Promoted rules (see evolution.py) ------------------------------------------------
+# When a group earns it, the weakest group copies the best one's rules with one tweak.
+# Those rules live in state/evolution.json (saved on the trading-data branch) and replace
+# the group's rules here.
+EVOLUTION_PATH = os.path.join(os.getenv("TRADING_STATE_DIR", os.path.join(os.path.dirname(os.path.abspath(__file__)), "state")),
+                              "evolution.json")
+
+
+def to_dict(st: Strategy) -> dict:
+    e = st.entry
+    return {
+        "name": st.name,
+        "exits": {b: [x.stop, x.target, x.hold_days] for b, x in st.exits.items()},
+        "entry": {"d5_min": e.d5_min, "d5_max": e.d5_max, "rsi_max": e.rsi_max,
+                  "qmargin_max": e.qmargin_max, "after": e.after},
+        "rl_sell": st.rl_sell, "per_bot": dict(st.per_bot), "protected_only": st.protected_only,
+        "since": st.since,
+    }
+
+
+def from_dict(base: Strategy, d: dict) -> Strategy:
+    return replace(
+        base, name=d["name"],
+        exits={b: Exits(*v) for b, v in d["exits"].items()},
+        entry=Entry(**d["entry"]), rl_sell=d["rl_sell"], per_bot=dict(d.get("per_bot") or {}),
+        protected_only=d.get("protected_only", True), since=d.get("since", ""),
+    )
+
+
+def load_evolution() -> dict:
+    try:
+        with open(EVOLUTION_PATH, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {"groups": {}, "history": []}
+
+
+def _apply_evolution(strats: list) -> list:
+    groups = load_evolution().get("groups", {})
+    out = []
+    for st in strats:
+        try:
+            out.append(from_dict(st, groups[st.key]) if st.key in groups else st)
+        except Exception as e:  # a bad file never stops trading
+            print(f"(ignoring promoted rules for {st.key}: {e})")
+            out.append(st)
+    return out
+
+
+STRATEGIES = _apply_evolution(STRATEGIES)
 
 _BY_ACCOUNT = {a: s for s in STRATEGIES for a in s.accounts}
 _BY_KEY = {s.key: s for s in STRATEGIES}

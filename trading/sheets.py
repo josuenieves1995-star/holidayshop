@@ -95,8 +95,9 @@ def strategy_rows(book: Ledger, prices: dict) -> list[dict]:
     """Strategy groups ranked by total profit on trades opened since STRATEGY_START."""
     rows = []
     for st in strategies.STRATEGIES:
+        start = max(STRATEGY_START, st.since or "")
         trades = [t for a in st.accounts for t in book.accounts[a].trades
-                  if t.opened_at and t.opened_at.astimezone(ET).date().isoformat() >= STRATEGY_START]
+                  if t.opened_at and t.opened_at.astimezone(ET).date().isoformat() >= start]
         n = len(trades)
         wins = sum(t.pnl > 0 for t in trades)
         total = sum(t.pnl for t in trades)
@@ -115,6 +116,7 @@ def strategy_rows(book: Ledger, prices: dict) -> list[dict]:
             "Open trades": len(open_now),
             "Open trades now $": round(unreal, 2),
             "Enough data?": "yes" if n >= MIN_TRADES_TO_TRUST else f"need {MIN_TRADES_TO_TRUST - n} more trades",
+            "Rules since": start,
             "_n": n, "_total": total,
         })
     rows.sort(key=lambda r: (r["_n"] > 0, r["_total"]), reverse=True)
@@ -158,6 +160,11 @@ def _why_for(why: dict, t) -> dict:
 
 def write(book: Ledger, prices: dict, out_dir: str):
     os.makedirs(out_dir, exist_ok=True)
+    # Promoted rules travel with the spreadsheet to the trading-data branch, where each run
+    # picks them up again.
+    if os.path.exists(strategies.EVOLUTION_PATH):
+        import shutil
+        shutil.copy(strategies.EVOLUTION_PATH, os.path.join(out_dir, "evolution.json"))
 
     accounts = account_rows(book, prices)
     total_bal = sum(r["Balance"] for r in accounts)
@@ -232,7 +239,23 @@ def write(book: Ledger, prices: dict, out_dir: str):
             f"Each account starts with $100 and trades all its money, but never more than $100 per "
             f"trade, until it grows to ${SCALE_UP_AT:,.0f}. From then on a trade can use "
             f"{SCALED_TRADE_PCT:.0%} of the account (at least $100).\n"
+            + _promotions_md()
         )
+
+
+def _promotions_md() -> str:
+    """Strategy promotions so far (evolution.py)."""
+    hist = strategies.load_evolution().get("history", [])
+    lines = ["", "## Strategy promotions",
+             "Every Monday, if the best group has 30+ trades and beats the control (C0), the weakest "
+             "group copies its rules with one tweak."]
+    if not hist:
+        lines.append("- none yet")
+    for h in reversed(hist):
+        lines.append(f"- {h['date']}: {h['replaced']} became **{h['new_name']}** "
+                     f"(winner {h['best']} {h['best_avg']:+.2%} avg over {h['best_trades']} trades; "
+                     f"{h['replaced']} had {h['replaced_avg']:+.2%})")
+    return "\n".join(lines) + "\n"
 
 
 def _write_csv(path: str, rows: list[dict], columns: list[str] | None = None):
