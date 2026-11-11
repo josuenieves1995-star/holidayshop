@@ -132,6 +132,13 @@ def run_cycle() -> tuple:
     client = TradingClient(ALPACA_API_KEY, ALPACA_SECRET_KEY, paper=PAPER)
     raw = L.raw_client()
     universe = tradable_universe(raw)
+    for oid in L.stale_reset_orders(raw):   # exit orders of trades from before an account reset
+        try:
+            raw.cancel_order_by_id(oid)
+            print(f"[Crypto] Cancelled order {oid} left from before an account reset")
+        except Exception as e:
+            print(f"[Crypto] Couldn't cancel pre-reset order {oid}: {e}")
+    journal.forget_reset_entries()
     book = L.load(raw)
     journal.record_auto_exits(book)
     free = _free_coins(raw, book)

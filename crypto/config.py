@@ -35,6 +35,10 @@ SCALED_TRADE_PCT = 0.25
 MIN_ORDER = 1.0
 ORDER_PREFIX = "cb"
 LEDGER_START = "2026-11-07T09:09:00Z"  # fresh start for the scalping groups
+# Accounts restarted at $100 because their books were damaged (orders before the time are ignored).
+ACCOUNT_RESETS = {
+    "C08": "2026-11-11T13:05:00Z",   # ~$48 lost from its books by the Nov 9-10 order-history bug
+}
 
 # Trading fee assumed per buy and per sell (Alpaca's crypto taker fee for small accounts).
 # Applied in the bookkeeping so results reflect what a real account would pay.

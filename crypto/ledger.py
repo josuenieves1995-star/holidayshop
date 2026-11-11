@@ -15,7 +15,7 @@ from alpaca.common.enums import Sort
 
 from config import (
     ALPACA_API_KEY, ALPACA_SECRET_KEY, PAPER, ORDER_PREFIX, LEDGER_START,
-    NUM_ACCOUNTS, ACCOUNT_START, MIN_ORDER, FEE,
+    NUM_ACCOUNTS, ACCOUNT_START, MIN_ORDER, FEE, ACCOUNT_RESETS,
 )
 
 EPS = 1e-12
@@ -198,8 +198,14 @@ def _fetch_orders(client: TradingClient, status: QueryOrderStatus, nested: bool)
     return out
 
 
+def _before_reset(o: dict) -> bool:
+    """An order from before its account was restarted at $100 (see config.ACCOUNT_RESETS)."""
+    reset = ACCOUNT_RESETS.get(_account_of(o.get("client_order_id")) or "")
+    return bool(reset) and _ts(o["submitted_at"]) < _ts(reset)
+
+
 def _bot_orders(client: TradingClient, status: QueryOrderStatus) -> list[dict]:
-    orders = _fetch_orders(client, status, nested=False)
+    orders = [o for o in _fetch_orders(client, status, nested=False) if not _before_reset(o)]
     return [o for o in orders if _is_bot(o.get("client_order_id"))]
 
 
@@ -284,3 +290,12 @@ def hours_held(h: Holding) -> float:
     if h.opened_at is None:
         return 0.0
     return (datetime.now(h.opened_at.tzinfo) - h.opened_at).total_seconds() / 3600
+
+
+def stale_reset_orders(client: TradingClient) -> list[str]:
+    """Open orders left over from before an account's reset (to cancel)."""
+    out = []
+    for o in _fetch_orders(client, QueryOrderStatus.OPEN, nested=False):
+        if _is_bot(o.get("client_order_id")) and _before_reset(o):
+            out.append(o["id"])
+    return out
