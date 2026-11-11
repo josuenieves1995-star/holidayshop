@@ -14,7 +14,7 @@ from zoneinfo import ZoneInfo
 
 import journal
 import strategies
-from config import ACCOUNT_START, NUM_ACCOUNTS, STRATEGY_START, FEE
+from config import ACCOUNT_START, NUM_ACCOUNTS, STRATEGY_START, FEE, ACCOUNT_RESETS
 from ledger import Ledger
 
 ET = ZoneInfo("America/New_York")
@@ -85,7 +85,8 @@ def account_rows(book: Ledger, prices: dict) -> list[dict]:
             "Win rate": f"{wins / n:.0%}" if n else "",
             "Best trade": _pct(max(t.pnl_pct for t in a.trades)) if n else "",
             "Worst trade": _pct(min(t.pnl_pct for t in a.trades)) if n else "",
-            "Status": status,
+            "Status": status + (f" | fresh $100 start {ACCOUNT_RESETS[a.id][:10]} after a bookkeeping bug"
+                                if a.id in ACCOUNT_RESETS else ""),
         })
     return rows
 

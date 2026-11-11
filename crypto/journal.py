@@ -204,3 +204,18 @@ def record_auto_exits(book):
                         t.proceeds / t.qty / (1 - FEE), why, t.opened_at, t.balance_after, when=t.closed_at)
         except Exception as err:
             print(f"Could not log Alpaca exit for {t.symbol} ({acct_id}): {err}")
+
+
+def forget_reset_entries():
+    """Drop open-trade notes from before an account was restarted at $100."""
+    from config import ACCOUNT_RESETS
+    trades = _load(OPEN_PATH, {})
+    changed = False
+    for acct, reset in ACCOUNT_RESETS.items():
+        e = trades.get(acct)
+        if e and (e.get("entry_time") or "") and \
+                datetime.fromisoformat(e["entry_time"]) < datetime.fromisoformat(reset.replace("Z", "+00:00")):
+            trades.pop(acct)
+            changed = True
+    if changed:
+        _save(OPEN_PATH, trades)
