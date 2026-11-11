@@ -1,10 +1,10 @@
-# $100 accounts - updated Wed Nov 11, 12:18 AM ET
+# $100 accounts - updated Wed Nov 11, 09:16 AM ET
 
 **Leading strategy:** P2 Pullback, wide exits - 1 trades, 0% wins, $-5.20 | trailing: P4 Penny low score, no extremes $-17.74
 
-**$100 accounts:** 4 up, 26 down, 0 even | best A10 $126.64 | worst A18 $52.43
+**$100 accounts:** 4 up, 26 down, 0 even | best A10 $126.64 | worst A18 $54.90
 
-All 30 accounts together: **$2,531.80** (-468.20) | 409 finished trades, 29% winners
+All 30 accounts together: **$2,568.26** (-431.74) | 409 finished trades, 29% winners
 
 - [strategies.csv](strategies.csv): **strategy groups ranked by profit** (trades opened since 2026-11-09; trust a result after 30+ trades)
 - [accounts.csv](accounts.csv): one row per $100 account
