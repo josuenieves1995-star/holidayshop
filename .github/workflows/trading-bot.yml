@@ -16,6 +16,10 @@ on:
         description: "Run the morning prep + briefing now"
         type: boolean
         default: false
+      debug:
+        description: "Only print an order-history diagnostic (places no orders)"
+        type: boolean
+        default: false
 
 concurrency:
   group: trading-bot
@@ -89,6 +93,10 @@ jobs:
           path: trading/state
           key: trading-state-${{ github.run_id }}
           restore-keys: trading-state-
+
+      - name: Order-history diagnostic
+        if: inputs.debug && steps.guard.outputs.run == 'true'
+        run: python debug_orders.py
 
       # Promoted strategy rules (evolution.py) are kept on the trading-data branch.
       - name: Load promoted strategy rules
