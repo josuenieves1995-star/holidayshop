@@ -190,7 +190,7 @@ _OPEN_STATUSES = {"new", "accepted", "held", "pending_new", "partially_filled", 
 
 def _fetch_orders(client: TradingClient, status: QueryOrderStatus, nested: bool) -> list[dict]:
     """Every order since LEDGER_START, read in time windows. A window that comes back full
-    (500 orders) is split in half and read again, so nothing depends on how Alpaca sorts or
+    (400+ orders, legs included) is split in half and read again, so nothing depends on how Alpaca sorts or
     pages the list. Windows overlap by a second and duplicates are dropped."""
     start = _ts(LEDGER_START)
     end = datetime.now(timezone.utc) + timedelta(minutes=5)
@@ -201,7 +201,10 @@ def _fetch_orders(client: TradingClient, status: QueryOrderStatus, nested: bool)
             status=status, after=a - timedelta(seconds=1), until=b + timedelta(seconds=1),
             direction=Sort.ASC, limit=500, nested=nested,
         )) or []
-        if len(batch) >= 500 and b - a > timedelta(seconds=2):
+        # With bracket legs nested in, Alpaca cuts the list short before 500 top-level orders,
+        # so treat anything near the limit (legs included) as full and split the window.
+        size = len(batch) + sum(len(o.get("legs") or []) for o in batch)
+        if size >= 400 and b - a > timedelta(seconds=2):
             mid = a + (b - a) / 2
             grab(a, mid)
             grab(mid, b)
