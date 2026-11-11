@@ -1,31 +1,31 @@
 Rank,Strategy,Rules,Account,Group return,Finished trades,Win rate,Avg gain per trade,Take profits,Total profit $,Open now,Edge?
-1,Dip RSI<30 · +1.5%/-1.5%,"buys when 5-minute RSI below 30; take profit +1.5%, stop -1.5% (after fees)",C14,+0.93%,10,70%,+0.14%,7,1.28,yes,too early (10/30 trades)
-2,Momentum 0.20% · +1.5%/-1.2%,"buys when up 0.20%+ in 15 min, above its 1h average; take profit +1.5%, stop -1.2% (after fees)",C07,+2.47%,23,65%,+0.11%,15,2.47,yes,too early (23/30 trades)
-3,Dip RSI<25 · +0.8%/-1.0%,"buys when 5-minute RSI below 25; take profit +0.8%, stop -1.0% (after fees)",C09,-3.39%,28,64%,-0.13%,18,-3.72,yes,too early (28/30 trades)
-4,Dip RSI<40 · +0.8%/-1.0%,"buys when 5-minute RSI below 40; take profit +0.8%, stop -1.0% (after fees)",C12,-5.84%,33,64%,-0.16%,21,-5.26,yes,no - losing money
-5,Breakout 0.2% · +1.5%/-1.2%,"buys when 0.2%+ above its last-hour high; take profit +1.5%, stop -1.2% (after fees)",C23,-5.07%,21,52%,-0.25%,11,-5.28,yes,too early (21/30 trades)
-6,Follow #1 best,"copies the #1 best account (its trigger, take profit and stop)",C25,-5.13%,19,47%,-0.31%,9,-5.83,yes,too early (19/30 trades)
-7,Dip RSI<30 · +0.8%/-1.0%,"buys when 5-minute RSI below 30; take profit +0.8%, stop -1.0% (after fees)",C10,-10.53%,31,55%,-0.34%,17,-10.09,yes,no - losing money
-8,Follow #3 best,"copies the #3 best account (its trigger, take profit and stop)",C27,-8.38%,22,50%,-0.35%,11,-7.5,yes,too early (22/30 trades)
-9,Follow #5 best,"copies the #5 best account (its trigger, take profit and stop)",C29,-8.52%,22,55%,-0.38%,12,-8.09,yes,too early (22/30 trades)
-10,Momentum 0.30% · +0.8%/-0.8%,"buys when up 0.30%+ in 15 min, above its 1h average; take profit +0.8%, stop -0.8% (after fees)",C04,-12.08%,31,48%,-0.41%,15,-11.95,yes,no - losing money
-11,Follow #2 best,"copies the #2 best account (its trigger, take profit and stop)",C26,-9.63%,26,58%,-0.44%,15,-10.91,yes,too early (26/30 trades)
-12,Momentum 0.30% · +1.5%/-1.2%,"buys when up 0.30%+ in 15 min, above its 1h average; take profit +1.5%, stop -1.2% (after fees)",C08,-51.37%,14,43%,-0.44%,6,-5.08,yes,too early (14/30 trades)
-13,Dip RSI<35 · +0.8%/-1.0%,"buys when 5-minute RSI below 35; take profit +0.8%, stop -1.0% (after fees)",C11,-14.15%,31,55%,-0.47%,17,-13.61,yes,no - losing money
-14,Dip RSI<35 · +1.5%/-1.5%,"buys when 5-minute RSI below 35; take profit +1.5%, stop -1.5% (after fees)",C15,-4.90%,8,50%,-0.49%,4,-3.91,yes,too early (8/30 trades)
-15,Breakout 0.1% · +1.5%/-1.2%,"buys when 0.1%+ above its last-hour high; take profit +1.5%, stop -1.2% (after fees)",C22,-4.28%,10,40%,-0.50%,4,-4.87,yes,too early (10/30 trades)
-16,Breakout 0.3% · +1.0%/-0.8%,"buys when 0.3%+ above its last-hour high; take profit +1.0%, stop -0.8% (after fees)",C20,-10.22%,18,33%,-0.55%,6,-9.36,yes,too early (18/30 trades)
-17,Momentum 0.15% · +0.8%/-0.8%,"buys when up 0.15%+ in 15 min, above its 1h average; take profit +0.8%, stop -0.8% (after fees)",C02,-19.70%,37,43%,-0.60%,16,-20.15,yes,no - losing money
+1,Dip RSI<30 · +1.5%/-1.5%,"buys when 5-minute RSI below 30; take profit +1.5%, stop -1.5% (after fees)",C14,+0.64%,10,70%,+0.14%,7,1.28,yes,too early (10/30 trades)
+2,Momentum 0.20% · +1.5%/-1.2%,"buys when up 0.20%+ in 15 min, above its 1h average; take profit +1.5%, stop -1.2% (after fees)",C07,+2.16%,23,65%,+0.11%,15,2.47,yes,too early (23/30 trades)
+3,Dip RSI<40 · +0.8%/-1.0%,"buys when 5-minute RSI below 40; take profit +0.8%, stop -1.0% (after fees)",C12,-4.92%,34,65%,-0.13%,22,-4.51,yes,no - losing money
+4,Dip RSI<25 · +0.8%/-1.0%,"buys when 5-minute RSI below 25; take profit +0.8%, stop -1.0% (after fees)",C09,-3.68%,28,64%,-0.13%,18,-3.72,yes,too early (28/30 trades)
+5,Follow #1 best,"copies the #1 best account (its trigger, take profit and stop)",C25,-5.18%,20,50%,-0.22%,10,-4.44,yes,too early (20/30 trades)
+6,Breakout 0.2% · +1.5%/-1.2%,"buys when 0.2%+ above its last-hour high; take profit +1.5%, stop -1.2% (after fees)",C23,-5.35%,21,52%,-0.25%,11,-5.28,yes,too early (21/30 trades)
+7,Follow #3 best,"copies the #3 best account (its trigger, take profit and stop)",C27,-6.80%,23,52%,-0.30%,12,-6.77,yes,too early (23/30 trades)
+8,Dip RSI<30 · +0.8%/-1.0%,"buys when 5-minute RSI below 30; take profit +0.8%, stop -1.0% (after fees)",C10,-10.95%,31,55%,-0.34%,17,-10.09,yes,no - losing money
+9,Follow #5 best,"copies the #5 best account (its trigger, take profit and stop)",C29,-8.78%,22,55%,-0.38%,12,-8.09,yes,too early (22/30 trades)
+10,Momentum 0.30% · +0.8%/-0.8%,"buys when up 0.30%+ in 15 min, above its 1h average; take profit +0.8%, stop -0.8% (after fees)",C04,-12.34%,31,48%,-0.41%,15,-11.95,yes,no - losing money
+11,Dip RSI<35 · +0.8%/-1.0%,"buys when 5-minute RSI below 35; take profit +0.8%, stop -1.0% (after fees)",C11,-13.30%,32,56%,-0.43%,18,-12.93,yes,no - losing money
+12,Follow #2 best,"copies the #2 best account (its trigger, take profit and stop)",C26,-9.63%,26,58%,-0.44%,15,-10.91,yes,too early (26/30 trades)
+13,Momentum 0.30% · +1.5%/-1.2%,"buys when up 0.30%+ in 15 min, above its 1h average; take profit +1.5%, stop -1.2% (after fees)",C08,-51.51%,14,43%,-0.44%,6,-5.08,yes,too early (14/30 trades)
+14,Dip RSI<35 · +1.5%/-1.5%,"buys when 5-minute RSI below 35; take profit +1.5%, stop -1.5% (after fees)",C15,-4.64%,8,50%,-0.49%,4,-3.91,yes,too early (8/30 trades)
+15,Breakout 0.1% · +1.5%/-1.2%,"buys when 0.1%+ above its last-hour high; take profit +1.5%, stop -1.2% (after fees)",C22,-4.56%,10,40%,-0.50%,4,-4.87,yes,too early (10/30 trades)
+16,Breakout 0.3% · +1.0%/-0.8%,"buys when 0.3%+ above its last-hour high; take profit +1.0%, stop -0.8% (after fees)",C20,-9.97%,18,33%,-0.55%,6,-9.36,yes,too early (18/30 trades)
+17,Momentum 0.15% · +0.8%/-0.8%,"buys when up 0.15%+ in 15 min, above its 1h average; take profit +0.8%, stop -0.8% (after fees)",C02,-20.15%,38,45%,-0.57%,17,-19.52,yes,no - losing money
 18,Momentum 0.15% · +1.5%/-1.2%,"buys when up 0.15%+ in 15 min, above its 1h average; take profit +1.5%, stop -1.2% (after fees)",C06,-13.80%,24,46%,-0.61%,11,-13.95,yes,too early (24/30 trades)
-19,Momentum 0.10% · +0.8%/-0.8%,"buys when up 0.10%+ in 15 min, above its 1h average; take profit +0.8%, stop -0.8% (after fees)",C01,-21.65%,37,41%,-0.64%,15,-21.26,yes,no - losing money
-20,Breakout 0.3% · +1.5%/-1.2%,"buys when 0.3%+ above its last-hour high; take profit +1.5%, stop -1.2% (after fees)",C24,-11.12%,16,38%,-0.72%,6,-10.91,yes,too early (16/30 trades)
-21,Momentum 0.20% · +0.8%/-0.8%,"buys when up 0.20%+ in 15 min, above its 1h average; take profit +0.8%, stop -0.8% (after fees)",C03,-21.47%,33,48%,-0.74%,16,-21.47,yes,no - losing money
-22,Follow #6 best,"copies the #6 best account (its trigger, take profit and stop)",C30,-13.87%,20,40%,-0.75%,8,-14.05,yes,too early (20/30 trades)
-23,Momentum 0.10% · +1.5%/-1.2%,"buys when up 0.10%+ in 15 min, above its 1h average; take profit +1.5%, stop -1.2% (after fees)",C05,-14.09%,19,37%,-0.76%,7,-13.64,yes,too early (19/30 trades)
-24,Follow #4 best,"copies the #4 best account (its trigger, take profit and stop)",C28,-16.68%,20,50%,-0.84%,10,-15.7,yes,too early (20/30 trades)
-25,Dip RSI<25 · +1.5%/-1.5%,"buys when 5-minute RSI below 25; take profit +1.5%, stop -1.5% (after fees)",C13,-4.91%,6,33%,-0.95%,2,-5.52,yes,too early (6/30 trades)
-26,Breakout 0.0% · +1.0%/-0.8%,"buys when 0.0%+ above its last-hour high; take profit +1.0%, stop -0.8% (after fees)",C17,-19.49%,22,36%,-0.96%,8,-19.21,yes,too early (22/30 trades)
-27,Breakout 0.2% · +1.0%/-0.8%,"buys when 0.2%+ above its last-hour high; take profit +1.0%, stop -0.8% (after fees)",C19,-25.57%,29,38%,-0.99%,11,-25.16,yes,too early (29/30 trades)
-28,Breakout 0.1% · +1.0%/-0.8%,"buys when 0.1%+ above its last-hour high; take profit +1.0%, stop -0.8% (after fees)",C18,-31.68%,28,18%,-1.36%,5,-32.02,yes,too early (28/30 trades)
-29,Dip RSI<40 · +1.5%/-1.5%,"buys when 5-minute RSI below 40; take profit +1.5%, stop -1.5% (after fees)",C16,-15.78%,10,20%,-1.62%,2,-14.89,yes,too early (10/30 trades)
-30,Breakout 0.0% · +1.5%/-1.2%,"buys when 0.0%+ above its last-hour high; take profit +1.5%, stop -1.2% (after fees)",C21,-22.59%,13,23%,-1.87%,3,-21.89,yes,too early (13/30 trades)
+19,Momentum 0.10% · +0.8%/-0.8%,"buys when up 0.10%+ in 15 min, above its 1h average; take profit +0.8%, stop -0.8% (after fees)",C01,-21.87%,37,41%,-0.64%,15,-21.26,yes,no - losing money
+20,Breakout 0.3% · +1.5%/-1.2%,"buys when 0.3%+ above its last-hour high; take profit +1.5%, stop -1.2% (after fees)",C24,-11.67%,16,38%,-0.72%,6,-10.91,yes,too early (16/30 trades)
+21,Momentum 0.20% · +0.8%/-0.8%,"buys when up 0.20%+ in 15 min, above its 1h average; take profit +0.8%, stop -0.8% (after fees)",C03,-21.69%,33,48%,-0.74%,16,-21.47,yes,no - losing money
+22,Follow #6 best,"copies the #6 best account (its trigger, take profit and stop)",C30,-14.12%,20,40%,-0.75%,8,-14.05,yes,too early (20/30 trades)
+23,Momentum 0.10% · +1.5%/-1.2%,"buys when up 0.10%+ in 15 min, above its 1h average; take profit +1.5%, stop -1.2% (after fees)",C05,-14.35%,19,37%,-0.76%,7,-13.64,yes,too early (19/30 trades)
+24,Follow #4 best,"copies the #4 best account (its trigger, take profit and stop)",C28,-16.45%,20,50%,-0.84%,10,-15.7,yes,too early (20/30 trades)
+25,Breakout 0.0% · +1.0%/-0.8%,"buys when 0.0%+ above its last-hour high; take profit +1.0%, stop -0.8% (after fees)",C17,-19.26%,23,39%,-0.88%,9,-18.42,yes,too early (23/30 trades)
+26,Dip RSI<25 · +1.5%/-1.5%,"buys when 5-minute RSI below 25; take profit +1.5%, stop -1.5% (after fees)",C13,-5.19%,6,33%,-0.95%,2,-5.52,yes,too early (6/30 trades)
+27,Breakout 0.2% · +1.0%/-0.8%,"buys when 0.2%+ above its last-hour high; take profit +1.0%, stop -0.8% (after fees)",C19,-26.22%,30,37%,-0.99%,11,-25.82,yes,no - losing money
+28,Breakout 0.1% · +1.0%/-0.8%,"buys when 0.1%+ above its last-hour high; take profit +1.0%, stop -0.8% (after fees)",C18,-31.92%,29,21%,-1.28%,6,-31.36,yes,too early (29/30 trades)
+29,Dip RSI<40 · +1.5%/-1.5%,"buys when 5-minute RSI below 40; take profit +1.5%, stop -1.5% (after fees)",C16,-15.54%,10,20%,-1.62%,2,-14.89,yes,too early (10/30 trades)
+30,Breakout 0.0% · +1.5%/-1.2%,"buys when 0.0%+ above its last-hour high; take profit +1.5%, stop -1.2% (after fees)",C21,-22.40%,13,23%,-1.87%,3,-21.89,yes,too early (13/30 trades)
