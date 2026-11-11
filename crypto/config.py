@@ -43,9 +43,9 @@ FEE = 0.0025
 # Coins to trade (only those Alpaca lists as tradable are used).
 UNIVERSE = [
     "BTC/USD", "ETH/USD", "SOL/USD", "DOGE/USD", "XRP/USD", "AVAX/USD", "LINK/USD",
-    "LTC/USD", "BCH/USD", "DOT/USD", "UNI/USD", "AAVE/USD", "SHIB/USD",
+    "LTC/USD", "BCH/USD", "DOT/USD", "UNI/USD", "AAVE/USD",
 ]
 
 
 # strategies.csv only ranks trades opened on/after this date.
-STRATEGY_START = "2026-11-08"
+STRATEGY_START = "2026-11-11"

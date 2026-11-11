@@ -32,6 +32,8 @@ class Strategy:
     stop: float = 0.0    # sell at this loss (after fees)
     target: float = 0.0  # sell at this gain (after fees)
     hold_hours: float = 24   # safety limit only
+    guard: str = "tp"    # which exit waits at Alpaca: "tp" (take profit) or "stop" (stop loss);
+                         # the bot checks the other one every hourly run
 
     @property
     def account(self) -> str:
@@ -49,7 +51,9 @@ class Strategy:
     def describe(self) -> str:
         if self.rule == "follow":
             return f"{self.trigger()} (its trigger, take profit and stop)"
-        return f"buys when {self.trigger()}; take profit +{self.target:.1%}, stop -{self.stop:.1%} (after fees)"
+        held = "take profit waits at Alpaca" if self.guard == "tp" else "stop loss waits at Alpaca"
+        return (f"buys when {self.trigger()}; take profit +{self.target:.1%}, stop -{self.stop:.1%} "
+                f"(after fees); {held}")
 
 
 SMALL, BIG = (0.008, 0.008), (0.015, 0.012)   # (target, stop)
@@ -58,21 +62,25 @@ BRK_SMALL, BRK_BIG = (0.010, 0.008), (0.015, 0.012)
 
 
 def _family(rule: str, first: int, levels: list, pairs: tuple, label) -> list:
+    """Every level x exit pair, once with the take profit at Alpaca and once with the stop."""
     out, n = [], first
-    for pair in pairs:
-        for lv in levels:
-            target, stop = pair
-            key = f"{rule[0].upper()}{n:02d}"
-            out.append(Strategy(key, f"{label(lv)} · +{target:.1%}/-{stop:.1%}", (f"C{n:02d}",),
-                                rule, lv, stop, target))
-            n += 1
+    for guard in ("tp", "stop"):
+        for target, stop in pairs:
+            for lv in levels:
+                tag = "TP@Alpaca" if guard == "tp" else "stop@Alpaca"
+                out.append(Strategy(f"{rule[0].upper()}{n:02d}",
+                                    f"{label(lv)} · +{target:.1%}/-{stop:.1%} · {tag}",
+                                    (f"C{n:02d}",), rule, lv, stop, target, guard=guard))
+                n += 1
     return out
 
 
+# Round 3 (from Nov 11): Breakout (worst: 36% wins) is gone and SHIB is dropped. Dip (best)
+# gets 16 accounts. Each setup runs twice - take profit waiting at Alpaca vs stop loss waiting
+# at Alpaca - to learn which side matters more (stops checked hourly overshot to about -2%).
 STRATEGIES = (
-    _family("momentum", 1, [0.001, 0.0015, 0.002, 0.003], (SMALL, BIG), lambda v: f"Momentum {v:.2%}")
+    _family("momentum", 1, [0.0015, 0.003], (SMALL, BIG), lambda v: f"Momentum {v:.2%}")
     + _family("dip", 9, [25, 30, 35, 40], (DIP_SMALL, DIP_BIG), lambda v: f"Dip RSI<{v:.0f}")
-    + _family("breakout", 17, [0.0, 0.001, 0.002, 0.003], (BRK_SMALL, BRK_BIG), lambda v: f"Breakout {v:.1%}")
     + [Strategy(f"F{n:02d}", f"Follow #{rank} best", (f"C{n:02d}",), "follow", rank)
        for rank, n in enumerate(range(25, 31), start=1)]
 )
@@ -112,7 +120,7 @@ def ranked(book, since: str) -> list:
     return sorted(out, key=lambda r: r[0], reverse=True)
 
 
-DEFAULT_COPIES = ["M01", "D10", "B17", "M05", "D14", "B21"]   # until enough plays exist
+DEFAULT_COPIES = ["D10", "D18", "M03", "D14", "M07", "D22"]   # until enough plays exist
 
 
 def copy_target(follower: Strategy, ranking: list) -> tuple[Strategy, str]:
@@ -149,8 +157,8 @@ def _score(rule: str, f: dict) -> float:
 
 
 def choose(st: Strategy, sigs: dict, taken: set) -> tuple[str | None, str]:
-    """The coin this account buys now, and why. Every idle account buys something: a coin
-    that meets its trigger if there is one, otherwise the coin closest to it. Coins already
+    """The coin this account buys now, and why: a coin that meets its trigger if there is one,
+    otherwise (Dip only) the coin closest to it. Coins already
     picked by the same rule this run are skipped when there's another choice, so accounts
     spread across coins instead of all making the same trade."""
     cands = sorted(((_score(st.rule, s["fast"]), sym, s) for sym, s in sigs.items() if s.get("fast")),
@@ -158,6 +166,10 @@ def choose(st: Strategy, sigs: dict, taken: set) -> tuple[str | None, str]:
     if not cands:
         return None, ""
     met = [c for c in cands if wants(st, c[2])]
+    # Fallback buys (no trigger met) lost more than real signals, except for Dip: only Dip
+    # accounts still buy the closest coin when nothing triggers.
+    if not met and st.rule != "dip":
+        return None, ""
     pool = met or cands
     pick = next((c for c in pool if c[1] not in taken), pool[0])
     _, sym, sig = pick
