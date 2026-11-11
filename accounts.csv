@@ -1,32 +1,32 @@
 Account,Strategy,Balance,Started with,Gain/Loss $,Gain/Loss %,Trades done,Wins,Losses,Win rate,Best trade,Worst trade,Max trade size,Status
-A01,Control (old baseline),92.79,100.0,-7.21,-7.21%,24,10,14,42%,+6.75%,-5.05%,100.0,Waiting for a signal
+A01,Control (old baseline),92.24,100.0,-7.76,-7.76%,24,10,14,42%,+6.75%,-5.05%,100.0,Trading INLF
 A02,Control (old baseline),81.15,100.0,-18.85,-18.85%,24,9,15,38%,+10.53%,-7.03%,100.0,Waiting for a signal
 A03,Control (old baseline),63.38,100.0,-36.62,-36.62%,21,5,16,24%,+5.43%,-8.59%,100.0,Trading HTZ
-A04,Control (old baseline),71.0,100.0,-29.0,-29.00%,15,5,10,33%,+7.82%,-7.93%,100.0,Trading BBD
+A04,Control (old baseline),71.13,100.0,-28.87,-28.87%,15,5,10,33%,+7.82%,-7.93%,100.0,Trading BBD
 A05,Control (old baseline),78.76,100.0,-21.24,-21.24%,24,9,15,38%,+7.43%,-6.80%,100.0,Waiting for a signal
-A06,Control (old baseline),70.13,100.0,-29.87,-29.87%,23,7,16,30%,+5.19%,-7.23%,100.0,Trading INLF
-A07,Pullback,59.94,100.0,-40.06,-40.06%,8,2,6,25%,+4.73%,-29.85%,100.0,Trading PLUG
-A08,Pullback,77.52,100.0,-22.48,-22.48%,9,3,6,33%,+12.46%,-9.87%,100.0,Trading URG
+A06,Control (old baseline),67.36,100.0,-32.64,-32.64%,24,7,17,29%,+5.19%,-7.23%,100.0,Waiting for a signal
+A07,Pullback,59.72,100.0,-40.28,-40.28%,8,2,6,25%,+4.73%,-29.85%,100.0,Trading PLUG
+A08,Pullback,77.37,100.0,-22.63,-22.63%,9,3,6,33%,+12.46%,-9.87%,100.0,Trading URG
 A09,Pullback,57.02,100.0,-42.98,-42.98%,9,0,9,0%,-2.23%,-11.83%,100.0,Waiting for a signal
 A10,Pullback,126.64,100.0,26.64,+26.64%,9,5,4,56%,+19.70%,-6.67%,100.0,Waiting for a signal
 A11,Pullback,100.49,100.0,0.49,+0.49%,9,4,5,44%,+11.64%,-9.79%,100.0,Waiting for a signal
-A12,Pullback,93.92,100.0,-6.08,-6.08%,7,3,4,43%,+4.83%,-5.54%,100.0,Trading MPT
+A12,Pullback,94.18,100.0,-5.82,-5.82%,7,3,4,43%,+4.83%,-5.54%,100.0,Trading MPT
 A13,"Pullback, wide exits",67.25,100.0,-32.75,-32.75%,20,3,17,15%,+4.75%,-9.14%,100.0,Waiting for a signal
-A14,"Pullback, wide exits",83.15,100.0,-16.85,-16.85%,18,2,16,11%,+14.06%,-4.52%,100.0,Trading PLUG
+A14,"Pullback, wide exits",82.85,100.0,-17.15,-17.15%,18,2,16,11%,+14.06%,-4.52%,100.0,Trading PLUG
 A15,"Pullback, wide exits",105.19,100.0,5.19,+5.19%,19,7,12,37%,+9.93%,-4.22%,100.0,Waiting for a signal
-A16,"Pullback, wide exits",87.01,100.0,-12.99,-12.99%,17,3,14,18%,+9.40%,-5.60%,100.0,Trading MPT
-A17,"Pullback, wide exits",97.18,100.0,-2.82,-2.82%,18,5,13,28%,+12.57%,-6.31%,100.0,Trading URG
+A16,"Pullback, wide exits",87.25,100.0,-12.75,-12.75%,17,3,14,18%,+9.40%,-5.60%,100.0,Trading MPT
+A17,"Pullback, wide exits",96.99,100.0,-3.01,-3.01%,18,5,13,28%,+12.57%,-6.31%,100.0,Trading URG
 A18,"Pullback, wide exits",56.49,100.0,-43.51,-43.51%,19,2,17,11%,+8.43%,-8.29%,100.0,Waiting for a signal
 A19,"Penny pullback, low score",97.01,100.0,-2.99,-2.99%,11,4,7,36%,+9.86%,-6.23%,100.0,Trading LUMN
-A20,"Penny pullback, low score",83.23,100.0,-16.77,-16.77%,11,3,8,27%,+9.98%,-4.59%,100.0,Trading URG
+A20,"Penny pullback, low score",83.07,100.0,-16.93,-16.93%,11,3,8,27%,+9.98%,-4.59%,100.0,Trading URG
 A21,"Penny pullback, low score",123.94,100.0,23.94,+23.94%,11,4,7,36%,+19.98%,-8.23%,100.0,Waiting for a signal
-A22,"Penny pullback, low score",90.7,100.0,-9.3,-9.30%,10,3,7,30%,+7.63%,-6.31%,100.0,Trading PLUG
-A23,"Penny pullback, low score",81.88,100.0,-18.12,-18.12%,7,2,5,29%,+5.42%,-7.65%,100.0,Trading MPT
+A22,"Penny pullback, low score",90.37,100.0,-9.63,-9.63%,10,3,7,30%,+7.63%,-6.31%,100.0,Trading PLUG
+A23,"Penny pullback, low score",82.1,100.0,-17.9,-17.90%,7,2,5,29%,+5.42%,-7.65%,100.0,Trading MPT
 A24,"Penny pullback, low score",93.23,100.0,-6.77,-6.77%,11,5,6,45%,+7.25%,-9.52%,100.0,Waiting for a signal
-A25,"Penny low score, no extremes",75.17,100.0,-24.83,-24.83%,16,4,12,25%,+7.25%,-7.02%,100.0,Trading MPT
-A26,"Penny low score, no extremes",79.0,100.0,-21.0,-21.00%,16,5,11,31%,+5.99%,-7.93%,100.0,Trading ABEV
+A25,"Penny low score, no extremes",75.37,100.0,-24.63,-24.63%,16,4,12,25%,+7.25%,-7.02%,100.0,Trading MPT
+A26,"Penny low score, no extremes",79.14,100.0,-20.86,-20.86%,16,5,11,31%,+5.99%,-7.93%,100.0,Trading ABEV
 A27,"Penny low score, no extremes",87.68,100.0,-12.32,-12.32%,14,3,11,21%,+21.31%,-9.36%,100.0,Trading LUMN
-A28,"Penny low score, no extremes",89.46,100.0,-10.54,-10.54%,12,4,8,33%,+7.91%,-6.80%,100.0,Trading PLUG
-A29,"Penny low score, no extremes",80.27,100.0,-19.73,-19.73%,16,5,11,31%,+10.53%,-7.72%,100.0,Trading BBD
+A28,"Penny low score, no extremes",89.13,100.0,-10.87,-10.87%,12,4,8,33%,+7.91%,-6.80%,100.0,Trading PLUG
+A29,"Penny low score, no extremes",80.43,100.0,-19.57,-19.57%,16,5,11,31%,+10.53%,-7.72%,100.0,Trading BBD
 A30,"Penny low score, no extremes",80.22,100.0,-19.78,-19.78%,11,4,7,36%,+7.26%,-10.50%,100.0,Trading INO
-TOTAL,,2530.8,3000.0,-469.2,-15.64%,439,130,309,30%,,,,
+TOTAL,,2527.15,3000.0,-472.85,-15.76%,440,130,310,30%,,,,
