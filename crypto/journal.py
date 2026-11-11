@@ -98,14 +98,19 @@ def post(text: str, summary_issue: bool = False):
 
 
 def record_entry(account: str, strategy: str, symbol: str, dollars: float, price: float,
-                 reason: str, stop: float, target: float, hold_hours: int, balance: float):
+                 reason: str, stop: float, target: float, hold_hours: int, balance: float,
+                 guard: str = "tp"):
     t = now_et()
     trades = _load(OPEN_PATH, {})
     trades[account] = {"symbol": symbol, "strategy": strategy, "entry_time": t.isoformat(),
                        "entry_price": price, "dollars": dollars, "entry_reason": reason}
     _save(OPEN_PATH, trades)
-    plan = (f"take profit +{target:.1%} after fees (order waits at Alpaca), "
-            f"stop loss -{stop:.1%} after fees (checked every hour), safety limit {hold_hours:.0f}h")
+    if guard == "stop":
+        plan = (f"stop loss -{stop:.1%} after fees (order waits at Alpaca), "
+                f"take profit +{target:.1%} after fees (checked every hour), safety limit {hold_hours:.0f}h")
+    else:
+        plan = (f"take profit +{target:.1%} after fees (order waits at Alpaca), "
+                f"stop loss -{stop:.1%} after fees (checked every hour), safety limit {hold_hours:.0f}h")
     post(f"🟢 **BUY {symbol}** - account **{account}** [{strategy}] (${balance:.2f}) puts ${dollars:.2f} in "
          f"@ ~${price:,.6g}\n🕒 {_fmt(t)}\n**Why:** {reason}\n**Plan:** {plan}")
 
@@ -176,7 +181,7 @@ def daily_recap(lines: list[str]):
 
 
 def record_auto_exits(book):
-    """Log trades that Alpaca's take-profit orders sold since the last run."""
+    """Log trades that Alpaca's own exit orders (take profit or stop) sold since the last run."""
     import strategies
     for acct_id, e in list(_load(OPEN_PATH, {}).items()):
         acct = book.accounts.get(acct_id)
@@ -188,11 +193,14 @@ def record_auto_exits(book):
         if t is None:
             continue
         st = strategies.by_key(t.key or "") or strategies.for_account(acct_id)
+        if t.auto_exit == "stop":
+            why = (f"stop loss hit ({t.pnl_pct:+.2%} after fees, limit -{st.stop:.1%}) - "
+                   f"sold by Alpaca's stop order the moment the price got there")
+        else:
+            why = (f"take profit hit ({t.pnl_pct:+.2%} after fees, target +{st.target:.1%}) - "
+                   f"sold by Alpaca's order the moment the price got there")
         try:
-            record_exit(acct_id, strategies.for_account(acct_id).name, t.symbol, t.cost, t.proceeds,
-                        t.proceeds / t.qty / (1 - FEE),
-                        f"take profit hit ({t.pnl_pct:+.2%} after fees, target +{st.target:.1%}) - "
-                        f"sold by Alpaca's order the moment the price got there",
-                        t.opened_at, t.balance_after, when=t.closed_at)
+            record_exit(acct_id, st.name, t.symbol, t.cost, t.proceeds,
+                        t.proceeds / t.qty / (1 - FEE), why, t.opened_at, t.balance_after, when=t.closed_at)
         except Exception as err:
-            print(f"Could not log take profit for {t.symbol} ({acct_id}): {err}")
+            print(f"Could not log Alpaca exit for {t.symbol} ({acct_id}): {err}")

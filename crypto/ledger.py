@@ -69,6 +69,18 @@ class Holding:
     key: str | None = None          # rules it bought under (a follower keeps the rules it copied)
     tp_id: str | None = None        # take-profit order waiting at Alpaca
     tp_qty: float = 0.0
+    sl_id: str | None = None        # stop-loss order waiting at Alpaca
+    sl_qty: float = 0.0
+    sl_limit: float = 0.0           # its limit price (the stop sells no lower than this)
+
+    @property
+    def guard_ids(self) -> list:
+        """Exit orders of this trade waiting at Alpaca."""
+        return [i for i in (self.tp_id, self.sl_id) if i]
+
+    @property
+    def guard_qty(self) -> float:
+        return self.tp_qty + self.sl_qty
 
     @property
     def avg_price(self) -> float:
@@ -230,7 +242,7 @@ def load(client: TradingClient | None = None) -> Ledger:
             if h.qty <= EPS or h.qty * px < 0.01 or h.qty < 0.01 * (h.qty + sell_qty):
                 acct.trades.append(ClosedTrade(acct_id, sym, h.opened_at, when, sell_qty,
                                                cost + h.cost, proceeds, acct.cash,
-                                               "target" if _side_of(o["client_order_id"]) == "tp" else None,
+                                               {"tp": "target", "sl": "stop"}.get(_side_of(o["client_order_id"])),
                                                h.key))
                 acct.symbol = None
                 del book.holdings[acct_id]
@@ -244,11 +256,16 @@ def load(client: TradingClient | None = None) -> Ledger:
         acct = accounts.get(_account_of(o["client_order_id"]) or "")
         if acct is None:
             continue
-        if _side_of(o["client_order_id"]) == "tp":
-            # A take profit waiting at Alpaca: the trade stays open and the bot still checks its stop.
+        side = _side_of(o["client_order_id"])
+        if side in ("tp", "sl"):
+            # An exit waiting at Alpaca: the trade stays open and the bot checks the other side.
             h = book.holdings.get(acct.id)
             if h is not None and h.symbol == pair(o["symbol"]):
-                h.tp_id, h.tp_qty = o["id"], float(o.get("qty") or 0)
+                if side == "tp":
+                    h.tp_id, h.tp_qty = o["id"], float(o.get("qty") or 0)
+                else:
+                    h.sl_id, h.sl_qty = o["id"], float(o.get("qty") or 0)
+                    h.sl_limit = float(o.get("limit_price") or 0)
             continue
         acct.reserved = True
         if o["side"] == "buy":
