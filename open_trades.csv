@@ -1,5 +1,5 @@
 Account,Strategy,Bot,Symbol,Bought,$ in,Buy price,Price now,Value now,Change,Why bought
-A01,Control (old baseline),main,NVDA,2026-11-10 12:13 PM,86.35,167.526,172.98,89.16,+3.26%,model gives 70% odds of a 1%+ rise within 3 days (bar 69%); RSI 24 (oversold); price 17.4% below its 21-day average; 5-day move -18.9%; volume 1.6x normal
+A01,Control (old baseline),main,NVDA,2026-11-10 12:13 PM,86.35,167.526,172.82,89.08,+3.16%,model gives 70% odds of a 1%+ rise within 3 days (bar 69%); RSI 24 (oversold); price 17.4% below its 21-day average; 5-day move -18.9%; volume 1.6x normal
 A02,Control (old baseline),main,MU,2026-11-06 10:41 AM,86.92,682.372,682.372,86.92,+0.00%,
 A03,Control (old baseline),penny,NIO,2026-11-06 01:41 PM,67.6,3.38,3.38,67.6,+0.00%,
 A04,Control (old baseline),penny,BBD,2026-11-10 09:42 AM,70.47,2.61,2.57,69.39,-1.53%,"RL model prefers BUY (score 11.72 vs hold 9.78 / sell 9.78); RSI 23 (oversold); 5-day move +5.4%; volume 0.0x its 20-day average; 37.3% below its 20-day high; stop loss and take profit are placed at Alpaca, which sells within seconds of either"
