@@ -1,30 +1,30 @@
 Account,Strategy,Coin,Bought,$ in,Value now (after fee),Change,Why bought
-C01,Momentum 0.15% · +0.8%/-0.8% · TP@Alpaca,XRP/USD,2026-11-11 10:18 AM,76.91,76.5,-0.53%,"trigger met - momentum: +0.31% in 15 min (trigger 0.15%), above its 1h average"
-C02,Momentum 0.30% · +0.8%/-0.8% · TP@Alpaca,XRP/USD,2026-11-11 10:18 AM,81.65,81.2,-0.55%,"trigger met - momentum: +0.31% in 15 min (trigger 0.30%), above its 1h average"
-C03,Momentum 0.15% · +1.5%/-1.2% · TP@Alpaca,LTC/USD,2026-11-11 07:20 AM,75.23,74.94,-0.38%,"trigger met - momentum: +0.32% in 15 min (trigger 0.15%), above its 1h average"
-C04,Momentum 0.30% · +1.5%/-1.2% · TP@Alpaca,BTC/USD,2026-11-10 02:18 PM,86.36,86.1,-0.30%,trigger not met - closest coin for this rule: -0.03% in 15 min (trigger 0.30%)
-C05,Momentum 0.15% · +0.8%/-0.8% · stop@Alpaca,BTC/USD,2026-11-10 06:18 PM,84.59,84.01,-0.69%,"trigger met - momentum: +0.19% in 15 min (trigger 0.10%), above its 1h average"
-C06,Momentum 0.30% · +0.8%/-0.8% · stop@Alpaca,XRP/USD,2026-11-11 10:18 AM,81.28,80.82,-0.56%,"trigger met - momentum: +0.31% in 15 min (trigger 0.30%), above its 1h average"
-C07,Momentum 0.15% · +1.5%/-1.2% · stop@Alpaca,BTC/USD,2026-11-11 02:18 AM,98.05,97.41,-0.65%,"trigger met - momentum: +0.26% in 15 min (trigger 0.15%), above its 1h average"
-C08,Momentum 0.30% · +1.5%/-1.2% · stop@Alpaca,BTC/USD,2026-11-10 11:20 AM,47.28,47.04,-0.50%,"trigger met - momentum: +0.39% in 15 min (trigger 0.30%), above its 1h average"
-C09,Dip RSI<25 · +0.8%/-1.0% · TP@Alpaca,BTC/USD,2026-11-10 07:18 PM,95.17,94.58,-0.63%,trigger not met - closest coin for this rule: 5-minute RSI 42 (trigger <25)
-C10,Dip RSI<30 · +0.8%/-1.0% · TP@Alpaca,LINK/USD,2026-11-11 08:22 AM,86.71,85.86,-0.97%,trigger not met - closest coin for this rule: 5-minute RSI 42 (trigger <30)
-C11,Dip RSI<35 · +0.8%/-1.0% · TP@Alpaca,BCH/USD,2026-11-10 09:18 PM,85.86,85.32,-0.63%,"trigger met - dip: 5-minute RSI 30 (trigger <35), -0.49% in 15 min"
-C12,Dip RSI<40 · +0.8%/-1.0% · TP@Alpaca,ETH/USD,2026-11-11 05:18 AM,91.09,90.8,-0.31%,trigger not met - closest coin for this rule: 5-minute RSI 48 (trigger <40)
+C01,Momentum 0.15% · +0.8%/-0.8% · TP@Alpaca,AAVE/USD,2026-11-11 11:18 AM,77.81,76.95,-1.11%,"trigger met - momentum: +0.37% in 15 min (trigger 0.15%), above its 1h average"
+C03,Momentum 0.15% · +1.5%/-1.2% · TP@Alpaca,ETH/USD,2026-11-11 11:18 AM,76.49,76.14,-0.46%,"trigger met - momentum: +0.31% in 15 min (trigger 0.15%), above its 1h average"
+C04,Momentum 0.30% · +1.5%/-1.2% · TP@Alpaca,AAVE/USD,2026-11-11 11:18 AM,87.08,86.14,-1.08%,"trigger met - momentum: +0.37% in 15 min (trigger 0.30%), above its 1h average"
+C05,Momentum 0.15% · +0.8%/-0.8% · stop@Alpaca,BTC/USD,2026-11-10 06:18 PM,84.59,84.7,+0.13%,"trigger met - momentum: +0.19% in 15 min (trigger 0.10%), above its 1h average"
+C06,Momentum 0.30% · +0.8%/-0.8% · stop@Alpaca,AAVE/USD,2026-11-11 11:18 AM,80.19,79.32,-1.08%,"trigger met - momentum: +0.37% in 15 min (trigger 0.30%), above its 1h average"
+C07,Momentum 0.15% · +1.5%/-1.2% · stop@Alpaca,BTC/USD,2026-11-11 02:18 AM,98.05,98.21,+0.17%,"trigger met - momentum: +0.26% in 15 min (trigger 0.15%), above its 1h average"
+C08,Momentum 0.30% · +1.5%/-1.2% · stop@Alpaca,AAVE/USD,2026-11-11 11:18 AM,98.12,97.08,-1.06%,"trigger met - momentum: +0.37% in 15 min (trigger 0.30%), above its 1h average"
+C09,Dip RSI<25 · +0.8%/-1.0% · TP@Alpaca,BTC/USD,2026-11-10 07:18 PM,95.17,95.35,+0.18%,trigger not met - closest coin for this rule: 5-minute RSI 42 (trigger <25)
+C10,Dip RSI<30 · +0.8%/-1.0% · TP@Alpaca,DOT/USD,2026-11-11 11:18 AM,87.43,86.58,-0.97%,trigger not met - closest coin for this rule: 5-minute RSI 51 (trigger <30)
+C11,Dip RSI<35 · +0.8%/-1.0% · TP@Alpaca,LTC/USD,2026-11-11 11:18 AM,86.53,85.54,-1.15%,trigger not met - closest coin for this rule: 5-minute RSI 56 (trigger <35)
+C12,Dip RSI<40 · +0.8%/-1.0% · TP@Alpaca,AVAX/USD,2026-11-11 11:18 AM,92.3,91.6,-0.76%,trigger not met - closest coin for this rule: 5-minute RSI 57 (trigger <40)
 C13,Dip RSI<25 · +1.5%/-1.5% · TP@Alpaca,AAVE/USD,2026-11-11 09:20 AM,96.38,95.82,-0.58%,trigger not met - closest coin for this rule: 5-minute RSI 42 (trigger <25)
-C14,Dip RSI<30 · +1.5%/-1.5% · TP@Alpaca,BTC/USD,2026-11-10 11:20 AM,98.08,97.59,-0.50%,trigger not met - closest coin for this rule: 5-minute RSI 44 (trigger <30)
+C14,Dip RSI<30 · +1.5%/-1.5% · TP@Alpaca,BTC/USD,2026-11-10 11:20 AM,98.08,98.38,+0.31%,trigger not met - closest coin for this rule: 5-minute RSI 44 (trigger <30)
 C15,Dip RSI<35 · +1.5%/-1.5% · TP@Alpaca,AAVE/USD,2026-11-11 10:18 AM,89.15,89.07,-0.09%,trigger not met - closest coin for this rule: 5-minute RSI 38 (trigger <35)
 C16,Dip RSI<40 · +1.5%/-1.5% · TP@Alpaca,BCH/USD,2026-11-11 05:18 AM,81.91,81.46,-0.55%,trigger not met - closest coin for this rule: 5-minute RSI 50 (trigger <40)
-C17,Dip RSI<25 · +0.8%/-1.0% · stop@Alpaca,BTC/USD,2026-11-10 09:18 PM,79.15,78.9,-0.31%,trigger not met - closest coin for this rule: -0.76% vs its last-hour high (trigger 0.0%)
-C18,Dip RSI<30 · +0.8%/-1.0% · stop@Alpaca,BTC/USD,2026-11-10 11:18 PM,66.81,66.47,-0.49%,trigger not met - closest coin for this rule: -0.42% vs its last-hour high (trigger 0.1%)
-C19,Dip RSI<35 · +0.8%/-1.0% · stop@Alpaca,BTC/USD,2026-11-10 08:21 PM,72.76,72.47,-0.39%,trigger not met - closest coin for this rule: -0.34% vs its last-hour high (trigger 0.2%)
-C20,Dip RSI<40 · +0.8%/-1.0% · stop@Alpaca,ETH/USD,2026-11-10 11:18 PM,90.6,90.18,-0.47%,trigger not met - closest coin for this rule: -0.43% vs its last-hour high (trigger 0.3%)
-C21,Dip RSI<25 · +1.5%/-1.5% · stop@Alpaca,DOGE/USD,2026-11-10 09:18 PM,77.74,77.28,-0.59%,trigger not met - closest coin for this rule: -0.91% vs its last-hour high (trigger 0.0%)
-C22,Dip RSI<30 · +1.5%/-1.5% · stop@Alpaca,DOGE/USD,2026-11-11 06:23 AM,96.03,95.57,-0.47%,trigger not met - closest coin for this rule: 5-minute RSI 51 (trigger <30)
-C23,Dip RSI<35 · +1.5%/-1.5% · stop@Alpaca,BTC/USD,2026-11-10 12:18 PM,92.84,92.91,+0.08%,trigger not met - closest coin for this rule: -0.69% vs its last-hour high (trigger 0.2%)
+C17,Dip RSI<25 · +0.8%/-1.0% · stop@Alpaca,BTC/USD,2026-11-10 09:18 PM,79.15,79.55,+0.50%,trigger not met - closest coin for this rule: -0.76% vs its last-hour high (trigger 0.0%)
+C18,Dip RSI<30 · +0.8%/-1.0% · stop@Alpaca,BTC/USD,2026-11-10 11:18 PM,66.81,67.02,+0.32%,trigger not met - closest coin for this rule: -0.42% vs its last-hour high (trigger 0.1%)
+C19,Dip RSI<35 · +0.8%/-1.0% · stop@Alpaca,BTC/USD,2026-11-10 08:21 PM,72.76,73.06,+0.42%,trigger not met - closest coin for this rule: -0.34% vs its last-hour high (trigger 0.2%)
+C20,Dip RSI<40 · +0.8%/-1.0% · stop@Alpaca,AAVE/USD,2026-11-11 11:18 AM,91.58,90.59,-1.08%,trigger not met - closest coin for this rule: 5-minute RSI 60 (trigger <40)
+C21,Dip RSI<25 · +1.5%/-1.5% · stop@Alpaca,BCH/USD,2026-11-11 11:18 AM,78.72,77.38,-1.70%,trigger not met - closest coin for this rule: 5-minute RSI 60 (trigger <25)
+C22,Dip RSI<30 · +1.5%/-1.5% · stop@Alpaca,DOGE/USD,2026-11-11 06:23 AM,96.03,97.01,+1.02%,trigger not met - closest coin for this rule: 5-minute RSI 51 (trigger <30)
+C23,Dip RSI<35 · +1.5%/-1.5% · stop@Alpaca,BTC/USD,2026-11-10 12:18 PM,92.84,93.67,+0.89%,trigger not met - closest coin for this rule: -0.69% vs its last-hour high (trigger 0.2%)
 C24,Dip RSI<40 · +1.5%/-1.5% · stop@Alpaca,BCH/USD,2026-11-10 06:18 PM,87.06,86.12,-1.08%,trigger not met - closest coin for this rule: -0.35% vs its last-hour high (trigger 0.3%)
-C25,Follow #1 best,ETH/USD,2026-11-10 11:18 PM,95.06,94.62,-0.46%,"trigger not met - closest coin for this rule: -0.30% in 15 min (trigger 0.20%) (copying C07 (Momentum 0.20% · +1.5%/-1.2%): #1 best, +0.16% avg over 20 plays, 65% wins)"
-C26,Follow #2 best,XRP/USD,2026-11-10 01:18 PM,1.27,1.27,-0.54%,"trigger met - momentum: +0.33% in 15 min (trigger 0.20%), above its 1h average (copying C07 (Momentum 0.20% · +1.5%/-1.2%): #2 best, +0.00% avg over 20 plays, 65% wins)"
-C28,Follow #4 best,ETH/USD,2026-11-11 08:22 AM,79.36,79.17,-0.24%,trigger not met - closest coin for this rule: 5-minute RSI 45 (trigger <30) (copying C14 (Dip RSI<30 · +1.5%/-1.5% · TP@Alpaca) until accounts have 3+ plays)
-C29,Follow #5 best,BCH/USD,2026-11-10 11:18 PM,90.71,90.04,-0.74%,"trigger met - dip: 5-minute RSI 36 (trigger <40), -0.49% in 15 min (copying C12 (Dip RSI<40 · +0.8%/-1.0%): #5 best, -0.22% avg over 20 plays, 60% wins)"
+C25,Follow #1 best,ETH/USD,2026-11-10 11:18 PM,95.06,95.49,+0.45%,"trigger not met - closest coin for this rule: -0.30% in 15 min (trigger 0.20%) (copying C07 (Momentum 0.20% · +1.5%/-1.2%): #1 best, +0.16% avg over 20 plays, 65% wins)"
+C26,Follow #2 best,XRP/USD,2026-11-10 01:18 PM,1.27,1.28,+0.49%,"trigger met - momentum: +0.33% in 15 min (trigger 0.20%), above its 1h average (copying C07 (Momentum 0.20% · +1.5%/-1.2%): #2 best, +0.00% avg over 20 plays, 65% wins)"
+C27,Follow #3 best,LINK/USD,2026-11-11 11:18 AM,91.6,91.33,-0.29%,"trigger not met - closest coin for this rule: 5-minute RSI 62 (trigger <25) (copying C13 (Dip RSI<25 · +1.5%/-1.5% · TP@Alpaca): #3 best, +0.23% avg over 5 plays, 60% wins)"
+C28,Follow #4 best,ETH/USD,2026-11-11 08:22 AM,79.36,79.9,+0.68%,trigger not met - closest coin for this rule: 5-minute RSI 45 (trigger <30) (copying C14 (Dip RSI<30 · +1.5%/-1.5% · TP@Alpaca) until accounts have 3+ plays)
+C29,Follow #5 best,SOL/USD,2026-11-11 11:18 AM,91.46,91.08,-0.42%,"trigger not met - closest coin for this rule: 5-minute RSI 62 (trigger <35) (copying C15 (Dip RSI<35 · +1.5%/-1.5% · TP@Alpaca): #5 best, -0.78% avg over 3 plays, 33% wins)"
 C30,Follow #6 best,UNI/USD,2026-11-11 05:18 AM,83.71,83.47,-0.28%,trigger not met - closest coin for this rule: 5-minute RSI 52 (trigger <30) (copying C22 (Dip RSI<30 · +1.5%/-1.5% · stop@Alpaca) until accounts have 3+ plays)
