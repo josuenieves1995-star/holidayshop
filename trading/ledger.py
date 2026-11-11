@@ -11,7 +11,7 @@ trades. Nothing has to survive between runs for this to be right.
 import re
 import uuid
 from dataclasses import dataclass, field
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 from alpaca.trading.client import TradingClient
@@ -188,24 +188,38 @@ _OPEN_STATUSES = {"new", "accepted", "held", "pending_new", "partially_filled", 
                   "pending_cancel", "pending_replace", "calculated"}
 
 
+def _fetch_orders(client: TradingClient, status: QueryOrderStatus, nested: bool) -> list[dict]:
+    """Every order since LEDGER_START, read in time windows. A window that comes back full
+    (500 orders) is split in half and read again, so nothing depends on how Alpaca sorts or
+    pages the list. Windows overlap by a second and duplicates are dropped."""
+    start = _ts(LEDGER_START)
+    end = datetime.now(timezone.utc) + timedelta(minutes=5)
+    out, seen = [], set()
+
+    def grab(a, b):
+        batch = client.get_orders(GetOrdersRequest(
+            status=status, after=a - timedelta(seconds=1), until=b + timedelta(seconds=1),
+            direction=Sort.ASC, limit=500, nested=nested,
+        )) or []
+        if len(batch) >= 500 and b - a > timedelta(seconds=2):
+            mid = a + (b - a) / 2
+            grab(a, mid)
+            grab(mid, b)
+            return
+        for o in batch:
+            if o["id"] not in seen:
+                seen.add(o["id"])
+                out.append(o)
+
+    grab(start, end)
+    out.sort(key=lambda o: o.get("submitted_at") or "")
+    return out
+
+
 def _bot_orders(client: TradingClient, status: QueryOrderStatus = QueryOrderStatus.ALL) -> list[dict]:
     """All bot orders since LEDGER_START, oldest first. The stop/target legs of bracket
     orders are listed too, carrying their parent's tag so they map to its account."""
-    orders, seen, after = [], set(), _ts(LEDGER_START)
-    while True:
-        batch = client.get_orders(GetOrdersRequest(
-            status=status, after=after, direction=Sort.ASC, limit=500, nested=True,
-        ))
-        if not batch:
-            break
-        new = [o for o in batch if o["id"] not in seen]
-        seen.update(o["id"] for o in new)
-        orders.extend(new)
-        if len(batch) < 500 or not new:
-            break
-        # Alpaca's "after" is exclusive and the bots send many orders in the same second, so
-        # step back a second (duplicates are dropped above) or orders on the page edge are missed.
-        after = _ts(batch[-1]["submitted_at"]) - timedelta(seconds=1)
+    orders = _fetch_orders(client, status, nested=True)
     out, seen = [], set()
     for o in orders:
         if not _agent_of(o.get("client_order_id")) or o["id"] in seen:
