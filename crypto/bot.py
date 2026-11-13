@@ -64,6 +64,18 @@ def _order(client: TradingClient, strategy: str, side: str, account: str, symbol
     ))
 
 
+def _buy(client: TradingClient, strategy: str, account: str, symbol: str, notional: float, price: float):
+    """Buy about `notional` dollars now with an immediate-or-cancel limit order 0.3% above the
+    last price. (Alpaca rejects plain market buys of a coin while another account has a
+    take-profit sell waiting on it - "potential wash trade" - but accepts limit orders.)"""
+    limit = float(f"{price * 1.003:.6g}")
+    qty = math.floor(notional / limit * 1e9) / 1e9
+    return client.submit_order(LimitOrderRequest(
+        symbol=symbol, side=OrderSide.BUY, qty=qty, limit_price=limit,
+        time_in_force=TimeInForce.IOC, client_order_id=L.new_order_id(strategy, "buy", account),
+    ))
+
+
 def tp_price(avg_cost_per_coin: float, target: float) -> float:
     """Sell price that gives `target` after both fees (the cost already includes the buy fee)."""
     p = avg_cost_per_coin * (1 + target) / (1 - FEE)
@@ -211,7 +223,7 @@ def run_cycle() -> tuple:
         notional = math.floor(dollars / (1 + FEE) * 100) / 100  # leave room for the buy fee
         try:
             balance_before = acct.cash
-            order = _order(client, st.key, "buy", acct.id, sym, notional=notional)
+            order = _buy(client, st.key, acct.id, sym, notional, price)
             book.note_buy(acct, sym, dollars)
             journal.record_entry(acct.id, label, sym, dollars, price, why,
                                  st.stop, st.target, st.hold_hours, balance_before, st.guard)
@@ -225,9 +237,11 @@ def run_cycle() -> tuple:
         for st, acct_id, sym, oid in bought:
             for _ in range(5):
                 o = raw.get_order_by_id(oid)
-                if o["status"] == "filled":
+                if o["status"] in ("filled", "canceled", "expired") and float(o.get("filled_qty") or 0) > 0:
                     filled.append((st, acct_id, sym, float(o["filled_qty"]), float(o["filled_avg_price"])))
                     break
+                if o["status"] in ("canceled", "expired", "rejected"):
+                    break   # the limit buy didn't fill: nothing bought
                 time.sleep(1)
         if filled:
             time.sleep(1)
