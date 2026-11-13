@@ -7,6 +7,7 @@ One crypto scalping cycle (runs every hour, 24/7):
      fills the moment it's reached; the other side is checked every run.
 """
 import math
+import re
 import time
 
 from alpaca.trading.client import TradingClient
@@ -68,12 +69,21 @@ def _buy(client: TradingClient, strategy: str, account: str, symbol: str, notion
     """Buy about `notional` dollars now with an immediate-or-cancel limit order 0.3% above the
     last price. (Alpaca rejects plain market buys of a coin while another account has a
     take-profit sell waiting on it - "potential wash trade" - but accepts limit orders.)"""
-    limit = float(f"{price * 1.003:.6g}")
-    qty = math.floor(notional / limit * 1e9) / 1e9
-    return client.submit_order(LimitOrderRequest(
-        symbol=symbol, side=OrderSide.BUY, qty=qty, limit_price=limit,
-        time_in_force=TimeInForce.IOC, client_order_id=L.new_order_id(strategy, "buy", account),
-    ))
+    def send(limit):
+        qty = math.floor(notional / limit * 1e9) / 1e9
+        return client.submit_order(LimitOrderRequest(
+            symbol=symbol, side=OrderSide.BUY, qty=qty, limit_price=limit,
+            time_in_force=TimeInForce.IOC, client_order_id=L.new_order_id(strategy, "buy", account),
+        ))
+    try:
+        return send(float(f"{price * 1.003:.6g}"))
+    except Exception as e:
+        # "buy limit price should be less than existing sell limit price": price the buy just
+        # under that sell order, if that's still at or above the market.
+        m = re.search(r'"sell_limit_price":"([0-9.eE+-]+)"', str(e))
+        if not m or float(m.group(1)) * 0.9995 < price:
+            raise
+        return send(float(f"{float(m.group(1)) * 0.9995:.6g}"))
 
 
 def tp_price(avg_cost_per_coin: float, target: float) -> float:
@@ -170,6 +180,14 @@ def run_cycle() -> tuple:
         jumped = h.sl_id and h.sl_limit and price < h.sl_limit   # fell past the stop-limit: sell now
         alpaca_has_it = reason and ((h.tp_id and reason.startswith("take profit"))
                                     or (h.sl_id and reason.startswith("stop loss") and not jumped))
+        if h.sl_id and st.guard == "tp" and not reason:
+            # A stop order left from the round-3 test: its limit sits under the market, which
+            # makes Alpaca reject other accounts' buys of this coin. Swap it for a take profit.
+            if release(raw, [h.sl_id]):
+                free[h.symbol] = free.get(h.symbol, 0.0) + h.sl_qty
+                h.sl_id, h.sl_qty, h.sl_limit = None, 0.0, 0.0
+            else:
+                continue
         if not reason or alpaca_has_it:
             if not h.guard_ids:
                 qty = min(h.qty, free.get(h.symbol, 0.0))
