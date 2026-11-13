@@ -17,9 +17,11 @@ The accounts are split into groups that trade with different rules (`strategies.
 buy signal is offered to every group that accepts it, so the groups' results compare their
 rules on the same trades.
 
-**Round 3 (from Nov 9):** P1-P4 only buy when Alpaca can hold the stop loss and take
-profit (whole shares), exit only on those, and the penny model can't sell. A 10-day limit is
-only a safety net, so time-based sells don't muddy the results. C0 keeps the old rules.
+**Round 4 (from Nov 13):** P1-P4 only buy when Alpaca can hold the stop loss and take
+profit (whole shares), and the penny model can't sell. They hold **at most 3 trading days**
+(round 3's 10-day holds lost -7% to -10% on overnight gaps). The main bot's list now includes
+12 cheaper large companies (F, T, PFE, VZ, KO, CSCO, KMI, HPE, CMCSA, SOFI, CCL, NU) so the $100
+accounts can buy whole shares. C0 keeps the old rules.
 
 Round 2 (from Nov 6) is built on the first ~300 trades. Pullbacks bought after 10:30 AM won
 50-60%, against 25% overall. Quick scalps lost in every setting and were dropped.

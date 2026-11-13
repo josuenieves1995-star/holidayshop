@@ -40,7 +40,7 @@ SCALED_TRADE_PCT = 0.25         # then a trade can use 25% of the account (never
 MIN_ORDER = 1.0                 # Alpaca's minimum fractional order; below this an account is out
 ORDER_PREFIX = "tb"             # client_order_id prefix for bot orders
 LEDGER_START = "2026-10-26T00:00:00Z"  # ignore orders before the bots started
-STRATEGY_START = "2026-11-09"  # strategies.csv only ranks trades opened on/after this date
+STRATEGY_START = "2026-11-13"  # strategies.csv only ranks trades opened on/after this date
 
 # Small-account day-trade limit (3 same-day round trips per 5 days). Off while paper trading,
 # so the bots can trade as much as possible while searching for a strategy. Set to 3 to
@@ -53,6 +53,9 @@ WATCHLIST = [
     "SPY", "QQQ", "IWM", "DIA", "AAPL", "MSFT", "NVDA", "AMD", "META", "AMZN",
     "TSLA", "GOOGL", "NFLX", "AVGO", "CRM", "ORCL", "ADBE", "INTC", "QCOM", "MU",
     "JPM", "BAC", "WFC", "GS", "V", "MA", "XOM", "CVX", "UNH", "LLY",
+    # Cheaper large companies (usually under $100 a share), so the $100 accounts can buy whole
+    # shares and use Alpaca-held stops and targets.
+    "F", "T", "PFE", "VZ", "KO", "CSCO", "KMI", "HPE", "CMCSA", "SOFI", "CCL", "NU",
 ]
 
 # Main agent

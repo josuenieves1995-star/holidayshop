@@ -3,6 +3,9 @@ Strategy experiment: the 30 accounts are split into groups, and each group trade
 with different rules. The same buy signal can be taken by several groups at once,
 so their results compare the rules directly. strategies.csv ranks the groups.
 
+Round 4 (from Nov 13): P1-P4 hold at most 3 trading days (was 10): penny stops at Alpaca
+were losing -7% to -10% on overnight gaps. The main bot gets cheaper stocks to buy.
+
 Round 3 (from Nov 9): same groups, but P1-P4 only buy when Alpaca can hold the stop loss
 and take profit, exit only on those (10-day safety limit), and the penny model can't sell.
 
@@ -119,9 +122,9 @@ BASE_PENNY = Exits(stop=0.03, target=0.05, hold_days=2)
 WIDE_MAIN = Exits(stop=0.04, target=0.08, hold_days=5)
 WIDE_PENNY = Exits(stop=0.06, target=0.10, hold_days=5)
 
-# Round 3 groups exit on their stop or target, held at Alpaca. The 10-day limit is only a
-# safety net, so time-based sells don't muddy the results.
-SAFETY_DAYS = 10
+# P groups exit on their stop or target, held at Alpaca, or after 3 trading days (round 4
+# from Nov 13; round 3's 10-day holds lost too much to overnight gaps).
+SAFETY_DAYS = 3   # was 10 (round 3); long holds took overnight gaps of -7% to -10% on penny stops
 P_MAIN = Exits(stop=0.02, target=0.03, hold_days=SAFETY_DAYS)
 P_PENNY = Exits(stop=0.03, target=0.05, hold_days=SAFETY_DAYS)
 P_WIDE_MAIN = Exits(stop=0.04, target=0.08, hold_days=SAFETY_DAYS)

@@ -105,8 +105,8 @@ def learning_lines() -> list[str]:
     met = [r for r in rows if r.get("entry_reason", "").startswith("trigger met")]
     fallback = [r for r in rows if r.get("entry_reason", "").startswith("trigger not met")]
     out = [stat("Trigger met", met), stat("Trigger not met (closest coin)", fallback)]
-    out.append(stat("Take profit waiting at Alpaca", [r for r in rows if "TP@Alpaca" in r.get("strategy", "")]))
-    out.append(stat("Stop loss waiting at Alpaca", [r for r in rows if "stop@Alpaca" in r.get("strategy", "")]))
+    for width in ("-2.0%", "-2.5%", "-3.0%", "-4.0%"):   # round 4 tests how wide the stop should be
+        out.append(stat(f"Stop {width}", [r for r in rows if f"/{width}" in r.get("strategy", "")]))
     for fam in ("momentum", "dip"):
         out.append(stat(fam.capitalize(), [r for r in rows if f"- {fam}:" in r.get("entry_reason", "")
                                            or (r.get("entry_reason", "").startswith("trigger not met")
@@ -150,7 +150,7 @@ def brief_lines(book: Ledger, prices: dict, hours: float = 6) -> list[str]:
                         if len(ranking) > 1 else ""))
     learn = learning_lines()
     lines += ["Signals: " + " / ".join(m.lstrip("- ") for m in learn[:2]),
-              "Exit test: " + " / ".join(m.lstrip("- ") for m in learn[2:4])]
+              "Stop width test: " + " / ".join(m.lstrip("- ") for m in learn[2:6])]
     if book.holdings:
         lines += ["", "Holding now:"]
         for acct_id, h in sorted(book.holdings.items()):
