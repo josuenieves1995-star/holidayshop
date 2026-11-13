@@ -1,51 +1,51 @@
-# Crypto $100 accounts - updated Thu Nov 12, 07:18 PM ET
+# Crypto $100 accounts - updated Thu Nov 12, 08:18 PM ET
 
-All 30 crypto accounts: **$2,534.01** (-465.99, -15.53%) | 998 plays finished
+All 30 crypto accounts: **$2,523.89** (-476.11, -15.87%) | 1002 plays finished
 
 | Account | Rule | Balance | Gain | Plays | Wins | Now |
 |---|---|---|---|---|---|---|
-| C01 | Momentum 0.15% · +0.8%/-0.8% · TP@Alpaca | $76.00 | -24.00% | 52 | 24 | Waiting for a signal |
-| C02 | Momentum 0.30% · +0.8%/-0.8% · TP@Alpaca | $79.66 | -20.34% | 53 | 27 | Waiting for a signal |
+| C01 | Momentum 0.15% · +0.8%/-0.8% · TP@Alpaca | $75.47 | -24.53% | 52 | 24 | Holding SOL/USD (-0.70%) |
+| C02 | Momentum 0.30% · +0.8%/-0.8% · TP@Alpaca | $78.96 | -21.04% | 53 | 27 | Holding LINK/USD (-0.89%) |
 | C03 | Momentum 0.15% · +1.5%/-1.2% · TP@Alpaca | $74.33 | -25.67% | 44 | 21 | Waiting for a signal |
 | C04 | Momentum 0.30% · +1.5%/-1.2% · TP@Alpaca | $89.35 | -10.65% | 36 | 18 | Waiting for a signal |
-| C05 | Momentum 0.15% · +0.8%/-0.8% · stop@Alpaca | $80.60 | -19.40% | 28 | 7 | Waiting for a signal |
-| C06 | Momentum 0.30% · +0.8%/-0.8% · stop@Alpaca | $76.53 | -23.47% | 37 | 11 | Waiting for a signal |
+| C05 | Momentum 0.15% · +0.8%/-0.8% · stop@Alpaca | $80.19 | -19.81% | 28 | 7 | Holding BTC/USD (-0.52%) |
+| C06 | Momentum 0.30% · +0.8%/-0.8% · stop@Alpaca | $75.95 | -24.05% | 37 | 11 | Holding ETH/USD (-0.77%) |
 | C07 | Momentum 0.15% · +1.5%/-1.2% · stop@Alpaca | $97.00 | -3.00% | 29 | 16 | Holding DOT/USD (-0.54%) |
-| C08 | Momentum 0.30% · +1.5%/-1.2% · stop@Alpaca | $93.54 | -6.46% | 5 | 0 | Holding ETH/USD (-0.53%) | fresh $100 start 2026-11-11 after a bookkeeping bug |
-| C09 | Dip RSI<25 · +0.8%/-1.0% · TP@Alpaca | $90.94 | -9.06% | 38 | 24 | Holding BTC/USD (-0.80%) |
-| C10 | Dip RSI<30 · +0.8%/-1.0% · TP@Alpaca | $85.47 | -14.53% | 52 | 30 | Holding BTC/USD (-0.52%) |
-| C11 | Dip RSI<35 · +0.8%/-1.0% · TP@Alpaca | $76.83 | -23.17% | 41 | 20 | Holding BTC/USD (-0.83%) |
-| C12 | Dip RSI<40 · +0.8%/-1.0% · TP@Alpaca | $82.48 | -17.52% | 56 | 31 | Waiting for a signal |
-| C13 | Dip RSI<25 · +1.5%/-1.5% · TP@Alpaca | $90.95 | -9.05% | 23 | 11 | Holding SOL/USD (-0.50%) |
-| C14 | Dip RSI<30 · +1.5%/-1.5% · TP@Alpaca | $97.42 | -2.58% | 17 | 11 | Holding ETH/USD (-0.58%) |
-| C15 | Dip RSI<35 · +1.5%/-1.5% · TP@Alpaca | $85.33 | -14.67% | 20 | 8 | Holding BTC/USD (-0.83%) |
+| C08 | Momentum 0.30% · +1.5%/-1.2% · stop@Alpaca | $92.22 | -7.78% | 6 | 0 | Holding SOL/USD (-0.71%) | fresh $100 start 2026-11-11 after a bookkeeping bug |
+| C09 | Dip RSI<25 · +0.8%/-1.0% · TP@Alpaca | $90.10 | -9.90% | 39 | 24 | Holding BTC/USD (-0.49%) |
+| C10 | Dip RSI<30 · +0.8%/-1.0% · TP@Alpaca | $85.17 | -14.83% | 52 | 30 | Holding BTC/USD (-0.87%) |
+| C11 | Dip RSI<35 · +0.8%/-1.0% · TP@Alpaca | $76.51 | -23.49% | 42 | 20 | Waiting for a signal |
+| C12 | Dip RSI<40 · +0.8%/-1.0% · TP@Alpaca | $81.86 | -18.14% | 56 | 31 | Holding UNI/USD (-0.76%) |
+| C13 | Dip RSI<25 · +1.5%/-1.5% · TP@Alpaca | $90.64 | -9.36% | 23 | 11 | Holding SOL/USD (-0.84%) |
+| C14 | Dip RSI<30 · +1.5%/-1.5% · TP@Alpaca | $96.98 | -3.02% | 17 | 11 | Holding ETH/USD (-1.03%) |
+| C15 | Dip RSI<35 · +1.5%/-1.5% · TP@Alpaca | $85.03 | -14.97% | 20 | 8 | Holding BTC/USD (-1.19%) |
 | C16 | Dip RSI<40 · +1.5%/-1.5% · TP@Alpaca | $83.35 | -16.65% | 22 | 9 | Waiting for a signal |
-| C17 | Dip RSI<25 · +0.8%/-1.0% · stop@Alpaca | $71.49 | -28.51% | 39 | 11 | Waiting for a signal |
+| C17 | Dip RSI<25 · +0.8%/-1.0% · stop@Alpaca | $70.96 | -29.04% | 39 | 11 | Holding ETH/USD (-0.75%) |
 | C18 | Dip RSI<30 · +0.8%/-1.0% · stop@Alpaca | $59.77 | -40.23% | 46 | 9 | Holding AAVE/USD (-0.64%) |
-| C19 | Dip RSI<35 · +0.8%/-1.0% · stop@Alpaca | $65.40 | -34.60% | 43 | 12 | Holding DOGE/USD (-0.52%) |
+| C19 | Dip RSI<35 · +0.8%/-1.0% · stop@Alpaca | $64.60 | -35.40% | 44 | 12 | Holding SOL/USD (-0.67%) |
 | C20 | Dip RSI<40 · +0.8%/-1.0% · stop@Alpaca | $82.23 | -17.77% | 33 | 9 | Waiting for a signal |
-| C21 | Dip RSI<25 · +1.5%/-1.5% · stop@Alpaca | $77.15 | -22.85% | 19 | 6 | Holding LTC/USD (-0.83%) |
-| C22 | Dip RSI<30 · +1.5%/-1.5% · stop@Alpaca | $95.84 | -4.16% | 15 | 7 | Holding AVAX/USD (-0.21%) |
-| C23 | Dip RSI<35 · +1.5%/-1.5% · stop@Alpaca | $91.48 | -8.52% | 26 | 13 | Holding BCH/USD (-1.27%) |
-| C24 | Dip RSI<40 · +1.5%/-1.5% · stop@Alpaca | $87.15 | -12.85% | 20 | 7 | Holding XRP/USD (+1.18%) |
-| C25 | Follow #1 best | $94.64 | -5.36% | 28 | 15 | Holding LINK/USD (-0.48%) |
-| C26 | Follow #2 best | $90.35 | -9.65% | 26 | 15 | Holding XRP/USD (-2.31%) |
-| C27 | Follow #3 best | $91.97 | -8.03% | 43 | 23 | Waiting for a signal |
+| C21 | Dip RSI<25 · +1.5%/-1.5% · stop@Alpaca | $77.35 | -22.65% | 19 | 6 | Holding LTC/USD (-0.56%) |
+| C22 | Dip RSI<30 · +1.5%/-1.5% · stop@Alpaca | $95.40 | -4.60% | 15 | 7 | Holding AVAX/USD (-0.68%) |
+| C23 | Dip RSI<35 · +1.5%/-1.5% · stop@Alpaca | $92.40 | -7.60% | 26 | 13 | Holding BCH/USD (-0.26%) |
+| C24 | Dip RSI<40 · +1.5%/-1.5% · stop@Alpaca | $86.33 | -13.67% | 20 | 7 | Holding XRP/USD (+0.21%) |
+| C25 | Follow #1 best | $94.08 | -5.92% | 28 | 15 | Holding LINK/USD (-1.09%) |
+| C26 | Follow #2 best | $90.34 | -9.66% | 26 | 15 | Holding XRP/USD (-3.25%) |
+| C27 | Follow #3 best | $91.36 | -8.64% | 43 | 23 | Holding SOL/USD (-0.67%) |
 | C28 | Follow #4 best | $83.79 | -16.21% | 37 | 21 | Waiting for a signal |
-| C29 | Follow #5 best | $96.35 | -3.65% | 38 | 24 | Waiting for a signal |
+| C29 | Follow #5 best | $95.55 | -4.45% | 38 | 24 | Holding DOGE/USD (-0.85%) |
 | C30 | Follow #6 best | $86.61 | -13.39% | 32 | 16 | Waiting for a signal |
 
 **Latest plays:**
+- C11 BTC/USD: -1.25% ($-0.95), sold 08:18 PM ET
+- C09 BTC/USD: -1.26% ($-1.13), sold 08:18 PM ET
+- C08 ETH/USD: -1.26% ($-1.16), sold 07:36 PM ET by its take profit
+- C19 DOGE/USD: -1.11% ($-0.72), sold 07:36 PM ET by its take profit
 - C17 UNI/USD: +0.74% ($+0.52), sold 07:18 PM ET
 - C16 BCH/USD: -1.03% ($-0.85), sold 07:18 PM ET
 - C20 BTC/USD: -1.09% ($-0.89), sold 06:23 PM ET by its take profit
 - C19 BTC/USD: -1.11% ($-0.72), sold 06:23 PM ET by its take profit
 - C18 SOL/USD: +0.11% ($+0.06), sold 06:18 PM ET
 - C02 DOGE/USD: +0.80% ($+0.62), sold 06:04 PM ET by its take profit
-- C28 AAVE/USD: +0.80% ($+0.65), sold 05:52 PM ET by its take profit
-- C13 AVAX/USD: +1.50% ($+1.32), sold 05:34 PM ET by its take profit
-- C12 AVAX/USD: +0.80% ($+0.64), sold 05:34 PM ET by its take profit
-- C23 AAVE/USD: +1.24% ($+1.11), sold 05:18 PM ET
 
 **Best accounts so far** (3+ plays):
 - C04 Momentum 0.30% · +1.5%/-1.2% · TP@Alpaca: +0.18% avg, 4 plays, 50% wins
@@ -63,12 +63,12 @@ All 30 crypto accounts: **$2,534.01** (-465.99, -15.53%) | 998 plays finished
 - C30 Follow #6 best: copying C03 (Momentum 0.15% · +1.5%/-1.2% · TP@Alpaca): #6 best, -0.40% avg over 9 plays, 44% wins
 
 **What's working** (plays since 2026-11-11):
-- Trigger met: 175 plays, 35% wins, -0.55% avg
-- Trigger not met (closest coin): 117 plays, 44% wins, -0.39% avg
-- Take profit waiting at Alpaca: 195 plays, 54% wins, -0.28% avg
-- Stop loss waiting at Alpaca: 97 plays, 7% wins, -0.90% avg
-- Momentum: 85 plays, 38% wins, -0.37% avg
-- Dip: 207 plays, 39% wins, -0.54% avg
+- Trigger met: 177 plays, 35% wins, -0.56% avg
+- Trigger not met (closest coin): 119 plays, 43% wins, -0.40% avg
+- Take profit waiting at Alpaca: 197 plays, 54% wins, -0.29% avg
+- Stop loss waiting at Alpaca: 99 plays, 7% wins, -0.91% avg
+- Momentum: 86 plays, 37% wins, -0.38% avg
+- Dip: 210 plays, 39% wins, -0.54% avg
 Every play with why it bought and sold: trades.csv in the crypto folder of the trading-data branch.
 
 - [strategies.csv](strategies.csv): **which scalping rule earns the most per trade?** (needs 30+ trades and a profit after fees)
