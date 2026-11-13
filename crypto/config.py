@@ -45,11 +45,11 @@ ACCOUNT_RESETS = {
 FEE = 0.0025
 
 # Coins to trade (only those Alpaca lists as tradable are used).
-UNIVERSE = [
-    "BTC/USD", "ETH/USD", "SOL/USD", "DOGE/USD", "XRP/USD", "AVAX/USD", "LINK/USD",
-    "LTC/USD", "BCH/USD", "DOT/USD", "UNI/USD", "AAVE/USD",
+UNIVERSE = [   # UNI, AAVE, LINK dropped Nov 13 (the biggest losers in round 3); SHIB Nov 11
+    "BTC/USD", "ETH/USD", "SOL/USD", "DOGE/USD", "XRP/USD", "AVAX/USD",
+    "LTC/USD", "BCH/USD", "DOT/USD",
 ]
 
 
 # strategies.csv only ranks trades opened on/after this date.
-STRATEGY_START = "2026-11-11"
+STRATEGY_START = "2026-11-13"

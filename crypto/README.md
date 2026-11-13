@@ -5,28 +5,28 @@ learning which rule earns the most. Same setup as the stock bot in `../trading`:
 (C01-C30, fresh $100 start on Nov 7 2026), one trade at a time each, never more than $100 per trade (25% of the balance once
 an account reaches $1,000). All results include a **0.25% fee per buy and per sell**.
 
-## Scalping experiment (`strategies.py`, round 3 from Nov 11)
+## Scalping experiment (`strategies.py`, round 4 from Nov 13)
 
-Every one of the 30 accounts is its own test, with its own buy trigger (5-minute price bars)
-and its own take profit / stop loss (after fees). Round 2 (690 plays) showed stops checked
-only hourly overshot to about -2%, Breakout was the worst rule (36% wins), Dip the best, and
-SHIB never hit a target - so round 3 drops Breakout and SHIB and tests where the exit waits:
+Every one of the 30 accounts is its own test: its own buy trigger (5-minute price bars) and
+its own take profit / stop loss (after fees). The take profit waits at Alpaca and fills the
+moment its price is reached; the stop is checked every hourly run. A 24-hour limit only frees
+a stuck account.
 
-| Accounts | Buys when | Take profit / stop | Waiting at Alpaca |
-|---|---|---|---|
-| C01-C04 Momentum | up 0.15% / 0.30% in 15 min, above its 1h average | +0.8%/-0.8%, +1.5%/-1.2% | take profit |
-| C05-C08 Momentum | same | same | stop loss |
-| C09-C16 Dip | 5-minute RSI below 25 / 30 / 35 / 40 | +0.8%/-1.0%, +1.5%/-1.5% | take profit |
-| C17-C24 Dip | same | same | stop loss |
-| C25-C30 Followers | copy the 1st-6th best account so far (3+ plays) | the copied account's | the copied account's |
+Round 3 showed that a stop order waiting at Alpaca with a tight stop (-0.8% to -1.5% after
+fees, only ~0.3%-1% below the buy price) caught normal price noise: 85 plays, 0 wins. Round 4
+keeps the take profit at Alpaca for everyone and tests **how wide the stop should be**:
 
-The exit waiting at Alpaca fills the moment its price is reached; the other one is checked
-every hourly run. A 24-hour limit only frees a stuck account. Dip accounts buy the closest
-coin when nothing triggers (marked "trigger not met"); Momentum accounts only buy on a signal.
-Fees are 0.5% a round trip, so a +0.8% target needs about a 1.3% rise. The summary's
-"Exit test" line compares the two halves.
+| Accounts | Buys when | Take profit / stop |
+|---|---|---|
+| C01-C08 Momentum | up 0.15% / 0.30% in 15 min, above its 1h average | +0.8%/-2%, +0.8%/-3%, +1.5%/-2.5%, +1.5%/-4% |
+| C09-C24 Dip | 5-minute RSI below 25 / 30 / 35 / 40 (buys the closest coin if none) | same four pairs |
+| C25-C30 Followers | copy the 1st-6th best account so far (3+ plays) | the copied account's |
 
-Coins: BTC, ETH, SOL, DOGE, XRP, AVAX, LINK, LTC, BCH, DOT, UNI, AAVE (USD pairs).
+The summary's "Stop width test" line compares the four stop widths. Fees are 0.5% a round
+trip, so a +0.8% target needs about a 1.3% rise.
+
+Coins: BTC, ETH, SOL, DOGE, XRP, AVAX, LTC, BCH, DOT (USD pairs). UNI, AAVE and LINK were
+dropped on Nov 13 as the biggest losers; SHIB on Nov 11.
 
 ## Where to see it
 

@@ -56,31 +56,26 @@ class Strategy:
                 f"(after fees); {held}")
 
 
-SMALL, BIG = (0.008, 0.008), (0.015, 0.012)   # (target, stop)
-DIP_SMALL, DIP_BIG = (0.008, 0.010), (0.015, 0.015)
-BRK_SMALL, BRK_BIG = (0.010, 0.008), (0.015, 0.012)
+# Round 4 (from Nov 13): every account keeps its take profit waiting at Alpaca. Round 3 showed a
+# stop order at Alpaca with a -0.8%..-1.5% after-fee stop (only ~0.3%-1% below the buy price)
+# caught normal noise: 85 plays, 0 wins. So stops are wider now, and stop width is the test.
+EXIT_PAIRS = [(0.008, 0.020), (0.008, 0.030), (0.015, 0.025), (0.015, 0.040)]   # (target, stop)
 
 
-def _family(rule: str, first: int, levels: list, pairs: tuple, label) -> list:
-    """Every level x exit pair, once with the take profit at Alpaca and once with the stop."""
+def _family(rule: str, first: int, levels: list, label) -> list:
+    """Every trigger level x exit pair; the take profit waits at Alpaca, the stop is checked hourly."""
     out, n = [], first
-    for guard in ("tp", "stop"):
-        for target, stop in pairs:
-            for lv in levels:
-                tag = "TP@Alpaca" if guard == "tp" else "stop@Alpaca"
-                out.append(Strategy(f"{rule[0].upper()}{n:02d}",
-                                    f"{label(lv)} · +{target:.1%}/-{stop:.1%} · {tag}",
-                                    (f"C{n:02d}",), rule, lv, stop, target, guard=guard))
-                n += 1
+    for target, stop in EXIT_PAIRS:
+        for lv in levels:
+            out.append(Strategy(f"{rule[0].upper()}{n:02d}", f"{label(lv)} · +{target:.1%}/-{stop:.1%}",
+                                (f"C{n:02d}",), rule, lv, stop, target, guard="tp"))
+            n += 1
     return out
 
 
-# Round 3 (from Nov 11): Breakout (worst: 36% wins) is gone and SHIB is dropped. Dip (best)
-# gets 16 accounts. Each setup runs twice - take profit waiting at Alpaca vs stop loss waiting
-# at Alpaca - to learn which side matters more (stops checked hourly overshot to about -2%).
 STRATEGIES = (
-    _family("momentum", 1, [0.0015, 0.003], (SMALL, BIG), lambda v: f"Momentum {v:.2%}")
-    + _family("dip", 9, [25, 30, 35, 40], (DIP_SMALL, DIP_BIG), lambda v: f"Dip RSI<{v:.0f}")
+    _family("momentum", 1, [0.0015, 0.003], lambda v: f"Momentum {v:.2%}")
+    + _family("dip", 9, [25, 30, 35, 40], lambda v: f"Dip RSI<{v:.0f}")
     + [Strategy(f"F{n:02d}", f"Follow #{rank} best", (f"C{n:02d}",), "follow", rank)
        for rank, n in enumerate(range(25, 31), start=1)]
 )
@@ -120,7 +115,7 @@ def ranked(book, since: str) -> list:
     return sorted(out, key=lambda r: r[0], reverse=True)
 
 
-DEFAULT_COPIES = ["D10", "D18", "M03", "D14", "M07", "D22"]   # until enough plays exist
+DEFAULT_COPIES = ["D10", "D14", "M03", "D18", "M05", "D22"]   # until enough plays exist
 
 
 def copy_target(follower: Strategy, ranking: list) -> tuple[Strategy, str]:
