@@ -1,6 +1,6 @@
 Rank,Strategy,Rules,Accounts,Finished trades,Win rate,Avg gain per trade,Avg $ per trade,Total profit $,Open trades,Open trades now $,Enough data?,Rules since
 1,P1 Pullback,"main: -2.0%/+3.0%/10d; penny: -3.0%/+5.0%/10d | buys only if 5-day move -12% to -3%, after 10:30 ET, penny model can't sell, stop + target held at Alpaca",A07-A12,12,8%,-3.25%,-2.42,-28.99,0,0,need 18 more trades,2026-11-09
-2,C0 Control (old baseline),main: -2.0%/+3.0%/3d; penny: -3.0%/+5.0%/2d | penny model can sell,A01-A06,82,38%,-0.56%,-0.43,-35.1,4,1.14,yes,2026-11-09
+2,C0 Control (old baseline),main: -2.0%/+3.0%/3d; penny: -3.0%/+5.0%/2d | penny model can sell,A01-A06,82,38%,-0.56%,-0.43,-35.1,4,1.86,yes,2026-11-09
 3,"P4 Penny low score, no extremes","penny: -3.0%/+5.0%/10d | buys only if 5-day move -20% to +5%, penny model score margin < 0.3, after 10:30 ET, penny model can't sell, stop + target held at Alpaca",A25-A30,18,6%,-3.39%,-2.78,-49.97,1,0.0,need 12 more trades,2026-11-09
 4,"P2 Pullback, wide exits","main: -4.0%/+8.0%/10d; penny: -6.0%/+10.0%/10d | buys only if 5-day move -12% to -3%, after 10:30 ET, penny model can't sell, stop + target held at Alpaca",A13-A18,10,10%,-5.45%,-5.04,-50.4,0,0,need 20 more trades,2026-11-09
 5,"P3 Penny pullback, low score","penny: -6.0%/+10.0%/10d | buys only if 5-day move -12% to -3%, penny model score margin < 0.3, after 10:30 ET, penny model can't sell, stop + target held at Alpaca",A19-A24,9,0%,-7.08%,-6.49,-58.45,0,0,need 21 more trades,2026-11-09
