@@ -276,7 +276,8 @@ def load(client: TradingClient | None = None) -> Ledger:
         acct.reserved = True
         if o["side"] == "buy":
             acct.symbol = acct.symbol or pair(o["symbol"])
-            acct.cash -= float(o.get("notional") or 0) * (1 + FEE)
+            acct.cash -= (float(o.get("notional") or 0)
+                          or float(o.get("qty") or 0) * float(o.get("limit_price") or 0)) * (1 + FEE)
     return book
 
 
