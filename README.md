@@ -1,10 +1,10 @@
-# $100 accounts - updated Thu Nov 12, 03:56 PM ET
+# $100 accounts - updated Fri Nov 13, 09:45 AM ET
 
-**Leading strategy:** P1 Pullback - 9 trades, 11% wins, $-22.52 | trailing: P3 Penny pullback, low score $-41.86
+**Leading strategy:** C0 Control (old baseline) - 64 trades, 39% wins, $-22.94 | trailing: P3 Penny pullback, low score $-41.86
 
-**$100 accounts:** 4 up, 26 down, 0 even | best A10 $126.64 | worst A07 $54.09
+**$100 accounts:** 4 up, 26 down, 0 even | best A10 $126.64 | worst A07 $53.11
 
-All 30 accounts together: **$2,435.37** (-564.63) | 478 finished trades, 29% winners
+All 30 accounts together: **$2,427.94** (-572.06) | 481 finished trades, 29% winners
 
 - [strategies.csv](strategies.csv): **strategy groups ranked by profit** (trades opened since 2026-11-09; trust a result after 30+ trades)
 - [accounts.csv](accounts.csv): one row per $100 account
