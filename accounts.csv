@@ -1,9 +1,9 @@
 Account,Strategy,Balance,Started with,Gain/Loss $,Gain/Loss %,Trades done,Wins,Losses,Win rate,Best trade,Worst trade,Max trade size,Status
 A01,Control (old baseline),101.57,100.0,1.57,+1.57%,36,17,19,47%,+6.75%,-5.56%,100.0,Waiting for a signal
-A02,Control (old baseline),77.92,100.0,-22.08,-22.08%,35,13,22,37%,+10.53%,-7.03%,100.0,Trading ONFO
+A02,Control (old baseline),78.35,100.0,-21.65,-21.65%,36,14,22,39%,+10.53%,-7.03%,100.0,Waiting for a signal
 A03,Control (old baseline),56.42,100.0,-43.58,-43.58%,30,8,22,27%,+7.39%,-13.72%,100.0,Trading PLUG
-A04,Control (old baseline),69.68,100.0,-30.32,-30.32%,19,6,13,32%,+7.82%,-7.93%,100.0,Trading NVDA
-A05,Control (old baseline),73.9,100.0,-26.1,-26.10%,35,13,22,37%,+7.43%,-6.80%,100.0,Waiting for a signal
+A04,Control (old baseline),69.58,100.0,-30.42,-30.42%,19,6,13,32%,+7.82%,-7.93%,100.0,Trading NVDA
+A05,Control (old baseline),73.71,100.0,-26.29,-26.29%,35,13,22,37%,+7.43%,-6.80%,100.0,Trading ONFO
 A06,Control (old baseline),67.89,100.0,-32.11,-32.11%,30,9,21,30%,+5.19%,-7.23%,100.0,Trading OPEN
 A07,Pullback,52.79,100.0,-47.21,-47.21%,10,2,8,20%,+4.73%,-29.85%,100.0,Waiting for a signal
 A08,Pullback,72.74,100.0,-27.26,-27.26%,10,3,7,30%,+12.46%,-9.87%,100.0,Waiting for a signal
@@ -29,4 +29,4 @@ A27,"Penny low score, no extremes",83.02,100.0,-16.98,-16.98%,16,3,13,19%,+21.31
 A28,"Penny low score, no extremes",75.76,100.0,-24.24,-24.24%,15,4,11,27%,+7.91%,-9.19%,100.0,Waiting for a signal
 A29,"Penny low score, no extremes",77.64,100.0,-22.36,-22.36%,17,5,12,29%,+10.53%,-7.72%,100.0,Waiting for a signal
 A30,"Penny low score, no extremes",80.22,100.0,-19.78,-19.78%,11,4,7,36%,+7.26%,-10.50%,100.0,Trading INO
-TOTAL,,2392.08,3000.0,-607.92,-20.26%,521,151,370,29%,,,,
+TOTAL,,2392.22,3000.0,-607.78,-20.26%,522,152,370,29%,,,,
