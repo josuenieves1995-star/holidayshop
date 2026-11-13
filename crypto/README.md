@@ -1,6 +1,6 @@
-# Crypto $100 accounts - updated Fri Nov 13, 03:32 PM ET
+# Crypto $100 accounts - updated Fri Nov 13, 03:35 PM ET
 
-All 30 crypto accounts: **$2,470.18** (-529.82, -17.66%) | 1173 plays finished
+All 30 crypto accounts: **$2,470.37** (-529.63, -17.65%) | 1173 plays finished
 
 | Account | Rule | Balance | Gain | Plays | Wins | Now |
 |---|---|---|---|---|---|---|
@@ -12,17 +12,17 @@ All 30 crypto accounts: **$2,470.18** (-529.82, -17.66%) | 1173 plays finished
 | C06 | Momentum 0.30% · +1.5%/-2.5% | $74.98 | -25.02% | 43 | 12 | Waiting for a signal |
 | C07 | Momentum 0.15% · +1.5%/-4.0% | $94.98 | -5.02% | 34 | 17 | Waiting for a signal |
 | C08 | Momentum 0.30% · +1.5%/-4.0% | $88.25 | -11.75% | 10 | 1 | Holding LTC/USD (-1.52%) | fresh $100 start 2026-11-11 after a bookkeeping bug |
-| C09 | Dip RSI<25 · +0.8%/-2.0% | $87.64 | -12.36% | 48 | 29 | Waiting for a signal |
+| C09 | Dip RSI<25 · +0.8%/-2.0% | $87.79 | -12.21% | 48 | 29 | Holding DOT/USD (+0.16%) |
 | C10 | Dip RSI<30 · +0.8%/-2.0% | $82.58 | -17.42% | 62 | 35 | Holding BTC/USD (-0.43%) |
 | C11 | Dip RSI<35 · +0.8%/-2.0% | $74.51 | -25.49% | 49 | 24 | Holding AVAX/USD (+0.21%) |
 | C12 | Dip RSI<40 · +0.8%/-2.0% | $79.85 | -20.15% | 66 | 36 | Holding BTC/USD (-0.68%) |
-| C13 | Dip RSI<25 · +0.8%/-3.0% | $89.10 | -10.90% | 27 | 13 | Waiting for a signal |
+| C13 | Dip RSI<25 · +0.8%/-3.0% | $89.31 | -10.69% | 27 | 13 | Holding AVAX/USD (+0.23%) |
 | C14 | Dip RSI<30 · +0.8%/-3.0% | $92.01 | -7.99% | 20 | 11 | Holding BTC/USD (+0.55%) |
 | C15 | Dip RSI<35 · +0.8%/-3.0% | $81.37 | -18.63% | 29 | 12 | Holding BTC/USD (-0.78%) |
 | C16 | Dip RSI<40 · +0.8%/-3.0% | $83.05 | -16.95% | 27 | 12 | Holding AVAX/USD (-0.58%) |
-| C17 | Dip RSI<25 · +1.5%/-2.5% | $68.78 | -31.22% | 46 | 13 | Waiting for a signal |
+| C17 | Dip RSI<25 · +1.5%/-2.5% | $68.40 | -31.60% | 46 | 13 | Holding BTC/USD (-0.54%) |
 | C18 | Dip RSI<30 · +1.5%/-2.5% | $57.97 | -42.03% | 54 | 11 | Holding SOL/USD (+0.47%) |
-| C19 | Dip RSI<35 · +1.5%/-2.5% | $63.00 | -37.00% | 53 | 15 | Waiting for a signal |
+| C19 | Dip RSI<35 · +1.5%/-2.5% | $62.88 | -37.12% | 53 | 15 | Holding BCH/USD (-0.19%) |
 | C20 | Dip RSI<40 · +1.5%/-2.5% | $79.91 | -20.09% | 39 | 10 | Holding BCH/USD (+1.32%) |
 | C21 | Dip RSI<25 · +1.5%/-4.0% | $75.67 | -24.33% | 26 | 8 | Holding ETH/USD (+1.38%) |
 | C22 | Dip RSI<30 · +1.5%/-4.0% | $91.45 | -8.55% | 21 | 8 | Holding XRP/USD (+0.66%) |
@@ -31,9 +31,9 @@ All 30 crypto accounts: **$2,470.18** (-529.82, -17.66%) | 1173 plays finished
 | C25 | Follow #1 best | $92.73 | -7.27% | 32 | 17 | Holding UNI/USD (-2.19%) |
 | C26 | Follow #2 best | $90.33 | -9.67% | 26 | 15 | Holding XRP/USD (-3.85%) |
 | C27 | Follow #3 best | $90.81 | -9.19% | 47 | 25 | Holding BTC/USD (-0.50%) |
-| C28 | Follow #4 best | $81.63 | -18.37% | 43 | 23 | Waiting for a signal |
+| C28 | Follow #4 best | $81.79 | -18.21% | 43 | 23 | Holding DOT/USD (+0.20%) |
 | C29 | Follow #5 best | $95.37 | -4.63% | 45 | 28 | Holding ETH/USD (+1.39%) |
-| C30 | Follow #6 best | $86.98 | -13.02% | 34 | 17 | Waiting for a signal |
+| C30 | Follow #6 best | $87.15 | -12.85% | 34 | 17 | Holding DOT/USD (+0.20%) |
 
 **Latest plays:**
 - C07 LINK/USD: -1.33% ($-1.26), sold 03:32 PM ET by its take profit
@@ -63,13 +63,13 @@ All 30 crypto accounts: **$2,470.18** (-529.82, -17.66%) | 1173 plays finished
 - C30 Follow #6 best: copying C16 (Dip RSI<40 · +0.8%/-3.0%): #6 best, +0.21% avg over 3 plays, 67% wins
 
 **What's working** (plays since 2026-11-13):
-- Trigger met: 58 plays, 57% wins, +0.13% avg
+- Trigger met: 59 plays, 56% wins, +0.11% avg
 - Trigger not met (closest coin): 52 plays, 48% wins, -0.24% avg
 - Stop -2.0%: 4 plays, 25% wins, -1.46% avg
 - Stop -2.5%: 3 plays, 33% wins, +0.22% avg
 - Stop -3.0%: 3 plays, 100% wins, +1.50% avg
-- Stop -4.0%: no plays yet
-- Momentum: 44 plays, 45% wins, -0.13% avg
+- Stop -4.0%: 1 plays, 0% wins, -1.33% avg
+- Momentum: 45 plays, 44% wins, -0.16% avg
 - Dip: 66 plays, 58% wins, +0.01% avg
 Every play with why it bought and sold: trades.csv in the crypto folder of the trading-data branch.
 
