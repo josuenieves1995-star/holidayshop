@@ -38,6 +38,7 @@ LEDGER_START = "2026-11-07T09:09:00Z"  # fresh start for the scalping groups
 # Accounts restarted at $100 because their books were damaged (orders before the time are ignored).
 ACCOUNT_RESETS = {
     "C08": "2026-11-11T16:05:00Z",   # ~$48 lost from its books by the Nov 9-10 order-history bug
+    "C26": "2026-11-13T23:05:00Z",   # books showed an XRP position that wasn't in the Alpaca account
 }
 
 # Trading fee assumed per buy and per sell (Alpaca's crypto taker fee for small accounts).
