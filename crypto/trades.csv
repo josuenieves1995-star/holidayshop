@@ -1,4 +1,5 @@
 Account,Strategy,Coin,Bought,$ in,Sold,$ out,Gain/Loss $,Gain/Loss %,Held (hours),Account balance after,Why bought,Why sold
+C13,Dip RSI<25 · +0.8%/-3.0%,AVAX/USD,2026-11-14 05:18 PM,79.11,2026-11-14 05:23 PM,79.74,0.63,+0.80%,0.1,80.71,trigger not met - closest coin for this rule: 5-minute RSI 33 (trigger <25),"take profit hit (+0.80% after fees, target +0.8%) - sold by Alpaca's order the moment the price got there"
 C24,Dip RSI<40 · +1.5%/-4.0%,BCH/USD,2026-11-14 03:18 PM,73.49,2026-11-14 05:18 PM,71.06,-2.43,-3.30%,2.0,71.94,"trigger met - dip: 5-minute RSI 33 (trigger <40), -1.51% in 15 min","stop loss hit (-4.19% after fees, limit -4.0%)"
 C15,Dip RSI<35 · +0.8%/-3.0%,XRP/USD,2026-11-14 03:18 PM,73.53,2026-11-14 05:18 PM,70.22,-3.31,-4.50%,2.0,70.1,"trigger met - dip: 5-minute RSI 30 (trigger <35), -1.13% in 15 min","stop loss hit (-4.83% after fees, limit -3.0%)"
 C12,Dip RSI<40 · +0.8%/-2.0%,DOGE/USD,2026-11-14 04:18 PM,70.5,2026-11-14 04:40 PM,71.07,0.56,+0.80%,0.4,70.85,"trigger met - dip: 5-minute RSI 22 (trigger <40), -1.85% in 15 min","take profit hit (+0.80% after fees, target +0.8%) - sold by Alpaca's order the moment the price got there"
