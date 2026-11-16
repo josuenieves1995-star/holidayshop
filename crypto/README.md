@@ -1,31 +1,31 @@
-# Crypto $100 accounts - updated Mon Nov 16, 12:19 PM ET
+# Crypto $100 accounts - updated Mon Nov 16, 12:21 PM ET
 
-All 30 crypto accounts: **$2,345.88** (-654.12, -21.80%) | 1481 plays finished
+All 30 crypto accounts: **$2,342.03** (-657.97, -21.93%) | 1481 plays finished
 
 | Account | Rule | Balance | Gain | Plays | Wins | Now |
 |---|---|---|---|---|---|---|
-| C01 | Momentum 0.15% · +0.8%/-2.0% | $66.78 | -33.22% | 66 | 30 | Holding XRP/USD (-1.24%) |
-| C02 | Momentum 0.30% · +0.8%/-2.0% | $78.56 | -21.44% | 64 | 34 | Waiting for a signal |
-| C03 | Momentum 0.15% · +0.8%/-3.0% | $76.36 | -23.64% | 59 | 34 | Holding SOL/USD (-0.60%) |
-| C04 | Momentum 0.30% · +0.8%/-3.0% | $97.12 | -2.88% | 44 | 26 | Waiting for a signal |
-| C05 | Momentum 0.15% · +1.5%/-2.5% | $68.33 | -31.67% | 43 | 10 | Waiting for a signal |
-| C06 | Momentum 0.30% · +1.5%/-2.5% | $76.81 | -23.19% | 48 | 16 | Holding XRP/USD (-0.43%) |
+| C01 | Momentum 0.15% · +0.8%/-2.0% | $66.78 | -33.22% | 66 | 30 | Holding XRP/USD (-1.32%) |
+| C02 | Momentum 0.30% · +0.8%/-2.0% | $77.95 | -22.05% | 64 | 34 | Holding ETH/USD (-0.77%) |
+| C03 | Momentum 0.15% · +0.8%/-3.0% | $76.42 | -23.58% | 59 | 34 | Holding SOL/USD (-0.52%) |
+| C04 | Momentum 0.30% · +0.8%/-3.0% | $96.41 | -3.59% | 44 | 26 | Holding BTC/USD (-0.74%) |
+| C05 | Momentum 0.15% · +1.5%/-2.5% | $68.09 | -31.91% | 43 | 10 | Holding SOL/USD (-0.35%) |
+| C06 | Momentum 0.30% · +1.5%/-2.5% | $76.76 | -23.24% | 48 | 16 | Holding XRP/USD (-0.51%) |
 | C07 | Momentum 0.15% · +1.5%/-4.0% | $92.66 | -7.34% | 41 | 22 | Waiting for a signal |
 | C08 | Momentum 0.30% · +1.5%/-4.0% | $88.20 | -11.80% | 16 | 5 | Waiting for a signal | fresh $100 start 2026-11-11 after a bookkeeping bug |
-| C09 | Dip RSI<25 · +0.8%/-2.0% | $86.79 | -13.21% | 73 | 49 | Waiting for a signal |
+| C09 | Dip RSI<25 · +0.8%/-2.0% | $86.15 | -13.85% | 73 | 49 | Holding DOT/USD (-0.74%) |
 | C10 | Dip RSI<30 · +0.8%/-2.0% | $78.84 | -21.16% | 73 | 43 | Holding BTC/USD (-0.51%) |
 | C11 | Dip RSI<35 · +0.8%/-2.0% | $71.71 | -28.29% | 68 | 38 | Waiting for a signal |
-| C12 | Dip RSI<40 · +0.8%/-2.0% | $68.69 | -31.31% | 87 | 49 | Holding SOL/USD (-0.61%) |
+| C12 | Dip RSI<40 · +0.8%/-2.0% | $68.74 | -31.26% | 87 | 49 | Holding SOL/USD (-0.53%) |
 | C13 | Dip RSI<25 · +0.8%/-3.0% | $83.81 | -16.19% | 43 | 25 | Waiting for a signal |
-| C14 | Dip RSI<30 · +0.8%/-3.0% | $84.99 | -15.01% | 31 | 19 | Holding XRP/USD (-0.45%) |
+| C14 | Dip RSI<30 · +0.8%/-3.0% | $84.93 | -15.07% | 31 | 19 | Holding XRP/USD (-0.52%) |
 | C15 | Dip RSI<35 · +0.8%/-3.0% | $70.25 | -29.75% | 37 | 15 | Holding BTC/USD (-0.58%) |
 | C16 | Dip RSI<40 · +0.8%/-3.0% | $73.77 | -26.23% | 37 | 18 | Waiting for a signal |
-| C17 | Dip RSI<25 · +1.5%/-2.5% | $58.57 | -41.43% | 57 | 18 | Waiting for a signal |
+| C17 | Dip RSI<25 · +1.5%/-2.5% | $58.35 | -41.65% | 57 | 18 | Holding SOL/USD (-0.37%) |
 | C18 | Dip RSI<30 · +1.5%/-2.5% | $50.58 | -49.42% | 64 | 15 | Holding BTC/USD (+0.27%) |
 | C19 | Dip RSI<35 · +1.5%/-2.5% | $58.48 | -41.52% | 67 | 23 | Holding BTC/USD (+0.46%) |
-| C20 | Dip RSI<40 · +1.5%/-2.5% | $70.95 | -29.05% | 51 | 17 | Waiting for a signal |
+| C20 | Dip RSI<40 · +1.5%/-2.5% | $70.41 | -29.59% | 51 | 17 | Holding BTC/USD (-0.75%) |
 | C21 | Dip RSI<25 · +1.5%/-4.0% | $70.15 | -29.85% | 34 | 13 | Holding ETH/USD (+0.32%) |
-| C22 | Dip RSI<30 · +1.5%/-4.0% | $89.55 | -10.45% | 31 | 15 | Waiting for a signal |
+| C22 | Dip RSI<30 · +1.5%/-4.0% | $89.27 | -10.73% | 31 | 15 | Holding XRP/USD (-0.31%) |
 | C23 | Dip RSI<35 · +1.5%/-4.0% | $83.59 | -16.41% | 39 | 19 | Holding LTC/USD (-1.84%) |
 | C24 | Dip RSI<40 · +1.5%/-4.0% | $77.38 | -22.62% | 37 | 15 | Waiting for a signal |
 | C25 | Follow #1 best | $93.24 | -6.76% | 41 | 24 | Waiting for a signal |
@@ -33,7 +33,7 @@ All 30 crypto accounts: **$2,345.88** (-654.12, -21.80%) | 1481 plays finished
 | C27 | Follow #3 best | $92.05 | -7.95% | 56 | 32 | Waiting for a signal |
 | C28 | Follow #4 best | $79.12 | -20.88% | 53 | 30 | Waiting for a signal |
 | C29 | Follow #5 best | $92.94 | -7.06% | 63 | 42 | Waiting for a signal |
-| C30 | Follow #6 best | $80.93 | -19.07% | 51 | 28 | Waiting for a signal |
+| C30 | Follow #6 best | $80.33 | -19.67% | 51 | 28 | Holding DOT/USD (-0.74%) |
 
 **Latest plays:**
 - C17 DOGE/USD: +1.50% ($+0.85), sold 11:57 AM ET by its take profit
