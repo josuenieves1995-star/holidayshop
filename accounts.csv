@@ -1,10 +1,10 @@
 Account,Strategy,Balance,Started with,Gain/Loss $,Gain/Loss %,Trades done,Wins,Losses,Win rate,Best trade,Worst trade,Max trade size,Status
 A01,Control (old baseline),105.31,100.0,5.31,+5.31%,37,18,19,49%,+6.75%,-5.56%,100.0,Waiting for a signal
-A02,Control (old baseline),77.84,100.0,-22.16,-22.16%,36,14,22,39%,+10.53%,-7.03%,100.0,Trading CRMN
-A03,Control (old baseline),53.61,100.0,-46.39,-46.39%,31,8,23,26%,+7.39%,-13.72%,100.0,Trading AKAN
-A04,Control (old baseline),69.13,100.0,-30.87,-30.87%,19,6,13,32%,+7.82%,-7.93%,100.0,Trading NVDA
+A02,Control (old baseline),86.45,100.0,-13.55,-13.55%,37,15,22,41%,+10.53%,-7.03%,100.0,Waiting for a signal
+A03,Control (old baseline),55.97,100.0,-44.03,-44.03%,32,9,23,28%,+7.39%,-13.72%,100.0,Trading HTZ
+A04,Control (old baseline),68.72,100.0,-31.28,-31.28%,19,6,13,32%,+7.82%,-7.93%,100.0,Trading NVDA
 A05,Control (old baseline),71.07,100.0,-28.93,-28.93%,36,13,23,36%,+7.43%,-6.80%,100.0,Waiting for a signal
-A06,Control (old baseline),64.68,100.0,-35.32,-35.32%,31,9,22,29%,+5.19%,-7.23%,100.0,Trading STLN
+A06,Control (old baseline),63.99,100.0,-36.01,-36.01%,31,9,22,29%,+5.19%,-7.23%,100.0,Trading STLN
 A07,Pullback,52.79,100.0,-47.21,-47.21%,10,2,8,20%,+4.73%,-29.85%,100.0,Waiting for a signal
 A08,Pullback,72.74,100.0,-27.26,-27.26%,10,3,7,30%,+12.46%,-9.87%,100.0,Waiting for a signal
 A09,Pullback,54.86,100.0,-45.14,-45.14%,10,0,10,0%,-2.23%,-11.83%,100.0,Waiting for a signal
@@ -29,4 +29,4 @@ A27,"Penny low score, no extremes",83.02,100.0,-16.98,-16.98%,16,3,13,19%,+21.31
 A28,"Penny low score, no extremes",75.76,100.0,-24.24,-24.24%,15,4,11,27%,+7.91%,-9.19%,100.0,Waiting for a signal
 A29,"Penny low score, no extremes",77.64,100.0,-22.36,-22.36%,17,5,12,29%,+10.53%,-7.72%,100.0,Waiting for a signal
 A30,"Penny low score, no extremes",80.22,100.0,-19.78,-19.78%,11,4,7,36%,+7.26%,-10.50%,100.0,Trading INO
-TOTAL,,2386.34,3000.0,-613.66,-20.46%,526,153,373,29%,,,,
+TOTAL,,2396.21,3000.0,-603.79,-20.13%,528,155,373,29%,,,,
