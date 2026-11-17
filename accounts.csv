@@ -1,22 +1,22 @@
 Account,Strategy,Balance,Started with,Gain/Loss $,Gain/Loss %,Trades done,Wins,Losses,Win rate,Best trade,Worst trade,Max trade size,Status
-A01,Control (old baseline),109.32,100.0,9.32,+9.32%,38,19,19,50%,+6.75%,-5.56%,100.0,Trading HPE
-A02,Control (old baseline),77.57,100.0,-22.43,-22.43%,40,15,25,38%,+10.53%,-7.03%,100.0,Waiting for a signal
-A03,Control (old baseline),47.34,100.0,-52.66,-52.66%,38,10,28,26%,+7.39%,-13.72%,100.0,Trading CRDF
-A04,Control (old baseline),66.16,100.0,-33.84,-33.84%,20,6,14,30%,+7.82%,-7.93%,100.0,Trading NVDA
-A05,Control (old baseline),64.29,100.0,-35.71,-35.71%,39,13,26,33%,+7.43%,-6.80%,100.0,Trading HIHO
-A06,Control (old baseline),58.0,100.0,-42.0,-42.00%,36,10,26,28%,+5.19%,-7.23%,100.0,Trading PLUG
-A07,Pullback,53.04,100.0,-46.96,-46.96%,10,2,8,20%,+4.73%,-29.85%,100.0,Trading HPE
+A01,Control (old baseline),107.87,100.0,7.87,+7.87%,39,19,20,49%,+6.75%,-5.56%,100.0,Trading SPY
+A02,Control (old baseline),77.49,100.0,-22.51,-22.51%,40,15,25,38%,+10.53%,-7.03%,100.0,Trading MU
+A03,Control (old baseline),45.85,100.0,-54.15,-54.15%,38,10,28,26%,+7.39%,-13.72%,100.0,Trading CRDF
+A04,Control (old baseline),64.99,100.0,-35.01,-35.01%,21,6,15,29%,+7.82%,-7.93%,100.0,Trading NVDA
+A05,Control (old baseline),64.81,100.0,-35.19,-35.19%,39,13,26,33%,+7.43%,-6.80%,100.0,Trading HIHO
+A06,Control (old baseline),56.86,100.0,-43.14,-43.14%,36,10,26,28%,+5.19%,-7.23%,100.0,Trading PLUG
+A07,Pullback,52.12,100.0,-47.88,-47.88%,10,2,8,20%,+4.73%,-29.85%,100.0,Trading HPE
 A08,Pullback,71.15,100.0,-28.85,-28.85%,11,3,8,27%,+12.46%,-9.87%,100.0,Waiting for a signal
 A09,Pullback,54.86,100.0,-45.14,-45.14%,10,0,10,0%,-2.23%,-11.83%,100.0,Waiting for a signal
 A10,Pullback,123.19,100.0,23.19,+23.19%,10,5,5,50%,+19.70%,-6.67%,100.0,Waiting for a signal
 A11,Pullback,97.52,100.0,-2.48,-2.48%,10,4,6,40%,+11.64%,-9.79%,100.0,Waiting for a signal
 A12,Pullback,85.14,100.0,-14.86,-14.86%,10,3,7,30%,+4.83%,-5.54%,100.0,Waiting for a signal
-A13,"Pullback, wide exits",67.5,100.0,-32.5,-32.50%,20,3,17,15%,+4.75%,-9.14%,100.0,Trading HPE
+A13,"Pullback, wide exits",66.59,100.0,-33.41,-33.41%,20,3,17,15%,+4.75%,-9.14%,100.0,Trading HPE
 A14,"Pullback, wide exits",71.05,100.0,-28.95,-28.95%,20,2,18,10%,+14.06%,-9.09%,100.0,Waiting for a signal
 A15,"Pullback, wide exits",98.89,100.0,-1.11,-1.11%,20,7,13,35%,+9.93%,-6.29%,100.0,Waiting for a signal
 A16,"Pullback, wide exits",72.49,100.0,-27.51,-27.51%,20,3,17,15%,+9.40%,-6.52%,100.0,Waiting for a signal
 A17,"Pullback, wide exits",84.21,100.0,-15.79,-15.79%,20,5,15,25%,+12.57%,-7.40%,100.0,Waiting for a signal
-A18,"Pullback, wide exits",56.43,100.0,-43.57,-43.57%,19,2,17,11%,+8.43%,-8.29%,100.0,Trading INTC
+A18,"Pullback, wide exits",54.87,100.0,-45.13,-45.13%,19,2,17,11%,+8.43%,-8.29%,100.0,Trading INTC
 A19,"Penny pullback, low score",84.44,100.0,-15.56,-15.56%,13,4,9,31%,+9.86%,-7.32%,100.0,Waiting for a signal
 A20,"Penny pullback, low score",78.08,100.0,-21.92,-21.92%,12,3,9,25%,+9.98%,-6.90%,100.0,Waiting for a signal
 A21,"Penny pullback, low score",117.94,100.0,17.94,+17.94%,12,4,8,33%,+19.98%,-8.23%,100.0,Waiting for a signal
@@ -29,4 +29,4 @@ A27,"Penny low score, no extremes",84.48,100.0,-15.52,-15.52%,18,4,14,22%,+21.31
 A28,"Penny low score, no extremes",71.08,100.0,-28.92,-28.92%,17,4,13,24%,+7.91%,-9.19%,100.0,Waiting for a signal
 A29,"Penny low score, no extremes",74.44,100.0,-25.56,-25.56%,18,5,13,28%,+10.53%,-7.72%,100.0,Waiting for a signal
 A30,"Penny low score, no extremes",80.22,100.0,-19.78,-19.78%,11,4,7,36%,+7.26%,-10.50%,100.0,Trading INO
-TOTAL,,2328.52,3000.0,-671.48,-22.38%,561,159,402,28%,,,,
+TOTAL,,2320.32,3000.0,-679.68,-22.66%,563,159,404,28%,,,,
