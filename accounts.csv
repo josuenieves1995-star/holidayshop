@@ -1,10 +1,10 @@
 Account,Strategy,Balance,Started with,Gain/Loss $,Gain/Loss %,Trades done,Wins,Losses,Win rate,Best trade,Worst trade,Max trade size,Status
-A01,Control (old baseline),106.15,100.0,6.15,+6.15%,39,19,20,49%,+6.75%,-5.56%,100.0,Trading SPY
-A02,Control (old baseline),75.8,100.0,-24.2,-24.20%,45,17,28,38%,+10.53%,-7.03%,100.0,Trading OPEN
-A03,Control (old baseline),38.99,100.0,-61.01,-61.01%,50,13,37,26%,+7.39%,-13.72%,100.0,Trading SMR
-A04,Control (old baseline),62.93,100.0,-37.07,-37.07%,24,7,17,29%,+7.82%,-7.93%,100.0,Trading UNH
-A05,Control (old baseline),59.2,100.0,-40.8,-40.80%,48,16,32,33%,+7.43%,-6.80%,100.0,Trading HIHO
-A06,Control (old baseline),51.47,100.0,-48.53,-48.53%,42,11,31,26%,+5.19%,-7.23%,100.0,Trading CRM
+A01,Control (old baseline),107.04,100.0,7.04,+7.04%,39,19,20,49%,+6.75%,-5.56%,100.0,Trading SPY
+A02,Control (old baseline),78.2,100.0,-21.8,-21.80%,45,17,28,38%,+10.53%,-7.03%,100.0,Trading OPEN
+A03,Control (old baseline),39.79,100.0,-60.21,-60.21%,50,13,37,26%,+7.39%,-13.72%,100.0,Trading SMR
+A04,Control (old baseline),63.8,100.0,-36.2,-36.20%,24,7,17,29%,+7.82%,-7.93%,100.0,Trading UNH
+A05,Control (old baseline),58.68,100.0,-41.32,-41.32%,48,16,32,33%,+7.43%,-6.80%,100.0,Trading HIHO
+A06,Control (old baseline),51.95,100.0,-48.05,-48.05%,42,11,31,26%,+5.19%,-7.23%,100.0,Trading CRM
 A07,Pullback,50.04,100.0,-49.96,-49.96%,12,2,10,17%,+4.73%,-29.85%,100.0,Waiting for a signal
 A08,Pullback,72.66,100.0,-27.34,-27.34%,12,4,8,33%,+12.46%,-9.87%,100.0,Waiting for a signal
 A09,Pullback,55.69,100.0,-44.31,-44.31%,12,1,11,8%,+3.43%,-11.83%,100.0,Waiting for a signal
@@ -14,7 +14,7 @@ A12,Pullback,80.02,100.0,-19.98,-19.98%,12,3,9,25%,+4.83%,-5.54%,100.0,Waiting f
 A13,"Pullback, wide exits",68.62,100.0,-31.38,-31.38%,21,4,17,19%,+4.75%,-9.14%,100.0,Waiting for a signal
 A14,"Pullback, wide exits",75.48,100.0,-24.52,-24.52%,21,3,18,14%,+14.06%,-9.09%,100.0,Waiting for a signal
 A15,"Pullback, wide exits",92.29,100.0,-7.71,-7.71%,21,7,14,33%,+9.93%,-6.76%,100.0,Waiting for a signal
-A16,"Pullback, wide exits",71.52,100.0,-28.48,-28.48%,20,3,17,15%,+9.40%,-6.52%,100.0,Trading HPE
+A16,"Pullback, wide exits",72.2,100.0,-27.8,-27.80%,20,3,17,15%,+9.40%,-6.52%,100.0,Trading HPE
 A17,"Pullback, wide exits",79.11,100.0,-20.89,-20.89%,21,5,16,24%,+12.57%,-7.40%,100.0,Waiting for a signal
 A18,"Pullback, wide exits",54.29,100.0,-45.71,-45.71%,20,2,18,10%,+8.43%,-8.29%,100.0,Waiting for a signal
 A19,"Penny pullback, low score",84.44,100.0,-15.56,-15.56%,13,4,9,31%,+9.86%,-7.32%,100.0,Waiting for a signal
@@ -23,10 +23,10 @@ A21,"Penny pullback, low score",117.94,100.0,17.94,+17.94%,12,4,8,33%,+19.98%,-8
 A22,"Penny pullback, low score",76.71,100.0,-23.29,-23.29%,12,3,9,25%,+7.63%,-9.56%,100.0,Waiting for a signal
 A23,"Penny pullback, low score",63.28,100.0,-36.72,-36.72%,11,2,9,18%,+5.42%,-7.65%,100.0,Waiting for a signal
 A24,"Penny pullback, low score",87.92,100.0,-12.08,-12.08%,12,5,7,42%,+7.25%,-9.52%,100.0,Waiting for a signal
-A25,"Penny low score, no extremes",67.85,100.0,-32.15,-32.15%,19,4,15,21%,+7.25%,-7.02%,100.0,Trading PLUG
-A26,"Penny low score, no extremes",71.37,100.0,-28.63,-28.63%,19,5,14,26%,+5.99%,-7.93%,100.0,Trading ONDS
-A27,"Penny low score, no extremes",81.73,100.0,-18.27,-18.27%,19,4,15,21%,+21.31%,-9.36%,100.0,Trading KOS
+A25,"Penny low score, no extremes",68.82,100.0,-31.18,-31.18%,19,4,15,21%,+7.25%,-7.02%,100.0,Trading PLUG
+A26,"Penny low score, no extremes",72.57,100.0,-27.43,-27.43%,19,5,14,26%,+5.99%,-7.93%,100.0,Trading ONDS
+A27,"Penny low score, no extremes",82.42,100.0,-17.58,-17.58%,19,4,15,21%,+21.31%,-9.36%,100.0,Trading KOS
 A28,"Penny low score, no extremes",66.72,100.0,-33.28,-33.28%,19,4,15,21%,+7.91%,-9.19%,100.0,Waiting for a signal
 A29,"Penny low score, no extremes",72.34,100.0,-27.66,-27.66%,19,5,14,26%,+10.53%,-7.72%,100.0,Waiting for a signal
 A30,"Penny low score, no extremes",80.22,100.0,-19.78,-19.78%,11,4,7,36%,+7.26%,-10.50%,100.0,Trading INO
-TOTAL,,2260.85,3000.0,-739.15,-24.64%,622,174,448,28%,,,,
+TOTAL,,2269.31,3000.0,-730.69,-24.36%,622,174,448,28%,,,,
