@@ -1,10 +1,10 @@
-# $100 accounts - updated Thu Nov 19, 11:42 AM ET
+# $100 accounts - updated Thu Nov 19, 11:57 AM ET
 
 **Leading strategy:** P1 Pullback - 13 trades, 23% wins, $-15.16 | trailing: C0 Control (old baseline) $-47.37
 
-**$100 accounts:** 4 up, 26 down, 0 even | best A10 $118.20 | worst A03 $40.05
+**$100 accounts:** 4 up, 26 down, 0 even | best A10 $118.20 | worst A03 $39.81
 
-All 30 accounts together: **$2,286.87** (-713.13) | 613 finished trades, 28% winners
+All 30 accounts together: **$2,272.63** (-727.37) | 614 finished trades, 28% winners
 
 - [strategies.csv](strategies.csv): **strategy groups ranked by profit** (trades opened since 2026-11-13; trust a result after 30+ trades)
 - [accounts.csv](accounts.csv): one row per $100 account
