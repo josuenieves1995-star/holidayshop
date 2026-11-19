@@ -1,11 +1,11 @@
 Account,Strategy,Balance,Started with,Gain/Loss $,Gain/Loss %,Trades done,Wins,Losses,Win rate,Best trade,Worst trade,Max trade size,Status
-A01,Control (old baseline),106.63,100.0,6.63,+6.63%,39,19,20,49%,+6.75%,-5.56%,100.0,Trading SPY
-A02,Control (old baseline),80.95,100.0,-19.05,-19.05%,46,18,28,39%,+10.53%,-7.03%,100.0,Trading OPEN
-A03,Control (old baseline),39.64,100.0,-60.36,-60.36%,50,13,37,26%,+7.39%,-13.72%,100.0,Trading SMR
-A04,Control (old baseline),63.82,100.0,-36.18,-36.18%,24,7,17,29%,+7.82%,-7.93%,100.0,Trading UNH
-A05,Control (old baseline),60.01,100.0,-39.99,-39.99%,48,16,32,33%,+7.43%,-6.80%,100.0,Trading HIHO
-A06,Control (old baseline),51.7,100.0,-48.3,-48.30%,42,11,31,26%,+5.19%,-7.23%,100.0,Trading CRM
-A07,Pullback,50.2,100.0,-49.8,-49.80%,12,2,10,17%,+4.73%,-29.85%,100.0,Trading MPT
+A01,Control (old baseline),106.22,100.0,6.22,+6.22%,39,19,20,49%,+6.75%,-5.56%,100.0,Trading SPY
+A02,Control (old baseline),79.57,100.0,-20.43,-20.43%,46,18,28,39%,+10.53%,-7.03%,100.0,Trading OPEN
+A03,Control (old baseline),39.04,100.0,-60.96,-60.96%,50,13,37,26%,+7.39%,-13.72%,100.0,Trading SMR
+A04,Control (old baseline),64.16,100.0,-35.84,-35.84%,24,7,17,29%,+7.82%,-7.93%,100.0,Trading UNH
+A05,Control (old baseline),59.63,100.0,-40.37,-40.37%,48,16,32,33%,+7.43%,-6.80%,100.0,Trading HIHO
+A06,Control (old baseline),51.43,100.0,-48.57,-48.57%,42,11,31,26%,+5.19%,-7.23%,100.0,Trading CRM
+A07,Pullback,50.36,100.0,-49.64,-49.64%,12,2,10,17%,+4.73%,-29.85%,100.0,Trading MPT
 A08,Pullback,72.66,100.0,-27.34,-27.34%,12,4,8,33%,+12.46%,-9.87%,100.0,Waiting for a signal
 A09,Pullback,55.69,100.0,-44.31,-44.31%,12,1,11,8%,+3.43%,-11.83%,100.0,Waiting for a signal
 A10,Pullback,118.2,100.0,18.2,+18.20%,12,5,7,42%,+19.70%,-6.67%,100.0,Waiting for a signal
@@ -14,19 +14,19 @@ A12,Pullback,80.02,100.0,-19.98,-19.98%,12,3,9,25%,+4.83%,-5.54%,100.0,Waiting f
 A13,"Pullback, wide exits",68.62,100.0,-31.38,-31.38%,21,4,17,19%,+4.75%,-9.14%,100.0,Waiting for a signal
 A14,"Pullback, wide exits",75.48,100.0,-24.52,-24.52%,21,3,18,14%,+14.06%,-9.09%,100.0,Waiting for a signal
 A15,"Pullback, wide exits",92.29,100.0,-7.71,-7.71%,21,7,14,33%,+9.93%,-6.76%,100.0,Waiting for a signal
-A16,"Pullback, wide exits",71.91,100.0,-28.09,-28.09%,20,3,17,15%,+9.40%,-6.52%,100.0,Trading HPE
+A16,"Pullback, wide exits",71.51,100.0,-28.49,-28.49%,20,3,17,15%,+9.40%,-6.52%,100.0,Trading HPE
 A17,"Pullback, wide exits",79.11,100.0,-20.89,-20.89%,21,5,16,24%,+12.57%,-7.40%,100.0,Waiting for a signal
-A18,"Pullback, wide exits",54.46,100.0,-45.54,-45.54%,20,2,18,10%,+8.43%,-8.29%,100.0,Trading MPT
+A18,"Pullback, wide exits",54.63,100.0,-45.37,-45.37%,20,2,18,10%,+8.43%,-8.29%,100.0,Trading MPT
 A19,"Penny pullback, low score",84.44,100.0,-15.56,-15.56%,13,4,9,31%,+9.86%,-7.32%,100.0,Waiting for a signal
 A20,"Penny pullback, low score",78.08,100.0,-21.92,-21.92%,12,3,9,25%,+9.98%,-6.90%,100.0,Waiting for a signal
 A21,"Penny pullback, low score",117.94,100.0,17.94,+17.94%,12,4,8,33%,+19.98%,-8.23%,100.0,Waiting for a signal
 A22,"Penny pullback, low score",76.71,100.0,-23.29,-23.29%,12,3,9,25%,+7.63%,-9.56%,100.0,Waiting for a signal
-A23,"Penny pullback, low score",63.48,100.0,-36.52,-36.52%,11,2,9,18%,+5.42%,-7.65%,100.0,Trading MPT
+A23,"Penny pullback, low score",63.68,100.0,-36.32,-36.32%,11,2,9,18%,+5.42%,-7.65%,100.0,Trading MPT
 A24,"Penny pullback, low score",87.92,100.0,-12.08,-12.08%,12,5,7,42%,+7.25%,-9.52%,100.0,Waiting for a signal
-A25,"Penny low score, no extremes",68.82,100.0,-31.18,-31.18%,19,4,15,21%,+7.25%,-7.02%,100.0,Trading PLUG
-A26,"Penny low score, no extremes",71.53,100.0,-28.47,-28.47%,19,5,14,26%,+5.99%,-7.93%,100.0,Trading ONDS
+A25,"Penny low score, no extremes",68.17,100.0,-31.83,-31.83%,19,4,15,21%,+7.25%,-7.02%,100.0,Trading PLUG
+A26,"Penny low score, no extremes",70.57,100.0,-29.43,-29.43%,19,5,14,26%,+5.99%,-7.93%,100.0,Trading ONDS
 A27,"Penny low score, no extremes",81.27,100.0,-18.73,-18.73%,19,4,15,21%,+21.31%,-9.36%,100.0,Trading KOS
-A28,"Penny low score, no extremes",66.93,100.0,-33.07,-33.07%,19,4,15,21%,+7.91%,-9.19%,100.0,Trading MPT
-A29,"Penny low score, no extremes",72.09,100.0,-27.91,-27.91%,19,5,14,26%,+10.53%,-7.72%,100.0,Trading RXRX
+A28,"Penny low score, no extremes",67.14,100.0,-32.86,-32.86%,19,4,15,21%,+7.91%,-9.19%,100.0,Trading MPT
+A29,"Penny low score, no extremes",70.59,100.0,-29.41,-29.41%,19,5,14,26%,+10.53%,-7.72%,100.0,Trading RXRX
 A30,"Penny low score, no extremes",80.22,100.0,-19.78,-19.78%,11,4,7,36%,+7.26%,-10.50%,100.0,Trading INO
-TOTAL,,2270.61,3000.0,-729.39,-24.31%,623,175,448,28%,,,,
+TOTAL,,2265.14,3000.0,-734.86,-24.50%,623,175,448,28%,,,,
