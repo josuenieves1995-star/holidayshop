@@ -1,10 +1,10 @@
 Account,Strategy,Balance,Started with,Gain/Loss $,Gain/Loss %,Trades done,Wins,Losses,Win rate,Best trade,Worst trade,Max trade size,Status
-A01,Control (old baseline),108.42,100.0,8.42,+8.42%,39,19,20,49%,+6.75%,-5.56%,100.0,Trading SPY
-A02,Control (old baseline),84.48,100.0,-15.52,-15.52%,42,17,25,40%,+10.53%,-7.03%,100.0,Trading MPT
-A03,Control (old baseline),39.91,100.0,-60.09,-60.09%,46,12,34,26%,+7.39%,-13.72%,100.0,Trading SMR
-A04,Control (old baseline),67.38,100.0,-32.62,-32.62%,22,7,15,32%,+7.82%,-7.93%,100.0,Trading MU
-A05,Control (old baseline),63.22,100.0,-36.78,-36.78%,45,15,30,33%,+7.43%,-6.80%,100.0,Trading HIHO
-A06,Control (old baseline),54.8,100.0,-45.2,-45.20%,40,11,29,28%,+5.19%,-7.23%,100.0,Trading INTC
+A01,Control (old baseline),108.12,100.0,8.12,+8.12%,39,19,20,49%,+6.75%,-5.56%,100.0,Trading SPY
+A02,Control (old baseline),84.74,100.0,-15.26,-15.26%,42,17,25,40%,+10.53%,-7.03%,100.0,Trading MPT
+A03,Control (old baseline),39.7,100.0,-60.3,-60.30%,47,12,35,26%,+7.39%,-13.72%,100.0,Trading OPEN
+A04,Control (old baseline),66.72,100.0,-33.28,-33.28%,22,7,15,32%,+7.82%,-7.93%,100.0,Trading MU
+A05,Control (old baseline),64.78,100.0,-35.22,-35.22%,46,16,30,35%,+7.43%,-6.80%,100.0,Trading HIHO
+A06,Control (old baseline),54.25,100.0,-45.75,-45.75%,40,11,29,28%,+5.19%,-7.23%,100.0,Trading INTC
 A07,Pullback,50.04,100.0,-49.96,-49.96%,12,2,10,17%,+4.73%,-29.85%,100.0,Waiting for a signal
 A08,Pullback,72.66,100.0,-27.34,-27.34%,12,4,8,33%,+12.46%,-9.87%,100.0,Waiting for a signal
 A09,Pullback,56.71,100.0,-43.29,-43.29%,11,1,10,9%,+3.43%,-11.83%,100.0,Waiting for a signal
@@ -29,4 +29,4 @@ A27,"Penny low score, no extremes",84.48,100.0,-15.52,-15.52%,18,4,14,22%,+21.31
 A28,"Penny low score, no extremes",68.44,100.0,-31.56,-31.56%,18,4,14,22%,+7.91%,-9.19%,100.0,Waiting for a signal
 A29,"Penny low score, no extremes",74.44,100.0,-25.56,-25.56%,18,5,13,28%,+10.53%,-7.72%,100.0,Waiting for a signal
 A30,"Penny low score, no extremes",80.22,100.0,-19.78,-19.78%,11,4,7,36%,+7.26%,-10.50%,100.0,Trading INO
-TOTAL,,2312.11,3000.0,-687.89,-22.93%,598,172,426,29%,,,,
+TOTAL,,2312.21,3000.0,-687.79,-22.93%,600,173,427,29%,,,,
