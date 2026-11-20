@@ -1,4 +1,6 @@
 Account,Strategy,Coin,Bought,$ in,Sold,$ out,Gain/Loss $,Gain/Loss %,Held (hours),Account balance after,Why bought,Why sold
+C10,Dip RSI<30 · +0.8%/-2.0%,DOGE/USD,2026-11-20 10:18 AM,68.11,2026-11-20 12:18 PM,66.3,-1.82,-2.67%,2.0,67.64,"trigger met - dip: 5-minute RSI 21 (trigger <30), -2.79% in 15 min","stop loss hit (-2.31% after fees, limit -2.0%)"
+C23,Dip RSI<35 · +1.5%/-4.0%,BTC/USD,2026-11-19 11:18 PM,81.83,2026-11-20 12:18 PM,78.09,-3.75,-4.58%,13.0,78.29,trigger not met - closest coin for this rule: 5-minute RSI 45 (trigger <35),"stop loss hit (-4.31% after fees, limit -4.0%)"
 C15,Dip RSI<35 · +0.8%/-3.0%,ETH/USD,2026-11-20 10:18 AM,68.23,2026-11-20 11:18 AM,66.05,-2.17,-3.19%,1.0,66.24,"trigger met - dip: 5-minute RSI 24 (trigger <35), -2.42% in 15 min","stop loss hit (-3.21% after fees, limit -3.0%)"
 C28,Follow #4 best,AVAX/USD,2026-11-20 09:19 AM,82.52,2026-11-20 11:18 AM,78.16,-4.35,-5.28%,2.0,78.41,"trigger not met - closest coin for this rule: 5-minute RSI 59 (trigger <40) (copying C24 (Dip RSI<40 · +1.5%/-4.0%): #4 best, +0.00% avg over 20 plays, 70% wins)","stop loss hit (-4.75% after fees, limit -4.0%)"
 C21,Dip RSI<25 · +1.5%/-4.0%,ETH/USD,2026-11-19 10:18 PM,70.6,2026-11-20 11:18 AM,66.11,-4.49,-6.35%,13.0,66.16,trigger not met - closest coin for this rule: 5-minute RSI 50 (trigger <25),"stop loss hit (-6.41% after fees, limit -4.0%)"
