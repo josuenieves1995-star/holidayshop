@@ -1,39 +1,39 @@
-# Crypto $100 accounts - updated Fri Nov 20, 04:18 AM ET
+# Crypto $100 accounts - updated Fri Nov 20, 05:18 AM ET
 
-All 30 crypto accounts: **$2,320.91** (-679.09, -22.64%) | 1817 plays finished
+All 30 crypto accounts: **$2,313.49** (-686.51, -22.88%) | 1817 plays finished
 
 | Account | Rule | Balance | Gain | Plays | Wins | Now |
 |---|---|---|---|---|---|---|
-| C01 | Momentum 0.15% · +0.8%/-2.0% | $66.75 | -33.25% | 66 | 30 | Holding XRP/USD (-1.88%) |
-| C02 | Momentum 0.30% · +0.8%/-2.0% | $76.37 | -23.63% | 69 | 37 | Holding BCH/USD (-0.07%) |
+| C01 | Momentum 0.15% · +0.8%/-2.0% | $66.76 | -33.24% | 66 | 30 | Holding XRP/USD (-1.70%) |
+| C02 | Momentum 0.30% · +0.8%/-2.0% | $75.47 | -24.53% | 69 | 37 | Holding BCH/USD (-1.25%) |
 | C03 | Momentum 0.15% · +0.8%/-3.0% | $72.91 | -27.09% | 73 | 44 | Waiting for a signal |
-| C04 | Momentum 0.30% · +0.8%/-3.0% | $85.93 | -14.07% | 47 | 26 | Holding BTC/USD (-1.80%) |
-| C05 | Momentum 0.15% · +1.5%/-2.5% | $70.51 | -29.49% | 58 | 21 | Holding XRP/USD (-0.84%) |
-| C06 | Momentum 0.30% · +1.5%/-2.5% | $73.32 | -26.68% | 54 | 19 | Holding BCH/USD (-0.07%) |
-| C07 | Momentum 0.15% · +1.5%/-4.0% | $90.81 | -9.19% | 46 | 25 | Holding XRP/USD (-0.84%) |
-| C08 | Momentum 0.30% · +1.5%/-4.0% | $87.38 | -12.62% | 23 | 10 | Holding BCH/USD (-0.13%) | fresh $100 start 2026-11-11 after a bookkeeping bug |
-| C09 | Dip RSI<25 · +0.8%/-2.0% | $90.97 | -9.03% | 90 | 63 | Holding BCH/USD (-0.13%) |
-| C10 | Dip RSI<30 · +0.8%/-2.0% | $72.31 | -27.69% | 91 | 53 | Holding LTC/USD (+0.33%) |
-| C11 | Dip RSI<35 · +0.8%/-2.0% | $67.97 | -32.03% | 82 | 47 | Holding BCH/USD (-0.64%) |
-| C12 | Dip RSI<40 · +0.8%/-2.0% | $69.77 | -30.23% | 104 | 62 | Holding ETH/USD (-0.31%) |
-| C13 | Dip RSI<25 · +0.8%/-3.0% | $85.69 | -14.31% | 62 | 41 | Holding BCH/USD (+0.02%) |
-| C14 | Dip RSI<30 · +0.8%/-3.0% | $84.27 | -15.73% | 37 | 24 | Holding BTC/USD (-2.23%) |
-| C15 | Dip RSI<35 · +0.8%/-3.0% | $70.85 | -29.15% | 49 | 24 | Holding ETH/USD (-1.21%) |
-| C16 | Dip RSI<40 · +0.8%/-3.0% | $74.33 | -25.67% | 52 | 30 | Holding BCH/USD (-0.79%) |
-| C17 | Dip RSI<25 · +1.5%/-2.5% | $57.12 | -42.88% | 65 | 22 | Holding ETH/USD (+0.04%) |
-| C18 | Dip RSI<30 · +1.5%/-2.5% | $51.51 | -48.49% | 80 | 26 | Holding SOL/USD (-0.69%) |
-| C19 | Dip RSI<35 · +1.5%/-2.5% | $56.27 | -43.73% | 76 | 28 | Holding AVAX/USD (-0.64%) |
-| C20 | Dip RSI<40 · +1.5%/-2.5% | $67.98 | -32.02% | 60 | 22 | Holding BTC/USD (-0.91%) |
-| C21 | Dip RSI<25 · +1.5%/-4.0% | $70.37 | -29.63% | 40 | 17 | Holding ETH/USD (-0.40%) |
-| C22 | Dip RSI<30 · +1.5%/-4.0% | $86.96 | -13.04% | 40 | 21 | Holding LTC/USD (-1.93%) |
-| C23 | Dip RSI<35 · +1.5%/-4.0% | $81.37 | -18.63% | 46 | 22 | Holding BTC/USD (-0.82%) |
-| C24 | Dip RSI<40 · +1.5%/-4.0% | $81.76 | -18.24% | 45 | 22 | Holding XRP/USD (-0.94%) |
-| C25 | Follow #1 best | $99.29 | -0.71% | 57 | 39 | Holding BTC/USD (-2.44%) |
-| C26 | Follow #2 best | $83.50 | -16.50% | 24 | 16 | Holding LTC/USD (-0.66%) | fresh $100 start 2026-11-13 after a bookkeeping bug |
-| C27 | Follow #3 best | $92.13 | -7.87% | 67 | 41 | Holding BTC/USD (-1.39%) |
-| C28 | Follow #4 best | $83.93 | -16.07% | 75 | 49 | Holding DOGE/USD (-2.20%) |
-| C29 | Follow #5 best | $86.77 | -13.23% | 74 | 49 | Holding BTC/USD (-0.91%) |
-| C30 | Follow #6 best | $81.83 | -18.17% | 65 | 39 | Holding SOL/USD (-0.82%) |
+| C04 | Momentum 0.30% · +0.8%/-3.0% | $86.14 | -13.86% | 47 | 26 | Holding BTC/USD (-1.56%) |
+| C05 | Momentum 0.15% · +1.5%/-2.5% | $70.64 | -29.36% | 58 | 21 | Holding XRP/USD (-0.66%) |
+| C06 | Momentum 0.30% · +1.5%/-2.5% | $72.46 | -27.54% | 54 | 19 | Holding BCH/USD (-1.25%) |
+| C07 | Momentum 0.15% · +1.5%/-4.0% | $90.98 | -9.02% | 46 | 25 | Holding XRP/USD (-0.66%) |
+| C08 | Momentum 0.30% · +1.5%/-4.0% | $86.36 | -13.64% | 23 | 10 | Holding BCH/USD (-1.31%) | fresh $100 start 2026-11-11 after a bookkeeping bug |
+| C09 | Dip RSI<25 · +0.8%/-2.0% | $89.91 | -10.09% | 90 | 63 | Holding BCH/USD (-1.31%) |
+| C10 | Dip RSI<30 · +0.8%/-2.0% | $71.73 | -28.27% | 91 | 53 | Holding LTC/USD (-0.47%) |
+| C11 | Dip RSI<35 · +0.8%/-2.0% | $67.16 | -32.84% | 82 | 47 | Holding BCH/USD (-1.81%) |
+| C12 | Dip RSI<40 · +0.8%/-2.0% | $69.61 | -30.39% | 104 | 62 | Holding ETH/USD (-0.53%) |
+| C13 | Dip RSI<25 · +0.8%/-3.0% | $84.70 | -15.30% | 62 | 41 | Holding BCH/USD (-1.16%) |
+| C14 | Dip RSI<30 · +0.8%/-3.0% | $84.47 | -15.53% | 37 | 24 | Holding BTC/USD (-1.99%) |
+| C15 | Dip RSI<35 · +0.8%/-3.0% | $70.70 | -29.30% | 49 | 24 | Holding ETH/USD (-1.42%) |
+| C16 | Dip RSI<40 · +0.8%/-3.0% | $73.46 | -26.54% | 52 | 30 | Holding BCH/USD (-1.96%) |
+| C17 | Dip RSI<25 · +1.5%/-2.5% | $56.99 | -43.01% | 65 | 22 | Holding ETH/USD (-0.18%) |
+| C18 | Dip RSI<30 · +1.5%/-2.5% | $51.35 | -48.65% | 80 | 26 | Holding SOL/USD (-1.01%) |
+| C19 | Dip RSI<35 · +1.5%/-2.5% | $56.50 | -43.50% | 76 | 28 | Holding AVAX/USD (-0.25%) |
+| C20 | Dip RSI<40 · +1.5%/-2.5% | $68.14 | -31.86% | 60 | 22 | Holding BTC/USD (-0.67%) |
+| C21 | Dip RSI<25 · +1.5%/-4.0% | $70.21 | -29.79% | 40 | 17 | Holding ETH/USD (-0.62%) |
+| C22 | Dip RSI<30 · +1.5%/-4.0% | $86.26 | -13.74% | 40 | 21 | Holding LTC/USD (-2.71%) |
+| C23 | Dip RSI<35 · +1.5%/-4.0% | $81.57 | -18.43% | 46 | 22 | Holding BTC/USD (-0.58%) |
+| C24 | Dip RSI<40 · +1.5%/-4.0% | $81.92 | -18.08% | 45 | 22 | Holding XRP/USD (-0.76%) |
+| C25 | Follow #1 best | $99.52 | -0.48% | 57 | 39 | Holding BTC/USD (-2.20%) |
+| C26 | Follow #2 best | $82.83 | -17.17% | 24 | 16 | Holding LTC/USD (-1.45%) | fresh $100 start 2026-11-13 after a bookkeeping bug |
+| C27 | Follow #3 best | $92.35 | -7.65% | 67 | 41 | Holding BTC/USD (-1.15%) |
+| C28 | Follow #4 best | $83.84 | -16.16% | 75 | 49 | Holding DOGE/USD (-2.30%) |
+| C29 | Follow #5 best | $86.98 | -13.02% | 74 | 49 | Holding BTC/USD (-0.67%) |
+| C30 | Follow #6 best | $81.57 | -18.43% | 65 | 39 | Holding SOL/USD (-1.13%) |
 
 **Latest plays:**
 - C09 ETH/USD: +0.80% ($+0.72), sold 03:09 AM ET by its take profit

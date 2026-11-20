@@ -1,30 +1,30 @@
 Account,Strategy,Coin,Bought,$ in,Value now (after fee),Change,Why bought
-C01,Momentum 0.15% · +0.8%/-2.0%,XRP/USD,2026-11-15 08:18 AM,3.77,3.7,-1.88%,
-C02,Momentum 0.30% · +0.8%/-2.0%,BCH/USD,2026-11-20 03:18 AM,75.85,75.8,-0.07%,"trigger met - momentum: +0.37% in 15 min (trigger 0.30%), above its 1h average"
-C04,Momentum 0.30% · +0.8%/-3.0%,BTC/USD,2026-11-19 08:18 PM,87.21,85.64,-1.80%,"trigger met - momentum: +0.51% in 15 min (trigger 0.30%), above its 1h average"
-C05,Momentum 0.15% · +1.5%/-2.5%,XRP/USD,2026-11-19 11:18 PM,70.89,70.3,-0.84%,"trigger met - momentum: +0.21% in 15 min (trigger 0.15%), above its 1h average"
-C06,Momentum 0.30% · +1.5%/-2.5%,BCH/USD,2026-11-20 03:18 AM,72.83,72.78,-0.07%,"trigger met - momentum: +0.37% in 15 min (trigger 0.30%), above its 1h average"
-C07,Momentum 0.15% · +1.5%/-4.0%,XRP/USD,2026-11-19 11:18 PM,91.29,90.52,-0.84%,"trigger met - momentum: +0.21% in 15 min (trigger 0.15%), above its 1h average"
-C08,Momentum 0.30% · +1.5%/-4.0%,BCH/USD,2026-11-20 03:18 AM,86.92,86.8,-0.13%,"trigger met - momentum: +0.37% in 15 min (trigger 0.30%), above its 1h average"
-C09,Dip RSI<25 · +0.8%/-2.0%,BCH/USD,2026-11-20 03:18 AM,90.48,90.36,-0.13%,trigger not met - closest coin for this rule: 5-minute RSI 47 (trigger <25)
-C10,Dip RSI<30 · +0.8%/-2.0%,LTC/USD,2026-11-19 11:18 PM,71.68,71.92,+0.33%,trigger not met - closest coin for this rule: 5-minute RSI 42 (trigger <30)
-C11,Dip RSI<35 · +0.8%/-2.0%,BCH/USD,2026-11-20 02:18 AM,68.28,67.85,-0.64%,trigger not met - closest coin for this rule: 5-minute RSI 49 (trigger <35)
-C12,Dip RSI<40 · +0.8%/-2.0%,ETH/USD,2026-11-19 04:18 PM,70.03,69.82,-0.31%,"trigger met - dip: 5-minute RSI 30 (trigger <40), -0.61% in 15 min"
-C13,Dip RSI<25 · +0.8%/-3.0%,BCH/USD,2026-11-20 12:18 AM,84.08,84.1,+0.02%,trigger not met - closest coin for this rule: 5-minute RSI 36 (trigger <25)
-C14,Dip RSI<30 · +0.8%/-3.0%,BTC/USD,2026-11-19 02:18 PM,85.96,84.04,-2.23%,trigger not met - closest coin for this rule: 5-minute RSI 40 (trigger <30)
-C15,Dip RSI<35 · +0.8%/-3.0%,ETH/USD,2026-11-19 07:18 PM,71.62,70.76,-1.21%,trigger not met - closest coin for this rule: 5-minute RSI 52 (trigger <35)
-C16,Dip RSI<40 · +0.8%/-3.0%,BCH/USD,2026-11-19 11:18 PM,74.34,73.76,-0.79%,trigger not met - closest coin for this rule: 5-minute RSI 44 (trigger <40)
-C17,Dip RSI<25 · +1.5%/-2.5%,ETH/USD,2026-11-19 09:18 PM,56.61,56.63,+0.04%,trigger not met - closest coin for this rule: 5-minute RSI 39 (trigger <25)
-C18,Dip RSI<30 · +1.5%/-2.5%,SOL/USD,2026-11-20 03:18 AM,51.71,51.35,-0.69%,trigger not met - closest coin for this rule: 5-minute RSI 48 (trigger <30)
-C19,Dip RSI<35 · +1.5%/-2.5%,AVAX/USD,2026-11-19 11:18 PM,56.79,56.42,-0.64%,trigger not met - closest coin for this rule: 5-minute RSI 45 (trigger <35)
-C20,Dip RSI<40 · +1.5%/-2.5%,BTC/USD,2026-11-20 01:18 AM,68.38,67.76,-0.91%,trigger not met - closest coin for this rule: 5-minute RSI 52 (trigger <40)
-C21,Dip RSI<25 · +1.5%/-4.0%,ETH/USD,2026-11-19 10:18 PM,70.6,70.31,-0.40%,trigger not met - closest coin for this rule: 5-minute RSI 50 (trigger <25)
-C22,Dip RSI<30 · +1.5%/-4.0%,LTC/USD,2026-11-19 01:18 PM,88.61,86.9,-1.93%,"trigger met - dip: 5-minute RSI 29 (trigger <30), -0.09% in 15 min"
-C23,Dip RSI<35 · +1.5%/-4.0%,BTC/USD,2026-11-19 11:18 PM,81.83,81.16,-0.82%,trigger not met - closest coin for this rule: 5-minute RSI 45 (trigger <35)
-C24,Dip RSI<40 · +1.5%/-4.0%,XRP/USD,2026-11-19 07:18 PM,82.22,81.45,-0.94%,trigger not met - closest coin for this rule: 5-minute RSI 53 (trigger <40)
-C25,Follow #1 best,BTC/USD,2026-11-19 01:18 PM,99.8,97.37,-2.44%,"trigger not met - closest coin for this rule: 5-minute RSI 44 (trigger <25) (copying C13 (Dip RSI<25 · +0.8%/-3.0%): #1 best, +0.41% avg over 20 plays, 90% wins)"
-C26,Follow #2 best,LTC/USD,2026-11-19 10:18 PM,84.0,83.44,-0.66%,"trigger not met - closest coin for this rule: 5-minute RSI 54 (trigger <40) (copying C16 (Dip RSI<40 · +0.8%/-3.0%): #2 best, +0.34% avg over 20 plays, 85% wins)"
-C27,Follow #3 best,BTC/USD,2026-11-19 10:18 PM,93.26,91.97,-1.39%,"trigger not met - closest coin for this rule: 5-minute RSI 54 (trigger <25) (copying C09 (Dip RSI<25 · +0.8%/-2.0%): #3 best, +0.24% avg over 20 plays, 80% wins)"
-C28,Follow #4 best,DOGE/USD,2026-11-19 06:18 PM,85.78,83.89,-2.20%,"trigger not met - closest coin for this rule: 5-minute RSI 60 (trigger <25) (copying C13 (Dip RSI<25 · +0.8%/-3.0%): #4 best, +0.19% avg over 20 plays, 85% wins)"
-C29,Follow #5 best,BTC/USD,2026-11-20 03:18 AM,87.3,86.5,-0.91%,"trigger met - momentum: +0.22% in 15 min (trigger 0.15%), above its 1h average (copying C05 (Momentum 0.15% · +1.5%/-2.5%): #5 best, +0.02% avg over 20 plays, 65% wins)"
-C30,Follow #6 best,SOL/USD,2026-11-20 01:18 AM,81.93,81.26,-0.82%,"trigger not met - closest coin for this rule: 5-minute RSI 52 (trigger <40) (copying C24 (Dip RSI<40 · +1.5%/-4.0%): #6 best, +0.00% avg over 20 plays, 70% wins)"
+C01,Momentum 0.15% · +0.8%/-2.0%,XRP/USD,2026-11-15 08:18 AM,3.77,3.71,-1.70%,
+C02,Momentum 0.30% · +0.8%/-2.0%,BCH/USD,2026-11-20 03:18 AM,75.85,74.91,-1.25%,"trigger met - momentum: +0.37% in 15 min (trigger 0.30%), above its 1h average"
+C04,Momentum 0.30% · +0.8%/-3.0%,BTC/USD,2026-11-19 08:18 PM,87.21,85.85,-1.56%,"trigger met - momentum: +0.51% in 15 min (trigger 0.30%), above its 1h average"
+C05,Momentum 0.15% · +1.5%/-2.5%,XRP/USD,2026-11-19 11:18 PM,70.89,70.43,-0.66%,"trigger met - momentum: +0.21% in 15 min (trigger 0.15%), above its 1h average"
+C06,Momentum 0.30% · +1.5%/-2.5%,BCH/USD,2026-11-20 03:18 AM,72.83,71.92,-1.25%,"trigger met - momentum: +0.37% in 15 min (trigger 0.30%), above its 1h average"
+C07,Momentum 0.15% · +1.5%/-4.0%,XRP/USD,2026-11-19 11:18 PM,91.29,90.69,-0.66%,"trigger met - momentum: +0.21% in 15 min (trigger 0.15%), above its 1h average"
+C08,Momentum 0.30% · +1.5%/-4.0%,BCH/USD,2026-11-20 03:18 AM,86.92,85.78,-1.31%,"trigger met - momentum: +0.37% in 15 min (trigger 0.30%), above its 1h average"
+C09,Dip RSI<25 · +0.8%/-2.0%,BCH/USD,2026-11-20 03:18 AM,90.48,89.29,-1.31%,trigger not met - closest coin for this rule: 5-minute RSI 47 (trigger <25)
+C10,Dip RSI<30 · +0.8%/-2.0%,LTC/USD,2026-11-19 11:18 PM,71.68,71.34,-0.47%,trigger not met - closest coin for this rule: 5-minute RSI 42 (trigger <30)
+C11,Dip RSI<35 · +0.8%/-2.0%,BCH/USD,2026-11-20 02:18 AM,68.28,67.04,-1.81%,trigger not met - closest coin for this rule: 5-minute RSI 49 (trigger <35)
+C12,Dip RSI<40 · +0.8%/-2.0%,ETH/USD,2026-11-19 04:18 PM,70.03,69.66,-0.53%,"trigger met - dip: 5-minute RSI 30 (trigger <40), -0.61% in 15 min"
+C13,Dip RSI<25 · +0.8%/-3.0%,BCH/USD,2026-11-20 12:18 AM,84.08,83.1,-1.16%,trigger not met - closest coin for this rule: 5-minute RSI 36 (trigger <25)
+C14,Dip RSI<30 · +0.8%/-3.0%,BTC/USD,2026-11-19 02:18 PM,85.96,84.25,-1.99%,trigger not met - closest coin for this rule: 5-minute RSI 40 (trigger <30)
+C15,Dip RSI<35 · +0.8%/-3.0%,ETH/USD,2026-11-19 07:18 PM,71.62,70.6,-1.42%,trigger not met - closest coin for this rule: 5-minute RSI 52 (trigger <35)
+C16,Dip RSI<40 · +0.8%/-3.0%,BCH/USD,2026-11-19 11:18 PM,74.34,72.89,-1.96%,trigger not met - closest coin for this rule: 5-minute RSI 44 (trigger <40)
+C17,Dip RSI<25 · +1.5%/-2.5%,ETH/USD,2026-11-19 09:18 PM,56.61,56.51,-0.18%,trigger not met - closest coin for this rule: 5-minute RSI 39 (trigger <25)
+C18,Dip RSI<30 · +1.5%/-2.5%,SOL/USD,2026-11-20 03:18 AM,51.71,51.19,-1.01%,trigger not met - closest coin for this rule: 5-minute RSI 48 (trigger <30)
+C19,Dip RSI<35 · +1.5%/-2.5%,AVAX/USD,2026-11-19 11:18 PM,56.79,56.65,-0.25%,trigger not met - closest coin for this rule: 5-minute RSI 45 (trigger <35)
+C20,Dip RSI<40 · +1.5%/-2.5%,BTC/USD,2026-11-20 01:18 AM,68.38,67.92,-0.67%,trigger not met - closest coin for this rule: 5-minute RSI 52 (trigger <40)
+C21,Dip RSI<25 · +1.5%/-4.0%,ETH/USD,2026-11-19 10:18 PM,70.6,70.16,-0.62%,trigger not met - closest coin for this rule: 5-minute RSI 50 (trigger <25)
+C22,Dip RSI<30 · +1.5%/-4.0%,LTC/USD,2026-11-19 01:18 PM,88.61,86.21,-2.71%,"trigger met - dip: 5-minute RSI 29 (trigger <30), -0.09% in 15 min"
+C23,Dip RSI<35 · +1.5%/-4.0%,BTC/USD,2026-11-19 11:18 PM,81.83,81.36,-0.58%,trigger not met - closest coin for this rule: 5-minute RSI 45 (trigger <35)
+C24,Dip RSI<40 · +1.5%/-4.0%,XRP/USD,2026-11-19 07:18 PM,82.22,81.6,-0.76%,trigger not met - closest coin for this rule: 5-minute RSI 53 (trigger <40)
+C25,Follow #1 best,BTC/USD,2026-11-19 01:18 PM,99.8,97.61,-2.20%,"trigger not met - closest coin for this rule: 5-minute RSI 44 (trigger <25) (copying C13 (Dip RSI<25 · +0.8%/-3.0%): #1 best, +0.41% avg over 20 plays, 90% wins)"
+C26,Follow #2 best,LTC/USD,2026-11-19 10:18 PM,84.0,82.78,-1.45%,"trigger not met - closest coin for this rule: 5-minute RSI 54 (trigger <40) (copying C16 (Dip RSI<40 · +0.8%/-3.0%): #2 best, +0.34% avg over 20 plays, 85% wins)"
+C27,Follow #3 best,BTC/USD,2026-11-19 10:18 PM,93.26,92.19,-1.15%,"trigger not met - closest coin for this rule: 5-minute RSI 54 (trigger <25) (copying C09 (Dip RSI<25 · +0.8%/-2.0%): #3 best, +0.24% avg over 20 plays, 80% wins)"
+C28,Follow #4 best,DOGE/USD,2026-11-19 06:18 PM,85.78,83.8,-2.30%,"trigger not met - closest coin for this rule: 5-minute RSI 60 (trigger <25) (copying C13 (Dip RSI<25 · +0.8%/-3.0%): #4 best, +0.19% avg over 20 plays, 85% wins)"
+C29,Follow #5 best,BTC/USD,2026-11-20 03:18 AM,87.3,86.71,-0.67%,"trigger met - momentum: +0.22% in 15 min (trigger 0.15%), above its 1h average (copying C05 (Momentum 0.15% · +1.5%/-2.5%): #5 best, +0.02% avg over 20 plays, 65% wins)"
+C30,Follow #6 best,SOL/USD,2026-11-20 01:18 AM,81.93,81.0,-1.13%,"trigger not met - closest coin for this rule: 5-minute RSI 52 (trigger <40) (copying C24 (Dip RSI<40 · +1.5%/-4.0%): #6 best, +0.00% avg over 20 plays, 70% wins)"
