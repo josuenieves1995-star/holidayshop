@@ -1,10 +1,10 @@
 Account,Strategy,Balance,Started with,Gain/Loss $,Gain/Loss %,Trades done,Wins,Losses,Win rate,Best trade,Worst trade,Max trade size,Status
-A01,Control (old baseline),102.3,100.0,2.3,+2.30%,43,20,23,47%,+6.75%,-5.56%,100.0,Trading MU
+A01,Control (old baseline),100.66,100.0,0.66,+0.66%,44,20,24,45%,+6.75%,-5.56%,100.0,Trading NVDA
 A02,Control (old baseline),72.9,100.0,-27.1,-27.10%,51,20,31,39%,+10.53%,-7.25%,100.0,Trading SEAT
-A03,Control (old baseline),37.54,100.0,-62.46,-62.46%,51,13,38,25%,+7.39%,-13.72%,100.0,Trading CRM
-A04,Control (old baseline),64.07,100.0,-35.93,-35.93%,26,8,18,31%,+7.82%,-7.93%,100.0,Trading IQ
-A05,Control (old baseline),58.52,100.0,-41.48,-41.48%,56,20,36,36%,+9.61%,-8.64%,100.0,Waiting for a signal
-A06,Control (old baseline),44.89,100.0,-55.11,-55.11%,46,11,35,24%,+5.19%,-7.23%,100.0,Trading AMD
+A03,Control (old baseline),37.38,100.0,-62.62,-62.62%,51,13,38,25%,+7.39%,-13.72%,100.0,Trading CRM
+A04,Control (old baseline),63.17,100.0,-36.83,-36.83%,26,8,18,31%,+7.82%,-7.93%,100.0,Trading IQ
+A05,Control (old baseline),58.52,100.0,-41.48,-41.48%,56,20,36,36%,+9.61%,-8.64%,100.0,Trading GNLN
+A06,Control (old baseline),44.25,100.0,-55.75,-55.75%,46,11,35,24%,+5.19%,-7.23%,100.0,Trading AMD
 A07,Pullback,52.92,100.0,-47.08,-47.08%,13,3,10,23%,+5.81%,-29.85%,100.0,Waiting for a signal
 A08,Pullback,72.66,100.0,-27.34,-27.34%,12,4,8,33%,+12.46%,-9.87%,100.0,Waiting for a signal
 A09,Pullback,55.69,100.0,-44.31,-44.31%,12,1,11,8%,+3.43%,-11.83%,100.0,Waiting for a signal
@@ -29,4 +29,4 @@ A27,"Penny low score, no extremes",76.59,100.0,-23.41,-23.41%,21,4,17,19%,+21.31
 A28,"Penny low score, no extremes",70.5,100.0,-29.5,-29.50%,20,5,15,25%,+7.91%,-9.19%,100.0,Waiting for a signal
 A29,"Penny low score, no extremes",67.84,100.0,-32.16,-32.16%,21,5,16,24%,+10.53%,-7.72%,100.0,Waiting for a signal
 A30,"Penny low score, no extremes",80.22,100.0,-19.78,-19.78%,11,4,7,36%,+7.26%,-10.50%,100.0,Trading INO
-TOTAL,,2246.14,3000.0,-753.86,-25.13%,659,187,472,28%,,,,
+TOTAL,,2242.8,3000.0,-757.2,-25.24%,660,187,473,28%,,,,
