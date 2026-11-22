@@ -1,39 +1,39 @@
-# Crypto $100 accounts - updated Sun Nov 22, 03:18 PM ET
+# Crypto $100 accounts - updated Sun Nov 22, 04:18 PM ET
 
-All 30 crypto accounts: **$2,247.91** (-752.09, -25.07%) | 2115 plays finished
+All 30 crypto accounts: **$2,240.32** (-759.68, -25.32%) | 2115 plays finished
 
 | Account | Rule | Balance | Gain | Plays | Wins | Now |
 |---|---|---|---|---|---|---|
-| C01 | Momentum 0.15% · +0.8%/-2.0% | $69.04 | -30.96% | 76 | 38 | Holding XRP/USD (-0.89%) |
-| C02 | Momentum 0.30% · +0.8%/-2.0% | $76.47 | -23.53% | 80 | 46 | Holding XRP/USD (-0.89%) |
-| C03 | Momentum 0.15% · +0.8%/-3.0% | $72.45 | -27.55% | 81 | 51 | Holding XRP/USD (-0.93%) |
-| C04 | Momentum 0.30% · +0.8%/-3.0% | $82.24 | -17.76% | 55 | 32 | Holding XRP/USD (-0.61%) |
+| C01 | Momentum 0.15% · +0.8%/-2.0% | $68.62 | -31.38% | 76 | 38 | Holding XRP/USD (-1.50%) |
+| C02 | Momentum 0.30% · +0.8%/-2.0% | $76.00 | -24.00% | 80 | 46 | Holding XRP/USD (-1.50%) |
+| C03 | Momentum 0.15% · +0.8%/-3.0% | $72.01 | -27.99% | 81 | 51 | Holding XRP/USD (-1.54%) |
+| C04 | Momentum 0.30% · +0.8%/-3.0% | $81.74 | -18.26% | 55 | 32 | Holding XRP/USD (-1.22%) |
 | C05 | Momentum 0.15% · +1.5%/-2.5% | $67.42 | -32.58% | 64 | 24 | Holding DOT/USD (-0.62%) |
-| C06 | Momentum 0.30% · +1.5%/-2.5% | $70.38 | -29.62% | 59 | 22 | Holding XRP/USD (-0.93%) |
-| C07 | Momentum 0.15% · +1.5%/-4.0% | $92.13 | -7.87% | 52 | 30 | Holding XRP/USD (-0.93%) |
-| C08 | Momentum 0.30% · +1.5%/-4.0% | $88.82 | -11.18% | 27 | 13 | Holding XRP/USD (-0.93%) | fresh $100 start 2026-11-11 after a bookkeeping bug |
-| C09 | Dip RSI<25 · +0.8%/-2.0% | $83.61 | -16.39% | 104 | 73 | Holding XRP/USD (-0.80%) |
-| C10 | Dip RSI<30 · +0.8%/-2.0% | $63.71 | -36.29% | 105 | 62 | Holding XRP/USD (-0.96%) |
-| C11 | Dip RSI<35 · +0.8%/-2.0% | $65.48 | -34.52% | 100 | 61 | Holding XRP/USD (-1.04%) |
-| C12 | Dip RSI<40 · +0.8%/-2.0% | $74.56 | -25.44% | 123 | 79 | Holding XRP/USD (+0.29%) |
-| C13 | Dip RSI<25 · +0.8%/-3.0% | $86.07 | -13.93% | 77 | 54 | Holding ETH/USD (-0.40%) |
+| C06 | Momentum 0.30% · +1.5%/-2.5% | $69.95 | -30.05% | 59 | 22 | Holding XRP/USD (-1.54%) |
+| C07 | Momentum 0.15% · +1.5%/-4.0% | $91.56 | -8.44% | 52 | 30 | Holding XRP/USD (-1.54%) |
+| C08 | Momentum 0.30% · +1.5%/-4.0% | $88.28 | -11.72% | 27 | 13 | Holding XRP/USD (-1.54%) | fresh $100 start 2026-11-11 after a bookkeeping bug |
+| C09 | Dip RSI<25 · +0.8%/-2.0% | $83.09 | -16.91% | 104 | 73 | Holding XRP/USD (-1.41%) |
+| C10 | Dip RSI<30 · +0.8%/-2.0% | $63.32 | -36.68% | 105 | 62 | Holding XRP/USD (-1.57%) |
+| C11 | Dip RSI<35 · +0.8%/-2.0% | $65.08 | -34.92% | 100 | 61 | Holding XRP/USD (-1.65%) |
+| C12 | Dip RSI<40 · +0.8%/-2.0% | $74.11 | -25.89% | 123 | 79 | Holding XRP/USD (-0.32%) |
+| C13 | Dip RSI<25 · +0.8%/-3.0% | $86.47 | -13.53% | 77 | 54 | Holding ETH/USD (+0.08%) |
 | C14 | Dip RSI<30 · +0.8%/-3.0% | $91.24 | -8.76% | 52 | 38 | Holding DOGE/USD (-0.67%) |
-| C15 | Dip RSI<35 · +0.8%/-3.0% | $67.58 | -32.42% | 62 | 34 | Holding BTC/USD (-0.87%) |
-| C16 | Dip RSI<40 · +0.8%/-3.0% | $63.80 | -36.20% | 61 | 35 | Holding BTC/USD (-0.86%) |
-| C17 | Dip RSI<25 · +1.5%/-2.5% | $56.80 | -43.20% | 67 | 23 | Holding XRP/USD (+2.44%) |
-| C18 | Dip RSI<30 · +1.5%/-2.5% | $53.10 | -46.90% | 93 | 36 | Holding ETH/USD (-0.54%) |
-| C19 | Dip RSI<35 · +1.5%/-2.5% | $55.60 | -44.40% | 86 | 35 | Holding XRP/USD (+0.37%) |
-| C20 | Dip RSI<40 · +1.5%/-2.5% | $67.05 | -32.95% | 70 | 29 | Holding SOL/USD (-2.19%) |
-| C21 | Dip RSI<25 · +1.5%/-4.0% | $69.75 | -30.25% | 50 | 25 | Holding BTC/USD (-0.67%) |
+| C15 | Dip RSI<35 · +0.8%/-3.0% | $67.83 | -32.17% | 62 | 34 | Holding BTC/USD (-0.49%) |
+| C16 | Dip RSI<40 · +0.8%/-3.0% | $64.04 | -35.96% | 61 | 35 | Holding BTC/USD (-0.48%) |
+| C17 | Dip RSI<25 · +1.5%/-2.5% | $56.77 | -43.23% | 67 | 23 | Holding XRP/USD (+1.81%) |
+| C18 | Dip RSI<30 · +1.5%/-2.5% | $53.35 | -46.65% | 93 | 36 | Holding ETH/USD (-0.06%) |
+| C19 | Dip RSI<35 · +1.5%/-2.5% | $55.26 | -44.74% | 86 | 35 | Holding XRP/USD (-0.25%) |
+| C20 | Dip RSI<40 · +1.5%/-2.5% | $67.52 | -32.48% | 70 | 29 | Holding SOL/USD (-1.51%) |
+| C21 | Dip RSI<25 · +1.5%/-4.0% | $70.02 | -29.98% | 50 | 25 | Holding BTC/USD (-0.29%) |
 | C22 | Dip RSI<30 · +1.5%/-4.0% | $84.16 | -15.84% | 51 | 29 | Holding BCH/USD (+0.11%) |
-| C23 | Dip RSI<35 · +1.5%/-4.0% | $78.00 | -22.00% | 52 | 26 | Holding XRP/USD (-0.79%) |
-| C24 | Dip RSI<40 · +1.5%/-4.0% | $77.61 | -22.39% | 51 | 26 | Holding XRP/USD (-0.79%) |
-| C25 | Follow #1 best | $92.96 | -7.04% | 66 | 45 | Holding XRP/USD (-0.83%) |
-| C26 | Follow #2 best | $78.03 | -21.97% | 36 | 24 | Holding XRP/USD (-0.82%) | fresh $100 start 2026-11-13 after a bookkeeping bug |
-| C27 | Follow #3 best | $89.45 | -10.55% | 77 | 48 | Holding XRP/USD (-0.82%) |
-| C28 | Follow #4 best | $72.59 | -27.41% | 83 | 52 | Holding XRP/USD (-0.81%) |
-| C29 | Follow #5 best | $83.68 | -16.32% | 82 | 55 | Holding XRP/USD (-0.81%) |
-| C30 | Follow #6 best | $74.14 | -25.86% | 73 | 44 | Holding XRP/USD (-0.94%) |
+| C23 | Dip RSI<35 · +1.5%/-4.0% | $77.52 | -22.48% | 52 | 26 | Holding XRP/USD (-1.40%) |
+| C24 | Dip RSI<40 · +1.5%/-4.0% | $77.13 | -22.87% | 51 | 26 | Holding XRP/USD (-1.40%) |
+| C25 | Follow #1 best | $92.39 | -7.61% | 66 | 45 | Holding XRP/USD (-1.44%) |
+| C26 | Follow #2 best | $77.55 | -22.45% | 36 | 24 | Holding XRP/USD (-1.44%) | fresh $100 start 2026-11-13 after a bookkeeping bug |
+| C27 | Follow #3 best | $88.91 | -11.09% | 77 | 48 | Holding XRP/USD (-1.44%) |
+| C28 | Follow #4 best | $72.14 | -27.86% | 83 | 52 | Holding XRP/USD (-1.42%) |
+| C29 | Follow #5 best | $83.16 | -16.84% | 82 | 55 | Holding XRP/USD (-1.42%) |
+| C30 | Follow #6 best | $73.69 | -26.31% | 73 | 44 | Holding XRP/USD (-1.55%) |
 
 **Latest plays:**
 - C22 DOT/USD: +1.50% ($+1.24), sold 11:44 AM ET by its take profit
