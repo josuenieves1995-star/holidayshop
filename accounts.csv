@@ -4,7 +4,7 @@ A02,Control (old baseline),72.66,100.0,-27.34,-27.34%,53,21,32,40%,+10.53%,-7.25
 A03,Control (old baseline),36.96,100.0,-63.04,-63.04%,52,13,39,25%,+7.39%,-13.72%,100.0,Waiting for a signal
 A04,Control (old baseline),61.89,100.0,-38.11,-38.11%,27,8,19,30%,+7.82%,-7.93%,100.0,Waiting for a signal
 A05,Control (old baseline),56.32,100.0,-43.68,-43.68%,57,20,37,35%,+9.61%,-8.64%,100.0,Waiting for a signal
-A06,Control (old baseline),51.4,100.0,-48.6,-48.60%,47,11,36,23%,+5.19%,-7.23%,100.0,Trading MU
+A06,Control (old baseline),49.66,100.0,-50.34,-50.34%,48,12,36,25%,+13.38%,-7.23%,100.0,Waiting for a signal
 A07,Pullback,52.92,100.0,-47.08,-47.08%,13,3,10,23%,+5.81%,-29.85%,100.0,Waiting for a signal
 A08,Pullback,72.66,100.0,-27.34,-27.34%,12,4,8,33%,+12.46%,-9.87%,100.0,Waiting for a signal
 A09,Pullback,55.69,100.0,-44.31,-44.31%,12,1,11,8%,+3.43%,-11.83%,100.0,Waiting for a signal
@@ -29,4 +29,4 @@ A27,"Penny low score, no extremes",76.59,100.0,-23.41,-23.41%,21,4,17,19%,+21.31
 A28,"Penny low score, no extremes",70.5,100.0,-29.5,-29.50%,20,5,15,25%,+7.91%,-9.19%,100.0,Waiting for a signal
 A29,"Penny low score, no extremes",67.84,100.0,-32.16,-32.16%,21,5,16,24%,+10.53%,-7.72%,100.0,Waiting for a signal
 A30,"Penny low score, no extremes",80.22,100.0,-19.78,-19.78%,11,4,7,36%,+7.26%,-10.50%,100.0,Trading INO
-TOTAL,,2243.97,3000.0,-756.03,-25.20%,667,188,479,28%,,,,
+TOTAL,,2242.23,3000.0,-757.77,-25.26%,668,189,479,28%,,,,
