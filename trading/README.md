@@ -1,7 +1,7 @@
 # Trading AI Agents (paper trading, separate $100 accounts)
 
-The bots trade an Alpaca **paper (fake money)** account split into **30 separate $100
-accounts** (A01-A30). Each account makes one trade at a time with all of its money, but
+The bots trade an Alpaca **paper (fake money)** account split into **60 separate $100
+accounts**: A01-A30 trade regular stocks (main bot), A31-A60 trade penny stocks. Each account makes one trade at a time with all of its money, but
 **never more than $100 per trade** until it grows to $1,000. From then on a trade can use
 25% of the account's balance (never less than $100). Every account keeps its own gains and losses, so you get many independent $100
 track records to learn from.
@@ -17,33 +17,38 @@ The accounts are split into groups that trade with different rules (`strategies.
 buy signal is offered to every group that accepts it, so the groups' results compare their
 rules on the same trades.
 
-**Round 4 (from Nov 13):** P1-P4 only buy when Alpaca can hold the stop loss and take
-profit (whole shares), and the penny model can't sell. They hold **at most 3 trading days**
-(round 3's 10-day holds lost -7% to -10% on overnight gaps). The main bot's list now includes
-12 cheaper large companies (F, T, PFE, VZ, KO, CSCO, KMI, HPE, CMCSA, SOFI, CCL, NU) so the $100
-accounts can buy whole shares. C0 keeps the old rules.
-
-Round 2 (from Nov 6) is built on the first ~300 trades. Pullbacks bought after 10:30 AM won
-50-60%, against 25% overall. Quick scalps lost in every setting and were dropped.
+**Round 5 (from Nov 24):** regular and penny stocks each get their own 30-account batch with
+five groups and its own control, so the two bots no longer share accounts.
 
 | Group | Accounts | Rules |
 |---|---|---|
-| C0 Control | A01-A06 | the old baseline, unfiltered, to measure any improvement against |
-| P1 Pullback | A07-A12 | buys only after a 3-12% 5-day dip, after 10:30 AM; baseline exits |
-| P2 Pullback, wide exits | A13-A18 | same buys; stocks -4%/+8%/5 days, penny -6%/+10%/5 days |
-| P3 Penny pullback, low score | A19-A24 | penny only: pullback + model only mildly sure (margin < 0.3), after 10:30; wide exits |
-| P4 Penny low score | A25-A30 | penny only: margin < 0.3, 5-day move -20% to +5%, after 10:30; baseline exits, model can't sell |
+| M0 Stocks control | A01-A06 | old baseline, unfiltered: -2%/+3%/3 days |
+| M1 Stocks pullback | A07-A12 | buys only after a 3-12% 5-day dip, after 10:30 AM; -2%/+3%/3 days |
+| M2 Stocks pullback, wide exits | A13-A18 | same buys; -4%/+8%/3 days |
+| M3 Stocks wide targets | A19-A24 | any buy after 10:30 AM; -3%/+8%/5 days (let winners run, like A10) |
+| M4 Stocks oversold | A25-A30 | RSI < 35, after 10:30 AM; -3%/+6%/3 days |
+| Q0 Penny control | A31-A36 | old baseline, unfiltered: -3%/+5%/2 days |
+| Q1 Penny pullback | A37-A42 | 3-12% 5-day dip, after 10:30; -3%/+5%/3 days |
+| Q2 Penny pullback, wide exits | A43-A48 | same buys; -6%/+10%/3 days |
+| Q3 Penny pullback, low score | A49-A54 | pullback + model only mildly sure (margin < 0.3); -6%/+10%/3 days |
+| Q4 Penny low score | A55-A60 | margin < 0.3, 5-day move -20% to +5%; -3%/+5%/3 days |
 
-Baseline exits: stocks -2%/+3%/3 days, penny -3%/+5%/2 days.
+All groups except the controls only buy when Alpaca can hold the stop loss and take profit
+(whole shares), and the penny model can't sell for them.
 
-Groups shared by both bots give each bot 3 of their 6 accounts. `strategies.csv` ranks the
-groups; trust a result after ~30+ trades. To test a new idea, edit a group in `strategies.py`
-and move `STRATEGY_START` in `config.py` forward.
+Earlier rounds: round 4 (Nov 13) capped holds at 3 trading days after 10-day holds lost -7% to
+-10% on overnight gaps, and added 12 cheaper large companies so $100 accounts can buy whole
+shares. Round 2 (Nov 6) found pullbacks bought after 10:30 AM won 50-60%, against 25% overall;
+quick scalps lost in every setting and were dropped.
+
+`strategies.csv` ranks the groups; trust a result after ~30+ trades. To test a new idea, edit
+a group in `strategies.py` and move `STRATEGY_START` in `config.py` forward.
 
 ## Building on the winners (`evolution.py`)
 
-Every Monday's morning prep checks the groups. If the best P group has **30+ finished trades**
-under its current rules and beats the control (C0), the **weakest** P group (15+ trades, unchanged
+Every Monday's morning prep checks each batch (regular M0-M4, penny Q0-Q4) on its own. If a
+batch's best group has **30+ finished trades** under its current rules and beats its control
+(M0 / Q0), the batch's **weakest** group (15+ trades, unchanged
 for 2+ weeks) copies the winner's rules with **one tweak**, in turn:
 - a 1.5x higher take profit
 - a 25% tighter stop
@@ -51,7 +56,7 @@ for 2+ weeks) copies the winner's rules with **one tweak**, in turn:
 - a narrower dip
 - a 25% lower take profit
 
-That group's ranking restarts that day. C0 never changes, so improvement is always measured
+That group's ranking restarts that day. The controls never change, so improvement is always measured
 against the old rules. Each check is posted on the trade journal issue. The rules are saved
 in `evolution.json` on the `trading-data` branch and listed in its README.
 

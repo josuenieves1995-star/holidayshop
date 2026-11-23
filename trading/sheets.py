@@ -247,7 +247,7 @@ def _promotions_md() -> str:
     """Strategy promotions so far (evolution.py)."""
     hist = strategies.load_evolution().get("history", [])
     lines = ["", "## Strategy promotions",
-             "Every Monday, if the best group has 30+ trades and beats the control (C0), the weakest "
+             "Every Monday, if the best group has 30+ trades and beats its control (M0 regular / Q0 penny), the weakest "
              "group copies its rules with one tweak."]
     if not hist:
         lines.append("- none yet")
