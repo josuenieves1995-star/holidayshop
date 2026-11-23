@@ -25,8 +25,8 @@ keeps the take profit at Alpaca for everyone and tests **how wide the stop shoul
 The summary's "Stop width test" line compares the four stop widths. Fees are 0.5% a round
 trip, so a +0.8% target needs about a 1.3% rise.
 
-Coins: BTC, ETH, SOL, DOGE, XRP, AVAX, LTC, BCH, DOT (USD pairs). UNI, AAVE and LINK were
-dropped on Nov 13 as the biggest losers; SHIB on Nov 11.
+Coins: SOL, DOGE, XRP, AVAX, LTC, BCH, DOT (USD pairs). BTC and ETH were dropped on Nov 23
+(they move too little to reach the targets after fees); UNI, AAVE and LINK on Nov 13; SHIB on Nov 11.
 
 ## Where to see it
 

@@ -5,6 +5,7 @@ a daily recap that @-mentions the owner, and state/journal.csv of finished trade
 import csv
 import json
 import os
+import urllib.error
 import urllib.request
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
@@ -57,29 +58,89 @@ def _github(method: str, path: str, body: dict | None = None):
 STOCK_ISSUE_TITLE = "Trade journal ($100 paper bot)"
 
 
+ISSUE_COMMENT_LIMIT = 2400   # GitHub allows 2,500 comments per issue
+
+
+def _latest_issue(title: str) -> tuple:
+    """(number, part) of the newest part of a journal issue ("Title", "Title (part 2)", ...)."""
+    best = (None, 0)
+    for page in range(1, 11):
+        issues = _github("GET", f"/issues?state=all&per_page=100&page={page}") or []
+        for i in issues:
+            t = i.get("title", "")
+            if "pull_request" in i:
+                continue
+            if t == title:
+                part = 1
+            elif t.startswith(title + " (part ") and t.endswith(")"):
+                try:
+                    part = int(t[len(title) + 7:-1])
+                except ValueError:
+                    continue
+            else:
+                continue
+            if part > best[1]:
+                best = (i["number"], part)
+        if len(issues) < 100:
+            break
+    return best
+
+
+def _comment(title: str, number: int, text: str, body: str, remember) -> None:
+    """Post a comment. When the issue is full (GitHub stops at 2,500 comments), carry on in the
+    next part ("Title (part 2)"), creating it if needed, and remember its number."""
+    try:
+        _github("POST", f"/issues/{number}/comments", {"body": text})
+        return
+    except urllib.error.HTTPError as e:
+        if e.code not in (403, 422):
+            raise
+        info = _github("GET", f"/issues/{number}") or {}
+        if info.get("comments", 0) < ISSUE_COMMENT_LIMIT:
+            raise
+    latest, part = _latest_issue(title)
+    if latest is None or latest == number:
+        user = os.getenv("NOTIFY_USER", "").strip()
+        created = _github("POST", "/issues", {
+            "title": f"{title} (part {max(part, 1) + 1})",
+            "body": body + f"\n\nContinues #{number}, which reached GitHub's limit of 2,500 comments."
+                    + (f" @{user}" if user else ""),
+        })
+        latest = created["number"]
+        try:
+            _github("PATCH", f"/issues/{number}", {"state": "closed", "state_reason": "completed"})
+        except Exception:
+            pass
+    remember(latest)
+    _github("POST", f"/issues/{latest}/comments", {"body": text})
+
+
+TRADE_BODY = ("Every buy and sell the crypto paper-trading bot makes, with the reason.\n\n"
+              "Tap **Subscribe** to get a phone notification for each trade.")
+STOCK_BODY = ("Every buy and sell the paper-trading bots make, with the reason, plus daily recaps.\n\n"
+              "Tap **Subscribe** to get a phone notification for each trade.")
+
+
 def ensure_issue(title: str = ISSUE_TITLE, key: str = "issue", body: str | None = None) -> int | None:
     meta = _load(META_PATH, {})
     if meta.get(key):
         return meta[key]
-    for page in range(1, 6):
-        issues = _github("GET", f"/issues?state=all&per_page=100&page={page}") or []
-        for i in issues:
-            if i.get("title") == title and "pull_request" not in i:
-                meta[key] = i["number"]
-                _save(META_PATH, meta)
-                return i["number"]
-        if len(issues) < 100:
-            break
-    created = _github("POST", "/issues", {
-        "title": title,
-        "body": body or ("Every buy and sell the crypto paper-trading bot makes, with the reason.\n\n"
-                         "Tap **Subscribe** to get a phone notification for each trade."),
-    })
-    if created:
-        meta[key] = created["number"]
+    number, _ = _latest_issue(title)
+    if number is None:
+        created = _github("POST", "/issues", {"title": title, "body": body or TRADE_BODY})
+        number = created["number"] if created else None
+    if number:
+        meta[key] = number
         _save(META_PATH, meta)
-        return created["number"]
-    return None
+    return number
+
+
+def _remember(key: str):
+    def save(number):
+        meta = _load(META_PATH, {})
+        meta[key] = number
+        _save(META_PATH, meta)
+    return save
 
 
 def post(text: str, summary_issue: bool = False):
@@ -90,9 +151,11 @@ def post(text: str, summary_issue: bool = False):
             f.write(text + "\n\n")
     try:
         # Summaries go to the stock bot's trade journal, the issue the owner follows.
-        n = ensure_issue(STOCK_ISSUE_TITLE, "stock_issue") if summary_issue else ensure_issue()
+        title, key, body = ((STOCK_ISSUE_TITLE, "stock_issue", STOCK_BODY) if summary_issue
+                            else (ISSUE_TITLE, "issue", TRADE_BODY))
+        n = ensure_issue(title, key, body)
         if n:
-            _github("POST", f"/issues/{n}/comments", {"body": text})
+            _comment(title, n, text, body, _remember(key))
     except Exception as e:
         print(f"(journal post failed: {e})")
 

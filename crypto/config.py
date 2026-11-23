@@ -46,9 +46,10 @@ ACCOUNT_RESETS = {
 FEE = 0.0025
 
 # Coins to trade (only those Alpaca lists as tradable are used).
-UNIVERSE = [   # UNI, AAVE, LINK dropped Nov 13 (the biggest losers in round 3); SHIB Nov 11
-    "BTC/USD", "ETH/USD", "SOL/USD", "DOGE/USD", "XRP/USD", "AVAX/USD",
-    "LTC/USD", "BCH/USD", "DOT/USD",
+# BTC and ETH dropped Nov 23: they move too little for the targets after fees and hit stops
+# (Nov 13-23: BTC 47% wins / -$132, ETH 60% / -$71). UNI, AAVE, LINK dropped Nov 13; SHIB Nov 11.
+UNIVERSE = [
+    "SOL/USD", "DOGE/USD", "XRP/USD", "AVAX/USD", "LTC/USD", "BCH/USD", "DOT/USD",
 ]
 
 
