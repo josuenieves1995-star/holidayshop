@@ -1,7 +1,10 @@
 """
-Strategy experiment: the 30 accounts are split into groups, and each group trades
+Strategy experiment: the 60 accounts are split into groups, and each group trades
 with different rules. The same buy signal can be taken by several groups at once,
 so their results compare the rules directly. strategies.csv ranks the groups.
+
+Round 5 (from Nov 24): regular stocks and penny stocks get their own 30-account batches
+(A01-A30 main bot, A31-A60 penny bot), each with five groups and its own control.
 
 Round 4 (from Nov 13): P1-P4 hold at most 3 trading days (was 10): penny stops at Alpaca
 were losing -7% to -10% on overnight gaps. The main bot gets cheaper stocks to buy.
@@ -133,17 +136,29 @@ SPLIT = {"main": 3, "penny": 3}   # groups shared by both bots: 3 accounts each
 
 PULLBACK = Entry(d5_min=-0.12, d5_max=-0.03, after=630)
 
+# Round 5 (from Nov 24): two separate 30-account batches.
+#   A01-A30 regular stocks only (main bot), A31-A60 penny stocks only (penny bot).
+# Each batch keeps a control group on the old rules (M0 / Q0) so improvements are measured.
+WIDE_TARGET_MAIN = Exits(stop=0.03, target=0.08, hold_days=5)   # "let winners run" (account A10's pattern)
+OVERSOLD_MAIN = Exits(stop=0.03, target=0.06, hold_days=3)
+
 STRATEGIES = [
-    Strategy("C0", "Control (old baseline)", _accts(1, 6),
-             {"main": BASE_MAIN, "penny": BASE_PENNY}, per_bot=SPLIT, protected_only=False),
-    Strategy("P1", "Pullback", _accts(7, 12),
-             {"main": P_MAIN, "penny": P_PENNY}, PULLBACK, rl_sell=False, per_bot=SPLIT),
-    Strategy("P2", "Pullback, wide exits", _accts(13, 18),
-             {"main": P_WIDE_MAIN, "penny": P_WIDE_PENNY}, PULLBACK, rl_sell=False, per_bot=SPLIT),
-    Strategy("P3", "Penny pullback, low score", _accts(19, 24),
+    # ---- Regular stocks (main bot), A01-A30 ----
+    Strategy("M0", "Stocks control (old baseline)", _accts(1, 6),
+             {"main": BASE_MAIN}, protected_only=False),
+    Strategy("M1", "Stocks pullback", _accts(7, 12), {"main": P_MAIN}, PULLBACK),
+    Strategy("M2", "Stocks pullback, wide exits", _accts(13, 18), {"main": P_WIDE_MAIN}, PULLBACK),
+    Strategy("M3", "Stocks wide targets", _accts(19, 24), {"main": WIDE_TARGET_MAIN}, Entry(after=630)),
+    Strategy("M4", "Stocks oversold", _accts(25, 30), {"main": OVERSOLD_MAIN}, Entry(rsi_max=35, after=630)),
+    # ---- Penny stocks (penny bot), A31-A60 ----
+    Strategy("Q0", "Penny control (old baseline)", _accts(31, 36),
+             {"penny": BASE_PENNY}, protected_only=False),
+    Strategy("Q1", "Penny pullback", _accts(37, 42), {"penny": P_PENNY}, PULLBACK, rl_sell=False),
+    Strategy("Q2", "Penny pullback, wide exits", _accts(43, 48), {"penny": P_WIDE_PENNY}, PULLBACK, rl_sell=False),
+    Strategy("Q3", "Penny pullback, low score", _accts(49, 54),
              {"penny": P_WIDE_PENNY}, Entry(d5_min=-0.12, d5_max=-0.03, qmargin_max=0.3, after=630),
              rl_sell=False),
-    Strategy("P4", "Penny low score, no extremes", _accts(25, 30),
+    Strategy("Q4", "Penny low score, no extremes", _accts(55, 60),
              {"penny": P_PENNY}, Entry(d5_min=-0.20, d5_max=0.05, qmargin_max=0.3, after=630),
              rl_sell=False),
 ]

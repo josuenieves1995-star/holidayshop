@@ -1,10 +1,11 @@
 """
 Build on the winning strategies automatically.
 
-Once a week (Monday's morning prep), if the best of the P groups has enough finished
-trades and beats the control group (C0, the old rules), the weakest P group copies the
-best group's rules with ONE tweak, so each promotion also tests whether the winner can
-do better. The changed group's ranking restarts that day. C0 never changes, so the
+Once a week (Monday's morning prep), separately for each batch (regular stocks M0-M4,
+penny stocks Q0-Q4): if the batch's best group has enough finished trades and beats its
+control group (M0 / Q0, the old rules), the batch's weakest group copies the best group's
+rules with ONE tweak, so each promotion also tests whether the winner can do better. The
+changed group's ranking restarts that day. The controls never change, so the
 improvement keeps being measured against the old rules.
 
 The promoted rules are saved in state/evolution.json, which travels to the trading-data
@@ -24,7 +25,7 @@ ET = ZoneInfo("America/New_York")
 MIN_TRADES_BEST = 30      # the winner needs this many finished trades under its current rules
 MIN_TRADES_WORST = 15     # a group needs this many before it can be judged the weakest
 MIN_DAYS_UNCHANGED = 14   # leave a group alone at least this long after its rules change
-CONTROL = "C0"
+CONTROLS = ("M0", "Q0")   # regular-stock batch, penny-stock batch: each promotes within itself
 
 
 def _tweak_exits(st, f_stop=1.0, f_target=1.0) -> dict:
@@ -65,13 +66,15 @@ def _days_since(date_str: str, today) -> int:
     return (today - datetime.fromisoformat(date_str).date()).days if date_str else 10**6
 
 
-def decide(book, today=None):
-    """What a promotion would do now: (best, weakest, stats) or (None, None, reason)."""
+def decide(book, today=None, control: str = "M0"):
+    """What a promotion would do now within the control's batch (groups trading the same bot):
+    (best, weakest, stats) or (None, None, reason)."""
     today = today or datetime.now(ET).date()
     stats = {st.key: group_stats(book, st) for st in strategies.STRATEGIES}
-    ctrl = stats.get(CONTROL, {"n": 0, "avg": 0.0})
+    ctrl = stats.get(control, {"n": 0, "avg": 0.0})
     ctrl_avg = ctrl["avg"] if ctrl["n"] >= 10 else 0.0
-    pool = [st for st in strategies.STRATEGIES if st.key != CONTROL]
+    bots = tuple(strategies.by_key(control).exits)
+    pool = [st for st in strategies.STRATEGIES if st.key != control and tuple(st.exits) == bots]
     ready = [st for st in pool if stats[st.key]["n"] >= MIN_TRADES_BEST]
     if not ready:
         lead = max(pool, key=lambda s: stats[s.key]["n"])
@@ -109,10 +112,18 @@ def evolve(book, today=None, force: bool = False) -> str:
         return "not the weekly check (Mondays, once)"
     data["last_check"] = today.isoformat()
 
-    best, worst, stats = decide(book, today)
+    msgs = []
+    for control in CONTROLS:
+        msgs.append(_promote(book, today, data, control))
+    _save(data)
+    return "\n\n".join(msgs)
+
+
+def _promote(book, today, data, control) -> str:
+    label = "Regular stocks" if control == "M0" else "Penny stocks"
+    best, worst, stats = decide(book, today, control)
     if best is None:
-        _save(data)
-        msg = f"🧬 **Weekly strategy check** - no promotion yet: {stats}."
+        msg = f"🧬 **Weekly strategy check ({label})** - no promotion yet: {stats}."
         journal.post(msg)
         return msg
 
@@ -120,8 +131,7 @@ def evolve(book, today=None, force: bool = False) -> str:
     tweak_name, tweak = TWEAKS[n % len(TWEAKS)]
     gen = n + 2   # the starting rules are generation 1
     base_name = best.name.split(" v")[0]
-    per_bot = dict(strategies.SPLIT) if len(best.exits) > 1 else {}   # one bot gets all 6 accounts
-    new = tweak(replace(best, key=worst.key, accounts=worst.accounts, per_bot=per_bot,
+    new = tweak(replace(best, key=worst.key, accounts=worst.accounts, per_bot={},
                         name=f"{base_name} v{gen} ({tweak_name.split(' (')[0]})", since=today.isoformat()))
     data["groups"][worst.key] = strategies.to_dict(new)
     b, w = stats[best.key], stats[worst.key]
@@ -131,12 +141,11 @@ def evolve(book, today=None, force: bool = False) -> str:
         "replaced": worst.key, "replaced_name": worst.name, "replaced_avg": round(w["avg"], 4),
         "replaced_trades": w["n"], "tweak": tweak_name, "new_name": new.name,
     })
-    _save(data)
 
-    ctrl = stats.get(CONTROL, {"n": 0, "avg": 0.0})
-    msg = (f"🧬 **Strategy promotion - {today:%a %b %d}**\n"
+    ctrl = stats.get(control, {"n": 0, "avg": 0.0})
+    msg = (f"🧬 **Strategy promotion ({label}) - {today:%a %b %d}**\n"
            f"**Winner:** {best.key} {best.name}: {b['avg']:+.2%} avg over {b['n']} trades, {b['wins']:.0%} wins "
-           f"(control C0: {ctrl['avg']:+.2%} over {ctrl['n']})\n"
+           f"(control {control}: {ctrl['avg']:+.2%} over {ctrl['n']})\n"
            f"**Replaced:** {worst.key} {worst.name}: {w['avg']:+.2%} avg over {w['n']} trades\n"
            f"**{worst.key} now trades:** {new.name} - the winner's rules with one change: {tweak_name}\n"
            f"**Rules:** {new.describe()}\n"
