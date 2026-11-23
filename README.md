@@ -1,4 +1,4 @@
-# $100 accounts - updated Mon Nov 23, 10:15 AM ET
+# $100 accounts - updated Mon Nov 23, 10:27 AM ET
 
 **Leading strategy:** P3 Penny pullback, low score - 5 trades, 20% wins, $-11.58 | trailing: C0 Control (old baseline) $-77.56
 
