@@ -8,6 +8,7 @@ Trade journal: why each trade was entered and exited, and what the bots learn fr
 import csv
 import json
 import os
+import urllib.error
 import urllib.request
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
@@ -64,27 +65,78 @@ def _github(method: str, path: str, body: dict | None = None):
         return json.loads(r.read() or b"null")
 
 
+ISSUE_COMMENT_LIMIT = 2400   # GitHub allows 2,500 comments per issue
+
+
+def _latest_issue(title: str) -> tuple:
+    """(number, part) of the newest part of a journal issue ("Title", "Title (part 2)", ...)."""
+    best = (None, 0)
+    for page in range(1, 11):
+        issues = _github("GET", f"/issues?state=all&per_page=100&page={page}") or []
+        for i in issues:
+            t = i.get("title", "")
+            if "pull_request" in i:
+                continue
+            if t == title:
+                part = 1
+            elif t.startswith(title + " (part ") and t.endswith(")"):
+                try:
+                    part = int(t[len(title) + 7:-1])
+                except ValueError:
+                    continue
+            else:
+                continue
+            if part > best[1]:
+                best = (i["number"], part)
+        if len(issues) < 100:
+            break
+    return best
+
+
+def _comment(title: str, number: int, text: str, body: str, remember) -> None:
+    """Post a comment. When the issue is full (GitHub stops at 2,500 comments), carry on in the
+    next part ("Title (part 2)"), creating it if needed, and remember its number."""
+    try:
+        _github("POST", f"/issues/{number}/comments", {"body": text})
+        return
+    except urllib.error.HTTPError as e:
+        if e.code not in (403, 422):
+            raise
+        info = _github("GET", f"/issues/{number}") or {}
+        if info.get("comments", 0) < ISSUE_COMMENT_LIMIT:
+            raise
+    latest, part = _latest_issue(title)
+    if latest is None or latest == number:
+        user = os.getenv("NOTIFY_USER", "").strip()
+        created = _github("POST", "/issues", {
+            "title": f"{title} (part {max(part, 1) + 1})",
+            "body": body + f"\n\nContinues #{number}, which reached GitHub's limit of 2,500 comments."
+                    + (f" @{user}" if user else ""),
+        })
+        latest = created["number"]
+        try:
+            _github("PATCH", f"/issues/{number}", {"state": "closed", "state_reason": "completed"})
+        except Exception:
+            pass
+    remember(latest)
+    _github("POST", f"/issues/{latest}/comments", {"body": text})
+
+
+ISSUE_BODY = ("Every buy and sell the paper-trading bots make, with the reason, plus daily recaps.\n\n"
+              "Tap **Subscribe** to get a phone notification for each trade.")
+
+
 def ensure_issue() -> int | None:
     saved = _load_json(ISSUE_PATH, {})
     if saved.get("number"):
         return saved["number"]
-    for page in range(1, 6):
-        issues = _github("GET", f"/issues?state=all&per_page=100&page={page}") or []
-        for i in issues:
-            if i.get("title") == ISSUE_TITLE and "pull_request" not in i:
-                _save_json(ISSUE_PATH, {"number": i["number"]})
-                return i["number"]
-        if len(issues) < 100:
-            break
-    created = _github("POST", "/issues", {
-        "title": ISSUE_TITLE,
-        "body": ("Every buy and sell the paper-trading bots make, with the reason, plus a daily recap.\n\n"
-                 "Tap **Subscribe** to get a phone notification for each trade."),
-    })
-    if created:
-        _save_json(ISSUE_PATH, {"number": created["number"]})
-        return created["number"]
-    return None
+    number, _ = _latest_issue(ISSUE_TITLE)
+    if number is None:
+        created = _github("POST", "/issues", {"title": ISSUE_TITLE, "body": ISSUE_BODY})
+        number = created["number"] if created else None
+    if number:
+        _save_json(ISSUE_PATH, {"number": number})
+    return number
 
 
 def post(text: str):
@@ -97,7 +149,7 @@ def post(text: str):
     try:
         n = ensure_issue()
         if n:
-            _github("POST", f"/issues/{n}/comments", {"body": text})
+            _comment(ISSUE_TITLE, n, text, ISSUE_BODY, lambda m: _save_json(ISSUE_PATH, {"number": m}))
     except Exception as e:
         print(f"(journal post failed: {e})")
 
