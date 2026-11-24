@@ -1,6 +1,6 @@
 Account,Strategy,Bot,Symbol,Bought,$ in,Buy price,Price now,Value now,Change,Why bought
-A01,Stocks control (old baseline),main,MU,2026-11-24 12:12 PM,98.72,633.668,633.32,98.67,-0.05%,model gives 75% odds of a 1%+ rise within 3 days (bar 70%); RSI 38 (neutral); price 16.3% below its 21-day average; 5-day move -11.0%; volume 0.6x normal
-A04,Stocks control (old baseline),main,AMD,2026-11-24 11:56 AM,61.88,405.54,417.01,63.63,+2.83%,model gives 71% odds of a 1%+ rise within 3 days (bar 70%); RSI 38 (neutral); price 18.4% below its 21-day average; 5-day move -19.4%; volume 0.5x normal
+A01,Stocks control (old baseline),main,MU,2026-11-24 12:12 PM,98.72,633.668,627.32,97.73,-1.00%,model gives 75% odds of a 1%+ rise within 3 days (bar 70%); RSI 38 (neutral); price 16.3% below its 21-day average; 5-day move -11.0%; volume 0.6x normal
+A04,Stocks control (old baseline),main,AMD,2026-11-24 11:56 AM,61.88,405.54,415.16,63.35,+2.37%,model gives 71% odds of a 1%+ rise within 3 days (bar 70%); RSI 38 (neutral); price 18.4% below its 21-day average; 5-day move -19.4%; volume 0.5x normal
 A30,Stocks oversold,penny,INO,2026-11-04 03:12 PM,78.57,1.63,1.63,78.57,+0.00%,
 A32,Penny control (old baseline),main,META,2026-10-29 03:32 PM,99.99,628.626,628.626,99.99,+0.00%,
 A36,Penny control (old baseline),main,GOOGL,2026-10-29 03:32 PM,99.99,282.936,282.936,99.99,+0.00%,
