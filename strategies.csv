@@ -1,5 +1,5 @@
 Rank,Strategy,Rules,Accounts,Finished trades,Win rate,Avg gain per trade,Avg $ per trade,Total profit $,Open trades,Open trades now $,Enough data?,Rules since
-1,M0 Stocks control (old baseline),main: -2.0%/+3.0%/3d,A01-A06,0,,,,0,2,0.19,need 30 more trades,2026-11-24
+1,M0 Stocks control (old baseline),main: -2.0%/+3.0%/3d,A01-A06,0,,,,0,2,1.34,need 30 more trades,2026-11-24
 2,M1 Stocks pullback,"main: -2.0%/+3.0%/3d | buys only if 5-day move -12% to -3%, after 10:30 ET, stop + target held at Alpaca",A07-A12,0,,,,0,0,0,need 30 more trades,2026-11-24
 3,"M2 Stocks pullback, wide exits","main: -4.0%/+8.0%/3d | buys only if 5-day move -12% to -3%, after 10:30 ET, stop + target held at Alpaca",A13-A18,0,,,,0,0,0,need 30 more trades,2026-11-24
 4,M3 Stocks wide targets,"main: -3.0%/+8.0%/5d | buys only if after 10:30 ET, stop + target held at Alpaca",A19-A24,0,,,,0,0,0,need 30 more trades,2026-11-24
