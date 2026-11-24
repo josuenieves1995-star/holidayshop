@@ -1,4 +1,4 @@
-# $100 accounts - updated Tue Nov 24, 10:28 AM ET
+# $100 accounts - updated Tue Nov 24, 10:42 AM ET
 
 **Strategies:** no finished trades under the strategy test yet
 
