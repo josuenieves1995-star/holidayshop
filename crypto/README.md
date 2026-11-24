@@ -1,6 +1,6 @@
-# Crypto $100 accounts - updated Tue Nov 24, 03:19 PM ET
+# Crypto $100 accounts - updated Tue Nov 24, 04:18 PM ET
 
-All 30 crypto accounts: **$2,176.81** (-823.19, -27.44%) | 2355 plays finished
+All 30 crypto accounts: **$2,178.22** (-821.78, -27.39%) | 2357 plays finished
 
 | Account | Rule | Balance | Gain | Plays | Wins | Now |
 |---|---|---|---|---|---|---|
@@ -11,31 +11,33 @@ All 30 crypto accounts: **$2,176.81** (-823.19, -27.44%) | 2355 plays finished
 | C05 | Momentum 0.15% · +1.5%/-2.5% | $68.06 | -31.94% | 71 | 29 | Holding DOGE/USD (-0.58%) |
 | C06 | Momentum 0.30% · +1.5%/-2.5% | $71.85 | -28.15% | 63 | 25 | Waiting for a signal |
 | C07 | Momentum 0.15% · +1.5%/-4.0% | $92.06 | -7.94% | 57 | 34 | Holding BCH/USD (-1.95%) |
-| C08 | Momentum 0.30% · +1.5%/-4.0% | $85.12 | -14.88% | 32 | 16 | Holding XRP/USD (-0.69%) | fresh $100 start 2026-11-11 after a bookkeeping bug |
-| C09 | Dip RSI<25 · +0.8%/-2.0% | $79.27 | -20.73% | 122 | 85 | Holding SOL/USD (-0.59%) |
-| C10 | Dip RSI<30 · +0.8%/-2.0% | $64.56 | -35.44% | 121 | 74 | Waiting for a signal |
+| C08 | Momentum 0.30% · +1.5%/-4.0% | $85.10 | -14.90% | 32 | 16 | Holding XRP/USD (-0.71%) | fresh $100 start 2026-11-11 after a bookkeeping bug |
+| C09 | Dip RSI<25 · +0.8%/-2.0% | $79.17 | -20.83% | 122 | 85 | Holding SOL/USD (-0.72%) |
+| C10 | Dip RSI<30 · +0.8%/-2.0% | $64.47 | -35.53% | 121 | 74 | Holding DOT/USD (-0.13%) |
 | C11 | Dip RSI<35 · +0.8%/-2.0% | $59.02 | -40.98% | 117 | 72 | Holding BCH/USD (-1.92%) |
-| C12 | Dip RSI<40 · +0.8%/-2.0% | $67.09 | -32.91% | 136 | 86 | Holding SOL/USD (-1.17%) |
-| C13 | Dip RSI<25 · +0.8%/-3.0% | $88.84 | -11.16% | 89 | 65 | Holding BCH/USD (-1.44%) |
-| C14 | Dip RSI<30 · +0.8%/-3.0% | $88.39 | -11.61% | 61 | 46 | Holding XRP/USD (-1.69%) |
-| C15 | Dip RSI<35 · +0.8%/-3.0% | $69.57 | -30.43% | 72 | 43 | Holding AVAX/USD (-0.22%) |
-| C16 | Dip RSI<40 · +0.8%/-3.0% | $60.21 | -39.79% | 71 | 42 | Waiting for a signal |
-| C17 | Dip RSI<25 · +1.5%/-2.5% | $56.76 | -43.24% | 67 | 23 | Holding XRP/USD (+1.55%) |
+| C12 | Dip RSI<40 · +0.8%/-2.0% | $67.00 | -33.00% | 136 | 86 | Holding SOL/USD (-1.31%) |
+| C13 | Dip RSI<25 · +0.8%/-3.0% | $90.28 | -9.72% | 90 | 66 | Holding LTC/USD (-0.64%) |
+| C14 | Dip RSI<30 · +0.8%/-3.0% | $88.38 | -11.62% | 61 | 46 | Holding XRP/USD (-1.71%) |
+| C15 | Dip RSI<35 · +0.8%/-3.0% | $70.28 | -29.72% | 73 | 44 | Waiting for a signal |
+| C16 | Dip RSI<40 · +0.8%/-3.0% | $60.00 | -40.00% | 71 | 42 | Holding DOGE/USD (-0.35%) |
+| C17 | Dip RSI<25 · +1.5%/-2.5% | $56.76 | -43.24% | 67 | 23 | Holding XRP/USD (+1.53%) |
 | C18 | Dip RSI<30 · +1.5%/-2.5% | $50.41 | -49.59% | 102 | 41 | Holding DOT/USD (-0.95%) |
 | C19 | Dip RSI<35 · +1.5%/-2.5% | $53.03 | -46.97% | 94 | 40 | Holding DOGE/USD (-0.58%) |
 | C20 | Dip RSI<40 · +1.5%/-2.5% | $65.95 | -34.05% | 77 | 33 | Waiting for a signal |
 | C21 | Dip RSI<25 · +1.5%/-4.0% | $64.65 | -35.35% | 57 | 29 | Holding DOT/USD (-0.33%) |
 | C22 | Dip RSI<30 · +1.5%/-4.0% | $78.25 | -21.75% | 56 | 32 | Holding BCH/USD (-1.98%) |
-| C23 | Dip RSI<35 · +1.5%/-4.0% | $73.28 | -26.72% | 56 | 28 | Holding SOL/USD (-1.79%) |
-| C24 | Dip RSI<40 · +1.5%/-4.0% | $73.51 | -26.49% | 55 | 28 | Holding XRP/USD (-0.97%) |
+| C23 | Dip RSI<35 · +1.5%/-4.0% | $73.18 | -26.82% | 56 | 28 | Holding SOL/USD (-1.92%) |
+| C24 | Dip RSI<40 · +1.5%/-4.0% | $73.49 | -26.51% | 55 | 28 | Holding XRP/USD (-0.99%) |
 | C25 | Follow #1 best | $89.11 | -10.89% | 76 | 51 | Holding BCH/USD (-2.01%) |
-| C26 | Follow #2 best | $77.38 | -22.62% | 42 | 28 | Holding XRP/USD (-2.86%) | fresh $100 start 2026-11-13 after a bookkeeping bug |
+| C26 | Follow #2 best | $77.38 | -22.62% | 42 | 28 | Holding XRP/USD (-2.88%) | fresh $100 start 2026-11-13 after a bookkeeping bug |
 | C27 | Follow #3 best | $81.42 | -18.58% | 83 | 50 | Holding DOGE/USD (-0.46%) |
 | C28 | Follow #4 best | $69.54 | -30.46% | 90 | 56 | Holding BCH/USD (-1.96%) |
 | C29 | Follow #5 best | $78.74 | -21.26% | 88 | 59 | Holding DOGE/USD (-0.52%) |
-| C30 | Follow #6 best | $70.38 | -29.62% | 85 | 52 | Holding SOL/USD (-0.18%) |
+| C30 | Follow #6 best | $70.29 | -29.71% | 85 | 52 | Holding SOL/USD (-0.32%) |
 
 **Latest plays:**
+- C13 BCH/USD: +0.80% ($+0.72), sold 04:16 PM ET by its take profit
+- C15 AVAX/USD: +0.80% ($+0.55), sold 04:03 PM ET by its take profit
 - C10 BCH/USD: -1.81% ($-1.19), sold 03:18 PM ET
 - C21 DOGE/USD: +1.50% ($+0.96), sold 03:01 PM ET by its take profit
 - C19 LTC/USD: +1.50% ($+0.79), sold 01:20 PM ET by its take profit
@@ -44,33 +46,31 @@ All 30 crypto accounts: **$2,176.81** (-823.19, -27.44%) | 2355 plays finished
 - C18 AVAX/USD: +1.50% ($+0.75), sold 01:15 PM ET by its take profit
 - C13 XRP/USD: +0.58% ($+0.52), sold 01:13 PM ET by its take profit
 - C22 XRP/USD: +1.28% ($+1.00), sold 01:13 PM ET by its take profit
-- C04 XRP/USD: +0.80% ($+0.65), sold 01:13 PM ET by its take profit
-- C28 XRP/USD: +0.32% ($+0.23), sold 01:13 PM ET by its take profit
 
 **Best accounts so far** (3+ plays):
 - C14 Dip RSI<30 · +0.8%/-3.0%: +0.54% avg, 20 plays, 95% wins
 - C13 Dip RSI<25 · +0.8%/-3.0%: +0.54% avg, 20 plays, 95% wins
 - C07 Momentum 0.15% · +1.5%/-4.0%: +0.39% avg, 20 plays, 80% wins
-- C15 Dip RSI<35 · +0.8%/-3.0%: +0.23% avg, 20 plays, 90% wins
+- C15 Dip RSI<35 · +0.8%/-3.0%: +0.24% avg, 20 plays, 90% wins
 - C08 Momentum 0.30% · +1.5%/-4.0%: +0.18% avg, 20 plays, 75% wins
 
 **Followers now:**
 - C25 Follow #1 best: copying C14 (Dip RSI<30 · +0.8%/-3.0%): #1 best, +0.54% avg over 20 plays, 95% wins
 - C26 Follow #2 best: copying C13 (Dip RSI<25 · +0.8%/-3.0%): #2 best, +0.54% avg over 20 plays, 95% wins
 - C27 Follow #3 best: copying C07 (Momentum 0.15% · +1.5%/-4.0%): #3 best, +0.39% avg over 20 plays, 80% wins
-- C28 Follow #4 best: copying C15 (Dip RSI<35 · +0.8%/-3.0%): #4 best, +0.23% avg over 20 plays, 90% wins
+- C28 Follow #4 best: copying C15 (Dip RSI<35 · +0.8%/-3.0%): #4 best, +0.24% avg over 20 plays, 90% wins
 - C29 Follow #5 best: copying C08 (Momentum 0.30% · +1.5%/-4.0%): #5 best, +0.18% avg over 20 plays, 75% wins
 - C30 Follow #6 best: copying C10 (Dip RSI<30 · +0.8%/-2.0%): #6 best, +0.03% avg over 20 plays, 75% wins
 
 **What's working** (plays since 2026-11-13):
 - Trigger met: 598 plays, 69% wins, -0.24% avg
-- Trigger not met (closest coin): 732 plays, 68% wins, -0.26% avg
+- Trigger not met (closest coin): 734 plays, 68% wins, -0.26% avg
 - Stop -2.0%: 469 plays, 70% wins, -0.24% avg
 - Stop -2.5%: 244 plays, 60% wins, -0.35% avg
-- Stop -3.0%: 325 plays, 77% wins, -0.22% avg
+- Stop -3.0%: 327 plays, 77% wins, -0.22% avg
 - Stop -4.0%: 195 plays, 68% wins, -0.36% avg
 - Momentum: 316 plays, 68% wins, -0.16% avg
-- Dip: 1014 plays, 69% wins, -0.28% avg
+- Dip: 1016 plays, 69% wins, -0.28% avg
 Every play with why it bought and sold: trades.csv in the crypto folder of the trading-data branch.
 
 - [strategies.csv](strategies.csv): **which scalping rule earns the most per trade?** (needs 30+ trades and a profit after fees)
