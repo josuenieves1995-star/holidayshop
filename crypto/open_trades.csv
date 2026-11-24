@@ -1,21 +1,20 @@
 Account,Strategy,Coin,Bought,$ in,Value now (after fee),Change,Why bought
-C04,Momentum 0.30% · +0.8%/-3.0%,XRP/USD,2026-11-23 08:18 PM,80.66,79.3,-1.68%,"trigger met - momentum: +0.42% in 15 min (trigger 0.30%), above its 1h average"
-C07,Momentum 0.15% · +1.5%/-4.0%,XRP/USD,2026-11-23 03:18 PM,90.8,89.81,-1.10%,"trigger met - momentum: +0.27% in 15 min (trigger 0.15%), above its 1h average"
-C09,Dip RSI<25 · +0.8%/-2.0%,DOGE/USD,2026-11-23 10:18 PM,81.61,81.07,-0.66%,"trigger met - dip: 5-minute RSI 24 (trigger <25), -0.94% in 15 min"
-C10,Dip RSI<30 · +0.8%/-2.0%,SOL/USD,2026-11-23 10:18 PM,63.17,62.86,-0.49%,"trigger met - dip: 5-minute RSI 27 (trigger <30), -0.70% in 15 min"
-C11,Dip RSI<35 · +0.8%/-2.0%,DOT/USD,2026-11-23 10:18 PM,60.67,61.31,+1.05%,"trigger met - dip: 5-minute RSI 29 (trigger <35), -0.69% in 15 min"
-C12,Dip RSI<40 · +0.8%/-2.0%,BCH/USD,2026-11-23 10:18 PM,68.64,70.08,+2.11%,"trigger met - dip: 5-minute RSI 29 (trigger <40), -0.72% in 15 min"
-C13,Dip RSI<25 · +0.8%/-3.0%,LTC/USD,2026-11-23 09:18 PM,86.17,86.83,+0.77%,trigger not met - closest coin for this rule: 5-minute RSI 40 (trigger <25)
-C14,Dip RSI<30 · +0.8%/-3.0%,XRP/USD,2026-11-23 08:18 PM,87.85,86.36,-1.70%,trigger not met - closest coin for this rule: 5-minute RSI 70 (trigger <30)
-C15,Dip RSI<35 · +0.8%/-3.0%,AVAX/USD,2026-11-23 09:18 PM,66.38,64.69,-2.55%,trigger not met - closest coin for this rule: 5-minute RSI 43 (trigger <35)
-C17,Dip RSI<25 · +1.5%/-2.5%,XRP/USD,2026-11-20 12:18 PM,3.62,3.74,+3.40%,trigger not met - closest coin for this rule: 5-minute RSI 31 (trigger <25)
+C04,Momentum 0.30% · +0.8%/-3.0%,XRP/USD,2026-11-23 08:18 PM,80.66,80.57,-0.11%,"trigger met - momentum: +0.42% in 15 min (trigger 0.30%), above its 1h average"
+C05,Momentum 0.15% · +1.5%/-2.5%,SOL/USD,2026-11-23 11:18 PM,69.21,68.94,-0.39%,"trigger met - momentum: +0.55% in 15 min (trigger 0.15%), above its 1h average"
+C07,Momentum 0.15% · +1.5%/-4.0%,XRP/USD,2026-11-23 03:18 PM,90.8,91.24,+0.48%,"trigger met - momentum: +0.27% in 15 min (trigger 0.15%), above its 1h average"
+C08,Momentum 0.30% · +1.5%/-4.0%,XRP/USD,2026-11-23 11:18 PM,89.11,88.8,-0.34%,"trigger met - momentum: +0.35% in 15 min (trigger 0.30%), above its 1h average"
+C13,Dip RSI<25 · +0.8%/-3.0%,LTC/USD,2026-11-23 09:18 PM,86.17,85.43,-0.86%,trigger not met - closest coin for this rule: 5-minute RSI 40 (trigger <25)
+C14,Dip RSI<30 · +0.8%/-3.0%,XRP/USD,2026-11-23 08:18 PM,87.85,87.75,-0.12%,trigger not met - closest coin for this rule: 5-minute RSI 70 (trigger <30)
+C16,Dip RSI<40 · +0.8%/-3.0%,SOL/USD,2026-11-23 11:18 PM,62.36,62.11,-0.41%,trigger not met - closest coin for this rule: 5-minute RSI 64 (trigger <40)
+C17,Dip RSI<25 · +1.5%/-2.5%,XRP/USD,2026-11-20 12:18 PM,3.62,3.8,+5.05%,trigger not met - closest coin for this rule: 5-minute RSI 31 (trigger <25)
 C18,Dip RSI<30 · +1.5%/-2.5%,DOGE/USD,2026-11-23 10:18 PM,51.42,51.04,-0.74%,"trigger met - dip: 5-minute RSI 24 (trigger <30), -0.94% in 15 min"
-C20,Dip RSI<40 · +1.5%/-2.5%,XRP/USD,2026-11-23 03:18 PM,66.27,65.54,-1.09%,"trigger met - dip: 5-minute RSI 39 (trigger <40), +0.27% in 15 min"
+C19,Dip RSI<35 · +1.5%/-2.5%,XRP/USD,2026-11-23 11:18 PM,54.62,54.46,-0.30%,trigger not met - closest coin for this rule: 5-minute RSI 66 (trigger <35)
+C20,Dip RSI<40 · +1.5%/-2.5%,XRP/USD,2026-11-23 03:18 PM,66.27,66.59,+0.49%,"trigger met - dip: 5-minute RSI 39 (trigger <40), +0.27% in 15 min"
 C21,Dip RSI<25 · +1.5%/-4.0%,DOGE/USD,2026-11-23 10:18 PM,66.18,65.68,-0.76%,"trigger met - dip: 5-minute RSI 24 (trigger <25), -0.94% in 15 min"
 C22,Dip RSI<30 · +1.5%/-4.0%,DOGE/USD,2026-11-23 02:18 PM,81.8,78.71,-3.78%,trigger not met - closest coin for this rule: 5-minute RSI 40 (trigger <30)
-C23,Dip RSI<35 · +1.5%/-4.0%,XRP/USD,2026-11-23 01:19 PM,77.39,75.67,-2.22%,"trigger met - dip: 5-minute RSI 34 (trigger <35), -0.11% in 15 min"
-C24,Dip RSI<40 · +1.5%/-4.0%,XRP/USD,2026-11-23 01:19 PM,76.98,75.29,-2.19%,"trigger met - dip: 5-minute RSI 34 (trigger <40), -0.11% in 15 min"
-C25,Follow #1 best,BCH/USD,2026-11-23 09:18 PM,92.77,93.1,+0.35%,"trigger not met - closest coin for this rule: 5-minute RSI 45 (trigger <30) (copying C14 (Dip RSI<30 · +0.8%/-3.0%): #1 best, +0.56% avg over 20 plays, 95% wins)"
-C26,Follow #2 best,XRP/USD,2026-11-23 03:18 PM,0.84,0.83,-1.09%,"trigger met - dip: 5-minute RSI 39 (trigger <40), +0.27% in 15 min (copying C12 (Dip RSI<40 · +0.8%/-2.0%): #2 best, +0.45% avg over 20 plays, 90% wins)"
-C28,Follow #4 best,DOT/USD,2026-11-23 02:18 PM,71.7,70.34,-1.89%,"trigger met - dip: 5-minute RSI 35 (trigger <40), -0.99% in 15 min (copying C24 (Dip RSI<40 · +1.5%/-4.0%): #4 best, +0.25% avg over 20 plays, 80% wins)"
-C29,Follow #5 best,SOL/USD,2026-11-23 07:18 PM,81.19,78.93,-2.79%,"trigger not met - closest coin for this rule: 5-minute RSI 46 (trigger <25) (copying C13 (Dip RSI<25 · +0.8%/-3.0%): #5 best, +0.24% avg over 20 plays, 90% wins)"
+C23,Dip RSI<35 · +1.5%/-4.0%,XRP/USD,2026-11-23 01:19 PM,77.39,76.88,-0.66%,"trigger met - dip: 5-minute RSI 34 (trigger <35), -0.11% in 15 min"
+C24,Dip RSI<40 · +1.5%/-4.0%,XRP/USD,2026-11-23 01:19 PM,76.98,76.5,-0.63%,"trigger met - dip: 5-minute RSI 34 (trigger <40), -0.11% in 15 min"
+C25,Follow #1 best,BCH/USD,2026-11-23 09:18 PM,92.77,92.25,-0.57%,"trigger not met - closest coin for this rule: 5-minute RSI 45 (trigger <30) (copying C14 (Dip RSI<30 · +0.8%/-3.0%): #1 best, +0.56% avg over 20 plays, 95% wins)"
+C26,Follow #2 best,XRP/USD,2026-11-23 03:18 PM,0.84,0.84,+0.49%,"trigger met - dip: 5-minute RSI 39 (trigger <40), +0.27% in 15 min (copying C12 (Dip RSI<40 · +0.8%/-2.0%): #2 best, +0.45% avg over 20 plays, 90% wins)"
+C28,Follow #4 best,DOT/USD,2026-11-23 02:18 PM,71.7,70.65,-1.46%,"trigger met - dip: 5-minute RSI 35 (trigger <40), -0.99% in 15 min (copying C24 (Dip RSI<40 · +1.5%/-4.0%): #4 best, +0.25% avg over 20 plays, 80% wins)"
+C29,Follow #5 best,SOL/USD,2026-11-23 07:18 PM,81.19,80.54,-0.80%,"trigger not met - closest coin for this rule: 5-minute RSI 46 (trigger <25) (copying C13 (Dip RSI<25 · +0.8%/-3.0%): #5 best, +0.24% avg over 20 plays, 90% wins)"
