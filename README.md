@@ -1,10 +1,10 @@
-# $100 accounts - updated Wed Nov 25, 10:42 AM ET
+# $100 accounts - updated Wed Nov 25, 10:58 AM ET
 
-**Leading strategy:** M0 Stocks control (old baseline) - 2 trades, 0% wins, $-15.94
+**Leading strategy:** Q0 Penny control (old baseline) - 1 trades, 100% wins, $+4.13 | trailing: M0 Stocks control (old baseline) $-15.94
 
-**$100 accounts:** 4 up, 32 down, 24 even | best A10 $118.20 | worst A03 $36.86
+**$100 accounts:** 4 up, 34 down, 22 even | best A10 $118.20 | worst A03 $36.86
 
-All 60 accounts together: **$5,208.31** (-791.69) | 668 finished trades, 28% winners
+All 60 accounts together: **$5,204.85** (-795.15) | 669 finished trades, 28% winners
 
 - [strategies.csv](strategies.csv): **strategy groups ranked by profit** (trades opened since 2026-11-24; trust a result after 30+ trades)
 - [accounts.csv](accounts.csv): one row per $100 account
