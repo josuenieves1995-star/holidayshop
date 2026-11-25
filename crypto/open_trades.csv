@@ -1,5 +1,10 @@
 Account,Strategy,Coin,Bought,$ in,Value now (after fee),Change,Why bought
-C02,Momentum 0.30% · +0.8%/-2.0%,SOL/USD,2026-11-25 01:19 PM,70.72,70.42,-0.42%,"trigger met - momentum: +0.87% in 15 min (trigger 0.30%), above its 1h average"
-C07,Momentum 0.15% · +1.5%/-4.0%,BCH/USD,2026-11-25 01:19 PM,96.66,95.2,-1.51%,"trigger met - momentum: +0.53% in 15 min (trigger 0.15%), above its 1h average"
-C14,Dip RSI<30 · +0.8%/-3.0%,SOL/USD,2026-11-25 01:19 PM,87.82,87.44,-0.43%,trigger not met - closest coin for this rule: 5-minute RSI 72 (trigger <30)
-C21,Dip RSI<25 · +1.5%/-4.0%,XRP/USD,2026-11-25 12:18 AM,4.64,4.7,+1.31%,trigger not met - closest coin for this rule: 5-minute RSI 47 (trigger <25)
+C02,Momentum 0.30% · +0.8%/-2.0%,LTC/USD,2026-11-25 03:18 PM,71.05,70.77,-0.39%,"trigger met - momentum: +0.44% in 15 min (trigger 0.30%), above its 1h average"
+C04,Momentum 0.30% · +0.8%/-3.0%,AVAX/USD,2026-11-25 03:18 PM,79.99,79.53,-0.57%,"trigger met - momentum: +0.39% in 15 min (trigger 0.30%), above its 1h average"
+C05,Momentum 0.15% · +1.5%/-2.5%,SOL/USD,2026-11-25 03:18 PM,67.15,66.66,-0.72%,"trigger met - momentum: +0.20% in 15 min (trigger 0.15%), above its 1h average"
+C10,Dip RSI<30 · +0.8%/-2.0%,XRP/USD,2026-11-25 03:18 PM,65.45,65.17,-0.43%,trigger not met - closest coin for this rule: 5-minute RSI 62 (trigger <30)
+C11,Dip RSI<35 · +0.8%/-2.0%,SOL/USD,2026-11-25 03:18 PM,63.54,63.08,-0.73%,trigger not met - closest coin for this rule: 5-minute RSI 62 (trigger <35)
+C12,Dip RSI<40 · +0.8%/-2.0%,AVAX/USD,2026-11-25 03:18 PM,63.58,63.23,-0.54%,trigger not met - closest coin for this rule: 5-minute RSI 63 (trigger <40)
+C13,Dip RSI<25 · +0.8%/-3.0%,DOGE/USD,2026-11-25 03:18 PM,87.07,86.63,-0.50%,trigger not met - closest coin for this rule: 5-minute RSI 63 (trigger <25)
+C15,Dip RSI<35 · +0.8%/-3.0%,LTC/USD,2026-11-25 03:18 PM,66.95,66.66,-0.42%,trigger not met - closest coin for this rule: 5-minute RSI 65 (trigger <35)
+C21,Dip RSI<25 · +1.5%/-4.0%,XRP/USD,2026-11-25 12:18 AM,4.64,4.73,+1.82%,trigger not met - closest coin for this rule: 5-minute RSI 47 (trigger <25)
