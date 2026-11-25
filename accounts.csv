@@ -31,7 +31,7 @@ A29,Stocks oversold,70.46,100.0,-29.54,-29.54%,21,6,15,29%,+10.53%,-7.72%,100.0,
 A30,Stocks oversold,80.22,100.0,-19.78,-19.78%,11,4,7,36%,+7.26%,-10.50%,100.0,Trading INO
 A31,Penny control (old baseline),98.83,100.0,-1.17,-1.17%,1,1,0,100%,+2.36%,+2.36%,100.0,Waiting for a signal
 A32,Penny control (old baseline),100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Trading META
-A33,Penny control (old baseline),99.92,100.0,-0.08,-0.08%,0,0,0,,,,100.0,Trading FGL
+A33,Penny control (old baseline),100.25,100.0,0.25,+0.25%,0,0,0,,,,100.0,Trading FGL
 A34,Penny control (old baseline),100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
 A35,Penny control (old baseline),100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
 A36,Penny control (old baseline),100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Trading GOOGL
@@ -59,4 +59,4 @@ A57,"Penny low score, no extremes",100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting
 A58,"Penny low score, no extremes",100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
 A59,"Penny low score, no extremes",100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
 A60,"Penny low score, no extremes",100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
-TOTAL,,5203.24,6000.0,-796.76,-13.28%,668,188,480,28%,,,,
+TOTAL,,5203.57,6000.0,-796.43,-13.27%,668,188,480,28%,,,,
