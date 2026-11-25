@@ -1,5 +1,5 @@
 Account,Strategy,Balance,Started with,Gain/Loss $,Gain/Loss %,Trades done,Wins,Losses,Win rate,Best trade,Worst trade,Max trade size,Status
-A01,Stocks control (old baseline),92.98,100.0,-7.02,-7.02%,47,20,27,43%,+6.75%,-11.26%,100.0,Trading MU
+A01,Stocks control (old baseline),92.64,100.0,-7.36,-7.36%,47,20,27,43%,+6.75%,-11.26%,100.0,Trading MU
 A02,Stocks control (old baseline),74.17,100.0,-25.83,-25.83%,53,21,32,40%,+10.53%,-7.25%,100.0,Waiting for a signal
 A03,Stocks control (old baseline),36.86,100.0,-63.14,-63.14%,52,13,39,25%,+7.39%,-13.72%,100.0,Waiting for a signal
 A04,Stocks control (old baseline),61.03,100.0,-38.97,-38.97%,30,10,20,33%,+7.82%,-7.93%,100.0,Waiting for a signal
@@ -18,12 +18,12 @@ A16,"Stocks pullback, wide exits",69.65,100.0,-30.35,-30.35%,20,3,17,15%,+9.40%,
 A17,"Stocks pullback, wide exits",79.5,100.0,-20.5,-20.50%,20,5,15,25%,+12.57%,-7.40%,100.0,Waiting for a signal
 A18,"Stocks pullback, wide exits",60.48,100.0,-39.52,-39.52%,20,3,17,15%,+11.61%,-8.29%,100.0,Waiting for a signal
 A19,Stocks wide targets,85.76,100.0,-14.24,-14.24%,13,4,9,31%,+9.86%,-7.32%,100.0,Waiting for a signal
-A20,Stocks wide targets,81.52,100.0,-18.48,-18.48%,12,3,9,25%,+9.98%,-6.90%,100.0,Trading HPE
+A20,Stocks wide targets,81.37,100.0,-18.63,-18.63%,12,3,9,25%,+9.98%,-6.90%,100.0,Trading HPE
 A21,Stocks wide targets,117.94,100.0,17.94,+17.94%,12,4,8,33%,+19.98%,-8.23%,100.0,Waiting for a signal
 A22,Stocks wide targets,76.7,100.0,-23.3,-23.30%,12,3,9,25%,+7.63%,-9.56%,100.0,Waiting for a signal
 A23,Stocks wide targets,70.48,100.0,-29.52,-29.52%,12,3,9,25%,+11.61%,-7.65%,100.0,Waiting for a signal
 A24,Stocks wide targets,87.92,100.0,-12.08,-12.08%,12,5,7,42%,+7.25%,-9.52%,100.0,Waiting for a signal
-A25,Stocks oversold,66.98,100.0,-33.02,-33.02%,20,4,16,20%,+7.25%,-7.02%,100.0,Trading HPE
+A25,Stocks oversold,66.9,100.0,-33.1,-33.10%,20,4,16,20%,+7.25%,-7.02%,100.0,Trading HPE
 A26,Stocks oversold,62.66,100.0,-37.34,-37.34%,21,4,17,19%,+5.99%,-7.93%,100.0,Waiting for a signal
 A27,Stocks oversold,76.59,100.0,-23.41,-23.41%,21,4,17,19%,+21.31%,-9.36%,100.0,Waiting for a signal
 A28,Stocks oversold,70.5,100.0,-29.5,-29.50%,20,5,15,25%,+7.91%,-9.19%,100.0,Waiting for a signal
@@ -59,4 +59,4 @@ A57,"Penny low score, no extremes",100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting
 A58,"Penny low score, no extremes",100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
 A59,"Penny low score, no extremes",100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
 A60,"Penny low score, no extremes",100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
-TOTAL,,5246.47,6000.0,-753.53,-12.56%,680,198,482,29%,,,,
+TOTAL,,5245.9,6000.0,-754.1,-12.57%,680,198,482,29%,,,,
