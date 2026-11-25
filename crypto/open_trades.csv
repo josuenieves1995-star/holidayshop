@@ -1,7 +1,5 @@
 Account,Strategy,Coin,Bought,$ in,Value now (after fee),Change,Why bought
-C02,Momentum 0.30% · +0.8%/-2.0%,SOL/USD,2026-11-25 01:19 PM,70.72,70.21,-0.72%,"trigger met - momentum: +0.87% in 15 min (trigger 0.30%), above its 1h average"
-C07,Momentum 0.15% · +1.5%/-4.0%,BCH/USD,2026-11-25 01:19 PM,96.66,95.92,-0.77%,"trigger met - momentum: +0.53% in 15 min (trigger 0.15%), above its 1h average"
-C08,Momentum 0.30% · +1.5%/-4.0%,XRP/USD,2026-11-24 02:18 PM,85.48,85.41,-0.09%,"trigger met - momentum: +0.47% in 15 min (trigger 0.30%), above its 1h average"
-C14,Dip RSI<30 · +0.8%/-3.0%,SOL/USD,2026-11-25 01:19 PM,87.82,87.18,-0.73%,trigger not met - closest coin for this rule: 5-minute RSI 72 (trigger <30)
-C21,Dip RSI<25 · +1.5%/-4.0%,XRP/USD,2026-11-25 12:18 AM,41.05,41.21,+0.39%,trigger not met - closest coin for this rule: 5-minute RSI 47 (trigger <25)
-C23,Dip RSI<35 · +1.5%/-4.0%,AVAX/USD,2026-11-25 06:19 AM,45.67,45.57,-0.22%,trigger not met - closest coin for this rule: 5-minute RSI 46 (trigger <35)
+C02,Momentum 0.30% · +0.8%/-2.0%,SOL/USD,2026-11-25 01:19 PM,70.72,70.42,-0.42%,"trigger met - momentum: +0.87% in 15 min (trigger 0.30%), above its 1h average"
+C07,Momentum 0.15% · +1.5%/-4.0%,BCH/USD,2026-11-25 01:19 PM,96.66,95.2,-1.51%,"trigger met - momentum: +0.53% in 15 min (trigger 0.15%), above its 1h average"
+C14,Dip RSI<30 · +0.8%/-3.0%,SOL/USD,2026-11-25 01:19 PM,87.82,87.44,-0.43%,trigger not met - closest coin for this rule: 5-minute RSI 72 (trigger <30)
+C21,Dip RSI<25 · +1.5%/-4.0%,XRP/USD,2026-11-25 12:18 AM,4.64,4.7,+1.31%,trigger not met - closest coin for this rule: 5-minute RSI 47 (trigger <25)
