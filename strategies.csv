@@ -4,8 +4,8 @@ Rank,Strategy,Rules,Accounts,Finished trades,Win rate,Avg gain per trade,Avg $ p
 3,Q1 Penny pullback,"penny: -3.0%/+5.0%/3d | buys only if 5-day move -12% to -3%, after 10:30 ET, penny model can't sell, stop + target held at Alpaca",A37-A42,1,100%,+4.03%,4.08,4.08,1,0.0,need 29 more trades,2026-11-24
 4,Q0 Penny control (old baseline),penny: -3.0%/+5.0%/2d | penny model can sell,A31-A36,3,67%,+1.07%,1.12,3.36,2,0.0,need 27 more trades,2026-11-24
 5,"Q4 Penny low score, no extremes","penny: -3.0%/+5.0%/3d | buys only if 5-day move -20% to +5%, penny model score margin < 0.3, after 10:30 ET, penny model can't sell, stop + target held at Alpaca",A55-A60,2,50%,-0.29%,-0.23,-0.47,0,0,need 28 more trades,2026-11-24
-6,M0 Stocks control (old baseline),main: -2.0%/+3.0%/3d,A01-A06,5,60%,-1.53%,-1.72,-8.59,2,2.54,need 25 more trades,2026-11-24
+6,M0 Stocks control (old baseline),main: -2.0%/+3.0%/3d,A01-A06,6,67%,-0.70%,-1.09,-6.54,1,2.04,need 24 more trades,2026-11-24
 7,M1 Stocks pullback,"main: -2.0%/+3.0%/3d | buys only if 5-day move -12% to -3%, after 10:30 ET, stop + target held at Alpaca",A07-A12,0,,,,0,0,0,need 30 more trades,2026-11-24
 8,"M2 Stocks pullback, wide exits","main: -4.0%/+8.0%/3d | buys only if 5-day move -12% to -3%, after 10:30 ET, stop + target held at Alpaca",A13-A18,0,,,,0,0,0,need 30 more trades,2026-11-24
-9,M3 Stocks wide targets,"main: -3.0%/+8.0%/5d | buys only if after 10:30 ET, stop + target held at Alpaca",A19-A24,0,,,,0,1,2.92,need 30 more trades,2026-11-24
-10,M4 Stocks oversold,"main: -3.0%/+6.0%/3d | buys only if RSI < 35, after 10:30 ET, stop + target held at Alpaca",A25-A30,0,,,,0,2,1.47,need 30 more trades,2026-11-24
+9,M3 Stocks wide targets,"main: -3.0%/+8.0%/5d | buys only if after 10:30 ET, stop + target held at Alpaca",A19-A24,0,,,,0,1,3.44,need 30 more trades,2026-11-24
+10,M4 Stocks oversold,"main: -3.0%/+6.0%/3d | buys only if RSI < 35, after 10:30 ET, stop + target held at Alpaca",A25-A30,0,,,,0,2,1.73,need 30 more trades,2026-11-24
