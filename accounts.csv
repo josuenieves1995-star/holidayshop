@@ -2,7 +2,7 @@ Account,Strategy,Balance,Started with,Gain/Loss $,Gain/Loss %,Trades done,Wins,L
 A01,Stocks control (old baseline),87.62,100.0,-12.38,-12.38%,46,19,27,41%,+6.75%,-11.26%,100.0,Waiting for a signal
 A02,Stocks control (old baseline),74.17,100.0,-25.83,-25.83%,53,21,32,40%,+10.53%,-7.25%,100.0,Waiting for a signal
 A03,Stocks control (old baseline),36.86,100.0,-63.14,-63.14%,52,13,39,25%,+7.39%,-13.72%,100.0,Waiting for a signal
-A04,Stocks control (old baseline),57.06,100.0,-42.94,-42.94%,28,8,20,29%,+7.82%,-7.93%,100.0,Waiting for a signal
+A04,Stocks control (old baseline),57.06,100.0,-42.94,-42.94%,28,8,20,29%,+7.82%,-7.93%,100.0,Trading HPE
 A05,Stocks control (old baseline),56.32,100.0,-43.68,-43.68%,57,20,37,35%,+9.61%,-8.64%,100.0,Waiting for a signal
 A06,Stocks control (old baseline),49.66,100.0,-50.34,-50.34%,48,12,36,25%,+13.38%,-7.23%,100.0,Waiting for a signal
 A07,Stocks pullback,52.92,100.0,-47.08,-47.08%,13,3,10,23%,+5.81%,-29.85%,100.0,Waiting for a signal
@@ -31,7 +31,7 @@ A29,Stocks oversold,70.46,100.0,-29.54,-29.54%,21,6,15,29%,+10.53%,-7.72%,100.0,
 A30,Stocks oversold,80.22,100.0,-19.78,-19.78%,11,4,7,36%,+7.26%,-10.50%,100.0,Trading INO
 A31,Penny control (old baseline),98.83,100.0,-1.17,-1.17%,1,1,0,100%,+2.36%,+2.36%,100.0,Waiting for a signal
 A32,Penny control (old baseline),100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Trading META
-A33,Penny control (old baseline),100.25,100.0,0.25,+0.25%,0,0,0,,,,100.0,Trading FGL
+A33,Penny control (old baseline),98.76,100.0,-1.24,-1.24%,0,0,0,,,,100.0,Trading FGL
 A34,Penny control (old baseline),100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
 A35,Penny control (old baseline),100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
 A36,Penny control (old baseline),100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Trading GOOGL
@@ -59,4 +59,4 @@ A57,"Penny low score, no extremes",100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting
 A58,"Penny low score, no extremes",100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
 A59,"Penny low score, no extremes",100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
 A60,"Penny low score, no extremes",100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
-TOTAL,,5203.57,6000.0,-796.43,-13.27%,668,188,480,28%,,,,
+TOTAL,,5202.08,6000.0,-797.92,-13.30%,668,188,480,28%,,,,
