@@ -1,6 +1,6 @@
-# Crypto $100 accounts - updated Thu Nov 26, 03:18 AM ET
+# Crypto $100 accounts - updated Thu Nov 26, 04:18 AM ET
 
-All 30 crypto accounts: **$2,238.15** (-761.85, -25.40%) | 2531 plays finished
+All 30 crypto accounts: **$2,240.89** (-759.11, -25.30%) | 2531 plays finished
 
 | Account | Rule | Balance | Gain | Plays | Wins | Now |
 |---|---|---|---|---|---|---|
@@ -8,32 +8,32 @@ All 30 crypto accounts: **$2,238.15** (-761.85, -25.40%) | 2531 plays finished
 | C02 | Momentum 0.30% · +0.8%/-2.0% | $72.48 | -27.52% | 90 | 52 | Waiting for a signal |
 | C03 | Momentum 0.15% · +0.8%/-3.0% | $72.94 | -27.06% | 89 | 58 | Holding DOGE/USD (-0.56%) |
 | C04 | Momentum 0.30% · +0.8%/-3.0% | $81.45 | -18.55% | 67 | 41 | Waiting for a signal |
-| C05 | Momentum 0.15% · +1.5%/-2.5% | $67.52 | -32.48% | 74 | 31 | Holding SOL/USD (-1.01%) |
+| C05 | Momentum 0.15% · +1.5%/-2.5% | $67.88 | -32.12% | 74 | 31 | Holding SOL/USD (-0.48%) |
 | C06 | Momentum 0.30% · +1.5%/-2.5% | $75.11 | -24.89% | 66 | 28 | Waiting for a signal |
-| C07 | Momentum 0.15% · +1.5%/-4.0% | $98.49 | -1.51% | 61 | 38 | Holding AVAX/USD (-1.14%) |
-| C08 | Momentum 0.30% · +1.5%/-4.0% | $87.47 | -12.53% | 34 | 18 | Holding SOL/USD (-0.72%) | fresh $100 start 2026-11-11 after a bookkeeping bug |
-| C09 | Dip RSI<25 · +0.8%/-2.0% | $79.36 | -20.64% | 131 | 92 | Holding AVAX/USD (-0.56%) |
-| C10 | Dip RSI<30 · +0.8%/-2.0% | $67.94 | -32.06% | 133 | 85 | Holding AVAX/USD (-0.39%) |
+| C07 | Momentum 0.15% · +1.5%/-4.0% | $98.53 | -1.47% | 61 | 38 | Holding AVAX/USD (-1.10%) |
+| C08 | Momentum 0.30% · +1.5%/-4.0% | $87.93 | -12.07% | 34 | 18 | Holding SOL/USD (-0.19%) | fresh $100 start 2026-11-11 after a bookkeeping bug |
+| C09 | Dip RSI<25 · +0.8%/-2.0% | $79.39 | -20.61% | 131 | 92 | Holding AVAX/USD (-0.52%) |
+| C10 | Dip RSI<30 · +0.8%/-2.0% | $67.97 | -32.03% | 133 | 85 | Holding AVAX/USD (-0.35%) |
 | C11 | Dip RSI<35 · +0.8%/-2.0% | $65.46 | -34.54% | 129 | 84 | Holding DOGE/USD (-1.08%) |
-| C12 | Dip RSI<40 · +0.8%/-2.0% | $66.59 | -33.41% | 146 | 93 | Holding AVAX/USD (-0.39%) |
+| C12 | Dip RSI<40 · +0.8%/-2.0% | $66.61 | -33.39% | 146 | 93 | Holding AVAX/USD (-0.35%) |
 | C13 | Dip RSI<25 · +0.8%/-3.0% | $87.91 | -12.09% | 94 | 69 | Holding DOGE/USD (-0.93%) |
 | C14 | Dip RSI<30 · +0.8%/-3.0% | $89.66 | -10.34% | 66 | 50 | Holding DOGE/USD (-0.38%) |
 | C15 | Dip RSI<35 · +0.8%/-3.0% | $68.54 | -31.46% | 81 | 50 | Holding DOGE/USD (-0.52%) |
-| C16 | Dip RSI<40 · +0.8%/-3.0% | $59.60 | -40.40% | 78 | 48 | Holding AVAX/USD (-0.38%) |
-| C17 | Dip RSI<25 · +1.5%/-2.5% | $61.82 | -38.18% | 74 | 30 | Holding LTC/USD (-0.32%) |
-| C18 | Dip RSI<30 · +1.5%/-2.5% | $53.35 | -46.65% | 108 | 46 | Holding BCH/USD (-0.48%) |
-| C19 | Dip RSI<35 · +1.5%/-2.5% | $56.10 | -43.90% | 101 | 46 | Holding XRP/USD (-0.53%) |
-| C20 | Dip RSI<40 · +1.5%/-2.5% | $67.50 | -32.50% | 83 | 38 | Holding SOL/USD (-0.70%) |
-| C21 | Dip RSI<25 · +1.5%/-4.0% | $66.88 | -33.12% | 58 | 30 | Holding XRP/USD (+3.02%) |
+| C16 | Dip RSI<40 · +0.8%/-3.0% | $59.62 | -40.38% | 78 | 48 | Holding AVAX/USD (-0.34%) |
+| C17 | Dip RSI<25 · +1.5%/-2.5% | $62.06 | -37.94% | 74 | 30 | Holding LTC/USD (+0.07%) |
+| C18 | Dip RSI<30 · +1.5%/-2.5% | $53.15 | -46.85% | 108 | 46 | Holding BCH/USD (-0.85%) |
+| C19 | Dip RSI<35 · +1.5%/-2.5% | $56.13 | -43.87% | 101 | 46 | Holding XRP/USD (-0.49%) |
+| C20 | Dip RSI<40 · +1.5%/-2.5% | $67.86 | -32.14% | 83 | 38 | Holding SOL/USD (-0.17%) |
+| C21 | Dip RSI<25 · +1.5%/-4.0% | $66.88 | -33.12% | 58 | 30 | Holding XRP/USD (+3.07%) |
 | C22 | Dip RSI<30 · +1.5%/-4.0% | $84.98 | -15.02% | 61 | 37 | Holding DOGE/USD (-1.17%) |
-| C23 | Dip RSI<35 · +1.5%/-4.0% | $74.13 | -25.87% | 60 | 31 | Holding SOL/USD (-1.07%) |
-| C24 | Dip RSI<40 · +1.5%/-4.0% | $77.24 | -22.76% | 62 | 34 | Holding AVAX/USD (-0.53%) |
-| C25 | Follow #1 best | $94.07 | -5.93% | 81 | 56 | Holding AVAX/USD (-0.57%) |
-| C26 | Follow #2 best | $77.85 | -22.15% | 45 | 30 | Holding SOL/USD (-0.97%) | fresh $100 start 2026-11-13 after a bookkeeping bug |
-| C27 | Follow #3 best | $80.79 | -19.21% | 87 | 53 | Holding AVAX/USD (-1.10%) |
-| C28 | Follow #4 best | $73.13 | -26.87% | 95 | 61 | Holding SOL/USD (-0.70%) |
-| C29 | Follow #5 best | $79.17 | -20.83% | 97 | 66 | Holding AVAX/USD (-0.52%) |
-| C30 | Follow #6 best | $74.82 | -25.18% | 90 | 57 | Holding XRP/USD (+1.20%) |
+| C23 | Dip RSI<35 · +1.5%/-4.0% | $74.53 | -25.47% | 60 | 31 | Holding SOL/USD (-0.54%) |
+| C24 | Dip RSI<40 · +1.5%/-4.0% | $77.27 | -22.73% | 62 | 34 | Holding AVAX/USD (-0.49%) |
+| C25 | Follow #1 best | $94.10 | -5.90% | 81 | 56 | Holding AVAX/USD (-0.53%) |
+| C26 | Follow #2 best | $78.26 | -21.74% | 45 | 30 | Holding SOL/USD (-0.44%) | fresh $100 start 2026-11-13 after a bookkeeping bug |
+| C27 | Follow #3 best | $80.82 | -19.18% | 87 | 53 | Holding AVAX/USD (-1.06%) |
+| C28 | Follow #4 best | $73.52 | -26.48% | 95 | 61 | Holding SOL/USD (-0.17%) |
+| C29 | Follow #5 best | $79.20 | -20.80% | 97 | 66 | Holding AVAX/USD (-0.48%) |
+| C30 | Follow #6 best | $74.82 | -25.18% | 90 | 57 | Holding XRP/USD (+1.25%) |
 
 **Latest plays:**
 - C17 DOT/USD: +1.50% ($+0.91), sold 03:06 AM ET by its take profit
