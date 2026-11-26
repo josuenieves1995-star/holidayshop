@@ -1,31 +1,31 @@
 Rank,Strategy,Rules,Account,Group return,Finished trades,Win rate,Avg gain per trade,Take profits,Total profit $,Open now,Edge?
-1,Momentum 0.15% · +1.5%/-4.0%,"buys when up 0.15%+ in 15 min, above its 1h average; take profit +1.5%, stop -4.0% (after fees); take profit waits at Alpaca",C07,-2.88%,31,71%,+0.14%,24,3.39,yes,YES - profitable after fees
-2,Dip RSI<30 · +0.8%/-3.0%,"buys when 5-minute RSI below 30; take profit +0.8%, stop -3.0% (after fees); take profit waits at Alpaca",C14,-9.63%,49,86%,+0.11%,41,4.67,yes,YES - profitable after fees
+1,Momentum 0.15% · +1.5%/-4.0%,"buys when up 0.15%+ in 15 min, above its 1h average; take profit +1.5%, stop -4.0% (after fees); take profit waits at Alpaca",C07,-2.28%,31,71%,+0.14%,24,3.39,yes,YES - profitable after fees
+2,Dip RSI<30 · +0.8%/-3.0%,"buys when 5-minute RSI below 30; take profit +0.8%, stop -3.0% (after fees); take profit waits at Alpaca",C14,-8.47%,49,86%,+0.11%,41,4.67,yes,YES - profitable after fees
 3,Momentum 0.30% · +1.5%/-2.5%,"buys when up 0.30%+ in 15 min, above its 1h average; take profit +1.5%, stop -2.5% (after fees); take profit waits at Alpaca",C06,-23.76%,29,62%,+0.04%,20,0.35,,too early (29/30 trades)
-4,Follow #1 best,"copies the #1 best account (its trigger, take profit and stop)",C25,-3.88%,54,80%,+0.02%,44,2.15,,YES - profitable after fees
+4,Follow #1 best,"copies the #1 best account (its trigger, take profit and stop)",C25,-4.28%,54,80%,+0.02%,44,2.15,yes,YES - profitable after fees
 5,Momentum 0.15% · +0.8%/-3.0%,"buys when up 0.15%+ in 15 min, above its 1h average; take profit +0.8%, stop -3.0% (after fees); take profit waits at Alpaca",C03,-26.44%,45,82%,-0.01%,37,-0.98,yes,no - losing money
 6,Dip RSI<25 · +0.8%/-3.0%,"buys when 5-minute RSI below 25; take profit +0.8%, stop -3.0% (after fees); take profit waits at Alpaca",C13,-11.34%,69,83%,-0.02%,57,-2.16,yes,no - losing money
-7,Dip RSI<40 · +1.5%/-4.0%,"buys when 5-minute RSI below 40; take profit +1.5%, stop -4.0% (after fees); take profit waits at Alpaca",C24,-21.33%,41,71%,-0.03%,29,-2.06,yes,no - losing money
+7,Dip RSI<40 · +1.5%/-4.0%,"buys when 5-minute RSI below 40; take profit +1.5%, stop -4.0% (after fees); take profit waits at Alpaca",C24,-20.84%,41,71%,-0.03%,29,-2.06,yes,no - losing money
 8,Momentum 0.15% · +0.8%/-2.0%,"buys when up 0.15%+ in 15 min, above its 1h average; take profit +0.8%, stop -2.0% (after fees); take profit waits at Alpaca",C01,-22.98%,39,74%,-0.03%,29,3.89,,YES - profitable after fees
-9,Dip RSI<25 · +0.8%/-2.0%,"buys when 5-minute RSI below 25; take profit +0.8%, stop -2.0% (after fees); take profit waits at Alpaca",C09,-21.09%,90,77%,-0.07%,69,-6.48,yes,no - losing money
+9,Dip RSI<25 · +0.8%/-2.0%,"buys when 5-minute RSI below 25; take profit +0.8%, stop -2.0% (after fees); take profit waits at Alpaca",C09,-20.08%,90,77%,-0.07%,69,-6.48,yes,no - losing money
 10,Dip RSI<35 · +0.8%/-2.0%,"buys when 5-minute RSI below 35; take profit +0.8%, stop -2.0% (after fees); take profit waits at Alpaca",C11,-33.99%,85,75%,-0.10%,64,-6.69,yes,no - losing money
 11,Dip RSI<30 · +1.5%/-4.0%,"buys when 5-minute RSI below 30; take profit +1.5%, stop -4.0% (after fees); take profit waits at Alpaca",C22,-14.30%,43,70%,-0.12%,31,-5.96,yes,no - losing money
 12,Dip RSI<30 · +1.5%/-2.5%,"buys when 5-minute RSI below 30; take profit +1.5%, stop -2.5% (after fees); take profit waits at Alpaca",C18,-46.98%,59,63%,-0.12%,38,-4.81,yes,no - losing money
 13,Follow #4 best,"copies the #4 best account (its trigger, take profit and stop)",C28,-25.63%,57,72%,-0.13%,41,-7.38,yes,no - losing money
-14,Momentum 0.30% · +1.5%/-4.0%,"buys when up 0.30%+ in 15 min, above its 1h average; take profit +1.5%, stop -4.0% (after fees); take profit waits at Alpaca",C08,-13.20%,27,67%,-0.13%,20,-3.66,yes,too early (27/30 trades)
-15,Dip RSI<40 · +0.8%/-2.0%,"buys when 5-minute RSI below 40; take profit +0.8%, stop -2.0% (after fees); take profit waits at Alpaca",C12,-31.76%,89,72%,-0.15%,64,-10.9,yes,no - losing money
-16,Dip RSI<35 · +1.5%/-2.5%,"buys when 5-minute RSI below 35; take profit +1.5%, stop -2.5% (after fees); take profit waits at Alpaca",C19,-44.54%,53,64%,-0.16%,33,-5.9,yes,no - losing money
+14,Momentum 0.30% · +1.5%/-4.0%,"buys when up 0.30%+ in 15 min, above its 1h average; take profit +1.5%, stop -4.0% (after fees); take profit waits at Alpaca",C08,-12.71%,27,67%,-0.13%,20,-3.66,yes,too early (27/30 trades)
+15,Dip RSI<40 · +0.8%/-2.0%,"buys when 5-minute RSI below 40; take profit +0.8%, stop -2.0% (after fees); take profit waits at Alpaca",C12,-31.34%,89,72%,-0.15%,64,-10.9,yes,no - losing money
+16,Dip RSI<35 · +1.5%/-2.5%,"buys when 5-minute RSI below 35; take profit +1.5%, stop -2.5% (after fees); take profit waits at Alpaca",C19,-43.83%,53,64%,-0.16%,33,-5.9,yes,no - losing money
 17,Dip RSI<30 · +0.8%/-2.0%,"buys when 5-minute RSI below 30; take profit +0.8%, stop -2.0% (after fees); take profit waits at Alpaca",C10,-29.57%,80,72%,-0.16%,58,-10.63,yes,no - losing money
 18,Momentum 0.30% · +0.8%/-2.0%,"buys when up 0.30%+ in 15 min, above its 1h average; take profit +0.8%, stop -2.0% (after fees); take profit waits at Alpaca",C02,-26.94%,37,70%,-0.18%,26,-5.25,,no - losing money
 19,Dip RSI<25 · +1.5%/-2.5%,"buys when 5-minute RSI below 25; take profit +1.5%, stop -2.5% (after fees); take profit waits at Alpaca",C17,-35.17%,35,63%,-0.19%,22,-5.28,,no - losing money
-20,Follow #6 best,"copies the #6 best account (its trigger, take profit and stop)",C30,-25.19%,58,71%,-0.19%,41,-9.62,yes,no - losing money
-21,Follow #3 best,"copies the #3 best account (its trigger, take profit and stop)",C27,-20.33%,43,70%,-0.21%,29,-10.07,yes,no - losing money
-22,Follow #5 best,"copies the #5 best account (its trigger, take profit and stop)",C29,-19.57%,61,72%,-0.21%,44,-12.64,yes,no - losing money
+20,Follow #6 best,"copies the #6 best account (its trigger, take profit and stop)",C30,-25.18%,58,71%,-0.19%,41,-9.62,yes,no - losing money
+21,Follow #3 best,"copies the #3 best account (its trigger, take profit and stop)",C27,-19.84%,43,70%,-0.21%,29,-10.07,yes,no - losing money
+22,Follow #5 best,"copies the #5 best account (its trigger, take profit and stop)",C29,-19.12%,61,72%,-0.21%,44,-12.64,yes,no - losing money
 23,Momentum 0.30% · +0.8%/-3.0%,"buys when up 0.30%+ in 15 min, above its 1h average; take profit +0.8%, stop -3.0% (after fees); take profit waits at Alpaca",C04,-17.89%,32,75%,-0.24%,24,-7.25,,no - losing money
-24,Dip RSI<40 · +1.5%/-2.5%,"buys when 5-minute RSI below 40; take profit +1.5%, stop -2.5% (after fees); take profit waits at Alpaca",C20,-32.13%,48,62%,-0.27%,31,-10.61,yes,no - losing money
+24,Dip RSI<40 · +1.5%/-2.5%,"buys when 5-minute RSI below 40; take profit +1.5%, stop -2.5% (after fees); take profit waits at Alpaca",C20,-31.71%,48,62%,-0.27%,31,-10.61,yes,no - losing money
 25,Dip RSI<35 · +0.8%/-3.0%,"buys when 5-minute RSI below 35; take profit +0.8%, stop -3.0% (after fees); take profit waits at Alpaca",C15,-30.88%,57,72%,-0.29%,41,-13.3,yes,no - losing money
-26,Momentum 0.15% · +1.5%/-2.5%,"buys when up 0.15%+ in 15 min, above its 1h average; take profit +1.5%, stop -2.5% (after fees); take profit waits at Alpaca",C05,-32.99%,45,53%,-0.31%,30,-11.7,yes,no - losing money
-27,Dip RSI<25 · +1.5%/-4.0%,"buys when 5-minute RSI below 25; take profit +1.5%, stop -4.0% (after fees); take profit waits at Alpaca",C21,-33.17%,36,67%,-0.31%,24,-8.76,yes,no - losing money
-28,Dip RSI<35 · +1.5%/-4.0%,"buys when 5-minute RSI below 35; take profit +1.5%, stop -4.0% (after fees); take profit waits at Alpaca",C23,-26.44%,31,58%,-0.50%,20,-13.95,yes,no - losing money
-29,Follow #2 best,"copies the #2 best account (its trigger, take profit and stop)",C26,-22.75%,45,67%,-0.55%,30,-20.2,yes,no - losing money
+26,Momentum 0.15% · +1.5%/-2.5%,"buys when up 0.15%+ in 15 min, above its 1h average; take profit +1.5%, stop -2.5% (after fees); take profit waits at Alpaca",C05,-32.62%,45,53%,-0.31%,30,-11.7,yes,no - losing money
+27,Dip RSI<25 · +1.5%/-4.0%,"buys when 5-minute RSI below 25; take profit +1.5%, stop -4.0% (after fees); take profit waits at Alpaca",C21,-33.11%,36,67%,-0.31%,24,-8.76,yes,no - losing money
+28,Dip RSI<35 · +1.5%/-4.0%,"buys when 5-minute RSI below 35; take profit +1.5%, stop -4.0% (after fees); take profit waits at Alpaca",C23,-26.02%,31,58%,-0.50%,20,-13.95,yes,no - losing money
+29,Follow #2 best,"copies the #2 best account (its trigger, take profit and stop)",C26,-22.31%,45,67%,-0.55%,30,-20.2,yes,no - losing money
 30,Dip RSI<40 · +0.8%/-3.0%,"buys when 5-minute RSI below 40; take profit +0.8%, stop -3.0% (after fees); take profit waits at Alpaca",C16,-40.09%,55,71%,-0.56%,39,-22.75,yes,no - losing money
