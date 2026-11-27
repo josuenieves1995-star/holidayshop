@@ -2,7 +2,7 @@ Account,Strategy,Balance,Started with,Gain/Loss $,Gain/Loss %,Trades done,Wins,L
 A01,Stocks control (old baseline),95.35,100.0,-4.65,-4.65%,48,21,27,44%,+6.75%,-11.26%,100.0,Waiting for a signal
 A02,Stocks control (old baseline),74.17,100.0,-25.83,-25.83%,53,21,32,40%,+10.53%,-7.25%,100.0,Waiting for a signal
 A03,Stocks control (old baseline),36.86,100.0,-63.14,-63.14%,52,13,39,25%,+7.39%,-13.72%,100.0,Waiting for a signal
-A04,Stocks control (old baseline),62.18,100.0,-37.82,-37.82%,30,10,20,33%,+7.82%,-7.93%,100.0,Trading AMD
+A04,Stocks control (old baseline),61.99,100.0,-38.01,-38.01%,30,10,20,33%,+7.82%,-7.93%,100.0,Trading AMD
 A05,Stocks control (old baseline),56.32,100.0,-43.68,-43.68%,57,20,37,35%,+9.61%,-8.64%,100.0,Waiting for a signal
 A06,Stocks control (old baseline),51.78,100.0,-48.22,-48.22%,49,13,36,27%,+13.38%,-7.23%,100.0,Waiting for a signal
 A07,Stocks pullback,52.92,100.0,-47.08,-47.08%,13,3,10,23%,+5.81%,-29.85%,100.0,Waiting for a signal
@@ -59,4 +59,4 @@ A57,"Penny low score, no extremes",100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting
 A58,"Penny low score, no extremes",100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
 A59,"Penny low score, no extremes",100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
 A60,"Penny low score, no extremes",100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
-TOTAL,,5254.21,6000.0,-745.79,-12.43%,685,202,483,29%,,,,
+TOTAL,,5254.02,6000.0,-745.98,-12.43%,685,202,483,29%,,,,
