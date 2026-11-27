@@ -1,8 +1,7 @@
 Account,Strategy,Bot,Symbol,Bought,$ in,Buy price,Price now,Value now,Change,Why bought
-A04,Stocks control (old baseline),main,AMD,2026-11-25 03:42 PM,61.02,396.82,407.62,62.68,+2.72%,model gives 72% odds of a 1%+ rise within 3 days (bar 70%); RSI 37 (neutral); price 18.8% below its 21-day average; 5-day move -25.1%; volume 1.0x normal
+A04,Stocks control (old baseline),main,AMD,2026-11-25 03:42 PM,61.02,396.82,404.32,62.17,+1.89%,model gives 72% odds of a 1%+ rise within 3 days (bar 70%); RSI 37 (neutral); price 18.8% below its 21-day average; 5-day move -25.1%; volume 1.0x normal
 A30,Stocks oversold,penny,INO,2026-11-04 03:12 PM,78.57,1.63,1.63,78.57,+0.00%,
 A32,Penny control (old baseline),main,META,2026-10-29 03:32 PM,99.99,628.626,628.626,99.99,+0.00%,
-A33,Penny control (old baseline),penny,ALGS,2026-11-27 09:42 AM,98.9,2.3,2.29,98.47,-0.43%,"RL model prefers BUY (score -0.15 vs hold -0.18 / sell -0.18); RSI 38 (neutral); 5-day move +77.6%; volume 0.1x its 20-day average; 58.7% below its 20-day high; stop loss and take profit are placed at Alpaca, which sells within seconds of either"
 A36,Penny control (old baseline),main,GOOGL,2026-10-29 03:32 PM,99.99,282.936,282.936,99.99,+0.00%,
 A41,Penny pullback,penny,GERN,2026-10-29 03:37 PM,1.09,0.9442,0.9442,1.09,+0.00%,
 A45,"Penny pullback, wide exits",penny,BBAI,2026-10-29 03:38 PM,17.86,2.57,2.57,17.86,+0.00%,
