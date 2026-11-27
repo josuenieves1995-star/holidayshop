@@ -1,10 +1,10 @@
-# $100 accounts - updated Thu Nov 26, 09:14 AM ET
+# $100 accounts - updated Fri Nov 27, 09:15 AM ET
 
 **Leading strategy:** Q2 Penny pullback, wide exits - 1 trades, 100% wins, $+9.78 | trailing: M0 Stocks control (old baseline) $-6.54
 
 **$100 accounts:** 9 up, 34 down, 17 even | best A10 $118.20 | worst A03 $36.86
 
-All 60 accounts together: **$5,243.56** (-756.44) | 681 finished trades, 29% winners
+All 60 accounts together: **$5,255.78** (-744.22) | 681 finished trades, 29% winners
 
 - [strategies.csv](strategies.csv): **strategy groups ranked by profit** (trades opened since 2026-11-24; trust a result after 30+ trades)
 - [accounts.csv](accounts.csv): one row per $100 account
