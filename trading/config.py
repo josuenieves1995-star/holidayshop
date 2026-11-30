@@ -40,6 +40,8 @@ SCALED_TRADE_PCT = 0.25         # then a trade can use 25% of the account (never
 MIN_ORDER = 1.0                 # Alpaca's minimum fractional order; below this an account is out
 ORDER_PREFIX = "tb"             # client_order_id prefix for bot orders
 LEDGER_START = "2026-10-26T00:00:00Z"  # ignore orders before the bots started
+# Accounts added later start empty on this date: older orders never land in them.
+ACCOUNT_OPENED = {f"A{i:02d}": "2026-11-24T00:00:00Z" for i in range(31, 61)}
 STRATEGY_START = "2026-11-24"  # strategies.csv only ranks trades opened on/after this date
 
 # Small-account day-trade limit (3 same-day round trips per 5 days). Off while paper trading,
