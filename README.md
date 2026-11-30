@@ -1,4 +1,4 @@
-# $100 accounts - updated Mon Nov 30, 01:12 PM ET
+# $100 accounts - updated Mon Nov 30, 01:26 PM ET
 
 **Leading strategy:** Q2 Penny pullback, wide exits - 1 trades, 100% wins, $+9.78 | trailing: Q4 Penny low score, no extremes $-0.47
 
