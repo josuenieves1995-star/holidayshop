@@ -1,6 +1,1 @@
 Account,Strategy,Bot,Symbol,Bought,$ in,Buy price,Price now,Value now,Change,Why bought
-A30,Stocks oversold,penny,INO,2026-11-04 03:12 PM,78.57,1.63,1.63,78.57,+0.00%,
-A32,Penny control (old baseline),main,META,2026-10-29 03:32 PM,99.99,628.626,628.626,99.99,+0.00%,
-A36,Penny control (old baseline),main,GOOGL,2026-10-29 03:32 PM,99.99,282.936,282.936,99.99,+0.00%,
-A41,Penny pullback,penny,GERN,2026-10-29 03:37 PM,1.09,0.9442,0.9442,1.09,+0.00%,
-A45,"Penny pullback, wide exits",penny,BBAI,2026-10-29 03:38 PM,17.86,2.57,2.57,17.86,+0.00%,
