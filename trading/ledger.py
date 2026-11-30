@@ -20,7 +20,7 @@ from alpaca.trading.enums import QueryOrderStatus
 from alpaca.common.enums import Sort
 
 from config import (
-    ALPACA_API_KEY, ALPACA_SECRET_KEY, PAPER, ORDER_PREFIX, LEDGER_START,
+    ALPACA_API_KEY, ALPACA_SECRET_KEY, PAPER, ORDER_PREFIX, LEDGER_START, ACCOUNT_OPENED,
     NUM_ACCOUNTS, ACCOUNT_START, MIN_ORDER,
 )
 
@@ -120,6 +120,7 @@ class Account:
 class Ledger:
     accounts: dict                                     # id -> Account
     holdings: dict = field(default_factory=dict)       # account id -> Holding
+    dropped: list = field(default_factory=list)        # holdings freed: shares no longer at Alpaca
 
     @property
     def cash(self) -> float:
@@ -243,6 +244,38 @@ def _business_days_ago(n: int) -> datetime:
     return datetime(d.year, d.month, d.day, tzinfo=ET)
 
 
+def _open_at(acct_id: str, when: datetime) -> bool:
+    """False for an order placed before the account existed (accounts added later start empty)."""
+    start = ACCOUNT_OPENED.get(acct_id)
+    return start is None or when >= _ts(start)
+
+
+def _drop_missing(book: Ledger, client: TradingClient):
+    """Free holdings whose shares are no longer at Alpaca (an older order mix-up sold them under
+    another account). Without this an account would wait forever on a stock it doesn't own.
+    The money goes back at cost, so no fake gain or loss is recorded."""
+    try:
+        held = {p["symbol"]: float(p["qty"]) for p in client.get_all_positions()}
+    except Exception as e:  # never block a run on this check
+        print(f"(position check skipped: {e})")
+        return
+    by_sym: dict[str, list] = {}
+    for h in book.holdings.values():
+        by_sym.setdefault(h.symbol, []).append(h)
+    for sym, hs in by_sym.items():
+        left = held.get(sym, 0.0)
+        for h in sorted(hs, key=lambda x: x.opened_at or datetime.min.replace(tzinfo=ET), reverse=True):
+            if left >= h.qty * 0.99 - EPS:
+                left -= h.qty
+                continue
+            acct = book.accounts[h.account]
+            acct.cash += h.cost
+            acct.symbol = None
+            book.dropped.append(h)
+            del book.holdings[h.account]
+            print(f"{h.account}: {h.symbol} isn't at Alpaca anymore - account freed (money back at cost)")
+
+
 def load(client: TradingClient | None = None) -> Ledger:
     client = client or _raw_client()
     accounts = {i: Account(i) for i in account_ids()}
@@ -260,13 +293,14 @@ def load(client: TradingClient | None = None) -> Ledger:
         tagged = _account_of(coid)
 
         if side == "buy":
-            acct_id = tagged if tagged in accounts else None
+            acct_id = tagged if tagged in accounts and _open_at(tagged, when) else None
             h = book.holdings.get(acct_id) if acct_id else None
             if h is not None and h.symbol != sym:
                 acct_id, h = None, None          # account busy with another stock: treat as untagged
             if acct_id is None:
                 # Orders from before accounts existed: give them the first idle account.
-                acct_id = next((a.id for a in accounts.values() if a.id not in book.holdings), None)
+                acct_id = next((a.id for a in accounts.values()
+                                if a.id not in book.holdings and _open_at(a.id, when)), None)
                 if acct_id is None:
                     continue
             if h is None:
@@ -299,6 +333,8 @@ def load(client: TradingClient | None = None) -> Ledger:
                 acct.day_trades.append(when.astimezone(ET).date())
             acct.symbol = None
             del book.holdings[h.account]
+
+    _drop_missing(book, client)
 
     # Stop/target orders still waiting at Alpaca (their buy already filled).
     for o in orders:
