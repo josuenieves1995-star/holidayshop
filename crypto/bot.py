@@ -142,6 +142,23 @@ def release(raw: TradingClient, order_ids: list) -> bool:
     return False
 
 
+def sell_orphans(client: TradingClient, raw: TradingClient, book, prices: dict):
+    """Exit orders still waiting for coins whose account's books moved on to another coin:
+    cancel them and sell those coins at market for that account. The ledger credits the sale
+    to the account (as a sale of a coin it no longer tracks), so its money comes back."""
+    for acct_id, sym, oid, qty, key in book.orphans:
+        qty = math.floor(qty * 1e9) / 1e9
+        if qty <= 0 or qty * prices.get(sym, 0) < MIN_ORDER:
+            continue
+        if not release(raw, [oid]):
+            continue
+        try:
+            _order(client, key, "sell", acct_id, sym, qty=qty)
+            print(f"[Crypto] {acct_id}: sold {qty:g} {sym} left from an earlier trade (its books had moved on)")
+        except Exception as e:
+            print(f"[Crypto] {acct_id}: couldn't sell leftover {sym}: {e}")
+
+
 def _free_coins(raw: TradingClient, book) -> dict:
     """Coins not tied up in exit orders waiting at Alpaca."""
     free = L.account_qty(raw)
@@ -163,10 +180,16 @@ def run_cycle() -> tuple:
     journal.forget_reset_entries()
     book = L.load(raw)
     journal.record_auto_exits(book)
+    sell_orphans(client, raw, book, latest_prices(sorted({o[1] for o in book.orphans})) if book.orphans else {})
     free = _free_coins(raw, book)
 
     sigs = signals.fetch_signals(universe)
     prices = latest_prices(sorted(set(universe) | {h.symbol for h in book.holdings.values()}))
+    trend = [f"{sym.split('/')[0]} {t['below_high24']:+.1%}/RSI{t['rsi_1h']:.0f}/{t['ema20_1h_slope']:+.2%}"
+             for sym, sg in sorted(sigs.items()) if (t := sg.get("trend"))]
+    btc = next((sg.get("btc24") for sg in sigs.values() if sg.get("btc24") is not None), None)
+    print(f"[Crypto] strength (from 24h high / hourly RSI / hourly trend): {' | '.join(trend) or 'no data'}"
+          + (f" | BTC {btc:+.1%} 24h" if btc is not None else " | BTC n/a"))
     print(f"[Crypto] {len(universe)} coins | {len(book.holdings)} open trades | "
           f"{sum(1 for a in book.accounts.values() if not a.busy)} idle accounts")
 
