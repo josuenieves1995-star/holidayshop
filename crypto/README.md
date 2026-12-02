@@ -1,15 +1,15 @@
-# Crypto $100 accounts - updated Wed Dec 02, 06:12 AM ET
+# Crypto $100 accounts - updated Wed Dec 02, 07:13 AM ET
 
-All 72 crypto accounts: **$6,574.03** (-625.97, -8.69%) | 2809 plays finished
+All 72 crypto accounts: **$6,589.02** (-610.98, -8.49%) | 2828 plays finished
 
 | Account | Rule | Balance | Gain | Plays | Wins | Now |
 |---|---|---|---|---|---|---|
 | C01 | Momentum 0.15% · +0.8%/-2.0% | $78.75 | -21.25% | 99 | 59 | Holding BCH/USD (-0.70%) |
-| C02 | Momentum 0.30% · +0.8%/-2.0% | $73.02 | -26.98% | 95 | 56 | Holding DOT/USD (-0.45%) |
+| C02 | Momentum 0.30% · +0.8%/-2.0% | $73.68 | -26.32% | 96 | 57 | Holding SOL/USD (-0.33%) |
 | C03 | Momentum 0.15% · +0.8%/-3.0% | $74.90 | -25.10% | 94 | 63 | Holding AVAX/USD (-1.87%) |
 | C04 | Momentum 0.30% · +0.8%/-3.0% | $84.43 | -15.57% | 72 | 46 | Holding LTC/USD (-0.39%) |
 | C05 | Momentum 0.15% · +1.5%/-2.5% | $71.55 | -28.45% | 78 | 35 | Holding AVAX/USD (-1.16%) |
-| C06 | Momentum 0.30% · +1.5%/-2.5% | $78.49 | -21.51% | 70 | 32 | Holding DOT/USD (-1.53%) |
+| C06 | Momentum 0.30% · +1.5%/-2.5% | $78.21 | -21.79% | 70 | 32 | Holding DOT/USD (-1.89%) |
 | C07 | Momentum 0.15% · +1.5%/-4.0% | $103.92 | +3.92% | 65 | 42 | Holding AVAX/USD (-1.45%) |
 | C08 | Momentum 0.30% · +1.5%/-4.0% | $91.80 | -8.20% | 38 | 22 | Holding AVAX/USD (-1.82%) | fresh $100 start 2026-11-11 after a bookkeeping bug |
 | C09 | Dip RSI<25 · +0.8%/-2.0% | $81.91 | -18.09% | 137 | 97 | Holding LTC/USD (-0.67%) |
@@ -26,18 +26,18 @@ All 72 crypto accounts: **$6,574.03** (-625.97, -8.69%) | 2809 plays finished
 | C20 | Dip RSI<40 · +1.5%/-2.5% | $71.51 | -28.49% | 88 | 43 | Holding LTC/USD (-2.34%) |
 | C21 | Dip RSI<25 · +1.5%/-4.0% | $61.13 | -38.87% | 58 | 30 | Holding AVAX/USD (-1.46%) |
 | C22 | Dip RSI<30 · +1.5%/-4.0% | $91.09 | -8.91% | 65 | 41 | Holding LTC/USD (-0.16%) |
-| C23 | Dip RSI<35 · +1.5%/-4.0% | $80.01 | -19.99% | 66 | 37 | Holding XRP/USD (-2.32%) |
+| C23 | Dip RSI<35 · +1.5%/-4.0% | $80.26 | -19.74% | 66 | 37 | Holding XRP/USD (-2.02%) |
 | C24 | Dip RSI<40 · +1.5%/-4.0% | $83.04 | -16.96% | 68 | 40 | Holding LTC/USD (-0.14%) |
 | C25 | Follow #1 best | $95.61 | -4.39% | 88 | 62 | Holding BCH/USD (-0.70%) |
 | C26 | Follow #2 best | $87.61 | -12.39% | 55 | 39 | Holding LTC/USD (+0.43%) | fresh $100 start 2026-11-13 after a bookkeeping bug |
 | C27 | Follow #3 best | $85.23 | -14.77% | 92 | 58 | Holding AVAX/USD (-2.26%) |
 | C28 | Follow #4 best | $78.64 | -21.36% | 100 | 66 | Holding LTC/USD (-0.16%) |
 | C29 | Follow #5 best | $83.79 | -16.21% | 105 | 73 | Holding BCH/USD (-0.64%) |
-| C30 | Follow #6 best | $76.12 | -23.88% | 93 | 60 | Holding DOT/USD (-0.09%) |
-| C31 | DOT only · Dip RSI<35 · +0.8%/-2.0% | $111.07 | +11.07% | 14 | 14 | Holding DOT/USD (-0.09%) |
-| C32 | DOT only · Dip RSI<35 · +1.5%/-2.5% | $101.47 | +1.47% | 2 | 2 | Holding DOT/USD (-1.53%) |
-| C33 | DOT only · Momentum 0.15% · +0.8%/-2.0% | $102.18 | +2.18% | 3 | 3 | Holding DOT/USD (-0.22%) |
-| C34 | DOT only · Momentum 0.15% · +1.5%/-2.5% | $101.47 | +1.47% | 2 | 2 | Holding DOT/USD (-1.53%) |
+| C30 | Follow #6 best | $76.63 | -23.37% | 94 | 61 | Holding SOL/USD (-0.21%) |
+| C31 | DOT only · Dip RSI<35 · +0.8%/-2.0% | $115.95 | +15.95% | 20 | 20 | Waiting for a signal |
+| C32 | DOT only · Dip RSI<35 · +1.5%/-2.5% | $101.12 | +1.12% | 2 | 2 | Holding DOT/USD (-1.88%) |
+| C33 | DOT only · Momentum 0.15% · +0.8%/-2.0% | $103.99 | +3.99% | 5 | 5 | Waiting for a signal |
+| C34 | DOT only · Momentum 0.15% · +1.5%/-2.5% | $101.12 | +1.12% | 2 | 2 | Holding DOT/USD (-1.88%) |
 | C35 | LTC only · Dip RSI<35 · +0.8%/-2.0% | $100.12 | +0.12% | 1 | 1 | Holding LTC/USD (-0.68%) |
 | C36 | LTC only · Dip RSI<35 · +1.5%/-2.5% | $99.24 | -0.76% | 0 | 0 | Holding LTC/USD (-0.76%) |
 | C37 | LTC only · Momentum 0.15% · +0.8%/-2.0% | $99.79 | -0.21% | 0 | 0 | Holding LTC/USD (-0.21%) |
@@ -53,14 +53,14 @@ All 72 crypto accounts: **$6,574.03** (-625.97, -8.69%) | 2809 plays finished
 | C47 | Dip RSI<30 · +0.8%/-1.0% tight | $101.21 | +1.21% | 2 | 2 | Holding LTC/USD (-0.16%) |
 | C48 | Dip RSI<35 · +0.8%/-1.0% tight | $99.47 | -0.53% | 6 | 4 | Holding LTC/USD (-0.67%) |
 | C49 | Momentum 0.15% · +0.8%/-1.0% tight | $102.89 | +2.89% | 4 | 4 | Holding LTC/USD (-0.30%) |
-| C50 | Momentum 0.30% · +0.8%/-1.0% tight | $100.25 | +0.25% | 4 | 3 | Holding DOT/USD (-0.45%) |
-| C51 | Dip RSI<30 · +1.5%/-1.5% tight | $99.94 | -0.06% | 3 | 2 | Holding XRP/USD (-0.52%) |
+| C50 | Momentum 0.30% · +0.8%/-1.0% tight | $101.17 | +1.17% | 5 | 4 | Holding SOL/USD (-0.33%) |
+| C51 | Dip RSI<30 · +1.5%/-1.5% tight | $100.25 | +0.25% | 3 | 2 | Holding XRP/USD (-0.21%) |
 | C52 | Dip RSI<35 · +1.5%/-1.5% tight | $100.70 | +0.70% | 3 | 2 | Holding BCH/USD (-0.55%) |
 | C53 | Momentum 0.15% · +1.5%/-1.5% tight | $101.63 | +1.63% | 2 | 2 | Holding AVAX/USD (-1.15%) |
 | C54 | Momentum 0.30% · +1.5%/-1.5% tight | $100.35 | +0.35% | 1 | 1 | Holding AVAX/USD (-1.15%) |
 | C55 | Follow #1 best win rate | $100.44 | +0.44% | 5 | 4 | Holding BCH/USD (-0.67%) |
-| C56 | Follow #2 best win rate | $100.33 | +0.33% | 4 | 3 | Holding DOT/USD (-0.08%) |
-| C57 | Follow #3 best win rate | $98.65 | -1.35% | 4 | 2 | Holding DOT/USD (-0.20%) |
+| C56 | Follow #2 best win rate | $105.20 | +5.20% | 10 | 9 | Waiting for a signal |
+| C57 | Follow #3 best win rate | $100.44 | +0.44% | 6 | 4 | Waiting for a signal |
 | C58 | Follow #4 best win rate | $104.78 | +4.78% | 10 | 9 | Holding BCH/USD (-0.67%) |
 | C59 | Follow #5 best win rate | $102.50 | +2.50% | 4 | 4 | Holding LTC/USD (-0.69%) |
 | C60 | Follow #6 best win rate | $100.12 | +0.12% | 1 | 1 | Holding AVAX/USD (-1.39%) |
@@ -78,50 +78,50 @@ All 72 crypto accounts: **$6,574.03** (-625.97, -8.69%) | 2809 plays finished
 | C72 | Strength (within 4.0% of 24h high) · +1.5%/-4.0% | $100.00 | +0.00% | 0 | 0 | Waiting for a signal |
 
 **Latest plays:**
-- C56 DOT/USD: +0.80% ($+0.79), sold 05:59 AM ET by its take profit
-- C30 DOT/USD: +0.80% ($+0.60), sold 05:59 AM ET by its take profit
-- C58 DOT/USD: +0.80% ($+0.79), sold 05:59 AM ET by its take profit
-- C31 DOT/USD: +0.80% ($+0.79), sold 05:59 AM ET by its take profit
-- C57 AVAX/USD: -1.02% ($-1.02), sold 05:54 AM ET
-- C56 AVAX/USD: -1.76% ($-1.75), sold 05:54 AM ET
-- C52 AVAX/USD: -1.76% ($-1.75), sold 05:54 AM ET
-- C29 AVAX/USD: -1.83% ($-1.56), sold 05:54 AM ET
-- C01 AVAX/USD: -1.82% ($-1.47), sold 05:54 AM ET
-- C55 AVAX/USD: -2.07% ($-2.07), sold 05:54 AM ET
+- C56 DOT/USD: +0.80% ($+0.80), sold 06:48 AM ET by its take profit
+- C31 DOT/USD: +0.80% ($+0.80), sold 06:48 AM ET by its take profit
+- C56 DOT/USD: +0.80% ($+0.80), sold 06:33 AM ET by its take profit
+- C31 DOT/USD: +0.80% ($+0.80), sold 06:33 AM ET by its take profit
+- C56 DOT/USD: +0.80% ($+0.80), sold 06:29 AM ET by its take profit
+- C31 DOT/USD: +0.80% ($+0.80), sold 06:29 AM ET by its take profit
+- C56 DOT/USD: +0.80% ($+0.80), sold 06:23 AM ET by its take profit
+- C31 DOT/USD: +0.80% ($+0.80), sold 06:23 AM ET by its take profit
+- C57 DOT/USD: +0.80% ($+0.79), sold 06:22 AM ET by its take profit
+- C56 DOT/USD: +0.80% ($+0.80), sold 06:22 AM ET by its take profit
 
 **Best accounts so far** (3+ plays):
 - C49 Momentum 0.15% · +0.8%/-1.0% tight: +0.80% avg, 4 plays, 100% wins
-- C31 DOT only · Dip RSI<35 · +0.8%/-2.0%: +0.80% avg, 14 plays, 100% wins
-- C33 DOT only · Momentum 0.15% · +0.8%/-2.0%: +0.80% avg, 3 plays, 100% wins
+- C31 DOT only · Dip RSI<35 · +0.8%/-2.0%: +0.80% avg, 20 plays, 100% wins
+- C33 DOT only · Momentum 0.15% · +0.8%/-2.0%: +0.80% avg, 5 plays, 100% wins
 - C01 Momentum 0.15% · +0.8%/-2.0%: +0.67% avg, 20 plays, 95% wins
 - C24 Dip RSI<40 · +1.5%/-4.0%: +0.64% avg, 20 plays, 85% wins
 
 **Followers now:**
 - C25 Follow #1 best: copying C49 (Momentum 0.15% · +0.8%/-1.0% tight): #1 best by average, +0.80% avg over 4 plays, 100% wins
-- C26 Follow #2 best: copying C31 (DOT only · Dip RSI<35 · +0.8%/-2.0%): #2 best by average, +0.80% avg over 14 plays, 100% wins
-- C27 Follow #3 best: copying C33 (DOT only · Momentum 0.15% · +0.8%/-2.0%): #3 best by average, +0.80% avg over 3 plays, 100% wins
+- C26 Follow #2 best: copying C31 (DOT only · Dip RSI<35 · +0.8%/-2.0%): #2 best by average, +0.80% avg over 20 plays, 100% wins
+- C27 Follow #3 best: copying C33 (DOT only · Momentum 0.15% · +0.8%/-2.0%): #3 best by average, +0.80% avg over 5 plays, 100% wins
 - C28 Follow #4 best: copying C01 (Momentum 0.15% · +0.8%/-2.0%): #4 best by average, +0.67% avg over 20 plays, 95% wins
 - C29 Follow #5 best: copying C24 (Dip RSI<40 · +1.5%/-4.0%): #5 best by average, +0.64% avg over 20 plays, 85% wins
 - C30 Follow #6 best: copying C11 (Dip RSI<35 · +0.8%/-2.0%): #6 best by average, +0.63% avg over 20 plays, 95% wins
 - C55 Follow #1 best win rate: copying C49 (Momentum 0.15% · +0.8%/-1.0% tight): #1 best by win rate, +0.80% avg over 4 plays, 100% wins
-- C56 Follow #2 best win rate: copying C31 (DOT only · Dip RSI<35 · +0.8%/-2.0%): #2 best by win rate, +0.80% avg over 14 plays, 100% wins
-- C57 Follow #3 best win rate: copying C33 (DOT only · Momentum 0.15% · +0.8%/-2.0%): #3 best by win rate, +0.80% avg over 3 plays, 100% wins
+- C56 Follow #2 best win rate: copying C31 (DOT only · Dip RSI<35 · +0.8%/-2.0%): #2 best by win rate, +0.80% avg over 20 plays, 100% wins
+- C57 Follow #3 best win rate: copying C33 (DOT only · Momentum 0.15% · +0.8%/-2.0%): #3 best by win rate, +0.80% avg over 5 plays, 100% wins
 - C58 Follow #4 best win rate: copying C01 (Momentum 0.15% · +0.8%/-2.0%): #4 best by win rate, +0.67% avg over 20 plays, 95% wins
 - C59 Follow #5 best win rate: copying C11 (Dip RSI<35 · +0.8%/-2.0%): #5 best by win rate, +0.63% avg over 20 plays, 95% wins
 - C60 Follow #6 best win rate: copying C12 (Dip RSI<40 · +0.8%/-2.0%): #6 best by win rate, +0.61% avg over 20 plays, 95% wins
 
 **What's working** (plays since 2026-11-13):
-- Trigger met: 802 plays, 74% wins, -0.01% avg
-- Trigger not met (closest coin): 1072 plays, 76% wins, +0.04% avg
-- Stop -1.0%: 60 plays, 67% wins, +0.13% avg
+- Trigger met: 811 plays, 75% wins, +0.00% avg
+- Trigger not met (closest coin): 1104 plays, 76% wins, +0.07% avg
+- Stop -1.0%: 61 plays, 67% wins, +0.14% avg
 - Stop -1.5%: 31 plays, 52% wins, -0.02% avg
-- Stop -2.0%: 701 plays, 77% wins, -0.02% avg
+- Stop -2.0%: 741 plays, 78% wins, +0.03% avg
 - Stop -2.5%: 357 plays, 72% wins, +0.18% avg
 - Stop -3.0%: 436 plays, 81% wins, -0.07% avg
 - Stop -4.0%: 253 plays, 74% wins, +0.00% avg
-- Coin specialists (C31-C46): 122 plays, 95% wins, +0.83% avg
-- Momentum: 470 plays, 75% wins, +0.12% avg
-- Dip: 1404 plays, 75% wins, -0.01% avg
+- Coin specialists (C31-C46): 160 plays, 96% wins, +0.82% avg
+- Momentum: 476 plays, 75% wins, +0.13% avg
+- Dip: 1439 plays, 76% wins, +0.01% avg
 - Strength: no plays yet
 Every play with why it bought and sold: trades.csv in the crypto folder of the trading-data branch.
 
