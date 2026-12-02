@@ -131,6 +131,7 @@ class Ledger:
     accounts: dict
     holdings: dict = field(default_factory=dict)   # account id -> Holding
     dropped: list = field(default_factory=list)    # holdings freed: coins no longer at Alpaca
+    orphans: list = field(default_factory=list)    # exit orders whose account no longer holds that coin
 
     def balance(self, acct: Account, prices: dict) -> float:
         h = self.holdings.get(acct.id)
@@ -259,8 +260,6 @@ def load(client: TradingClient | None = None) -> Ledger:
             acct.cash += qty * px * (1 - FEE)
             print(f"[Crypto] {acct_id}: credited an untracked {sym} sale (${qty * px:.2f})")
 
-    _drop_missing(book, client)
-
     for o in _bot_orders(client, QueryOrderStatus.OPEN):
         acct = accounts.get(_account_of(o["client_order_id"]) or "")
         if acct is None:
@@ -275,12 +274,19 @@ def load(client: TradingClient | None = None) -> Ledger:
                 else:
                     h.sl_id, h.sl_qty = o["id"], float(o.get("qty") or 0)
                     h.sl_limit = float(o.get("limit_price") or 0)
+            else:
+                # The account's books moved on to another coin while this exit order still
+                # holds real coins: the bot sells them for the account (credited when it fills).
+                book.orphans.append((acct.id, pair(o["symbol"]), o["id"],
+                                     float(o.get("qty") or 0) - float(o.get("filled_qty") or 0),
+                                     _parts(o["client_order_id"])[1]))
             continue
         acct.reserved = True
         if o["side"] == "buy":
             acct.symbol = acct.symbol or pair(o["symbol"])
             acct.cash -= (float(o.get("notional") or 0)
                           or float(o.get("qty") or 0) * float(o.get("limit_price") or 0)) * (1 + FEE)
+    _drop_missing(book, client)
     return book
 
 
@@ -295,12 +301,16 @@ def _drop_missing(book: Ledger, client: TradingClient):
         print(f"[Crypto] (position check skipped: {e})")
         return
     by_sym: dict[str, list] = {}
+    now = datetime.now(timezone.utc)
     for h in book.holdings.values():
         by_sym.setdefault(h.symbol, []).append(h)
+    # Only a holding that has no exit order at Alpaca (an accepted exit order proves the coins
+    # are there) and is over 2 hours old can be freed: a sale filling between the two Alpaca
+    # reads makes the account look short for a moment, and that must never free a real trade.
     for sym, hs in by_sym.items():
         left = held.get(sym, 0.0)
         for h in sorted(hs, key=lambda x: x.opened_at or datetime.min.replace(tzinfo=timezone.utc), reverse=True):
-            if left >= h.qty * 0.99 - EPS:
+            if left >= h.qty * 0.99 - EPS or h.guard_ids or (h.opened_at and now - h.opened_at < timedelta(hours=2)):
                 left -= h.qty
                 continue
             acct = book.accounts[h.account]
