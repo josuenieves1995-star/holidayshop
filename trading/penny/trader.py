@@ -8,7 +8,7 @@ import journal
 import ledger as ledger_mod
 import risk
 import strategies
-from penny.config import MAX_PRICE, NO_NEW_ENTRIES_BEFORE_CLOSE_MIN
+from penny.config import MAX_PRICE, NEAR_BUY, NO_NEW_ENTRIES_BEFORE_CLOSE_MIN
 from penny.rl_model import DQNAgent
 from penny.features import extract_state, explain
 from penny.logger import log_event
@@ -109,7 +109,9 @@ def run_cycle(agent: DQNAgent, watchlist: list[str]):
         if state is None:
             continue
         q = _q_values(agent, state)
-        if q.argmax() == 1:  # BUY
+        # BUY is the model's top choice, or within NEAR_BUY of it (Dec 2: the model picked no
+        # buys for days, so every penny account sat idle; near-buys are labelled and compared).
+        if q.argmax() == 1 or q[1] >= max(q[0], q[2]) - NEAR_BUY:
             candidates.append((sym, state, q))
 
     if not candidates:
@@ -145,7 +147,8 @@ def run_cycle(agent: DQNAgent, watchlist: list[str]):
                 balance_before = acct.cash
                 book.note_buy(acct, AGENT, sym, spent)
                 margin = float(q[1] - max(q[0], q[2]))
-                reasons = [f"RL model prefers BUY (score {q[1]:.2f} vs hold {q[0]:.2f} / sell {q[2]:.2f})"] + explain(state)
+                pick = "prefers BUY" if margin > 0 else f"nearly picks BUY ({-margin:.3f} below its top choice)"
+                reasons = [f"RL model {pick} (score {q[1]:.2f} vs hold {q[0]:.2f} / sell {q[2]:.2f})"] + explain(state)
                 if protected:
                     reasons.append("stop loss and take profit are placed at Alpaca, which sells within seconds of either")
                 journal.record_entry(AGENT, acct.id, sym, spent, price, margin, reasons,

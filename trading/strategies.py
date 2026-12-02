@@ -41,6 +41,7 @@ class Entry:
     d5_max: float | None = None       # 5-day move at most this
     rsi_max: float | None = None      # RSI below this
     qmargin_max: float | None = None  # penny: model's BUY margin below this (less sure = better so far)
+    qmargin_min: float | None = None  # penny: margin at least this (0 = BUY must be the model's top choice)
     after: int | None = None          # earliest entry, minutes after midnight ET (630 = 10:30)
 
     def ok(self, info: dict) -> bool:
@@ -57,7 +58,7 @@ class Entry:
             return True
         return (within("d5", self.d5_min, self.d5_max)
                 and within("rsi", hi=self.rsi_max, strict_hi=True)
-                and within("qmargin", hi=self.qmargin_max, strict_hi=True)
+                and within("qmargin", self.qmargin_min, self.qmargin_max, strict_hi=True)
                 and within("mins", lo=self.after))
 
     def describe(self) -> str:
@@ -68,6 +69,8 @@ class Entry:
             parts.append(f"5-day move {lo} to {hi}")
         if self.rsi_max is not None:
             parts.append(f"RSI < {self.rsi_max:.0f}")
+        if self.qmargin_min == 0:
+            parts.append("penny model's top choice is BUY")
         if self.qmargin_max is not None:
             parts.append(f"penny model score margin < {self.qmargin_max}")
         if self.after is not None:
@@ -152,7 +155,7 @@ STRATEGIES = [
     Strategy("M4", "Stocks oversold", _accts(25, 30), {"main": OVERSOLD_MAIN}, Entry(rsi_max=35, after=630)),
     # ---- Penny stocks (penny bot), A31-A60 ----
     Strategy("Q0", "Penny control (old baseline)", _accts(31, 36),
-             {"penny": BASE_PENNY}, protected_only=False),
+             {"penny": BASE_PENNY}, Entry(qmargin_min=0.0), protected_only=False),
     Strategy("Q1", "Penny pullback", _accts(37, 42), {"penny": P_PENNY}, PULLBACK, rl_sell=False),
     Strategy("Q2", "Penny pullback, wide exits", _accts(43, 48), {"penny": P_WIDE_PENNY}, PULLBACK, rl_sell=False),
     Strategy("Q3", "Penny pullback, low score", _accts(49, 54),
@@ -177,7 +180,7 @@ def to_dict(st: Strategy) -> dict:
         "name": st.name,
         "exits": {b: [x.stop, x.target, x.hold_days] for b, x in st.exits.items()},
         "entry": {"d5_min": e.d5_min, "d5_max": e.d5_max, "rsi_max": e.rsi_max,
-                  "qmargin_max": e.qmargin_max, "after": e.after},
+                  "qmargin_max": e.qmargin_max, "qmargin_min": e.qmargin_min, "after": e.after},
         "rl_sell": st.rl_sell, "per_bot": dict(st.per_bot), "protected_only": st.protected_only,
         "since": st.since,
     }

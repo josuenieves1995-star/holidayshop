@@ -8,6 +8,14 @@ and its own take profit / stop loss, so every account is its own test.
 - C25-C30 followers: C25 copies the account with the best average return so far,
   C26 the second best, and so on (an account needs 3 finished plays to be copied)
 
+Added Dec 2 (stops are now checked every 30 seconds, not hourly):
+- C31-C46 coin specialists: each trades only DOT, LTC, AVAX or BCH (the coins winning
+  88-97% of plays), with a dip or momentum trigger and a small or big exit
+- C47-C54 tight stops: -1.0% / -1.5% stops, worth retesting now that they are watched
+  every 30 seconds (round 3's tight stops were only checked hourly)
+- C55-C60 win-rate followers: copy the accounts with the best WIN RATE (C25-C30 copy the
+  best average return), to see which ranking picks better rules to copy
+
 Each family pairs 4 trigger levels with a small and a big take profit / stop. The take
 profit is placed at Alpaca right after the buy, so it fills the moment the price gets
 there; the stop is checked every hourly run. Targets and stops are after the 0.25% fee
@@ -33,20 +41,27 @@ class Strategy:
     target: float = 0.0  # sell at this gain (after fees)
     hold_hours: float = 24   # safety limit only
     guard: str = "tp"    # which exit waits at Alpaca: "tp" (take profit) or "stop" (stop loss);
-                         # the bot checks the other one every hourly run
+                         # the bot checks the other one every cycle
+    coins: tuple = ()    # only these coins (empty = any coin in the universe)
+    rank_by: str = "avg" # followers: copy by best average return ("avg") or best win rate ("wins")
 
     @property
     def account(self) -> str:
         return self.accounts[0]
 
     def trigger(self) -> str:
+        only = f" (only {', '.join(c.split('/')[0] for c in self.coins)})" if self.coins else ""
+        return self._trigger() + only
+
+    def _trigger(self) -> str:
         if self.rule == "momentum":
             return f"up {self.level:.2%}+ in 15 min, above its 1h average"
         if self.rule == "dip":
             return f"5-minute RSI below {self.level:.0f}"
         if self.rule == "breakout":
             return f"{self.level:.1%}+ above its last-hour high"
-        return f"copies the #{self.level:.0f} best account"
+        how = "win rate" if self.rank_by == "wins" else "average return"
+        return f"copies the #{self.level:.0f} best account by {how}"
 
     def describe(self) -> str:
         if self.rule == "follow":
@@ -73,11 +88,40 @@ def _family(rule: str, first: int, levels: list, label) -> list:
     return out
 
 
+def _specialists(first: int) -> list:
+    """C31-C46: one coin each, dip RSI<35 or momentum 0.15%, small or big exit."""
+    out, n = [], first
+    for coin in ("DOT/USD", "LTC/USD", "AVAX/USD", "BCH/USD"):
+        c = coin.split("/")[0]
+        for rule, lv, label in (("dip", 35, "Dip RSI<35"), ("momentum", 0.0015, "Momentum 0.15%")):
+            for target, stop in ((0.008, 0.020), (0.015, 0.025)):
+                out.append(Strategy(f"S{n:02d}", f"{c} only · {label} · +{target:.1%}/-{stop:.1%}",
+                                    (f"C{n:02d}",), rule, lv, stop, target, coins=(coin,)))
+                n += 1
+    return out
+
+
+def _tight(first: int) -> list:
+    """C47-C54: tight stops, now that stops are checked every 30 seconds."""
+    out, n = [], first
+    for target, stop in ((0.008, 0.010), (0.015, 0.015)):
+        for rule, lv, label in (("dip", 30, "Dip RSI<30"), ("dip", 35, "Dip RSI<35"),
+                                ("momentum", 0.0015, "Momentum 0.15%"), ("momentum", 0.003, "Momentum 0.30%")):
+            out.append(Strategy(f"T{n:02d}", f"{label} · +{target:.1%}/-{stop:.1%} tight",
+                                (f"C{n:02d}",), rule, lv, stop, target))
+            n += 1
+    return out
+
+
 STRATEGIES = (
     _family("momentum", 1, [0.0015, 0.003], lambda v: f"Momentum {v:.2%}")
     + _family("dip", 9, [25, 30, 35, 40], lambda v: f"Dip RSI<{v:.0f}")
     + [Strategy(f"F{n:02d}", f"Follow #{rank} best", (f"C{n:02d}",), "follow", rank)
        for rank, n in enumerate(range(25, 31), start=1)]
+    + _specialists(31)
+    + _tight(47)
+    + [Strategy(f"F{n:02d}", f"Follow #{rank} best win rate", (f"C{n:02d}",), "follow", rank, rank_by="wins")
+       for rank, n in enumerate(range(55, 61), start=1)]
 )
 
 TRADERS = [s for s in STRATEGIES if s.rule != "follow"]
@@ -121,9 +165,13 @@ DEFAULT_COPIES = ["D10", "D14", "M03", "D18", "M05", "D22"]   # until enough pla
 def copy_target(follower: Strategy, ranking: list) -> tuple[Strategy, str]:
     """Which account's rules a follower uses now, and why."""
     rank = int(follower.level)
+    if follower.rank_by == "wins":
+        ranking = sorted(ranking, key=lambda r: (r[1], r[0]), reverse=True)
     if len(ranking) >= rank:
         avg, wins, n, st = ranking[rank - 1]
-        return st, f"copying {st.account} ({st.name}): #{rank} best, {avg:+.2%} avg over {n} plays, {wins:.0%} wins"
+        by = "win rate" if follower.rank_by == "wins" else "average"
+        return st, (f"copying {st.account} ({st.name}): #{rank} best by {by}, {avg:+.2%} avg over {n} plays, "
+                    f"{wins:.0%} wins")
     st = by_key(DEFAULT_COPIES[rank - 1])
     return st, f"copying {st.account} ({st.name}) until accounts have {MIN_PLAYS_TO_COPY}+ plays"
 
@@ -156,7 +204,8 @@ def choose(st: Strategy, sigs: dict, taken: set) -> tuple[str | None, str]:
     otherwise (Dip only) the coin closest to it. Coins already
     picked by the same rule this run are skipped when there's another choice, so accounts
     spread across coins instead of all making the same trade."""
-    cands = sorted(((_score(st.rule, s["fast"]), sym, s) for sym, s in sigs.items() if s.get("fast")),
+    cands = sorted(((_score(st.rule, s["fast"]), sym, s) for sym, s in sigs.items()
+                    if s.get("fast") and (not st.coins or sym in st.coins)),
                    key=lambda c: c[0], reverse=True)
     if not cands:
         return None, ""

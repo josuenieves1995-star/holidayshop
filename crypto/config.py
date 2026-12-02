@@ -21,12 +21,12 @@ STATE_DIR = os.getenv("CRYPTO_STATE_DIR", os.path.join(BASE_DIR, "state"))
 os.makedirs(STATE_DIR, exist_ok=True)
 
 # ---------------------------------------------------------------------------
-# Separate $100 accounts (C01-C30), same idea as the stock bot. Each account makes
+# Separate $100 accounts (C01-C60; C31-C60 added Dec 2), same idea as the stock bot. Each account makes
 # one trade at a time with all its money, never more than $100 per trade until it
 # reaches $1,000 (then 25% of its balance). Balances are rebuilt every run from the
 # crypto bot's own tagged Alpaca orders ("cb-..."), so stock-bot orders are ignored.
 # ---------------------------------------------------------------------------
-NUM_ACCOUNTS = 30
+NUM_ACCOUNTS = 60
 ACCOUNT_START = 100.0
 BUDGET = NUM_ACCOUNTS * ACCOUNT_START
 MAX_TRADE = 100.0
@@ -46,10 +46,12 @@ ACCOUNT_RESETS = {
 FEE = 0.0025
 
 # Coins to trade (only those Alpaca lists as tradable are used).
+# DOGE dropped Dec 2: the only losing coin after BTC/ETH left (Nov 23-26: 45% wins, -$46;
+# Nov 30-Dec 1: 67% wins, the only coin below 100%). Open DOGE trades still exit normally.
 # BTC and ETH dropped Nov 23: they move too little for the targets after fees and hit stops
 # (Nov 13-23: BTC 47% wins / -$132, ETH 60% / -$71). UNI, AAVE, LINK dropped Nov 13; SHIB Nov 11.
 UNIVERSE = [
-    "SOL/USD", "DOGE/USD", "XRP/USD", "AVAX/USD", "LTC/USD", "BCH/USD", "DOT/USD",
+    "SOL/USD", "XRP/USD", "AVAX/USD", "LTC/USD", "BCH/USD", "DOT/USD",
 ]
 
 
