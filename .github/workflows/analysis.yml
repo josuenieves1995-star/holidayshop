@@ -1,0 +1,47 @@
+name: Technical analysis study (read-only)
+
+# Rebuilds the chart at every past trade's buy time, measures ~20 indicators and writes a
+# report of which conditions came before winners and losers. Places no orders.
+# Report: analysis/README.md on the trading-data branch.
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: write   # save the report to the trading-data branch
+
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+      ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: analysis
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q alpaca-py pandas numpy scikit-learn
+      - name: Run the study
+        run: |
+          url="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git clone --quiet --depth 1 --branch trading-data "$url" "$RUNNER_TEMP/data"
+          python analysis/ta_study.py "$RUNNER_TEMP/data" "$RUNNER_TEMP/data/analysis"
+          cat "$RUNNER_TEMP/data/analysis/README.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Save the report (trading-data branch, analysis folder)
+        run: |
+          cd "$RUNNER_TEMP/data"
+          git config user.name "trading-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3 4; do
+            git add -A analysis
+            git diff --cached --quiet && break
+            git commit -q -m "Technical analysis study"
+            git push -q origin trading-data && break
+            git reset -q --soft HEAD~1
+            git stash -q && git pull -q --rebase origin trading-data && git stash pop -q
+            sleep $((attempt * 3))
+          done
