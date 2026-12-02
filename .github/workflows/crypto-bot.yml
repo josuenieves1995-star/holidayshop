@@ -36,7 +36,7 @@ jobs:
 
       # Private repo: crypto stops at 1,600 minutes for the whole repo (stocks at 1,800; GitHub's
       # free tier is 2,000). Public repo: minutes are free, so each hourly run keeps trading
-      # for 54 minutes, one cycle every 2 minutes, until the next hourly run takes over.
+      # for 54 minutes, one cycle every 30 seconds (a cycle takes ~15-22 s), until the next hourly run takes over.
       - name: Guard (minutes cap)
         id: guard
         working-directory: .
@@ -82,7 +82,7 @@ jobs:
         id: cycle
         if: steps.guard.outputs.run == 'true'
         continue-on-error: true
-        run: python3 ../.github/scripts/repeat.py "${{ steps.guard.outputs.until }}" 120 "python main.py once"
+        run: python3 ../.github/scripts/repeat.py "${{ steps.guard.outputs.until }}" 30 "python main.py once"
 
       - name: Status
         if: steps.guard.outputs.run == 'true'
