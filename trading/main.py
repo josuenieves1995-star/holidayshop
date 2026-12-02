@@ -89,6 +89,7 @@ def morning_prep():
                 f"{meta['cv_base_rate']:.0%} for random picks.")
     else:
         note = "Stock model couldn't be trained this morning (data problem) - it will retry."
+    journal.unstick_threshold()
     book, prices, equity = budget_snapshot()
     journal.morning_briefing(equity, book.cash, _positions(book, prices),
                              sheets.accounts_line(book, prices) + "\n" + sheets.strategies_line(book, prices),
