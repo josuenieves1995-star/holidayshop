@@ -1,66 +1,53 @@
 Account,Strategy,Coin,Bought,$ in,Value now (after fee),Change,Why bought
-C01,Momentum 0.15% · +0.8%/-2.0%,BCH/USD,2026-12-02 07:59 AM,79.81,79.51,-0.37%,"trigger met - momentum: +0.21% in 15 min (trigger 0.15%), above its 1h average"
-C03,Momentum 0.15% · +0.8%/-3.0%,AVAX/USD,2026-12-02 02:22 PM,77.72,77.02,-0.89%,"trigger met - momentum: +0.31% in 15 min (trigger 0.15%), above its 1h average"
-C05,Momentum 0.15% · +1.5%/-2.5%,AVAX/USD,2026-12-02 09:54 AM,73.41,72.36,-1.43%,"trigger met - momentum: +0.75% in 15 min (trigger 0.15%), above its 1h average"
-C06,Momentum 0.30% · +1.5%/-2.5%,BCH/USD,2026-12-02 09:31 AM,80.89,80.47,-0.51%,"trigger met - momentum: +0.35% in 15 min (trigger 0.30%), above its 1h average"
-C09,Dip RSI<25 · +0.8%/-2.0%,LTC/USD,2026-12-02 01:31 AM,82.35,81.06,-1.56%,trigger not met - closest coin for this rule: 5-minute RSI 29 (trigger <25)
-C10,Dip RSI<30 · +0.8%/-2.0%,AVAX/USD,2026-12-02 02:11 PM,71.05,70.63,-0.59%,trigger not met - closest coin for this rule: 5-minute RSI 49 (trigger <30)
-C11,Dip RSI<35 · +0.8%/-2.0%,LTC/USD,2026-12-02 03:00 PM,69.02,68.66,-0.52%,trigger not met - closest coin for this rule: 5-minute RSI 46 (trigger <35)
-C12,Dip RSI<40 · +0.8%/-2.0%,LTC/USD,2026-12-02 01:31 AM,71.91,70.76,-1.61%,"trigger met - dip: 5-minute RSI 29 (trigger <40), -0.39% in 15 min"
-C13,Dip RSI<25 · +0.8%/-3.0%,DOT/USD,2026-12-02 03:00 PM,96.48,96.03,-0.46%,trigger not met - closest coin for this rule: 5-minute RSI 52 (trigger <25)
-C14,Dip RSI<30 · +0.8%/-3.0%,LTC/USD,2026-12-02 09:59 AM,97.84,96.93,-0.93%,trigger not met - closest coin for this rule: 5-minute RSI 51 (trigger <30)
-C15,Dip RSI<35 · +0.8%/-3.0%,BCH/USD,2026-12-02 08:43 AM,70.53,70.19,-0.48%,trigger not met - closest coin for this rule: 5-minute RSI 59 (trigger <35)
-C16,Dip RSI<40 · +0.8%/-3.0%,LTC/USD,2026-12-02 03:06 PM,61.27,61.33,+0.10%,"trigger met - dip: 5-minute RSI 32 (trigger <40), -0.60% in 15 min"
-C17,Dip RSI<25 · +1.5%/-2.5%,LTC/USD,2026-12-02 03:02 AM,67.45,66.65,-1.20%,trigger not met - closest coin for this rule: 5-minute RSI 47 (trigger <25)
-C18,Dip RSI<30 · +1.5%/-2.5%,LTC/USD,2026-12-02 10:19 AM,57.42,57.35,-0.12%,trigger not met - closest coin for this rule: 5-minute RSI 34 (trigger <30)
-C19,Dip RSI<35 · +1.5%/-2.5%,LTC/USD,2026-12-01 03:18 PM,60.22,59.03,-1.96%,trigger not met - closest coin for this rule: 5-minute RSI 44 (trigger <35)
-C20,Dip RSI<40 · +1.5%/-2.5%,LTC/USD,2026-12-02 09:54 AM,72.76,71.93,-1.15%,trigger not met - closest coin for this rule: 5-minute RSI 59 (trigger <40)
-C21,Dip RSI<25 · +1.5%/-4.0%,XRP/USD,2026-12-02 09:54 AM,62.79,62.28,-0.82%,trigger not met - closest coin for this rule: 5-minute RSI 60 (trigger <25)
-C22,Dip RSI<30 · +1.5%/-4.0%,LTC/USD,2026-12-02 03:04 AM,90.66,89.7,-1.06%,trigger not met - closest coin for this rule: 5-minute RSI 45 (trigger <30)
-C23,Dip RSI<35 · +1.5%/-4.0%,XRP/USD,2026-12-02 03:02 AM,81.78,79.84,-2.38%,trigger not met - closest coin for this rule: 5-minute RSI 72 (trigger <35)
-C24,Dip RSI<40 · +1.5%/-4.0%,LTC/USD,2026-12-02 03:05 AM,82.6,81.74,-1.04%,trigger not met - closest coin for this rule: 5-minute RSI 47 (trigger <40)
-C25,Follow #1 best,DOT/USD,2026-12-02 10:05 AM,95.84,95.24,-0.62%,"trigger not met - closest coin for this rule: 5-minute RSI 54 (trigger <35) (copying C32 (DOT only · Dip RSI<35 · +1.5%/-2.5%): #1 best by average, +1.50% avg over 4 plays, 100% wins)"
-C26,Follow #2 best,DOT/USD,2026-12-02 02:58 PM,91.12,90.58,-0.59%,"trigger met - momentum: +0.22% in 15 min (trigger 0.15%), above its 1h average (copying C34 (DOT only · Momentum 0.15% · +1.5%/-2.5%): #2 best by average, +1.50% avg over 5 plays, 100% wins)"
-C28,Follow #4 best,AVAX/USD,2026-12-02 09:59 AM,79.21,78.14,-1.35%,"trigger met - momentum: +0.22% in 15 min (trigger 0.15%), above its 1h average (copying C07 (Momentum 0.15% · +1.5%/-4.0%): #4 best by average, +0.81% avg over 20 plays, 90% wins)"
-C31,DOT only · Dip RSI<35 · +0.8%/-2.0%,DOT/USD,2026-12-02 02:58 PM,99.83,99.2,-0.62%,trigger not met - closest coin for this rule: 5-minute RSI 59 (trigger <35)
-C32,DOT only · Dip RSI<35 · +1.5%/-2.5%,DOT/USD,2026-12-02 10:02 AM,99.94,99.17,-0.77%,trigger not met - closest coin for this rule: 5-minute RSI 56 (trigger <35)
-C33,DOT only · Momentum 0.15% · +0.8%/-2.0%,DOT/USD,2026-12-02 02:58 PM,99.83,99.2,-0.62%,"trigger met - momentum: +0.22% in 15 min (trigger 0.15%), above its 1h average"
-C34,DOT only · Momentum 0.15% · +1.5%/-2.5%,DOT/USD,2026-12-02 02:58 PM,99.83,99.2,-0.62%,"trigger met - momentum: +0.22% in 15 min (trigger 0.15%), above its 1h average"
-C35,LTC only · Dip RSI<35 · +0.8%/-2.0%,LTC/USD,2026-12-02 01:31 AM,99.89,98.31,-1.58%,"trigger met - dip: 5-minute RSI 29 (trigger <35), -0.39% in 15 min"
-C36,LTC only · Dip RSI<35 · +1.5%/-2.5%,LTC/USD,2026-12-01 10:35 PM,99.97,98.31,-1.66%,trigger not met - closest coin for this rule: 5-minute RSI 48 (trigger <35)
-C37,LTC only · Momentum 0.15% · +0.8%/-2.0%,LTC/USD,2026-12-02 09:31 AM,99.6,98.78,-0.82%,"trigger met - momentum: +0.26% in 15 min (trigger 0.15%), above its 1h average"
-C38,LTC only · Momentum 0.15% · +1.5%/-2.5%,LTC/USD,2026-12-02 03:01 AM,99.41,98.31,-1.10%,"trigger met - momentum: +0.36% in 15 min (trigger 0.15%), above its 1h average"
-C39,AVAX only · Dip RSI<35 · +0.8%/-2.0%,AVAX/USD,2026-12-02 11:12 AM,99.47,98.67,-0.81%,trigger not met - closest coin for this rule: 5-minute RSI 55 (trigger <35)
-C40,AVAX only · Dip RSI<35 · +1.5%/-2.5%,AVAX/USD,2026-12-02 09:59 AM,99.8,98.52,-1.29%,trigger not met - closest coin for this rule: 5-minute RSI 53 (trigger <35)
-C41,AVAX only · Momentum 0.15% · +0.8%/-2.0%,AVAX/USD,2026-12-02 11:12 AM,99.47,98.67,-0.81%,"trigger met - momentum: +0.22% in 15 min (trigger 0.15%), above its 1h average"
-C42,AVAX only · Momentum 0.15% · +1.5%/-2.5%,AVAX/USD,2026-12-02 09:59 AM,99.81,98.52,-1.30%,"trigger met - momentum: +0.22% in 15 min (trigger 0.15%), above its 1h average"
-C43,BCH only · Dip RSI<35 · +0.8%/-2.0%,BCH/USD,2026-12-02 07:59 AM,98.61,98.24,-0.37%,trigger not met - closest coin for this rule: 5-minute RSI 72 (trigger <35)
-C44,BCH only · Dip RSI<35 · +1.5%/-2.5%,BCH/USD,2026-12-02 03:25 AM,99.98,99.05,-0.93%,trigger not met - closest coin for this rule: 5-minute RSI 60 (trigger <35)
-C45,BCH only · Momentum 0.15% · +0.8%/-2.0%,BCH/USD,2026-12-02 07:59 AM,99.84,99.47,-0.37%,"trigger met - momentum: +0.21% in 15 min (trigger 0.15%), above its 1h average"
-C46,BCH only · Momentum 0.15% · +1.5%/-2.5%,BCH/USD,2026-12-02 09:30 AM,99.89,99.47,-0.42%,"trigger met - momentum: +0.27% in 15 min (trigger 0.15%), above its 1h average"
-C47,Dip RSI<30 · +0.8%/-1.0% tight,LTC/USD,2026-12-02 11:54 AM,99.39,98.66,-0.73%,trigger not met - closest coin for this rule: 5-minute RSI 57 (trigger <30)
-C48,Dip RSI<35 · +0.8%/-1.0% tight,LTC/USD,2026-12-02 10:19 AM,95.72,95.6,-0.12%,"trigger met - dip: 5-minute RSI 34 (trigger <35), -0.72% in 15 min"
-C49,Momentum 0.15% · +0.8%/-1.0% tight,LTC/USD,2026-12-02 10:31 AM,99.93,99.33,-0.59%,"trigger met - momentum: +0.48% in 15 min (trigger 0.15%), above its 1h average"
-C50,Momentum 0.30% · +0.8%/-1.0% tight,LTC/USD,2026-12-02 10:31 AM,97.27,96.75,-0.53%,"trigger met - momentum: +0.48% in 15 min (trigger 0.30%), above its 1h average"
-C51,Dip RSI<30 · +1.5%/-1.5% tight,DOT/USD,2026-12-02 03:06 PM,99.59,99.2,-0.39%,trigger not met - closest coin for this rule: 5-minute RSI 50 (trigger <30)
-C52,Dip RSI<35 · +1.5%/-1.5% tight,LTC/USD,2026-12-02 03:06 PM,99.1,99.2,+0.10%,"trigger met - dip: 5-minute RSI 32 (trigger <35), -0.60% in 15 min"
-C53,Momentum 0.15% · +1.5%/-1.5% tight,LTC/USD,2026-12-02 10:31 AM,99.86,99.33,-0.53%,"trigger met - momentum: +0.48% in 15 min (trigger 0.15%), above its 1h average"
-C54,Momentum 0.30% · +1.5%/-1.5% tight,LTC/USD,2026-12-02 09:56 AM,99.96,98.78,-1.17%,"trigger met - momentum: +0.39% in 15 min (trigger 0.30%), above its 1h average"
-C55,Follow #1 best win rate,DOT/USD,2026-12-02 10:05 AM,99.79,99.17,-0.62%,"trigger not met - closest coin for this rule: 5-minute RSI 54 (trigger <35) (copying C32 (DOT only · Dip RSI<35 · +1.5%/-2.5%): #1 best by win rate, +1.50% avg over 4 plays, 100% wins)"
-C56,Follow #2 best win rate,DOT/USD,2026-12-02 02:58 PM,99.83,99.2,-0.62%,"trigger met - momentum: +0.22% in 15 min (trigger 0.15%), above its 1h average (copying C34 (DOT only · Momentum 0.15% · +1.5%/-2.5%): #2 best by win rate, +1.50% avg over 5 plays, 100% wins)"
-C57,Follow #3 best win rate,DOT/USD,2026-12-02 02:58 PM,99.58,98.95,-0.62%,"trigger met - momentum: +0.22% in 15 min (trigger 0.15%), above its 1h average (copying C33 (DOT only · Momentum 0.15% · +0.8%/-2.0%): #3 best by win rate, +0.80% avg over 10 plays, 100% wins)"
-C58,Follow #4 best win rate,BCH/USD,2026-12-02 07:59 AM,99.84,99.47,-0.37%,"trigger met - momentum: +0.21% in 15 min (trigger 0.15%), above its 1h average (copying C01 (Momentum 0.15% · +0.8%/-2.0%): #4 best by win rate, +0.67% avg over 20 plays, 95% wins)"
-C59,Follow #5 best win rate,LTC/USD,2026-12-02 01:31 AM,99.89,98.31,-1.58%,"trigger met - dip: 5-minute RSI 29 (trigger <35), -0.39% in 15 min (copying C11 (Dip RSI<35 · +0.8%/-2.0%): #5 best by win rate, +0.63% avg over 20 plays, 95% wins)"
-C60,Follow #6 best win rate,AVAX/USD,2026-12-02 01:34 PM,98.71,98.49,-0.23%,"trigger not met - closest coin for this rule: 5-minute RSI 37 (trigger <35) (copying C11 (Dip RSI<35 · +0.8%/-2.0%): #6 best by win rate, +0.63% avg over 20 plays, 95% wins)"
-C61,Strength (within 1.5% of 24h high) · +0.8%/-2.0%,DOT/USD,2026-12-02 02:58 PM,32.69,32.49,-0.62%,"trigger met - strength: -1.15% from its 24h high (trigger within 1.5%), hourly RSI 57, hourly trend +0.03%, BTC -1.2% in 24h"
-C62,Strength (within 2.5% of 24h high) · +0.8%/-2.0%,DOT/USD,2026-12-02 03:00 PM,99.66,99.2,-0.46%,"trigger met - strength: -1.37% from its 24h high (trigger within 2.5%), hourly RSI 55, hourly trend +0.01%, BTC -1.2% in 24h"
-C63,Strength (within 4.0% of 24h high) · +0.8%/-2.0%,DOT/USD,2026-12-02 03:00 PM,99.7,99.2,-0.50%,"trigger met - strength: -1.37% from its 24h high (trigger within 4.0%), hourly RSI 55, hourly trend +0.01%, BTC -1.2% in 24h"
-C64,Strength (within 1.5% of 24h high) · +0.8%/-3.0%,DOT/USD,2026-12-02 03:00 PM,99.7,99.2,-0.50%,"trigger met - strength: -1.37% from its 24h high (trigger within 1.5%), hourly RSI 55, hourly trend +0.01%, BTC -1.2% in 24h"
-C65,Strength (within 2.5% of 24h high) · +0.8%/-3.0%,DOT/USD,2026-12-02 02:58 PM,99.78,99.2,-0.58%,"trigger met - strength: -1.15% from its 24h high (trigger within 2.5%), hourly RSI 57, hourly trend +0.03%, BTC -1.2% in 24h"
-C66,Strength (within 4.0% of 24h high) · +0.8%/-3.0%,DOT/USD,2026-12-02 02:58 PM,99.78,99.2,-0.58%,"trigger met - strength: -1.15% from its 24h high (trigger within 4.0%), hourly RSI 57, hourly trend +0.03%, BTC -1.2% in 24h"
-C67,Strength (within 1.5% of 24h high) · +1.5%/-2.5%,DOT/USD,2026-12-02 02:58 PM,99.78,99.2,-0.58%,"trigger met - strength: -1.15% from its 24h high (trigger within 1.5%), hourly RSI 57, hourly trend +0.03%, BTC -1.2% in 24h"
-C68,Strength (within 2.5% of 24h high) · +1.5%/-2.5%,AVAX/USD,2026-12-02 08:59 AM,99.59,98.15,-1.45%,"trigger met - strength: -1.80% from its 24h high (trigger within 2.5%), hourly RSI 51, hourly trend +0.00%, BTC -1.2% in 24h"
-C69,Strength (within 4.0% of 24h high) · +1.5%/-2.5%,AVAX/USD,2026-12-02 08:59 AM,99.59,98.15,-1.45%,"trigger met - strength: -1.80% from its 24h high (trigger within 4.0%), hourly RSI 51, hourly trend +0.00%, BTC -1.2% in 24h"
-C70,Strength (within 1.5% of 24h high) · +1.5%/-4.0%,DOT/USD,2026-12-02 02:58 PM,99.78,99.2,-0.58%,"trigger met - strength: -1.15% from its 24h high (trigger within 1.5%), hourly RSI 57, hourly trend +0.03%, BTC -1.2% in 24h"
-C71,Strength (within 2.5% of 24h high) · +1.5%/-4.0%,AVAX/USD,2026-12-02 08:59 AM,99.6,98.15,-1.45%,"trigger met - strength: -1.80% from its 24h high (trigger within 2.5%), hourly RSI 51, hourly trend +0.00%, BTC -1.2% in 24h"
-C72,Strength (within 4.0% of 24h high) · +1.5%/-4.0%,AVAX/USD,2026-12-02 08:59 AM,99.6,98.15,-1.45%,"trigger met - strength: -1.80% from its 24h high (trigger within 4.0%), hourly RSI 51, hourly trend +0.00%, BTC -1.2% in 24h"
+C03,Momentum 0.15% · +0.8%/-3.0%,AVAX/USD,2026-12-02 02:22 PM,77.72,76.96,-0.97%,"trigger met - momentum: +0.31% in 15 min (trigger 0.15%), above its 1h average"
+C05,Momentum 0.15% · +1.5%/-2.5%,AVAX/USD,2026-12-02 09:54 AM,73.41,72.31,-1.51%,"trigger met - momentum: +0.75% in 15 min (trigger 0.15%), above its 1h average"
+C06,Momentum 0.30% · +1.5%/-2.5%,BCH/USD,2026-12-02 09:31 AM,80.89,81.22,+0.41%,"trigger met - momentum: +0.35% in 15 min (trigger 0.30%), above its 1h average"
+C09,Dip RSI<25 · +0.8%/-2.0%,LTC/USD,2026-12-02 04:01 PM,80.39,79.84,-0.68%,trigger not met - closest coin for this rule: 5-minute RSI 31 (trigger <25)
+C10,Dip RSI<30 · +0.8%/-2.0%,XRP/USD,2026-12-02 03:49 PM,72.19,71.7,-0.67%,trigger not met - closest coin for this rule: 5-minute RSI 55 (trigger <30)
+C11,Dip RSI<35 · +0.8%/-2.0%,LTC/USD,2026-12-02 03:00 PM,69.02,67.91,-1.61%,trigger not met - closest coin for this rule: 5-minute RSI 46 (trigger <35)
+C12,Dip RSI<40 · +0.8%/-2.0%,XRP/USD,2026-12-02 03:52 PM,70.22,69.7,-0.73%,trigger not met - closest coin for this rule: 5-minute RSI 58 (trigger <40)
+C13,Dip RSI<25 · +0.8%/-3.0%,SOL/USD,2026-12-02 03:49 PM,98.19,97.28,-0.92%,trigger not met - closest coin for this rule: 5-minute RSI 59 (trigger <25)
+C14,Dip RSI<30 · +0.8%/-3.0%,LTC/USD,2026-12-02 09:59 AM,97.84,95.87,-2.02%,trigger not met - closest coin for this rule: 5-minute RSI 51 (trigger <30)
+C15,Dip RSI<35 · +0.8%/-3.0%,BCH/USD,2026-12-02 08:43 AM,70.53,70.84,+0.44%,trigger not met - closest coin for this rule: 5-minute RSI 59 (trigger <35)
+C16,Dip RSI<40 · +0.8%/-3.0%,SOL/USD,2026-12-02 03:52 PM,62.26,61.64,-1.00%,trigger not met - closest coin for this rule: 5-minute RSI 60 (trigger <40)
+C17,Dip RSI<25 · +1.5%/-2.5%,LTC/USD,2026-12-02 03:02 AM,67.45,65.91,-2.28%,trigger not met - closest coin for this rule: 5-minute RSI 47 (trigger <25)
+C18,Dip RSI<30 · +1.5%/-2.5%,LTC/USD,2026-12-02 10:19 AM,57.42,56.72,-1.21%,trigger not met - closest coin for this rule: 5-minute RSI 34 (trigger <30)
+C19,Dip RSI<35 · +1.5%/-2.5%,LTC/USD,2026-12-02 03:19 PM,58.96,58.31,-1.10%,trigger not met - closest coin for this rule: 5-minute RSI 36 (trigger <35)
+C20,Dip RSI<40 · +1.5%/-2.5%,LTC/USD,2026-12-02 09:54 AM,72.76,71.14,-2.24%,trigger not met - closest coin for this rule: 5-minute RSI 59 (trigger <40)
+C21,Dip RSI<25 · +1.5%/-4.0%,XRP/USD,2026-12-02 09:54 AM,62.79,62.31,-0.77%,trigger not met - closest coin for this rule: 5-minute RSI 60 (trigger <25)
+C22,Dip RSI<30 · +1.5%/-4.0%,LTC/USD,2026-12-02 03:04 AM,90.66,88.71,-2.15%,trigger not met - closest coin for this rule: 5-minute RSI 45 (trigger <30)
+C23,Dip RSI<35 · +1.5%/-4.0%,XRP/USD,2026-12-02 03:02 AM,81.78,79.88,-2.33%,trigger not met - closest coin for this rule: 5-minute RSI 72 (trigger <35)
+C24,Dip RSI<40 · +1.5%/-4.0%,LTC/USD,2026-12-02 03:05 AM,82.6,80.85,-2.13%,trigger not met - closest coin for this rule: 5-minute RSI 47 (trigger <40)
+C25,Follow #1 best,DOT/USD,2026-12-02 03:59 PM,97.56,96.92,-0.66%,"trigger not met - closest coin for this rule: 5-minute RSI 56 (trigger <35) (copying C32 (DOT only · Dip RSI<35 · +1.5%/-2.5%): #1 best by average, +1.50% avg over 5 plays, 100% wins)"
+C28,Follow #4 best,AVAX/USD,2026-12-02 09:59 AM,79.21,78.08,-1.43%,"trigger met - momentum: +0.22% in 15 min (trigger 0.15%), above its 1h average (copying C07 (Momentum 0.15% · +1.5%/-4.0%): #4 best by average, +0.81% avg over 20 plays, 90% wins)"
+C31,DOT only · Dip RSI<35 · +0.8%/-2.0%,DOT/USD,2026-12-02 03:59 PM,99.96,99.3,-0.66%,trigger not met - closest coin for this rule: 5-minute RSI 56 (trigger <35)
+C32,DOT only · Dip RSI<35 · +1.5%/-2.5%,DOT/USD,2026-12-02 03:59 PM,99.96,99.3,-0.66%,trigger not met - closest coin for this rule: 5-minute RSI 56 (trigger <35)
+C35,LTC only · Dip RSI<35 · +0.8%/-2.0%,LTC/USD,2026-12-02 04:01 PM,98.29,97.62,-0.68%,"trigger met - dip: 5-minute RSI 31 (trigger <35), -0.39% in 15 min"
+C36,LTC only · Dip RSI<35 · +1.5%/-2.5%,LTC/USD,2026-12-02 04:01 PM,97.34,96.68,-0.68%,"trigger met - dip: 5-minute RSI 31 (trigger <35), -0.39% in 15 min"
+C37,LTC only · Momentum 0.15% · +0.8%/-2.0%,LTC/USD,2026-12-02 09:31 AM,99.6,97.7,-1.91%,"trigger met - momentum: +0.26% in 15 min (trigger 0.15%), above its 1h average"
+C38,LTC only · Momentum 0.15% · +1.5%/-2.5%,LTC/USD,2026-12-02 03:01 AM,99.41,97.23,-2.19%,"trigger met - momentum: +0.36% in 15 min (trigger 0.15%), above its 1h average"
+C39,AVAX only · Dip RSI<35 · +0.8%/-2.0%,AVAX/USD,2026-12-02 11:12 AM,99.47,98.59,-0.89%,trigger not met - closest coin for this rule: 5-minute RSI 55 (trigger <35)
+C40,AVAX only · Dip RSI<35 · +1.5%/-2.5%,AVAX/USD,2026-12-02 09:59 AM,99.8,98.44,-1.37%,trigger not met - closest coin for this rule: 5-minute RSI 53 (trigger <35)
+C41,AVAX only · Momentum 0.15% · +0.8%/-2.0%,AVAX/USD,2026-12-02 11:12 AM,99.47,98.59,-0.89%,"trigger met - momentum: +0.22% in 15 min (trigger 0.15%), above its 1h average"
+C42,AVAX only · Momentum 0.15% · +1.5%/-2.5%,AVAX/USD,2026-12-02 09:59 AM,99.81,98.44,-1.38%,"trigger met - momentum: +0.22% in 15 min (trigger 0.15%), above its 1h average"
+C43,BCH only · Dip RSI<35 · +0.8%/-2.0%,BCH/USD,2026-12-02 04:08 PM,99.1,98.77,-0.34%,trigger not met - closest coin for this rule: 5-minute RSI 52 (trigger <35)
+C44,BCH only · Dip RSI<35 · +1.5%/-2.5%,BCH/USD,2026-12-02 03:25 AM,99.98,99.97,-0.01%,trigger not met - closest coin for this rule: 5-minute RSI 60 (trigger <35)
+C46,BCH only · Momentum 0.15% · +1.5%/-2.5%,BCH/USD,2026-12-02 09:30 AM,99.89,100.39,+0.50%,"trigger met - momentum: +0.27% in 15 min (trigger 0.15%), above its 1h average"
+C47,Dip RSI<30 · +0.8%/-1.0% tight,SOL/USD,2026-12-02 04:01 PM,98.41,97.93,-0.48%,trigger not met - closest coin for this rule: 5-minute RSI 40 (trigger <30)
+C48,Dip RSI<35 · +0.8%/-1.0% tight,LTC/USD,2026-12-02 04:06 PM,94.04,93.37,-0.72%,"trigger met - dip: 5-minute RSI 30 (trigger <35), -0.41% in 15 min"
+C51,Dip RSI<30 · +1.5%/-1.5% tight,LTC/USD,2026-12-02 03:35 PM,99.21,98.11,-1.10%,trigger not met - closest coin for this rule: 5-minute RSI 36 (trigger <30)
+C52,Dip RSI<35 · +1.5%/-1.5% tight,LTC/USD,2026-12-02 03:06 PM,99.1,98.11,-1.00%,"trigger met - dip: 5-minute RSI 32 (trigger <35), -0.60% in 15 min"
+C55,Follow #1 best win rate,DOT/USD,2026-12-02 03:59 PM,99.91,99.3,-0.62%,"trigger not met - closest coin for this rule: 5-minute RSI 56 (trigger <35) (copying C32 (DOT only · Dip RSI<35 · +1.5%/-2.5%): #1 best by win rate, +1.50% avg over 5 plays, 100% wins)"
+C60,Follow #6 best win rate,DOT/USD,2026-12-02 03:59 PM,99.91,99.3,-0.62%,"trigger not met - closest coin for this rule: 5-minute RSI 56 (trigger <35) (copying C31 (DOT only · Dip RSI<35 · +0.8%/-2.0%): #6 best by win rate, +0.66% avg over 20 plays, 95% wins)"
+C61,Strength (within 1.5% of 24h high) · +0.8%/-2.0%,DOT/USD,2026-12-02 03:59 PM,99.91,99.3,-0.62%,"trigger met - strength: -0.89% from its 24h high (trigger within 1.5%), hourly RSI 61, hourly trend +0.09%, BTC -1.3% in 24h"
+C62,Strength (within 2.5% of 24h high) · +0.8%/-2.0%,DOT/USD,2026-12-02 03:59 PM,99.91,99.3,-0.62%,"trigger met - strength: -0.89% from its 24h high (trigger within 2.5%), hourly RSI 61, hourly trend +0.09%, BTC -1.3% in 24h"
+C63,Strength (within 4.0% of 24h high) · +0.8%/-2.0%,DOT/USD,2026-12-02 03:59 PM,99.91,99.3,-0.62%,"trigger met - strength: -0.89% from its 24h high (trigger within 4.0%), hourly RSI 61, hourly trend +0.09%, BTC -1.3% in 24h"
+C64,Strength (within 1.5% of 24h high) · +0.8%/-3.0%,DOT/USD,2026-12-02 03:59 PM,28.18,28.0,-0.62%,"trigger met - strength: -0.89% from its 24h high (trigger within 1.5%), hourly RSI 61, hourly trend +0.09%, BTC -1.3% in 24h"
+C65,Strength (within 2.5% of 24h high) · +0.8%/-3.0%,DOT/USD,2026-12-02 04:01 PM,99.8,99.3,-0.50%,"trigger met - strength: -1.00% from its 24h high (trigger within 2.5%), hourly RSI 61, hourly trend +0.08%, BTC -1.1% in 24h"
+C66,Strength (within 4.0% of 24h high) · +0.8%/-3.0%,DOT/USD,2026-12-02 03:59 PM,99.88,99.3,-0.59%,"trigger met - strength: -0.89% from its 24h high (trigger within 4.0%), hourly RSI 61, hourly trend +0.09%, BTC -1.3% in 24h"
+C67,Strength (within 1.5% of 24h high) · +1.5%/-2.5%,DOT/USD,2026-12-02 03:59 PM,99.88,99.3,-0.59%,"trigger met - strength: -0.89% from its 24h high (trigger within 1.5%), hourly RSI 61, hourly trend +0.09%, BTC -1.3% in 24h"
+C68,Strength (within 2.5% of 24h high) · +1.5%/-2.5%,AVAX/USD,2026-12-02 08:59 AM,99.59,98.07,-1.53%,"trigger met - strength: -1.80% from its 24h high (trigger within 2.5%), hourly RSI 51, hourly trend +0.00%, BTC -1.2% in 24h"
+C69,Strength (within 4.0% of 24h high) · +1.5%/-2.5%,AVAX/USD,2026-12-02 08:59 AM,99.59,98.07,-1.53%,"trigger met - strength: -1.80% from its 24h high (trigger within 4.0%), hourly RSI 51, hourly trend +0.00%, BTC -1.2% in 24h"
+C70,Strength (within 1.5% of 24h high) · +1.5%/-4.0%,DOT/USD,2026-12-02 03:59 PM,99.88,99.3,-0.59%,"trigger met - strength: -0.89% from its 24h high (trigger within 1.5%), hourly RSI 61, hourly trend +0.09%, BTC -1.3% in 24h"
+C71,Strength (within 2.5% of 24h high) · +1.5%/-4.0%,AVAX/USD,2026-12-02 08:59 AM,99.6,98.07,-1.53%,"trigger met - strength: -1.80% from its 24h high (trigger within 2.5%), hourly RSI 51, hourly trend +0.00%, BTC -1.2% in 24h"
+C72,Strength (within 4.0% of 24h high) · +1.5%/-4.0%,AVAX/USD,2026-12-02 08:59 AM,99.6,98.07,-1.53%,"trigger met - strength: -1.80% from its 24h high (trigger within 4.0%), hourly RSI 51, hourly trend +0.00%, BTC -1.2% in 24h"
