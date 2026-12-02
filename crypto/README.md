@@ -1,6 +1,6 @@
-# Crypto $100 accounts - updated Tue Dec 01, 08:19 PM ET
+# Crypto $100 accounts - updated Tue Dec 01, 09:19 PM ET
 
-All 30 crypto accounts: **$2,329.55** (-670.45, -22.35%) | 2670 plays finished
+All 30 crypto accounts: **$2,328.00** (-672.00, -22.40%) | 2671 plays finished
 
 | Account | Rule | Balance | Gain | Plays | Wins | Now |
 |---|---|---|---|---|---|---|
@@ -13,29 +13,30 @@ All 30 crypto accounts: **$2,329.55** (-670.45, -22.35%) | 2670 plays finished
 | C07 | Momentum 0.15% · +1.5%/-4.0% | $102.60 | +2.60% | 63 | 40 | Waiting for a signal |
 | C08 | Momentum 0.30% · +1.5%/-4.0% | $90.76 | -9.24% | 36 | 20 | Waiting for a signal | fresh $100 start 2026-11-11 after a bookkeeping bug |
 | C09 | Dip RSI<25 · +0.8%/-2.0% | $80.76 | -19.24% | 135 | 96 | Holding DOGE/USD (-1.76%) |
-| C10 | Dip RSI<30 · +0.8%/-2.0% | $69.43 | -30.57% | 142 | 93 | Holding BCH/USD (-1.89%) |
+| C10 | Dip RSI<30 · +0.8%/-2.0% | $69.35 | -30.65% | 143 | 93 | Holding AVAX/USD (-0.14%) |
 | C11 | Dip RSI<35 · +0.8%/-2.0% | $65.01 | -34.99% | 133 | 87 | Holding DOGE/USD (-1.51%) |
 | C12 | Dip RSI<40 · +0.8%/-2.0% | $69.31 | -30.69% | 157 | 103 | Holding DOGE/USD (-1.39%) |
-| C13 | Dip RSI<25 · +0.8%/-3.0% | $91.51 | -8.49% | 100 | 75 | Holding SOL/USD (-1.67%) |
+| C13 | Dip RSI<25 · +0.8%/-3.0% | $91.36 | -8.64% | 100 | 75 | Holding SOL/USD (-1.82%) |
 | C14 | Dip RSI<30 · +0.8%/-3.0% | $96.35 | -3.65% | 78 | 62 | Holding AVAX/USD (-1.83%) |
 | C15 | Dip RSI<35 · +0.8%/-3.0% | $67.90 | -32.10% | 85 | 53 | Holding AVAX/USD (-0.68%) |
-| C16 | Dip RSI<40 · +0.8%/-3.0% | $59.97 | -40.03% | 82 | 52 | Holding LTC/USD (-2.44%) |
+| C16 | Dip RSI<40 · +0.8%/-3.0% | $59.75 | -40.25% | 82 | 52 | Holding LTC/USD (-2.80%) |
 | C17 | Dip RSI<25 · +1.5%/-2.5% | $65.80 | -34.20% | 79 | 35 | Holding DOGE/USD (-1.48%) |
-| C18 | Dip RSI<30 · +1.5%/-2.5% | $58.61 | -41.39% | 115 | 53 | Holding LTC/USD (-1.45%) |
-| C19 | Dip RSI<35 · +1.5%/-2.5% | $60.24 | -39.76% | 106 | 51 | Holding LTC/USD (-0.62%) |
-| C20 | Dip RSI<40 · +1.5%/-2.5% | $71.84 | -28.16% | 88 | 43 | Holding LTC/USD (-1.88%) |
-| C21 | Dip RSI<25 · +1.5%/-4.0% | $66.87 | -33.13% | 58 | 30 | Holding XRP/USD (+2.81%) |
+| C18 | Dip RSI<30 · +1.5%/-2.5% | $58.39 | -41.61% | 115 | 53 | Holding LTC/USD (-1.82%) |
+| C19 | Dip RSI<35 · +1.5%/-2.5% | $60.02 | -39.98% | 106 | 51 | Holding LTC/USD (-0.98%) |
+| C20 | Dip RSI<40 · +1.5%/-2.5% | $71.58 | -28.42% | 88 | 43 | Holding LTC/USD (-2.25%) |
+| C21 | Dip RSI<25 · +1.5%/-4.0% | $66.85 | -33.15% | 58 | 30 | Holding XRP/USD (+2.34%) |
 | C22 | Dip RSI<30 · +1.5%/-4.0% | $88.57 | -11.43% | 64 | 40 | Holding DOGE/USD (-1.48%) |
 | C23 | Dip RSI<35 · +1.5%/-4.0% | $79.41 | -20.59% | 65 | 36 | Holding DOGE/USD (-1.61%) |
-| C24 | Dip RSI<40 · +1.5%/-4.0% | $82.46 | -17.54% | 67 | 39 | Holding XRP/USD (-1.39%) |
+| C24 | Dip RSI<40 · +1.5%/-4.0% | $82.09 | -17.91% | 67 | 39 | Holding XRP/USD (-1.85%) |
 | C25 | Follow #1 best | $95.87 | -4.13% | 86 | 61 | Holding DOGE/USD (-1.64%) |
 | C26 | Follow #2 best | $87.42 | -12.58% | 53 | 38 | Holding DOGE/USD (-1.23%) | fresh $100 start 2026-11-13 after a bookkeeping bug |
 | C27 | Follow #3 best | $85.76 | -14.24% | 92 | 58 | Holding AVAX/USD (-1.64%) |
 | C28 | Follow #4 best | $76.46 | -23.54% | 99 | 65 | Holding DOGE/USD (-1.48%) |
 | C29 | Follow #5 best | $83.38 | -16.62% | 103 | 72 | Holding DOGE/USD (-1.48%) |
-| C30 | Follow #6 best | $74.82 | -25.18% | 90 | 57 | Holding XRP/USD (+1.00%) |
+| C30 | Follow #6 best | $74.81 | -25.19% | 90 | 57 | Holding XRP/USD (+0.53%) |
 
 **Latest plays:**
+- C10 BCH/USD: -1.86% ($-1.29), sold 09:19 PM ET
 - C15 DOGE/USD: -3.11% ($-2.19), sold 07:19 PM ET
 - C27 DOT/USD: +0.80% ($+0.69), sold 04:30 PM ET by its take profit
 - C14 AVAX/USD: +0.80% ($+0.77), sold 03:55 PM ET by its take profit
@@ -45,7 +46,6 @@ All 30 crypto accounts: **$2,329.55** (-670.45, -22.35%) | 2670 plays finished
 - C08 LTC/USD: +1.50% ($+1.34), sold 02:44 PM ET by its take profit
 - C19 LTC/USD: +1.50% ($+0.89), sold 02:44 PM ET by its take profit
 - C04 LTC/USD: +0.80% ($+0.65), sold 02:44 PM ET by its take profit
-- C02 LTC/USD: +0.80% ($+0.58), sold 02:44 PM ET by its take profit
 
 **Best accounts so far** (3+ plays):
 - C01 Momentum 0.15% · +0.8%/-2.0%: +0.67% avg, 20 plays, 95% wins
@@ -64,13 +64,13 @@ All 30 crypto accounts: **$2,329.55** (-670.45, -22.35%) | 2670 plays finished
 
 **What's working** (plays since 2026-11-13):
 - Trigger met: 705 plays, 72% wins, -0.10% avg
-- Trigger not met (closest coin): 948 plays, 74% wins, -0.05% avg
-- Stop -2.0%: 580 plays, 74% wins, -0.13% avg
+- Trigger not met (closest coin): 949 plays, 73% wins, -0.05% avg
+- Stop -2.0%: 581 plays, 74% wins, -0.13% avg
 - Stop -2.5%: 319 plays, 68% wins, +0.02% avg
 - Stop -3.0%: 415 plays, 80% wins, -0.11% avg
 - Stop -4.0%: 242 plays, 73% wins, -0.06% avg
 - Momentum: 388 plays, 72% wins, +0.00% avg
-- Dip: 1265 plays, 73% wins, -0.09% avg
+- Dip: 1266 plays, 73% wins, -0.10% avg
 Every play with why it bought and sold: trades.csv in the crypto folder of the trading-data branch.
 
 - [strategies.csv](strategies.csv): **which scalping rule earns the most per trade?** (needs 30+ trades and a profit after fees)
