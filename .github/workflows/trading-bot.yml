@@ -132,14 +132,14 @@ jobs:
         run: python main.py evolve
 
       # ---- Trading ----
-      # Main + penny agents, one cycle every 2 minutes until the deadline (public repo),
+      # Main + penny agents, one cycle every minute (~37 s each) until the deadline (public repo),
       # or a single cycle (private repo).
       - name: Stock agents (main + penny)
         id: main
         if: steps.guard.outputs.mode == 'trade'
         continue-on-error: true
         run: >-
-          python3 ../.github/scripts/repeat.py "${{ steps.guard.outputs.until }}" 120
+          python3 ../.github/scripts/repeat.py "${{ steps.guard.outputs.until }}" 60
           "python main.py once" "python -m penny.main once"
 
       - name: Account status and end-of-day recap
