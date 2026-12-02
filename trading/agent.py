@@ -118,7 +118,8 @@ def run_cycle():
     # results compare their rules on the same trades.
     now_mins = strategies.et_minutes()
     for symbol, prob, features in signals:
-        info = {"rsi": features.get("rsi"), "d5": features.get("return_5d"), "mins": now_mins}
+        info = {"rsi": features.get("rsi"), "d5": features.get("return_5d"), "mins": now_mins,
+                **broker.intraday_snapshot(symbol, data_client)}
         for strat in strategies.STRATEGIES:
             if not strat.accepts(AGENT, info):
                 continue

@@ -1,7 +1,7 @@
 # Trading AI Agents (paper trading, separate $100 accounts)
 
 The bots trade an Alpaca **paper (fake money)** account split into **60 separate $100
-accounts**: A01-A30 trade regular stocks (main bot), A31-A60 trade penny stocks. Each account makes one trade at a time with all of its money, but
+accounts**: A31-A42 trade penny stocks, the rest (A01-A30, A43-A60) regular stocks (main bot). Each account makes one trade at a time with all of its money, but
 **never more than $100 per trade** until it grows to $1,000. From then on a trade can use
 25% of the account's balance (never less than $100). Every account keeps its own gains and losses, so you get many independent $100
 track records to learn from.
@@ -17,21 +17,23 @@ The accounts are split into groups that trade with different rules (`strategies.
 buy signal is offered to every group that accepts it, so the groups' results compare their
 rules on the same trades.
 
-**Round 5 (from Nov 24):** regular and penny stocks each get their own 30-account batch with
-five groups and its own control, so the two bots no longer share accounts.
+**Round 6 (from Dec 2):** built on the technical-analysis study (`analysis/README.md` on the
+`trading-data` branch). Large stocks won after hard intraday sell-offs and big 5-day drops,
+and lost when already up on the day. No indicator showed an edge for penny stocks, so the penny
+batch shrinks to two groups and A43-A60 trade large-stock dips instead.
 
 | Group | Accounts | Rules |
 |---|---|---|
 | M0 Stocks control | A01-A06 | old baseline, unfiltered: -2%/+3%/3 days |
-| M1 Stocks pullback | A07-A12 | buys only after a 3-12% 5-day dip, after 10:30 AM; -2%/+3%/3 days |
-| M2 Stocks pullback, wide exits | A13-A18 | same buys; -4%/+8%/3 days |
-| M3 Stocks wide targets | A19-A24 | any buy after 10:30 AM; -3%/+8%/5 days (let winners run, like A10) |
-| M4 Stocks oversold | A25-A30 | RSI < 35, after 10:30 AM; -3%/+6%/3 days |
-| Q0 Penny control | A31-A36 | old baseline, unfiltered: -3%/+5%/2 days |
-| Q1 Penny pullback | A37-A42 | 3-12% 5-day dip, after 10:30; -3%/+5%/3 days |
-| Q2 Penny pullback, wide exits | A43-A48 | same buys; -6%/+10%/3 days |
-| Q3 Penny pullback, low score | A49-A54 | pullback + model only mildly sure (margin < 0.3); -6%/+10%/3 days |
-| Q4 Penny low score | A55-A60 | margin < 0.3, 5-day move -20% to +5%; -3%/+5%/3 days |
+| M1 Stocks deep intraday dip | A07-A12 | 5-minute RSI < 30 and not up today; -2%/+3%/3 days |
+| M2 Same, wide exits | A13-A18 | same buys; -4%/+8%/3 days |
+| M3 Stocks wide targets | A19-A24 | any buy after 10:30 AM; -3%/+8%/5 days |
+| M4 Stocks oversold | A25-A30 | daily RSI < 35, after 10:30 AM; -3%/+6%/3 days |
+| Q0 Penny control | A31-A36 | old baseline (model's top choice is BUY): -3%/+5%/2 days |
+| Q1 Penny pullback | A37-A42 | 3-12% 5-day dip, after 10:30, also near-BUY picks; -3%/+5%/3 days |
+| M5 Stocks deep dip, afternoon | A43-A48 | 5-minute RSI < 30, not up today, after 2 PM; -3%/+6%/3 days |
+| M6 Stocks big 5-day drop | A49-A54 | 5-day move -20% to -12%, not up today; -3%/+6%/3 days |
+| M7 Same, wide exits | A55-A60 | same buys; -3%/+8%/5 days |
 
 All groups except the controls only buy when Alpaca can hold the stop loss and take profit
 (whole shares), and the penny model can't sell for them.
@@ -46,7 +48,7 @@ a group in `strategies.py` and move `STRATEGY_START` in `config.py` forward.
 
 ## Building on the winners (`evolution.py`)
 
-Every Monday's morning prep checks each batch (regular M0-M4, penny Q0-Q4) on its own. If a
+Every Monday's morning prep checks each batch (regular M0-M7, penny Q0-Q1) on its own. If a
 batch's best group has **30+ finished trades** under its current rules and beats its control
 (M0 / Q0), the batch's **weakest** group (15+ trades, unchanged
 for 2+ weeks) copies the winner's rules with **one tweak**, in turn:
