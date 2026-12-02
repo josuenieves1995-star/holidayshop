@@ -33,7 +33,7 @@ permissions:
 jobs:
   trade:
     runs-on: ubuntu-latest
-    timeout-minutes: 8   # hard ceiling per run so a stuck run can't burn minutes
+    timeout-minutes: 25   # private repo: one short cycle; public: ~12 minutes of cycles
     defaults:
       run:
         working-directory: trading
@@ -57,7 +57,8 @@ jobs:
           FORCE: ${{ inputs.force }}
           FORCE_PREP: ${{ inputs.prep }}
           PREP_RUN: ${{ github.event.schedule == '7 13 * * 1-5' }}
-          MAX_MONTHLY_MINUTES: "1800"   # free tier is 2,000; crypto stops at 1,600
+          MAX_MONTHLY_MINUTES: "1800"   # private repo only: free tier is 2,000; crypto stops at 1,600
+          LOOP_MINUTES: "12"            # public repo: trade for 12 minutes per run (runs start every 15)
         run: python3 .github/scripts/trading_guard.py
 
       - uses: actions/setup-python@v5
@@ -131,17 +132,15 @@ jobs:
         run: python main.py evolve
 
       # ---- Trading ----
-      - name: Main stock agent
+      # Main + penny agents, one cycle every 2 minutes until the deadline (public repo),
+      # or a single cycle (private repo).
+      - name: Stock agents (main + penny)
         id: main
         if: steps.guard.outputs.mode == 'trade'
         continue-on-error: true
-        run: python main.py once
-
-      - name: Penny stock agent
-        id: penny
-        if: steps.guard.outputs.mode == 'trade'
-        continue-on-error: true
-        run: python -m penny.main once
+        run: >-
+          python3 ../.github/scripts/repeat.py "${{ steps.guard.outputs.until }}" 120
+          "python main.py once" "python -m penny.main once"
 
       - name: Account status and end-of-day recap
         if: steps.guard.outputs.mode == 'trade'

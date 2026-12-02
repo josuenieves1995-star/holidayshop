@@ -1,7 +1,9 @@
 """
 Runs first in every trading-bot job (standard library only, so it's fast).
 Decides whether the rest of the job should run:
-  1. Stop if this month's estimated Actions minutes for the repo are near the cap.
+  1. Stop if this month's estimated Actions minutes for the repo are near the cap. A public
+     repo has free, unlimited minutes: no cap, and the job keeps trading for LOOP_MINUTES
+     (writes until=<epoch> for repeat.py; until=0 = one cycle).
   2. mode=trade while the market is open (always, with ALWAYS_OPEN=true for crypto),
      mode=prep in the ~2 hours before it opens (morning scan, retrain and briefing),
      otherwise skip.
@@ -11,6 +13,7 @@ import json
 import math
 import os
 import re
+import time
 import urllib.request
 from datetime import datetime, timezone
 
@@ -45,6 +48,16 @@ def minutes_used_this_month() -> int:
         page += 1
 
 
+def repo_is_public() -> bool:
+    repo, token = os.environ["GITHUB_REPOSITORY"], os.environ["GITHUB_TOKEN"]
+    try:
+        return get(f"https://api.github.com/repos/{repo}", {
+            "Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}).get("private") is False
+    except Exception as e:  # unsure = treat as private (keep the cap)
+        print(f"(couldn't read repo visibility: {e})")
+        return False
+
+
 def market_mode() -> str:
     if os.getenv("ALWAYS_OPEN") == "true":  # crypto trades 24/7: no clock check needed
         return "trade"
@@ -69,8 +82,9 @@ def _parse(ts: str) -> datetime:
 
 
 def main():
+    public = repo_is_public()
     used = minutes_used_this_month()
-    if used >= CAP:
+    if not public and used >= CAP:
         mode, why = "skip", f"Monthly safety cap reached ({used}/{CAP} min) - bot paused until next month."
     else:
         mode = market_mode()
@@ -81,10 +95,16 @@ def main():
         why = {"trade": "Market open - trading.", "prep": "Before the open - morning prep.",
                "skip": "Market closed - nothing to do."}[mode]
 
-    msg = f"{why} Actions minutes this month: ~{used} of {CAP} cap (GitHub free tier: 2,000)."
+    loop = int(os.getenv("LOOP_MINUTES", "0")) if public else 0
+    until = int(time.time()) + loop * 60 if loop else 0
+    if public:
+        msg = (f"{why} Public repo: Actions minutes are free (~{used} used this month), "
+               + (f"trading for {loop} minutes." if loop else "one cycle."))
+    else:
+        msg = f"{why} Actions minutes this month: ~{used} of {CAP} cap (GitHub free tier: 2,000)."
     print(msg)
     with open(os.environ["GITHUB_OUTPUT"], "a") as f:
-        f.write(f"mode={mode}\nrun={'false' if mode == 'skip' else 'true'}\n")
+        f.write(f"mode={mode}\nrun={'false' if mode == 'skip' else 'true'}\nuntil={until}\n")
     with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
         f.write(msg + "\n")
 
