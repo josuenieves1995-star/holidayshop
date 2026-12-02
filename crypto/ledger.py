@@ -130,6 +130,7 @@ class Account:
 class Ledger:
     accounts: dict
     holdings: dict = field(default_factory=dict)   # account id -> Holding
+    dropped: list = field(default_factory=list)    # holdings freed: coins no longer at Alpaca
 
     def balance(self, acct: Account, prices: dict) -> float:
         h = self.holdings.get(acct.id)
@@ -258,6 +259,8 @@ def load(client: TradingClient | None = None) -> Ledger:
             acct.cash += qty * px * (1 - FEE)
             print(f"[Crypto] {acct_id}: credited an untracked {sym} sale (${qty * px:.2f})")
 
+    _drop_missing(book, client)
+
     for o in _bot_orders(client, QueryOrderStatus.OPEN):
         acct = accounts.get(_account_of(o["client_order_id"]) or "")
         if acct is None:
@@ -279,6 +282,34 @@ def load(client: TradingClient | None = None) -> Ledger:
             acct.cash -= (float(o.get("notional") or 0)
                           or float(o.get("qty") or 0) * float(o.get("limit_price") or 0)) * (1 + FEE)
     return book
+
+
+def _drop_missing(book: Ledger, client: TradingClient):
+    """Free holdings whose coins are no longer in the Alpaca account (another account's sale
+    used them). Without this the account keeps trying to sell coins it doesn't have and can
+    never trade again. Newest holdings keep the coins; the money goes back at cost, so no
+    fake gain or loss is recorded."""
+    try:
+        held = account_qty(client)
+    except Exception as e:  # never block a run on this check
+        print(f"[Crypto] (position check skipped: {e})")
+        return
+    by_sym: dict[str, list] = {}
+    for h in book.holdings.values():
+        by_sym.setdefault(h.symbol, []).append(h)
+    for sym, hs in by_sym.items():
+        left = held.get(sym, 0.0)
+        for h in sorted(hs, key=lambda x: x.opened_at or datetime.min.replace(tzinfo=timezone.utc), reverse=True):
+            if left >= h.qty * 0.99 - EPS:
+                left -= h.qty
+                continue
+            acct = book.accounts[h.account]
+            acct.cash += h.cost
+            acct.symbol = None
+            book.dropped.append(h)
+            del book.holdings[h.account]
+            print(f"[Crypto] {h.account}: {sym} isn't in the Alpaca account anymore - account freed "
+                  f"(${h.cost:.2f} back at cost)")
 
 
 def account_qty(client: TradingClient) -> dict[str, float]:

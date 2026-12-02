@@ -1,5 +1,5 @@
 """
-One crypto scalping cycle (runs every hour, 24/7):
+One crypto scalping cycle (runs every ~30 seconds, 24/7):
   1. log trades Alpaca's take-profit orders sold since the last run,
   2. check the exit that isn't waiting at Alpaca (and the 24h safety limit),
   3. let each strategy group buy the coins its rule picks on 5-minute bars,

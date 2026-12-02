@@ -170,10 +170,10 @@ def record_entry(account: str, strategy: str, symbol: str, dollars: float, price
     _save(OPEN_PATH, trades)
     if guard == "stop":
         plan = (f"stop loss -{stop:.1%} after fees (order waits at Alpaca), "
-                f"take profit +{target:.1%} after fees (checked every hour), safety limit {hold_hours:.0f}h")
+                f"take profit +{target:.1%} after fees (checked every 30 seconds), safety limit {hold_hours:.0f}h")
     else:
         plan = (f"take profit +{target:.1%} after fees (order waits at Alpaca), "
-                f"stop loss -{stop:.1%} after fees (checked every hour), safety limit {hold_hours:.0f}h")
+                f"stop loss -{stop:.1%} after fees (checked every 30 seconds), safety limit {hold_hours:.0f}h")
     post(f"🟢 **BUY {symbol}** - account **{account}** [{strategy}] (${balance:.2f}) puts ${dollars:.2f} in "
          f"@ ~${price:,.6g}\n🕒 {_fmt(t)}\n**Why:** {reason}\n**Plan:** {plan}")
 
