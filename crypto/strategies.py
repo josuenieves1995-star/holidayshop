@@ -21,7 +21,7 @@ Added Dec 2 (stops are now checked every 30 seconds, not hourly):
 
 Each family pairs 4 trigger levels with a small and a big take profit / stop. The take
 profit is placed at Alpaca right after the buy, so it fills the moment the price gets
-there; the stop is checked every hourly run. Targets and stops are after the 0.25% fee
+there; the stop is checked every cycle (~30 seconds). Targets and stops are after the 0.25% fee
 per buy and per sell. A 24-hour limit only frees an account that got stuck.
 
 To try new levels, edit the lists below and move STRATEGY_START in config.py forward.
@@ -84,7 +84,7 @@ EXIT_PAIRS = [(0.008, 0.020), (0.008, 0.030), (0.015, 0.025), (0.015, 0.040)]   
 
 
 def _family(rule: str, first: int, levels: list, label) -> list:
-    """Every trigger level x exit pair; the take profit waits at Alpaca, the stop is checked hourly."""
+    """Every trigger level x exit pair; the take profit waits at Alpaca, the stop is checked every cycle."""
     out, n = [], first
     for target, stop in EXIT_PAIRS:
         for lv in levels:
