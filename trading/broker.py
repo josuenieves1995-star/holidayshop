@@ -4,7 +4,11 @@ from alpaca.trading.client import TradingClient
 from alpaca.trading.requests import MarketOrderRequest
 from alpaca.trading.enums import OrderSide, TimeInForce
 from alpaca.data.historical import StockHistoricalDataClient
-from alpaca.data.requests import StockLatestTradeRequest
+from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
+
+from alpaca.data.requests import StockBarsRequest, StockLatestTradeRequest
+from alpaca.data.timeframe import TimeFrame, TimeFrameUnit
 from config import ALPACA_API_KEY, ALPACA_SECRET_KEY, PAPER
 from ledger import new_order_id
 
@@ -116,3 +120,29 @@ def release_legs(raw_client: TradingClient, leg_ids: list[str]) -> bool:
             return True
         time.sleep(1)
     return False
+
+
+def intraday_snapshot(symbol: str, data_client: StockHistoricalDataClient) -> dict:
+    """Today's picture from 5-minute bars: rsi5m (14-bar RSI) and today (move vs the
+    previous session's last price). Empty dict if the data isn't there."""
+    try:
+        end = datetime.now(timezone.utc)
+        raw = data_client.get_stock_bars(StockBarsRequest(
+            symbol_or_symbols=symbol, timeframe=TimeFrame(5, TimeFrameUnit.Minute),
+            start=end - timedelta(days=5), end=end, feed="iex"))
+        bars = sorted(raw.data.get(symbol, []), key=lambda b: b.timestamp)
+        if len(bars) < 20:
+            return {}
+        closes = [float(b.close) for b in bars]
+        gains = losses = 0.0
+        for a, b in zip(closes[-15:-1], closes[-14:]):
+            gains += max(b - a, 0.0)
+            losses += max(a - b, 0.0)
+        rsi = 100.0 if losses == 0 else 100 - 100 / (1 + gains / losses)
+        et = ZoneInfo("America/New_York")
+        today = end.astimezone(et).date()
+        prev = [b for b in bars if b.timestamp.astimezone(et).date() < today]
+        move = closes[-1] / float(prev[-1].close) - 1 if prev else None
+        return {"rsi5m": rsi, "today": move}
+    except Exception:
+        return {}

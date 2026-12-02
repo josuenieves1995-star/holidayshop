@@ -32,17 +32,49 @@ def fast_indicators(bars: list[dict]) -> dict | None:
     }
 
 
+def trend_indicators(bars: list[dict]) -> dict:
+    """The "strength" picture from ~2 days of 5-minute bars (oldest first): how far below its
+    24-hour high, hourly RSI, and the slope of the hourly 20-period average over 4 hours.
+    The technical-analysis study found these separate winners from losers best."""
+    if len(bars) < 288:
+        return {}
+    df = pd.DataFrame(bars)
+    df["t"] = pd.to_datetime(df["t"], utc=True)
+    df = df.set_index("t").sort_index()
+    close, high = df["c"].astype(float), df["h"].astype(float)
+    hourly = close.resample("1h").last().dropna()
+    if len(hourly) and hourly.index[-1] + timedelta(hours=1) > df.index[-1] + timedelta(minutes=5):
+        hourly = hourly.iloc[:-1]   # the current hour hasn't closed yet
+    if len(hourly) < 25:
+        return {}
+    ema20 = hourly.ewm(span=20, adjust=False).mean()
+    return {
+        "below_high24": float(close.iloc[-1] / high.iloc[-288:].max() - 1),
+        "rsi_1h": float(_rsi(hourly).iloc[-1]),
+        "ema20_1h_slope": float(ema20.iloc[-1] / ema20.iloc[-5] - 1),
+        "ret24": float(close.iloc[-1] / close.iloc[-288] - 1),
+    }
+
+
+MARKET = "BTC/USD"   # not traded, but its 24-hour move tells whether the whole market is falling
+
+
 def fetch_signals(symbols: list[str]) -> dict[str, dict]:
-    """symbol -> {"symbol", "fast": 5-minute indicators}, for every symbol with enough data."""
+    """symbol -> {"symbol", "fast": 5-minute indicators, "trend": strength indicators,
+    "btc24": BTC's 24-hour move}, for every symbol with enough data."""
     client = CryptoHistoricalDataClient(ALPACA_API_KEY, ALPACA_SECRET_KEY, raw_data=True)
     end = datetime.now(timezone.utc)
     raw = client.get_crypto_bars(CryptoBarsRequest(
-        symbol_or_symbols=symbols, timeframe=TimeFrame(5, TimeFrameUnit.Minute),
-        start=end - timedelta(hours=4), end=end,
+        symbol_or_symbols=sorted(set(symbols) | {MARKET}), timeframe=TimeFrame(5, TimeFrameUnit.Minute),
+        start=end - timedelta(hours=48), end=end,
     )) or {}
+    btc = trend_indicators(sorted(raw.get(MARKET, []), key=lambda b: b["t"])).get("ret24")
     out = {}
     for sym, bars in raw.items():
-        fast = fast_indicators(sorted(bars, key=lambda b: b["t"]))
+        if sym not in symbols:
+            continue
+        bars = sorted(bars, key=lambda b: b["t"])
+        fast = fast_indicators(bars[-60:])
         if fast:
-            out[sym] = {"symbol": sym, "fast": fast}
+            out[sym] = {"symbol": sym, "fast": fast, "trend": trend_indicators(bars), "btc24": btc}
     return out

@@ -13,6 +13,9 @@ Added Dec 2 (stops are now checked every 30 seconds, not hourly):
   88-97% of plays), with a dip or momentum trigger and a small or big exit
 - C47-C54 tight stops: -1.0% / -1.5% stops, worth retesting now that they are watched
   every 30 seconds (round 3's tight stops were only checked hourly)
+- C61-C72 strength (added Dec 2, from the technical-analysis study): buy only a coin within
+  1.5% / 2.5% / 4% of its 24-hour high, with its hourly trend rising, hourly RSI above 50 and
+  BTC not falling 1.3%+ in 24 hours. Past trades in that setup won 88-94%; dip setups 68-71%.
 - C55-C60 win-rate followers: copy the accounts with the best WIN RATE (C25-C30 copy the
   best average return), to see which ranking picks better rules to copy
 
@@ -60,6 +63,9 @@ class Strategy:
             return f"5-minute RSI below {self.level:.0f}"
         if self.rule == "breakout":
             return f"{self.level:.1%}+ above its last-hour high"
+        if self.rule == "strength":
+            return (f"within {self.level:.1%} of its 24h high, hourly trend rising, hourly RSI > 50, "
+                    f"BTC not down 1.3%+ in 24h")
         how = "win rate" if self.rank_by == "wins" else "average return"
         return f"copies the #{self.level:.0f} best account by {how}"
 
@@ -122,6 +128,7 @@ STRATEGIES = (
     + _tight(47)
     + [Strategy(f"F{n:02d}", f"Follow #{rank} best win rate", (f"C{n:02d}",), "follow", rank, rank_by="wins")
        for rank, n in enumerate(range(55, 61), start=1)]
+    + _family("strength", 61, [0.015, 0.025, 0.04], lambda v: f"Strength (within {v:.1%} of 24h high)")
 )
 
 TRADERS = [s for s in STRATEGIES if s.rule != "follow"]
@@ -185,17 +192,27 @@ def wants(st: Strategy, sig: dict) -> str | None:
         return f"momentum: {f['ret15']:+.2%} in 15 min (trigger {st.level:.2%}), above its 1h average"
     if st.rule == "dip" and f["rsi5"] < st.level:
         return f"dip: 5-minute RSI {f['rsi5']:.0f} (trigger <{st.level:.0f}), {f['ret15']:+.2%} in 15 min"
+    if st.rule == "strength":
+        t, btc = sig.get("trend") or {}, sig.get("btc24")
+        if (t and t["below_high24"] >= -st.level and t["ema20_1h_slope"] > 0 and t["rsi_1h"] > 50
+                and (btc is None or btc > -0.013)):
+            btc_txt = f"BTC {btc:+.1%} in 24h" if btc is not None else "BTC n/a"
+            return (f"strength: {t['below_high24']:+.2%} from its 24h high (trigger within {st.level:.1%}), "
+                    f"hourly RSI {t['rsi_1h']:.0f}, hourly trend {t['ema20_1h_slope']:+.2%}, {btc_txt}")
+        return None
     if st.rule == "breakout" and f["close"] > f["high60"] * (1 + st.level):
         return f"breakout: {f['close'] / f['high60'] - 1:+.2%} above its last-hour high (trigger {st.level:.1%})"
     return None
 
 
-def _score(rule: str, f: dict) -> float:
+def _score(rule: str, f: dict, t: dict | None = None) -> float:
     """How close a coin is to this rule's trigger (higher = closer)."""
     if rule == "momentum":
         return f["ret15"]
     if rule == "dip":
         return -f["rsi5"]
+    if rule == "strength":
+        return (t or {}).get("below_high24", -1.0)
     return f["close"] / f["high60"] - 1   # breakout
 
 
@@ -204,7 +221,7 @@ def choose(st: Strategy, sigs: dict, taken: set) -> tuple[str | None, str]:
     otherwise (Dip only) the coin closest to it. Coins already
     picked by the same rule this run are skipped when there's another choice, so accounts
     spread across coins instead of all making the same trade."""
-    cands = sorted(((_score(st.rule, s["fast"]), sym, s) for sym, s in sigs.items()
+    cands = sorted(((_score(st.rule, s["fast"], s.get("trend")), sym, s) for sym, s in sigs.items()
                     if s.get("fast") and (not st.coins or sym in st.coins)),
                    key=lambda c: c[0], reverse=True)
     if not cands:

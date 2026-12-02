@@ -3,6 +3,10 @@ Strategy experiment: the 60 accounts are split into groups, and each group trade
 with different rules. The same buy signal can be taken by several groups at once,
 so their results compare the rules directly. strategies.csv ranks the groups.
 
+Round 6 (from Dec 2): built on the technical-analysis study. M1/M2 buy hard intraday dips,
+new M5-M7 (A43-A60, taken from the penny batch) buy deep dips and big 5-day drops. Penny keeps
+only Q0 (control) and Q1 (A31-A42): no indicator showed a penny edge.
+
 Round 5 (from Nov 24): regular stocks and penny stocks get their own 30-account batches
 (A01-A30 main bot, A31-A60 penny bot), each with five groups and its own control.
 
@@ -43,6 +47,8 @@ class Entry:
     qmargin_max: float | None = None  # penny: model's BUY margin below this (less sure = better so far)
     qmargin_min: float | None = None  # penny: margin at least this (0 = BUY must be the model's top choice)
     after: int | None = None          # earliest entry, minutes after midnight ET (630 = 10:30)
+    rsi5m_max: float | None = None    # main: 5-minute RSI today below this (sold off hard intraday)
+    today_max: float | None = None    # main: move vs yesterday's close at most this (0 = not up today)
 
     def ok(self, info: dict) -> bool:
         def within(key, lo=None, hi=None, strict_hi=False):
@@ -59,7 +65,9 @@ class Entry:
         return (within("d5", self.d5_min, self.d5_max)
                 and within("rsi", hi=self.rsi_max, strict_hi=True)
                 and within("qmargin", self.qmargin_min, self.qmargin_max, strict_hi=True)
-                and within("mins", lo=self.after))
+                and within("mins", lo=self.after)
+                and within("rsi5m", hi=self.rsi5m_max, strict_hi=True)
+                and within("today", hi=self.today_max))
 
     def describe(self) -> str:
         parts = []
@@ -73,6 +81,10 @@ class Entry:
             parts.append("penny model's top choice is BUY")
         if self.qmargin_max is not None:
             parts.append(f"penny model score margin < {self.qmargin_max}")
+        if self.rsi5m_max is not None:
+            parts.append(f"5-minute RSI < {self.rsi5m_max:.0f}")
+        if self.today_max is not None:
+            parts.append("not up today" if self.today_max == 0 else f"today's move <= {self.today_max:+.0%}")
         if self.after is not None:
             parts.append(f"after {self.after // 60}:{self.after % 60:02d} ET")
         return ", ".join(parts)
@@ -145,25 +157,33 @@ PULLBACK = Entry(d5_min=-0.12, d5_max=-0.03, after=630)
 WIDE_TARGET_MAIN = Exits(stop=0.03, target=0.08, hold_days=5)   # "let winners run" (account A10's pattern)
 OVERSOLD_MAIN = Exits(stop=0.03, target=0.06, hold_days=3)
 
+# Round 6 (from Dec 2), built on the technical-analysis study (analysis/README.md on the
+# trading-data branch): large stocks won after hard intraday sell-offs (5-minute RSI < 29:
+# 63% wins, +2.1%) and big 5-day drops (-13% to -19%: +3.5%), and lost when already up on the
+# day (-2.2%). Penny stocks showed no edge in any indicator, so the penny batch shrinks to
+# its control (Q0) and the near-buy test (Q1); A43-A60 move to large-stock dip groups.
+DEEP_DIP = Entry(rsi5m_max=30, today_max=0.0)
+DIP_SINCE = "2026-12-02"
+
 STRATEGIES = [
-    # ---- Regular stocks (main bot), A01-A30 ----
+    # ---- Regular stocks (main bot), A01-A30 + A43-A60 ----
     Strategy("M0", "Stocks control (old baseline)", _accts(1, 6),
              {"main": BASE_MAIN}, protected_only=False),
-    Strategy("M1", "Stocks pullback", _accts(7, 12), {"main": P_MAIN}, PULLBACK),
-    Strategy("M2", "Stocks pullback, wide exits", _accts(13, 18), {"main": P_WIDE_MAIN}, PULLBACK),
+    Strategy("M1", "Stocks deep intraday dip", _accts(7, 12), {"main": P_MAIN}, DEEP_DIP, since=DIP_SINCE),
+    Strategy("M2", "Stocks deep intraday dip, wide exits", _accts(13, 18), {"main": P_WIDE_MAIN}, DEEP_DIP,
+             since=DIP_SINCE),
     Strategy("M3", "Stocks wide targets", _accts(19, 24), {"main": WIDE_TARGET_MAIN}, Entry(after=630)),
     Strategy("M4", "Stocks oversold", _accts(25, 30), {"main": OVERSOLD_MAIN}, Entry(rsi_max=35, after=630)),
-    # ---- Penny stocks (penny bot), A31-A60 ----
+    Strategy("M5", "Stocks deep dip, afternoon", _accts(43, 48), {"main": OVERSOLD_MAIN},
+             Entry(rsi5m_max=30, today_max=0.0, after=840), since=DIP_SINCE),
+    Strategy("M6", "Stocks big 5-day drop", _accts(49, 54), {"main": OVERSOLD_MAIN},
+             Entry(d5_min=-0.20, d5_max=-0.12, today_max=0.0), since=DIP_SINCE),
+    Strategy("M7", "Stocks big 5-day drop, wide exits", _accts(55, 60), {"main": WIDE_TARGET_MAIN},
+             Entry(d5_min=-0.20, d5_max=-0.12, today_max=0.0), since=DIP_SINCE),
+    # ---- Penny stocks (penny bot), A31-A42 ----
     Strategy("Q0", "Penny control (old baseline)", _accts(31, 36),
              {"penny": BASE_PENNY}, Entry(qmargin_min=0.0), protected_only=False),
     Strategy("Q1", "Penny pullback", _accts(37, 42), {"penny": P_PENNY}, PULLBACK, rl_sell=False),
-    Strategy("Q2", "Penny pullback, wide exits", _accts(43, 48), {"penny": P_WIDE_PENNY}, PULLBACK, rl_sell=False),
-    Strategy("Q3", "Penny pullback, low score", _accts(49, 54),
-             {"penny": P_WIDE_PENNY}, Entry(d5_min=-0.12, d5_max=-0.03, qmargin_max=0.3, after=630),
-             rl_sell=False),
-    Strategy("Q4", "Penny low score, no extremes", _accts(55, 60),
-             {"penny": P_PENNY}, Entry(d5_min=-0.20, d5_max=0.05, qmargin_max=0.3, after=630),
-             rl_sell=False),
 ]
 
 # ---- Promoted rules (see evolution.py) ------------------------------------------------
@@ -180,7 +200,8 @@ def to_dict(st: Strategy) -> dict:
         "name": st.name,
         "exits": {b: [x.stop, x.target, x.hold_days] for b, x in st.exits.items()},
         "entry": {"d5_min": e.d5_min, "d5_max": e.d5_max, "rsi_max": e.rsi_max,
-                  "qmargin_max": e.qmargin_max, "qmargin_min": e.qmargin_min, "after": e.after},
+                  "qmargin_max": e.qmargin_max, "qmargin_min": e.qmargin_min, "after": e.after,
+                  "rsi5m_max": e.rsi5m_max, "today_max": e.today_max},
         "rl_sell": st.rl_sell, "per_bot": dict(st.per_bot), "protected_only": st.protected_only,
         "since": st.since,
     }

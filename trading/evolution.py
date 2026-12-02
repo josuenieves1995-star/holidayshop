@@ -1,8 +1,8 @@
 """
 Build on the winning strategies automatically.
 
-Once a week (Monday's morning prep), separately for each batch (regular stocks M0-M4,
-penny stocks Q0-Q4): if the batch's best group has enough finished trades and beats its
+Once a week (Monday's morning prep), separately for each batch (regular stocks M0-M7,
+penny stocks Q0-Q1): if the batch's best group has enough finished trades and beats its
 control group (M0 / Q0, the old rules), the batch's weakest group copies the best group's
 rules with ONE tweak, so each promotion also tests whether the winner can do better. The
 changed group's ranking restarts that day. The controls never change, so the
