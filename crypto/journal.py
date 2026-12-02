@@ -149,10 +149,13 @@ def post(text: str, summary_issue: bool = False):
     if summary:
         with open(summary, "a", encoding="utf-8") as f:
             f.write(text + "\n\n")
+    if not summary_issue:
+        # One place for updates (Dec 2): crypto buys and sells are no longer posted one by one
+        # (hundreds a day with 72 accounts); every play is in trades.csv on the trading-data
+        # branch, and the 6-hourly summaries go to the single trade journal issue.
+        return
     try:
-        # Summaries go to the stock bot's trade journal, the issue the owner follows.
-        title, key, body = ((STOCK_ISSUE_TITLE, "stock_issue", STOCK_BODY) if summary_issue
-                            else (ISSUE_TITLE, "issue", TRADE_BODY))
+        title, key, body = STOCK_ISSUE_TITLE, "stock_issue", STOCK_BODY
         n = ensure_issue(title, key, body)
         if n:
             _comment(title, n, text, body, _remember(key))
