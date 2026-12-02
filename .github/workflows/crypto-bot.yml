@@ -17,7 +17,7 @@ permissions:
 jobs:
   trade:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 65   # private repo: one ~1-minute cycle; public: ~54 minutes of cycles
     defaults:
       run:
         working-directory: crypto
@@ -34,14 +34,16 @@ jobs:
             crypto
             .github/scripts
 
-      # Crypto stops at 1,600 minutes for the whole repo, leaving room for the stock bot
-      # (which stops at 1,800). GitHub's free tier is 2,000. Expected use is ~1,550.
+      # Private repo: crypto stops at 1,600 minutes for the whole repo (stocks at 1,800; GitHub's
+      # free tier is 2,000). Public repo: minutes are free, so each hourly run keeps trading
+      # for 54 minutes, one cycle every 2 minutes, until the next hourly run takes over.
       - name: Guard (minutes cap)
         id: guard
         working-directory: .
         env:
           ALWAYS_OPEN: "true"
           MAX_MONTHLY_MINUTES: "1600"
+          LOOP_MINUTES: "54"
         run: python3 .github/scripts/trading_guard.py
 
       - uses: actions/setup-python@v5
@@ -80,7 +82,7 @@ jobs:
         id: cycle
         if: steps.guard.outputs.run == 'true'
         continue-on-error: true
-        run: python main.py once
+        run: python3 ../.github/scripts/repeat.py "${{ steps.guard.outputs.until }}" 120 "python main.py once"
 
       - name: Status
         if: steps.guard.outputs.run == 'true'
