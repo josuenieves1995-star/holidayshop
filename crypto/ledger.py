@@ -1,5 +1,5 @@
 """
-Separate $100 crypto accounts (C01-C30), rebuilt from the crypto bot's own Alpaca orders
+Separate $100 crypto accounts (C01-C60), rebuilt from the crypto bot's own Alpaca orders
 on every run. Every order is tagged with its account, e.g. "cb-C1-buy-C07-1a2b3c4d5e".
 A 0.25% fee per buy and per sell is charged in the bookkeeping (config.FEE).
 """

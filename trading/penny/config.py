@@ -17,6 +17,7 @@ TOP_N_STOCKS = 30          # trade the top N by volume each day
 STOP_LOSS_PCT = 0.03       # 3% stop loss
 TAKE_PROFIT_PCT = 0.05     # 5% take profit
 NO_NEW_ENTRIES_BEFORE_CLOSE_MIN = 15
+NEAR_BUY = 0.03   # also buy when BUY's score is this close to the model's top choice (Q1-Q4 only)
 
 # RL settings
 STATE_DIM = 18             # number of features fed to the DQN
