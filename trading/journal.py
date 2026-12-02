@@ -166,6 +166,10 @@ def record_entry(agent: str, account: str, symbol: str, dollars: float, price: f
         "dollars": dollars, "confidence": confidence, "entry_reason": "; ".join(reasons),
     }
     _save_json(OPEN_PATH, trades)
+    if agent == "main":
+        learn = _load_json(LEARN_PATH, {})
+        learn["last_main_buy"] = t.date().isoformat()
+        _save_json(LEARN_PATH, learn)
     hold = "before today's close" if max_hold_days == 0 else f"after {max_hold_days} trading days"
     post(
         f"🟢 **BUY {symbol}** - account **{account}** [{strategy}] (${account_balance:.2f}) puts "
@@ -287,6 +291,30 @@ def adapt_threshold(window: int = 20, min_trades: int = 8):
     direction = "pickier" if new > old else "less picky"
     post(f"🧠 **Learning:** last {len(recent)} stock trades won {win_rate:.0%}, so the main bot is "
          f"getting {direction}: buy bar {old:.0%} → {new:.0%}.")
+
+
+def unstick_threshold(step: float = 0.03):
+    """Morning prep: if the main bot bought nothing on the last trading day, lower its buy bar.
+    The bar only moves after finished trades, so without this a high bar (no buys, so no new
+    results) would stay stuck and every stock account would sit idle."""
+    learn = _load_json(LEARN_PATH, {})
+    last = learn.get("last_main_buy")
+    if not last:
+        times = [r["entry_time"][:10] for r in closed_trades("main") if r.get("entry_time")]
+        last = max(times) if times else None
+    prev = now_et().date() - timedelta(days=1)
+    while prev.weekday() >= 5:
+        prev -= timedelta(days=1)
+    if last and last >= prev.isoformat():
+        return
+    old = learn.get("main_threshold", MIN_SIGNAL_CONFIDENCE)
+    new = round(max(CONFIDENCE_BOUNDS[0], old - step), 2)
+    if new >= old:
+        return
+    learn["main_threshold"] = new
+    _save_json(LEARN_PATH, learn)
+    post(f"🧠 **Learning:** the stock bot bought nothing on {prev:%a %b %d} (last buy {last or 'never'}), "
+         f"so its buy bar loosens: {old:.0%} → {new:.0%}. Strategy groups still apply their own filters.")
 
 
 # ---------------------------------------------------------------- updates for the owner
