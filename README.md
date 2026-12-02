@@ -1,6 +1,6 @@
-# $100 accounts - updated Tue Dec 01, 03:58 PM ET
+# $100 accounts - updated Wed Dec 02, 09:15 AM ET
 
-**Leading strategy:** Q2 Penny pullback, wide exits - 1 trades, 100% wins, $+9.78 | trailing: Q4 Penny low score, no extremes $-0.47
+**Leading strategy:** M3 Stocks wide targets - 1 trades, 100% wins, $+6.74 | trailing: M0 Stocks control (old baseline) $+0.47
 
 **$100 accounts:** 8 up, 31 down, 21 even | best A10 $118.20 | worst A03 $36.96
 
