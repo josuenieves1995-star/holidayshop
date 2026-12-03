@@ -59,16 +59,31 @@ def trend_indicators(bars: list[dict]) -> dict:
 MARKET = "BTC/USD"   # not traded, but its 24-hour move tells whether the whole market is falling
 
 
+def btc_moves(bars: list[dict]) -> tuple[float | None, float | None]:
+    """BTC's move over the last 24 hours and the last hour, from 5-minute bars, up to the
+    latest bar (not just closed hourly bars, so a fast drop shows up within minutes)."""
+    if not bars:
+        return None, None
+    last_t, last = bars[-1]["t"], bars[-1]["c"]
+
+    def move(hours):
+        start = (datetime.fromisoformat(str(last_t).replace("Z", "+00:00")) - timedelta(hours=hours))
+        past = [b for b in bars if datetime.fromisoformat(str(b["t"]).replace("Z", "+00:00")) <= start]
+        return last / past[-1]["c"] - 1 if past else None
+    return move(24), move(1)
+
+
 def fetch_signals(symbols: list[str]) -> dict[str, dict]:
     """symbol -> {"symbol", "fast": 5-minute indicators, "trend": strength indicators,
-    "btc24": BTC's 24-hour move}, for every symbol with enough data."""
+    "btc24": BTC's 24-hour move, "btc1h": its 1-hour move}, for every symbol with enough data."""
     client = CryptoHistoricalDataClient(ALPACA_API_KEY, ALPACA_SECRET_KEY, raw_data=True)
     end = datetime.now(timezone.utc)
     raw = client.get_crypto_bars(CryptoBarsRequest(
         symbol_or_symbols=sorted(set(symbols) | {MARKET}), timeframe=TimeFrame(5, TimeFrameUnit.Minute),
         start=end - timedelta(hours=48), end=end,
     )) or {}
-    btc = trend_indicators(sorted(raw.get(MARKET, []), key=lambda b: b["t"])).get("ret24")
+    btc_bars = sorted(raw.get(MARKET, []), key=lambda b: b["t"])
+    btc, btc1h = btc_moves(btc_bars)
     out = {}
     for sym, bars in raw.items():
         if sym not in symbols:
@@ -76,5 +91,6 @@ def fetch_signals(symbols: list[str]) -> dict[str, dict]:
         bars = sorted(bars, key=lambda b: b["t"])
         fast = fast_indicators(bars[-60:])
         if fast:
-            out[sym] = {"symbol": sym, "fast": fast, "trend": trend_indicators(bars), "btc24": btc}
+            out[sym] = {"symbol": sym, "fast": fast, "trend": trend_indicators(bars), "btc24": btc,
+                        "btc1h": btc1h}
     return out

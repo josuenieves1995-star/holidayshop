@@ -25,7 +25,12 @@ keeps the take profit at Alpaca for everyone and tests **how wide the stop shoul
 The summary's "Stop width test" line compares the four stop widths. Fees are 0.5% a round
 trip, so a +0.8% target needs about a 1.3% rise.
 
-Coins: SOL, DOGE, XRP, AVAX, LTC, BCH, DOT (USD pairs). BTC and ETH were dropped on Nov 23
+**Market filter (Dec 3):** no account buys while Bitcoin is down more than 1% over 24 hours
+or more than 1% in the last hour (measured from 5-minute bars, so a fast drop is caught within
+a minute). Open trades keep their take profit and stop. Past buys made with BTC down >1% in 24h
+lost $241 over 911 trades; on Dec 3 a 4% BTC drop cost $182 in one hour.
+
+Coins: SOL, XRP, AVAX, LTC, BCH, DOT (USD pairs; DOGE dropped Dec 2). BTC and ETH were dropped on Nov 23
 (they move too little to reach the targets after fees); UNI, AAVE and LINK on Nov 13; SHIB on Nov 11.
 
 ## Where to see it
