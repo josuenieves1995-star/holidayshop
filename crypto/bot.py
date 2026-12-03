@@ -187,9 +187,11 @@ def run_cycle() -> tuple:
     prices = latest_prices(sorted(set(universe) | {h.symbol for h in book.holdings.values()}))
     trend = [f"{sym.split('/')[0]} {t['below_high24']:+.1%}/RSI{t['rsi_1h']:.0f}/{t['ema20_1h_slope']:+.2%}"
              for sym, sg in sorted(sigs.items()) if (t := sg.get("trend"))]
-    btc = next((sg.get("btc24") for sg in sigs.values() if sg.get("btc24") is not None), None)
+    btc = next((sg for sg in sigs.values() if sg.get("btc24") is not None), {})
     print(f"[Crypto] strength (from 24h high / hourly RSI / hourly trend): {' | '.join(trend) or 'no data'}"
-          + (f" | BTC {btc:+.1%} 24h" if btc is not None else " | BTC n/a"))
+          + (f" | BTC {btc['btc24']:+.1%} 24h, {btc.get('btc1h') or 0:+.1%} 1h" if btc else " | BTC n/a"))
+    if falling := strategies.market_falling(sigs):
+        print(f"[Crypto] Market filter: {falling} - no new buys this cycle (open trades still managed).")
     print(f"[Crypto] {len(universe)} coins | {len(book.holdings)} open trades | "
           f"{sum(1 for a in book.accounts.values() if not a.busy)} idle accounts")
 

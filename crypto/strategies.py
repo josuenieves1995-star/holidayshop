@@ -216,11 +216,31 @@ def _score(rule: str, f: dict, t: dict | None = None) -> float:
     return f["close"] / f["high60"] - 1   # breakout
 
 
+# Market filter (Dec 3): no new buys while Bitcoin is falling. Over 1,572 trades on the six
+# coins (Nov 12 - Dec 1), buys made with BTC down more than 1% in 24h won 66% and lost $241 in
+# total; the rest made money. On Dec 3 a 4% BTC drop cost the dip accounts $182 in one hour.
+BTC_24H_FLOOR = -0.01
+BTC_1H_FLOOR = -0.01
+
+
+def market_falling(sigs: dict) -> str | None:
+    """Why the whole market is too weak to buy right now, or None."""
+    s = next((s for s in sigs.values() if s.get("btc24") is not None or s.get("btc1h") is not None), {})
+    b24, b1h = s.get("btc24"), s.get("btc1h")
+    if b24 is not None and b24 < BTC_24H_FLOOR:
+        return f"BTC {b24:+.1%} in 24h (no buys below {BTC_24H_FLOOR:.0%})"
+    if b1h is not None and b1h < BTC_1H_FLOOR:
+        return f"BTC {b1h:+.1%} in the last hour (no buys below {BTC_1H_FLOOR:.0%})"
+    return None
+
+
 def choose(st: Strategy, sigs: dict, taken: set) -> tuple[str | None, str]:
     """The coin this account buys now, and why: a coin that meets its trigger if there is one,
     otherwise (Dip only) the coin closest to it. Coins already
     picked by the same rule this run are skipped when there's another choice, so accounts
     spread across coins instead of all making the same trade."""
+    if market_falling(sigs):
+        return None, ""
     cands = sorted(((_score(st.rule, s["fast"], s.get("trend")), sym, s) for sym, s in sigs.items()
                     if s.get("fast") and (not st.coins or sym in st.coins)),
                    key=lambda c: c[0], reverse=True)
