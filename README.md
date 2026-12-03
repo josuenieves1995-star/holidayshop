@@ -1,4 +1,4 @@
-# $100 accounts - updated Thu Dec 03, 11:54 AM ET
+# $100 accounts - updated Thu Dec 03, 12:10 PM ET
 
 **Leading strategy:** M3 Stocks wide targets - 1 trades, 100% wins, $+6.74 | trailing: M0 Stocks control (old baseline) $+0.47
 
