@@ -1,12 +1,1 @@
 Account,Strategy,Coin,Bought,$ in,Value now (after fee),Change,Why bought
-C05,Momentum 0.15% · +1.5%/-2.5%,XRP/USD,2026-12-03 01:27 AM,68.52,67.6,-1.34%,"trigger met - momentum: +0.81% in 15 min (trigger 0.15%), above its 1h average"
-C06,Momentum 0.30% · +1.5%/-2.5%,XRP/USD,2026-12-03 01:24 AM,77.61,76.46,-1.49%,"trigger met - momentum: +1.16% in 15 min (trigger 0.30%), above its 1h average"
-C21,Dip RSI<25 · +1.5%/-4.0%,DOT/USD,2026-12-03 12:36 AM,60.19,59.61,-0.96%,"trigger met - dip: 5-minute RSI 23 (trigger <25), -0.63% in 15 min"
-C23,Dip RSI<35 · +1.5%/-4.0%,XRP/USD,2026-12-03 12:07 AM,78.12,75.93,-2.80%,"trigger met - dip: 5-minute RSI 27 (trigger <35), -0.49% in 15 min"
-C25,Follow #1 best,XRP/USD,2026-12-03 01:25 AM,99.05,97.6,-1.47%,"trigger met - momentum: +1.09% in 15 min (trigger 0.15%), above its 1h average (copying C07 (Momentum 0.15% · +1.5%/-4.0%): #1 best by average, +1.17% avg over 20 plays, 95% wins)"
-C29,Follow #5 best,DOT/USD,2026-12-03 01:32 AM,86.18,85.6,-0.67%,"trigger not met - closest coin for this rule: 5-minute RSI 48 (trigger <35) (copying C32 (DOT only · Dip RSI<35 · +1.5%/-2.5%): #5 best by average, +0.55% avg over 9 plays, 78% wins)"
-C30,Follow #6 best,DOT/USD,2026-12-03 12:32 AM,74.94,74.07,-1.17%,"trigger met - dip: 5-minute RSI 25 (trigger <35), -1.10% in 15 min (copying C32 (DOT only · Dip RSI<35 · +1.5%/-2.5%): #6 best by average, +0.55% avg over 9 plays, 78% wins)"
-C34,DOT only · Momentum 0.15% · +1.5%/-2.5%,DOT/USD,2026-12-03 01:32 AM,99.51,98.86,-0.65%,"trigger met - momentum: +2.00% in 15 min (trigger 0.15%), above its 1h average"
-C40,AVAX only · Dip RSI<35 · +1.5%/-2.5%,AVAX/USD,2026-12-03 01:42 AM,99.93,98.97,-0.95%,trigger not met - closest coin for this rule: 5-minute RSI 38 (trigger <35)
-C42,AVAX only · Momentum 0.15% · +1.5%/-2.5%,AVAX/USD,2026-12-03 02:03 AM,99.74,98.97,-0.76%,"trigger met - momentum: +0.56% in 15 min (trigger 0.15%), above its 1h average"
-C55,Follow #1 best win rate,XRP/USD,2026-12-03 01:30 AM,99.88,98.35,-1.53%,"trigger met - momentum: +1.04% in 15 min (trigger 0.15%), above its 1h average (copying C07 (Momentum 0.15% · +1.5%/-4.0%): #1 best by win rate, +1.17% avg over 20 plays, 95% wins)"
