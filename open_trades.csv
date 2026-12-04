@@ -1,2 +1,2 @@
 Account,Strategy,Bot,Symbol,Bought,$ in,Buy price,Price now,Value now,Change,Why bought
-A04,Stocks control (old baseline),main,NVDA,2026-12-04 11:27 AM,63.62,138.178,138.66,63.84,+0.35%,model gives 63% odds of a 1%+ rise within 3 days (bar 61%); RSI 34 (neutral); price 14.3% below its 21-day average; 5-day move -8.0%; volume 0.5x normal
+A04,Stocks control (old baseline),main,NVDA,2026-12-04 11:27 AM,63.62,138.178,138.041,63.56,-0.10%,model gives 63% odds of a 1%+ rise within 3 days (bar 61%); RSI 34 (neutral); price 14.3% below its 21-day average; 5-day move -8.0%; volume 0.5x normal
