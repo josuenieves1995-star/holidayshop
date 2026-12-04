@@ -56,6 +56,7 @@ def trend_indicators(bars: list[dict]) -> dict:
     }
 
 
+BTC_DROP = -0.01      # a 24-hour BTC move below this counts as a falling market
 MARKET = "BTC/USD"   # not traded, but its 24-hour move tells whether the whole market is falling
 
 
@@ -73,9 +74,28 @@ def btc_moves(bars: list[dict]) -> tuple[float | None, float | None]:
     return move(24), move(1)
 
 
+def btc_last_drop(bars: list[dict], floor: float, within_hours: float = 24) -> float | None:
+    """Hours since BTC's 24-hour move was last below `floor` (checked at every 5-minute bar of
+    the last `within_hours`), or None if it wasn't. Lets the market filter stay on after a crash
+    even when the 24-hour window has rolled past the drop."""
+    if not bars:
+        return None
+    ts = [datetime.fromisoformat(str(b["t"]).replace("Z", "+00:00")) for b in bars]
+    now, j, last = ts[-1], 0, None
+    for i, t in enumerate(ts):
+        if t < now - timedelta(hours=within_hours):
+            continue
+        while j + 1 < len(ts) and ts[j + 1] <= t - timedelta(hours=24):
+            j += 1
+        if ts[j] <= t - timedelta(hours=24) and bars[i]["c"] / bars[j]["c"] - 1 < floor:
+            last = (now - t).total_seconds() / 3600
+    return last
+
+
 def fetch_signals(symbols: list[str]) -> dict[str, dict]:
     """symbol -> {"symbol", "fast": 5-minute indicators, "trend": strength indicators,
-    "btc24": BTC's 24-hour move, "btc1h": its 1-hour move}, for every symbol with enough data."""
+    "btc24": BTC's 24-hour move, "btc1h": its 1-hour move,
+    "btc_drop_h": hours since BTC was last down more than 1% in 24h (None if not in the last day)}, for every symbol with enough data."""
     client = CryptoHistoricalDataClient(ALPACA_API_KEY, ALPACA_SECRET_KEY, raw_data=True)
     end = datetime.now(timezone.utc)
     raw = client.get_crypto_bars(CryptoBarsRequest(
@@ -84,6 +104,7 @@ def fetch_signals(symbols: list[str]) -> dict[str, dict]:
     )) or {}
     btc_bars = sorted(raw.get(MARKET, []), key=lambda b: b["t"])
     btc, btc1h = btc_moves(btc_bars)
+    btc_drop_h = btc_last_drop(btc_bars, BTC_DROP)
     out = {}
     for sym, bars in raw.items():
         if sym not in symbols:
@@ -92,5 +113,5 @@ def fetch_signals(symbols: list[str]) -> dict[str, dict]:
         fast = fast_indicators(bars[-60:])
         if fast:
             out[sym] = {"symbol": sym, "fast": fast, "trend": trend_indicators(bars), "btc24": btc,
-                        "btc1h": btc1h}
+                        "btc1h": btc1h, "btc_drop_h": btc_drop_h}
     return out

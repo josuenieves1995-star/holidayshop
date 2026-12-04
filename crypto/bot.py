@@ -240,7 +240,7 @@ def run_cycle() -> tuple:
             print(f"[Crypto] Sell error {acct_id} {h.symbol}: {e}")
 
     # --- ENTRIES: every idle account buys every run. Its own trigger picks the coin when it
-    # fires; otherwise the coin closest to the trigger (labelled, so both can be compared).
+    # fires (no signal, no buy; nothing at all while the market filter is on).
     # Followers copy the best accounts' rules.
     ranking = strategies.ranked(book, STRATEGY_START)
     plans, taken = [], {}
