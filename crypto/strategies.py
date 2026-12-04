@@ -188,8 +188,9 @@ def wants(st: Strategy, sig: dict) -> str | None:
     f = sig.get("fast")
     if not f:
         return None
-    if st.rule == "momentum" and f["ret15"] >= st.level and f["close"] > f["ema12"]:
-        return f"momentum: {f['ret15']:+.2%} in 15 min (trigger {st.level:.2%}), above its 1h average"
+    if st.rule == "momentum" and st.level <= f["ret15"] <= MOMENTUM_MAX and f["close"] > f["ema12"]:
+        return (f"momentum: {f['ret15']:+.2%} in 15 min (trigger {st.level:.2%}, skipped above "
+                f"{MOMENTUM_MAX:.1%}), above its 1h average")
     if st.rule == "dip" and f["rsi5"] < st.level:
         return f"dip: 5-minute RSI {f['rsi5']:.0f} (trigger <{st.level:.0f}), {f['ret15']:+.2%} in 15 min"
     if st.rule == "strength":
@@ -216,27 +217,40 @@ def _score(rule: str, f: dict, t: dict | None = None) -> float:
     return f["close"] / f["high60"] - 1   # breakout
 
 
-# Market filter (Dec 3): no new buys while Bitcoin is falling. Over 1,572 trades on the six
-# coins (Nov 12 - Dec 1), buys made with BTC down more than 1% in 24h won 66% and lost $241 in
-# total; the rest made money. On Dec 3 a 4% BTC drop cost the dip accounts $182 in one hour.
-BTC_24H_FLOOR = -0.01
+# Market filter (Dec 3, extended Dec 4): no new buys while Bitcoin is falling. Over 1,572 trades
+# on the six coins (Nov 12 - Dec 1), buys made with BTC down more than 1% in 24h won 66% and lost
+# $241 in total. On Dec 4 the filter switched off after ~26h because the 24h window rolled past
+# the crash, buying resumed while prices kept sliding and lost ~$140 in 3 hours - so once it
+# trips it now stays on for at least 6 hours, and after that until BTC is above where it was
+# 24 hours earlier.
+BTC_24H_FLOOR = -0.01   # same as signals.BTC_DROP
 BTC_1H_FLOOR = -0.01
+MIN_PAUSE_HOURS = 6
+# Momentum buys right after a big jump lost (Nov 23 - Dec 4): up to +0.3% in 15 min won 83%
+# (+$50); +0.3-0.8% won 69% (-$36); over +0.8% won 40% (-$58).
+MOMENTUM_MAX = 0.005
 
 
 def market_falling(sigs: dict) -> str | None:
     """Why the whole market is too weak to buy right now, or None."""
     s = next((s for s in sigs.values() if s.get("btc24") is not None or s.get("btc1h") is not None), {})
-    b24, b1h = s.get("btc24"), s.get("btc1h")
+    b24, b1h, drop_h = s.get("btc24"), s.get("btc1h"), s.get("btc_drop_h")
     if b24 is not None and b24 < BTC_24H_FLOOR:
         return f"BTC {b24:+.1%} in 24h (no buys below {BTC_24H_FLOOR:.0%})"
     if b1h is not None and b1h < BTC_1H_FLOOR:
         return f"BTC {b1h:+.1%} in the last hour (no buys below {BTC_1H_FLOOR:.0%})"
+    if drop_h is not None and drop_h < MIN_PAUSE_HOURS:
+        return (f"BTC was down more than {-BTC_24H_FLOOR:.0%} in 24h {drop_h:.1f}h ago "
+                f"(pause lasts at least {MIN_PAUSE_HOURS}h)")
+    if drop_h is not None and b24 is not None and b24 <= 0:
+        return (f"BTC was down more than {-BTC_24H_FLOOR:.0%} in 24h {drop_h:.0f}h ago and is still "
+                f"{b24:+.1%} vs 24h ago (buys resume once it's above)")
     return None
 
 
 def choose(st: Strategy, sigs: dict, taken: set) -> tuple[str | None, str]:
-    """The coin this account buys now, and why: a coin that meets its trigger if there is one,
-    otherwise (Dip only) the coin closest to it. Coins already
+    """The coin this account buys now, and why: a coin that meets its trigger, or none
+    (no buys without a signal since Dec 4, none at all while the market filter is on). Coins already
     picked by the same rule this run are skipped when there's another choice, so accounts
     spread across coins instead of all making the same trade."""
     if market_falling(sigs):
@@ -247,21 +261,9 @@ def choose(st: Strategy, sigs: dict, taken: set) -> tuple[str | None, str]:
     if not cands:
         return None, ""
     met = [c for c in cands if wants(st, c[2])]
-    # Fallback buys (no trigger met) lost more than real signals, except for Dip: only Dip
-    # accounts still buy the closest coin when nothing triggers.
-    if not met and st.rule != "dip":
+    # No signal, no buy (Dec 4): "closest coin" buys by Dip accounts won 16% and lost $187 in
+    # the Dec 3-4 drop.
+    if not met:
         return None, ""
-    pool = met or cands
-    pick = next((c for c in pool if c[1] not in taken), pool[0])
-    _, sym, sig = pick
-    why = wants(st, sig)
-    if why:
-        return sym, f"trigger met - {why}"
-    f = sig["fast"]
-    if st.rule == "momentum":
-        best = f"{f['ret15']:+.2%} in 15 min (trigger {st.level:.2%})"
-    elif st.rule == "dip":
-        best = f"5-minute RSI {f['rsi5']:.0f} (trigger <{st.level:.0f})"
-    else:
-        best = f"{f['close'] / f['high60'] - 1:+.2%} vs its last-hour high (trigger {st.level:.1%})"
-    return sym, f"trigger not met - closest coin for this rule: {best}"
+    pick = next((c for c in met if c[1] not in taken), met[0])
+    return pick[1], f"trigger met - {wants(st, pick[2])}"
