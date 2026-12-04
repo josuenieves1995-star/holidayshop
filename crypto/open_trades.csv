@@ -1,11 +1,11 @@
 Account,Strategy,Coin,Bought,$ in,Value now (after fee),Change,Why bought
-C05,Momentum 0.15% · +1.5%/-2.5%,AVAX/USD,2026-12-04 08:18 AM,67.19,65.69,-2.23%,"trigger met - momentum: +0.19% in 15 min (trigger 0.15%), above its 1h average"
-C07,Momentum 0.15% · +1.5%/-4.0%,SOL/USD,2026-12-04 08:46 AM,99.02,95.86,-3.19%,"trigger met - momentum: +0.32% in 15 min (trigger 0.15%), above its 1h average"
-C08,Momentum 0.30% · +1.5%/-4.0%,SOL/USD,2026-12-04 08:46 AM,91.85,88.92,-3.19%,"trigger met - momentum: +0.32% in 15 min (trigger 0.30%), above its 1h average"
-C25,Follow #1 best,DOT/USD,2026-12-04 07:11 AM,94.52,92.23,-2.43%,"trigger met - momentum: +0.18% in 15 min (trigger 0.15%), above its 1h average (copying C07 (Momentum 0.15% · +1.5%/-4.0%): #1 best by average, +0.84% avg over 20 plays, 90% wins)"
-C27,Follow #3 best,SOL/USD,2026-12-04 08:36 AM,86.38,84.21,-2.50%,"trigger not met - closest coin for this rule: 5-minute RSI 41 (trigger <30) (copying C22 (Dip RSI<30 · +1.5%/-4.0%): #3 best by average, +0.48% avg over 20 plays, 85% wins)"
-C32,DOT only · Dip RSI<35 · +1.5%/-2.5%,DOT/USD,2026-12-04 07:11 AM,99.73,97.29,-2.45%,trigger not met - closest coin for this rule: 5-minute RSI 47 (trigger <35)
-C42,AVAX only · Momentum 0.15% · +1.5%/-2.5%,AVAX/USD,2026-12-04 08:18 AM,96.61,94.46,-2.23%,"trigger met - momentum: +0.19% in 15 min (trigger 0.15%), above its 1h average"
+C05,Momentum 0.15% · +1.5%/-2.5%,AVAX/USD,2026-12-04 08:18 AM,67.19,65.59,-2.39%,"trigger met - momentum: +0.19% in 15 min (trigger 0.15%), above its 1h average"
+C07,Momentum 0.15% · +1.5%/-4.0%,SOL/USD,2026-12-04 08:46 AM,99.02,95.9,-3.15%,"trigger met - momentum: +0.32% in 15 min (trigger 0.15%), above its 1h average"
+C08,Momentum 0.30% · +1.5%/-4.0%,SOL/USD,2026-12-04 08:46 AM,91.85,88.96,-3.15%,"trigger met - momentum: +0.32% in 15 min (trigger 0.30%), above its 1h average"
+C25,Follow #1 best,DOT/USD,2026-12-04 07:11 AM,94.52,93.21,-1.39%,"trigger met - momentum: +0.18% in 15 min (trigger 0.15%), above its 1h average (copying C07 (Momentum 0.15% · +1.5%/-4.0%): #1 best by average, +0.84% avg over 20 plays, 90% wins)"
+C27,Follow #3 best,SOL/USD,2026-12-04 08:36 AM,86.38,84.25,-2.46%,"trigger not met - closest coin for this rule: 5-minute RSI 41 (trigger <30) (copying C22 (Dip RSI<30 · +1.5%/-4.0%): #3 best by average, +0.48% avg over 20 plays, 85% wins)"
+C32,DOT only · Dip RSI<35 · +1.5%/-2.5%,DOT/USD,2026-12-04 07:11 AM,99.73,98.33,-1.40%,trigger not met - closest coin for this rule: 5-minute RSI 47 (trigger <35)
+C42,AVAX only · Momentum 0.15% · +1.5%/-2.5%,AVAX/USD,2026-12-04 08:18 AM,96.61,94.3,-2.39%,"trigger met - momentum: +0.19% in 15 min (trigger 0.15%), above its 1h average"
 C43,BCH only · Dip RSI<35 · +0.8%/-2.0%,BCH/USD,2026-12-04 08:26 AM,92.77,92.12,-0.70%,trigger not met - closest coin for this rule: 5-minute RSI 42 (trigger <35)
 C44,BCH only · Dip RSI<35 · +1.5%/-2.5%,BCH/USD,2026-12-04 07:07 AM,92.8,92.13,-0.72%,trigger not met - closest coin for this rule: 5-minute RSI 53 (trigger <35)
-C55,Follow #1 best win rate,SOL/USD,2026-12-04 08:34 AM,98.8,95.53,-3.31%,"trigger met - momentum: +0.82% in 15 min (trigger 0.15%), above its 1h average (copying C07 (Momentum 0.15% · +1.5%/-4.0%): #1 best by win rate, +0.84% avg over 20 plays, 90% wins)"
+C55,Follow #1 best win rate,SOL/USD,2026-12-04 08:34 AM,98.8,95.57,-3.27%,"trigger met - momentum: +0.82% in 15 min (trigger 0.15%), above its 1h average (copying C07 (Momentum 0.15% · +1.5%/-4.0%): #1 best by win rate, +0.84% avg over 20 plays, 90% wins)"
