@@ -1,12 +1,12 @@
 Account,Rule,Balance,Started with,Gain/Loss $,Gain/Loss %,Trades done,Wins,Losses,Win rate,Best trade,Worst trade,Status
-C01,Momentum 0.15% · +0.8%/-2.0%,81.35,100.0,-18.65,-18.65%,110,68,42,62%,+0.80%,-7.45%,Waiting for a signal
-C02,Momentum 0.30% · +0.8%/-2.0%,67.91,100.0,-32.09,-32.09%,105,62,43,59%,+0.80%,-3.93%,Waiting for a signal
-C03,Momentum 0.15% · +0.8%/-3.0%,73.99,100.0,-26.01,-26.01%,102,69,33,68%,+1.50%,-5.18%,Waiting for a signal
-C04,Momentum 0.30% · +0.8%/-3.0%,80.07,100.0,-19.93,-19.93%,83,54,29,65%,+1.50%,-6.06%,Waiting for a signal
-C05,Momentum 0.15% · +1.5%/-2.5%,65.49,100.0,-34.51,-34.51%,84,37,47,44%,+1.50%,-3.96%,Waiting for a signal
-C06,Momentum 0.30% · +1.5%/-2.5%,74.07,100.0,-25.93,-25.93%,75,34,41,45%,+1.50%,-4.25%,Waiting for a signal
-C07,Momentum 0.15% · +1.5%/-4.0%,105.01,100.0,5.01,+5.01%,73,48,25,66%,+2.50%,-5.73%,Waiting for a signal
-C08,Momentum 0.30% · +1.5%/-4.0%,88.9,100.0,-11.1,-11.10%,43,25,18,58%,+1.50%,-5.10%,Waiting for a signal | fresh $100 start 2026-11-11 after a bookkeeping bug
+C01,Momentum 0.15% · +0.8%/-2.0%,81.76,100.0,-18.24,-18.24%,111,69,42,62%,+0.80%,-7.45%,Holding BCH/USD (-0.29%)
+C02,Momentum 0.30% · +0.8%/-2.0%,68.45,100.0,-31.55,-31.55%,106,63,43,59%,+0.80%,-3.93%,Waiting for a signal
+C03,Momentum 0.15% · +0.8%/-3.0%,74.36,100.0,-25.64,-25.64%,103,70,33,68%,+1.50%,-5.18%,Holding BCH/USD (-0.29%)
+C04,Momentum 0.30% · +0.8%/-3.0%,80.71,100.0,-19.29,-19.29%,84,55,29,65%,+1.50%,-6.06%,Waiting for a signal
+C05,Momentum 0.15% · +1.5%/-2.5%,65.59,100.0,-34.41,-34.41%,84,37,47,44%,+1.50%,-3.96%,Holding SOL/USD (+0.15%)
+C06,Momentum 0.30% · +1.5%/-2.5%,74.18,100.0,-25.82,-25.82%,75,34,41,45%,+1.50%,-4.25%,Holding SOL/USD (+0.15%)
+C07,Momentum 0.15% · +1.5%/-4.0%,105.16,100.0,5.16,+5.16%,73,48,25,66%,+2.50%,-5.73%,Holding SOL/USD (+0.15%)
+C08,Momentum 0.30% · +1.5%/-4.0%,89.03,100.0,-10.97,-10.97%,43,25,18,58%,+1.50%,-5.10%,Holding SOL/USD (+0.15%) | fresh $100 start 2026-11-11 after a bookkeeping bug
 C09,Dip RSI<25 · +0.8%/-2.0%,69.8,100.0,-30.2,-30.20%,147,99,48,67%,+0.80%,-5.96%,Waiting for a signal
 C10,Dip RSI<30 · +0.8%/-2.0%,65.7,100.0,-34.3,-34.30%,154,100,54,65%,+0.80%,-6.12%,Waiting for a signal
 C11,Dip RSI<35 · +0.8%/-2.0%,62.8,100.0,-37.2,-37.20%,146,96,50,66%,+0.80%,-4.78%,Waiting for a signal
@@ -23,10 +23,10 @@ C21,Dip RSI<25 · +1.5%/-4.0%,54.32,100.0,-45.68,-45.68%,62,31,31,50%,+2.47%,-7.
 C22,Dip RSI<30 · +1.5%/-4.0%,81.9,100.0,-18.1,-18.10%,67,41,26,61%,+2.04%,-6.37%,Waiting for a signal
 C23,Dip RSI<35 · +1.5%/-4.0%,71.56,100.0,-28.44,-28.44%,69,37,32,54%,+1.50%,-5.38%,Waiting for a signal
 C24,Dip RSI<40 · +1.5%/-4.0%,74.75,100.0,-25.25,-25.25%,70,40,30,57%,+2.62%,-6.26%,Waiting for a signal
-C25,Follow #1 best,89.78,100.0,-10.22,-10.22%,97,67,30,69%,+1.50%,-5.89%,Waiting for a signal
+C25,Follow #1 best,89.93,100.0,-10.07,-10.07%,97,67,30,69%,+1.50%,-5.89%,Holding SOL/USD (+0.16%)
 C26,Follow #2 best,82.93,100.0,-17.07,-17.07%,65,45,20,69%,+1.50%,-8.41%,Waiting for a signal | fresh $100 start 2026-11-13 after a bookkeeping bug
-C27,Follow #3 best,83.65,100.0,-16.35,-16.35%,99,63,36,64%,+1.72%,-4.96%,Waiting for a signal
-C28,Follow #4 best,71.87,100.0,-28.13,-28.13%,106,69,37,65%,+1.50%,-6.25%,Waiting for a signal
+C27,Follow #3 best,84.08,100.0,-15.92,-15.92%,100,64,36,64%,+1.72%,-4.96%,Holding BCH/USD (-0.29%)
+C28,Follow #4 best,71.99,100.0,-28.01,-28.01%,106,69,37,65%,+1.50%,-6.25%,Holding SOL/USD (+0.16%)
 C29,Follow #5 best,78.69,100.0,-21.31,-21.31%,122,85,37,70%,+1.50%,-6.78%,Waiting for a signal
 C30,Follow #6 best,69.71,100.0,-30.29,-30.29%,103,66,37,64%,+2.39%,-5.56%,Waiting for a signal
 C31,DOT only · Dip RSI<35 · +0.8%/-2.0%,118.13,100.0,18.13,+18.13%,43,38,5,88%,+0.80%,-2.70%,Waiting for a signal
@@ -39,35 +39,35 @@ C37,LTC only · Momentum 0.15% · +0.8%/-2.0%,91.47,100.0,-8.53,-8.53%,4,1,3,25%
 C38,LTC only · Momentum 0.15% · +1.5%/-2.5%,89.72,100.0,-10.28,-10.28%,3,0,3,0%,-2.92%,-4.17%,Waiting for a signal
 C39,AVAX only · Dip RSI<35 · +0.8%/-2.0%,97.06,100.0,-2.94,-2.94%,19,14,5,74%,+0.80%,-4.28%,Waiting for a signal
 C40,AVAX only · Dip RSI<35 · +1.5%/-2.5%,94.28,100.0,-5.72,-5.72%,11,7,4,64%,+1.50%,-4.68%,Waiting for a signal
-C41,AVAX only · Momentum 0.15% · +0.8%/-2.0%,96.48,100.0,-3.52,-3.52%,12,8,4,67%,+0.80%,-3.80%,Waiting for a signal
-C42,AVAX only · Momentum 0.15% · +1.5%/-2.5%,93.48,100.0,-6.52,-6.52%,5,2,3,40%,+1.50%,-3.79%,Waiting for a signal
+C41,AVAX only · Momentum 0.15% · +0.8%/-2.0%,97.77,100.0,-2.23,-2.23%,14,10,4,71%,+0.80%,-3.80%,Holding AVAX/USD (-0.27%)
+C42,AVAX only · Momentum 0.15% · +1.5%/-2.5%,94.36,100.0,-5.64,-5.64%,6,3,3,50%,+1.50%,-3.79%,Holding AVAX/USD (-0.53%)
 C43,BCH only · Dip RSI<35 · +0.8%/-2.0%,89.01,100.0,-10.99,-10.99%,7,3,4,43%,+0.80%,-4.60%,Waiting for a signal
 C44,BCH only · Dip RSI<35 · +1.5%/-2.5%,89.15,100.0,-10.85,-10.85%,3,0,3,0%,-3.06%,-4.20%,Waiting for a signal
-C45,BCH only · Momentum 0.15% · +0.8%/-2.0%,99.96,100.0,-0.04,-0.04%,4,3,1,75%,+0.80%,-2.44%,Waiting for a signal
-C46,BCH only · Momentum 0.15% · +1.5%/-2.5%,97.8,100.0,-2.2,-2.20%,2,1,1,50%,+1.50%,-3.71%,Waiting for a signal
+C45,BCH only · Momentum 0.15% · +0.8%/-2.0%,99.67,100.0,-0.33,-0.33%,4,3,1,75%,+0.80%,-2.44%,Holding BCH/USD (-0.28%)
+C46,BCH only · Momentum 0.15% · +1.5%/-2.5%,97.52,100.0,-2.48,-2.48%,2,1,1,50%,+1.50%,-3.71%,Holding BCH/USD (-0.28%)
 C47,Dip RSI<30 · +0.8%/-1.0% tight,85.62,100.0,-14.38,-14.38%,26,10,16,38%,+0.80%,-2.60%,Waiting for a signal
 C48,Dip RSI<35 · +0.8%/-1.0% tight,81.39,100.0,-18.61,-18.61%,23,6,17,26%,+0.80%,-3.30%,Waiting for a signal
-C49,Momentum 0.15% · +0.8%/-1.0% tight,97.91,100.0,-2.09,-2.09%,16,10,6,62%,+0.80%,-4.23%,Waiting for a signal
-C50,Momentum 0.30% · +0.8%/-1.0% tight,92.76,100.0,-7.24,-7.24%,16,7,9,44%,+0.80%,-2.24%,Waiting for a signal
+C49,Momentum 0.15% · +0.8%/-1.0% tight,98.41,100.0,-1.59,-1.59%,17,11,6,65%,+0.80%,-4.23%,Holding BCH/USD (-0.29%)
+C50,Momentum 0.30% · +0.8%/-1.0% tight,93.5,100.0,-6.5,-6.50%,17,8,9,47%,+0.80%,-2.24%,Waiting for a signal
 C51,Dip RSI<30 · +1.5%/-1.5% tight,91.87,100.0,-8.13,-8.13%,14,6,8,43%,+1.50%,-2.55%,Waiting for a signal
 C52,Dip RSI<35 · +1.5%/-1.5% tight,88.88,100.0,-11.12,-11.12%,16,6,10,38%,+1.50%,-2.76%,Waiting for a signal
-C53,Momentum 0.15% · +1.5%/-1.5% tight,95.06,100.0,-4.94,-4.94%,12,6,6,50%,+1.50%,-3.84%,Waiting for a signal
-C54,Momentum 0.30% · +1.5%/-1.5% tight,91.94,100.0,-8.06,-8.06%,8,3,5,38%,+1.50%,-3.85%,Waiting for a signal
+C53,Momentum 0.15% · +1.5%/-1.5% tight,95.24,100.0,-4.76,-4.76%,12,6,6,50%,+1.50%,-3.84%,Holding SOL/USD (+0.19%)
+C54,Momentum 0.30% · +1.5%/-1.5% tight,92.11,100.0,-7.89,-7.89%,8,3,5,38%,+1.50%,-3.85%,Holding SOL/USD (+0.19%)
 C55,Follow #1 best win rate,94.67,100.0,-5.33,-5.33%,16,10,6,62%,+1.50%,-4.31%,Waiting for a signal
-C56,Follow #2 best win rate,106.77,100.0,6.77,+6.77%,21,17,4,81%,+1.50%,-3.33%,Waiting for a signal
-C57,Follow #3 best win rate,97.48,100.0,-2.52,-2.52%,18,12,6,67%,+0.80%,-4.56%,Waiting for a signal
+C56,Follow #2 best win rate,106.97,100.0,6.97,+6.97%,21,17,4,81%,+1.50%,-3.33%,Holding SOL/USD (+0.19%)
+C57,Follow #3 best win rate,97.98,100.0,-2.02,-2.02%,19,13,6,68%,+0.80%,-4.56%,Holding BCH/USD (-0.29%)
 C58,Follow #4 best win rate,98.21,100.0,-1.79,-1.79%,16,12,4,75%,+0.80%,-3.90%,Waiting for a signal
-C59,Follow #5 best win rate,94.39,100.0,-5.61,-5.61%,10,6,4,60%,+0.80%,-3.99%,Waiting for a signal
+C59,Follow #5 best win rate,93.38,100.0,-6.62,-6.62%,11,7,4,64%,+0.80%,-3.99%,Holding BCH/USD (-0.29%)
 C60,Follow #6 best win rate,96.7,100.0,-3.3,-3.30%,10,7,3,70%,+1.50%,-4.22%,Waiting for a signal
-C61,Strength (within 1.5% of 24h high) · +0.8%/-2.0%,93.78,100.0,-6.22,-6.22%,4,2,2,50%,+0.80%,-4.50%,Waiting for a signal
-C62,Strength (within 2.5% of 24h high) · +0.8%/-2.0%,95.65,100.0,-4.35,-4.35%,5,3,2,60%,+0.80%,-4.51%,Waiting for a signal
-C63,Strength (within 4.0% of 24h high) · +0.8%/-2.0%,95.76,100.0,-4.24,-4.24%,5,3,2,60%,+0.80%,-4.43%,Waiting for a signal
-C64,Strength (within 1.5% of 24h high) · +0.8%/-3.0%,97.49,100.0,-2.51,-2.51%,3,2,1,67%,+0.80%,-3.54%,Waiting for a signal
-C65,Strength (within 2.5% of 24h high) · +0.8%/-3.0%,98.78,100.0,-1.22,-1.22%,4,3,1,75%,+0.80%,-3.62%,Waiting for a signal
-C66,Strength (within 4.0% of 24h high) · +0.8%/-3.0%,98.82,100.0,-1.18,-1.18%,4,3,1,75%,+0.80%,-3.58%,Waiting for a signal
-C67,Strength (within 1.5% of 24h high) · +1.5%/-2.5%,94.42,100.0,-5.58,-5.58%,3,1,2,33%,+1.50%,-4.47%,Waiting for a signal
-C68,Strength (within 2.5% of 24h high) · +1.5%/-2.5%,92.55,100.0,-7.45,-7.45%,2,0,2,0%,-3.12%,-4.49%,Waiting for a signal
-C69,Strength (within 4.0% of 24h high) · +1.5%/-2.5%,93.99,100.0,-6.01,-6.01%,3,1,2,33%,+1.50%,-4.46%,Waiting for a signal
-C70,Strength (within 1.5% of 24h high) · +1.5%/-4.0%,96.23,100.0,-3.77,-3.77%,2,1,1,50%,+1.50%,-5.27%,Waiting for a signal
-C71,Strength (within 2.5% of 24h high) · +1.5%/-4.0%,93.69,100.0,-6.31,-6.31%,1,0,1,0%,-6.33%,-6.33%,Waiting for a signal
-C72,Strength (within 4.0% of 24h high) · +1.5%/-4.0%,93.64,100.0,-6.36,-6.36%,1,0,1,0%,-6.39%,-6.39%,Waiting for a signal
+C61,Strength (within 1.5% of 24h high) · +0.8%/-2.0%,94.07,100.0,-5.93,-5.93%,5,3,2,60%,+0.80%,-4.50%,Holding BCH/USD (-0.28%)
+C62,Strength (within 2.5% of 24h high) · +0.8%/-2.0%,96.13,100.0,-3.87,-3.87%,6,4,2,67%,+0.80%,-4.51%,Holding BCH/USD (-0.29%)
+C63,Strength (within 4.0% of 24h high) · +0.8%/-2.0%,96.59,100.0,-3.41,-3.41%,6,4,2,67%,+0.80%,-4.43%,Holding SOL/USD (+0.07%)
+C64,Strength (within 1.5% of 24h high) · +0.8%/-3.0%,96.82,100.0,-3.18,-3.18%,3,2,1,67%,+0.80%,-3.54%,Holding LTC/USD (-0.68%)
+C65,Strength (within 2.5% of 24h high) · +0.8%/-3.0%,99.19,100.0,-0.81,-0.81%,5,4,1,80%,+0.80%,-3.62%,Holding BCH/USD (-0.38%)
+C66,Strength (within 4.0% of 24h high) · +0.8%/-3.0%,98.05,100.0,-1.95,-1.95%,4,3,1,75%,+0.80%,-3.58%,Holding LTC/USD (-0.78%)
+C67,Strength (within 1.5% of 24h high) · +1.5%/-2.5%,94.38,100.0,-5.62,-5.62%,3,1,2,33%,+1.50%,-4.47%,Holding SOL/USD (-0.05%)
+C68,Strength (within 2.5% of 24h high) · +1.5%/-2.5%,92.86,100.0,-7.14,-7.14%,3,1,2,33%,+0.88%,-4.49%,Holding AVAX/USD (-0.53%)
+C69,Strength (within 4.0% of 24h high) · +1.5%/-2.5%,93.88,100.0,-6.12,-6.12%,3,1,2,33%,+1.50%,-4.46%,Holding SOL/USD (-0.12%)
+C70,Strength (within 1.5% of 24h high) · +1.5%/-4.0%,96.33,100.0,-3.67,-3.67%,2,1,1,50%,+1.50%,-5.27%,Holding SOL/USD (+0.11%)
+C71,Strength (within 2.5% of 24h high) · +1.5%/-4.0%,93.73,100.0,-6.27,-6.27%,1,0,1,0%,-6.33%,-6.33%,Holding SOL/USD (+0.03%)
+C72,Strength (within 4.0% of 24h high) · +1.5%/-4.0%,93.62,100.0,-6.38,-6.38%,1,0,1,0%,-6.39%,-6.39%,Holding SOL/USD (-0.02%)
