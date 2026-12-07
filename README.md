@@ -1,10 +1,10 @@
-# $100 accounts - updated Mon Dec 07, 10:53 AM ET
+# $100 accounts - updated Mon Dec 07, 11:10 AM ET
 
 **Leading strategy:** M3 Stocks wide targets - 1 trades, 100% wins, $+6.74 | trailing: M0 Stocks control (old baseline) $-3.78
 
-**$100 accounts:** 9 up, 37 down, 14 even | best A10 $118.20 | worst A03 $36.87
+**$100 accounts:** 8 up, 38 down, 14 even | best A10 $118.20 | worst A03 $36.78
 
-All 60 accounts together: **$5,271.09** (-728.91) | 689 finished trades, 30% winners
+All 60 accounts together: **$5,266.46** (-733.54) | 690 finished trades, 30% winners
 
 - [strategies.csv](strategies.csv): **strategy groups ranked by profit** (trades opened since 2026-11-24; trust a result after 30+ trades)
 - [accounts.csv](accounts.csv): one row per $100 account
