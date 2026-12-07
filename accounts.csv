@@ -1,17 +1,17 @@
 Account,Strategy,Balance,Started with,Gain/Loss $,Gain/Loss %,Trades done,Wins,Losses,Win rate,Best trade,Worst trade,Max trade size,Status
-A01,Stocks control (old baseline),95.45,100.0,-4.55,-4.55%,48,22,26,46%,+6.75%,-11.26%,100.0,Waiting for a signal
+A01,Stocks control (old baseline),95.67,100.0,-4.33,-4.33%,48,22,26,46%,+6.75%,-11.26%,100.0,Trading NVDA
 A02,Stocks control (old baseline),72.66,100.0,-27.34,-27.34%,53,21,32,40%,+10.53%,-7.25%,100.0,Waiting for a signal
 A03,Stocks control (old baseline),36.96,100.0,-63.04,-63.04%,52,13,39,25%,+7.39%,-13.72%,100.0,Waiting for a signal
-A04,Stocks control (old baseline),60.39,100.0,-39.61,-39.61%,31,11,20,35%,+7.82%,-7.93%,100.0,Trading NVDA
+A04,Stocks control (old baseline),59.13,100.0,-40.87,-40.87%,32,11,21,34%,+7.82%,-7.93%,100.0,Trading INTC
 A05,Stocks control (old baseline),56.32,100.0,-43.68,-43.68%,57,20,37,35%,+9.61%,-8.64%,100.0,Waiting for a signal
 A06,Stocks control (old baseline),51.78,100.0,-48.22,-48.22%,49,13,36,27%,+13.38%,-7.23%,100.0,Waiting for a signal
 A07,Stocks deep intraday dip,52.92,100.0,-47.08,-47.08%,13,3,10,23%,+5.81%,-29.85%,100.0,Waiting for a signal
-A08,Stocks deep intraday dip,72.66,100.0,-27.34,-27.34%,12,4,8,33%,+12.46%,-9.87%,100.0,Waiting for a signal
+A08,Stocks deep intraday dip,72.39,100.0,-27.61,-27.61%,12,4,8,33%,+12.46%,-9.87%,100.0,Trading INTC
 A09,Stocks deep intraday dip,55.69,100.0,-44.31,-44.31%,12,1,11,8%,+3.43%,-11.83%,100.0,Waiting for a signal
 A10,Stocks deep intraday dip,118.2,100.0,18.2,+18.20%,12,5,7,42%,+19.70%,-6.67%,100.0,Waiting for a signal
 A11,Stocks deep intraday dip,99.79,100.0,-0.21,-0.21%,12,5,7,42%,+11.64%,-9.79%,100.0,Waiting for a signal
 A12,Stocks deep intraday dip,80.02,100.0,-19.98,-19.98%,12,3,9,25%,+4.83%,-5.54%,100.0,Waiting for a signal
-A13,"Stocks deep intraday dip, wide exits",68.62,100.0,-31.38,-31.38%,21,4,17,19%,+4.75%,-9.14%,100.0,Waiting for a signal
+A13,"Stocks deep intraday dip, wide exits",68.36,100.0,-31.64,-31.64%,21,4,17,19%,+4.75%,-9.14%,100.0,Trading INTC
 A14,"Stocks deep intraday dip, wide exits",75.48,100.0,-24.52,-24.52%,21,3,18,14%,+14.06%,-9.09%,100.0,Waiting for a signal
 A15,"Stocks deep intraday dip, wide exits",92.29,100.0,-7.71,-7.71%,21,7,14,33%,+9.93%,-6.76%,100.0,Waiting for a signal
 A16,"Stocks deep intraday dip, wide exits",69.55,100.0,-30.45,-30.45%,21,3,18,14%,+9.40%,-6.52%,100.0,Waiting for a signal
@@ -59,4 +59,4 @@ A57,"Stocks big 5-day drop, wide exits",100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Wa
 A58,"Stocks big 5-day drop, wide exits",100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
 A59,"Stocks big 5-day drop, wide exits",100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
 A60,"Stocks big 5-day drop, wide exits",100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
-TOTAL,,5275.4,6000.0,-724.6,-12.08%,688,204,484,30%,,,,
+TOTAL,,5273.83,6000.0,-726.17,-12.10%,689,204,485,30%,,,,
