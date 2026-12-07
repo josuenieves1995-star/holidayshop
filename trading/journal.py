@@ -13,7 +13,7 @@ import urllib.request
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
-from config import STATE_DIR, MIN_SIGNAL_CONFIDENCE, CONFIDENCE_BOUNDS, BUDGET
+from config import STATE_DIR, MIN_SIGNAL_CONFIDENCE, CONFIDENCE_BOUNDS, BUDGET, THRESHOLD_RESET
 
 ET = ZoneInfo("America/New_York")
 OPEN_PATH = os.path.join(STATE_DIR, "open_trades.json")
@@ -298,6 +298,13 @@ def unstick_threshold(step: float = 0.03):
     The bar only moves after finished trades, so without this a high bar (no buys, so no new
     results) would stay stuck and every stock account would sit idle."""
     learn = _load_json(LEARN_PATH, {})
+    if THRESHOLD_RESET and learn.get("threshold_reset") != THRESHOLD_RESET[0]:
+        old = learn.get("main_threshold", MIN_SIGNAL_CONFIDENCE)
+        learn["main_threshold"], learn["threshold_reset"] = THRESHOLD_RESET[1], THRESHOLD_RESET[0]
+        _save_json(LEARN_PATH, learn)
+        post(f"🧠 **Owner reset:** the stock bot's buy bar goes from {old:.0%} to {THRESHOLD_RESET[1]:.0%} "
+             f"(no stock trade had closed in 6 trading days). It keeps adjusting from its results after this.")
+        return
     last = learn.get("last_main_buy")
     if not last:
         times = [r["entry_time"][:10] for r in closed_trades("main") if r.get("entry_time")]

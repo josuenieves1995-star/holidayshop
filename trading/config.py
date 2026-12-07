@@ -64,6 +64,10 @@ WATCHLIST = [
 # Exits (stop / target / hold time) are set per strategy group in strategies.py.
 MIN_SIGNAL_CONFIDENCE = 0.52    # starting bar; the bot adjusts it from its own results
 CONFIDENCE_BOUNDS = (0.50, 0.70)
+# One-time owner reset of the main buy bar (applied once at the next morning prep, then the bot
+# keeps adjusting it as usual). Dec 7: no stock trade closed in 6 trading days with the bar
+# easing 70% -> 61%, so it goes straight to 55%.
+THRESHOLD_RESET = ("2026-12-07", 0.55)
 REQUIRE_MODEL_EDGE = False      # learning mode: trade even if backtests don't show an edge
 RETRAIN_INTERVAL_DAYS = 7
 LOOKBACK_DAYS = 730             # 2 years of daily bars for training
