@@ -1,26 +1,26 @@
 Account,Strategy,Balance,Started with,Gain/Loss $,Gain/Loss %,Trades done,Wins,Losses,Win rate,Best trade,Worst trade,Max trade size,Status
-A01,Stocks control (old baseline),95.98,100.0,-4.02,-4.02%,48,22,26,46%,+6.75%,-11.26%,100.0,Trading NVDA
-A02,Stocks control (old baseline),72.52,100.0,-27.48,-27.48%,53,21,32,40%,+10.53%,-7.25%,100.0,Trading HPE
+A01,Stocks control (old baseline),96.17,100.0,-3.83,-3.83%,48,22,26,46%,+6.75%,-11.26%,100.0,Trading NVDA
+A02,Stocks control (old baseline),72.46,100.0,-27.54,-27.54%,53,21,32,40%,+10.53%,-7.25%,100.0,Trading HPE
 A03,Stocks control (old baseline),36.77,100.0,-63.23,-63.23%,52,13,39,25%,+7.39%,-13.72%,100.0,Trading MU
-A04,Stocks control (old baseline),59.24,100.0,-40.76,-40.76%,33,11,22,33%,+7.82%,-7.93%,100.0,Trading INTC
+A04,Stocks control (old baseline),59.21,100.0,-40.79,-40.79%,33,11,22,33%,+7.82%,-7.93%,100.0,Trading INTC
 A05,Stocks control (old baseline),56.32,100.0,-43.68,-43.68%,57,20,37,35%,+9.61%,-8.64%,100.0,Waiting for a signal
-A06,Stocks control (old baseline),50.85,100.0,-49.15,-49.15%,50,13,37,26%,+13.38%,-7.23%,100.0,Trading ORCL
+A06,Stocks control (old baseline),51.01,100.0,-48.99,-48.99%,50,13,37,26%,+13.38%,-7.23%,100.0,Trading ORCL
 A07,Stocks deep intraday dip,52.92,100.0,-47.08,-47.08%,13,3,10,23%,+5.81%,-29.85%,100.0,Waiting for a signal
 A08,Stocks deep intraday dip,71.64,100.0,-28.36,-28.36%,13,4,9,31%,+12.46%,-9.87%,100.0,Waiting for a signal
-A09,Stocks deep intraday dip,55.6,100.0,-44.4,-44.40%,12,1,11,8%,+3.43%,-11.83%,100.0,Trading HPE
-A10,Stocks deep intraday dip,118.48,100.0,18.48,+18.48%,12,5,7,42%,+19.70%,-6.67%,100.0,Trading ORCL
+A09,Stocks deep intraday dip,55.56,100.0,-44.44,-44.44%,12,1,11,8%,+3.43%,-11.83%,100.0,Trading HPE
+A10,Stocks deep intraday dip,118.78,100.0,18.78,+18.78%,12,5,7,42%,+19.70%,-6.67%,100.0,Trading ORCL
 A11,Stocks deep intraday dip,99.79,100.0,-0.21,-0.21%,12,5,7,42%,+11.64%,-9.79%,100.0,Waiting for a signal
 A12,Stocks deep intraday dip,80.02,100.0,-19.98,-19.98%,12,3,9,25%,+4.83%,-5.54%,100.0,Waiting for a signal
-A13,"Stocks deep intraday dip, wide exits",68.65,100.0,-31.35,-31.35%,21,4,17,19%,+4.75%,-9.14%,100.0,Trading INTC
-A14,"Stocks deep intraday dip, wide exits",75.4,100.0,-24.6,-24.60%,21,3,18,14%,+14.06%,-9.09%,100.0,Trading HPE
+A13,"Stocks deep intraday dip, wide exits",68.62,100.0,-31.38,-31.38%,21,4,17,19%,+4.75%,-9.14%,100.0,Trading INTC
+A14,"Stocks deep intraday dip, wide exits",75.36,100.0,-24.64,-24.64%,21,3,18,14%,+14.06%,-9.09%,100.0,Trading HPE
 A15,"Stocks deep intraday dip, wide exits",92.29,100.0,-7.71,-7.71%,21,7,14,33%,+9.93%,-6.76%,100.0,Waiting for a signal
 A16,"Stocks deep intraday dip, wide exits",69.55,100.0,-30.45,-30.45%,21,3,18,14%,+9.40%,-6.52%,100.0,Waiting for a signal
 A17,"Stocks deep intraday dip, wide exits",79.11,100.0,-20.89,-20.89%,21,5,16,24%,+12.57%,-7.40%,100.0,Waiting for a signal
 A18,"Stocks deep intraday dip, wide exits",60.41,100.0,-39.59,-39.59%,21,3,18,14%,+11.61%,-8.29%,100.0,Waiting for a signal
 A19,Stocks wide targets,84.44,100.0,-15.56,-15.56%,13,4,9,31%,+9.86%,-7.32%,100.0,Waiting for a signal
 A20,Stocks wide targets,84.82,100.0,-15.18,-15.18%,13,4,9,31%,+9.98%,-6.90%,100.0,Waiting for a signal
-A21,Stocks wide targets,117.77,100.0,17.77,+17.77%,12,4,8,33%,+19.98%,-8.23%,100.0,Trading INTC
-A22,Stocks wide targets,76.64,100.0,-23.36,-23.36%,12,3,9,25%,+7.63%,-9.56%,100.0,Trading HPE
+A21,Stocks wide targets,117.74,100.0,17.74,+17.74%,12,4,8,33%,+19.98%,-8.23%,100.0,Trading INTC
+A22,Stocks wide targets,76.6,100.0,-23.4,-23.40%,12,3,9,25%,+7.63%,-9.56%,100.0,Trading HPE
 A23,Stocks wide targets,70.48,100.0,-29.52,-29.52%,12,3,9,25%,+11.61%,-7.65%,100.0,Waiting for a signal
 A24,Stocks wide targets,87.92,100.0,-12.08,-12.08%,12,5,7,42%,+7.25%,-9.52%,100.0,Waiting for a signal
 A25,Stocks oversold,68.39,100.0,-31.61,-31.61%,21,5,16,24%,+8.08%,-7.02%,100.0,Waiting for a signal
@@ -35,28 +35,28 @@ A33,Penny control (old baseline),109.44,100.0,9.44,+9.44%,2,2,0,100%,+5.37%,+4.0
 A34,Penny control (old baseline),102.13,100.0,2.13,+2.13%,1,1,0,100%,+2.07%,+2.07%,100.0,Waiting for a signal
 A35,Penny control (old baseline),97.09,100.0,-2.91,-2.91%,1,0,1,0%,-2.96%,-2.96%,100.0,Waiting for a signal
 A36,Penny control (old baseline),100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
-A37,Penny pullback,103.55,100.0,3.55,+3.55%,1,1,0,100%,+4.03%,+4.03%,100.0,Trading CLSK
+A37,Penny pullback,103.45,100.0,3.45,+3.45%,1,1,0,100%,+4.03%,+4.03%,100.0,Trading CLSK
 A38,Penny pullback,100.3,100.0,0.3,+0.30%,0,0,0,,,,100.0,Trading RIG
-A39,Penny pullback,97.53,100.0,-2.47,-2.47%,0,0,0,,,,100.0,Trading STLA
-A40,Penny pullback,95.01,100.0,-4.99,-4.99%,1,0,1,0%,-3.64%,-3.64%,100.0,Trading OPEN
-A41,Penny pullback,95.55,100.0,-4.45,-4.45%,1,0,1,0%,-3.63%,-3.63%,100.0,Trading GRAB
-A42,Penny pullback,98.18,100.0,-1.82,-1.82%,1,0,1,0%,-3.13%,-3.13%,100.0,Trading AUR
-A43,"Stocks deep dip, afternoon",100.18,100.0,0.18,+0.18%,0,0,0,,,,100.0,Trading ORCL
-A44,"Stocks deep dip, afternoon",99.85,100.0,-0.15,-0.15%,0,0,0,,,,100.0,Trading HPE
+A39,Penny pullback,97.39,100.0,-2.61,-2.61%,0,0,0,,,,100.0,Trading STLA
+A40,Penny pullback,96.81,100.0,-3.19,-3.19%,1,0,1,0%,-3.64%,-3.64%,100.0,Trading OPEN
+A41,Penny pullback,96.23,100.0,-3.77,-3.77%,1,0,1,0%,-3.63%,-3.63%,100.0,Trading GRAB
+A42,Penny pullback,98.44,100.0,-1.56,-1.56%,1,0,1,0%,-3.13%,-3.13%,100.0,Trading AUR
+A43,"Stocks deep dip, afternoon",100.48,100.0,0.48,+0.48%,0,0,0,,,,100.0,Trading ORCL
+A44,"Stocks deep dip, afternoon",99.77,100.0,-0.23,-0.23%,0,0,0,,,,100.0,Trading HPE
 A45,"Stocks deep dip, afternoon",100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
 A46,"Stocks deep dip, afternoon",109.78,100.0,9.78,+9.78%,1,1,0,100%,+9.68%,+9.68%,100.0,Waiting for a signal
 A47,"Stocks deep dip, afternoon",100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
 A48,"Stocks deep dip, afternoon",100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
 A49,Stocks big 5-day drop,109.78,100.0,9.78,+9.78%,1,1,0,100%,+9.68%,+9.68%,100.0,Waiting for a signal
-A50,Stocks big 5-day drop,98.32,100.0,-1.68,-1.68%,0,0,0,,,,100.0,Trading ORCL
+A50,Stocks big 5-day drop,98.62,100.0,-1.38,-1.38%,0,0,0,,,,100.0,Trading ORCL
 A51,Stocks big 5-day drop,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
 A52,Stocks big 5-day drop,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
 A53,Stocks big 5-day drop,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
 A54,Stocks big 5-day drop,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
 A55,"Stocks big 5-day drop, wide exits",102.45,100.0,2.45,+2.45%,1,1,0,100%,+2.38%,+2.38%,100.0,Waiting for a signal
 A56,"Stocks big 5-day drop, wide exits",97.09,100.0,-2.91,-2.91%,1,0,1,0%,-2.96%,-2.96%,100.0,Waiting for a signal
-A57,"Stocks big 5-day drop, wide exits",98.35,100.0,-1.65,-1.65%,0,0,0,,,,100.0,Trading ORCL
+A57,"Stocks big 5-day drop, wide exits",98.65,100.0,-1.35,-1.35%,0,0,0,,,,100.0,Trading ORCL
 A58,"Stocks big 5-day drop, wide exits",100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
 A59,"Stocks big 5-day drop, wide exits",100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
 A60,"Stocks big 5-day drop, wide exits",100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
-TOTAL,,5255.14,6000.0,-744.86,-12.41%,695,204,491,29%,,,,
+TOTAL,,5258.84,6000.0,-741.16,-12.35%,695,204,491,29%,,,,
