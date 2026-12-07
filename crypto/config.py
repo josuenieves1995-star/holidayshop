@@ -50,8 +50,10 @@ FEE = 0.0025
 # Nov 30-Dec 1: 67% wins, the only coin below 100%). Open DOGE trades still exit normally.
 # BTC and ETH dropped Nov 23: they move too little for the targets after fees and hit stops
 # (Nov 13-23: BTC 47% wins / -$132, ETH 60% / -$71). UNI, AAVE, LINK dropped Nov 13; SHIB Nov 11.
+# SOL dropped Dec 7: the worst coin in both the Dec 3-4 crash and the Dec 6 rebound
+# (Dec 3-6: 98 trades, about -$118; Dec 6 alone 54% wins, -$26 while the rest won 85%).
 UNIVERSE = [
-    "SOL/USD", "XRP/USD", "AVAX/USD", "LTC/USD", "BCH/USD", "DOT/USD",
+    "XRP/USD", "AVAX/USD", "LTC/USD", "BCH/USD", "DOT/USD",
 ]
 
 
