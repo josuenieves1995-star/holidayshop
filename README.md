@@ -1,10 +1,10 @@
-# $100 accounts - updated Tue Dec 08, 12:41 PM ET
+# $100 accounts - updated Tue Dec 08, 12:58 PM ET
 
 **Leading strategy:** M3 Stocks wide targets - 1 trades, 100% wins, $+6.74 | trailing: Q1 Penny pullback $-24.32
 
-**$100 accounts:** 12 up, 38 down, 10 even | best A10 $121.94 | worst A03 $36.19
+**$100 accounts:** 15 up, 35 down, 10 even | best A10 $121.94 | worst A03 $36.23
 
-All 60 accounts together: **$5,265.83** (-734.17) | 709 finished trades, 30% winners
+All 60 accounts together: **$5,270.00** (-730.00) | 709 finished trades, 30% winners
 
 - [strategies.csv](strategies.csv): **strategy groups ranked by profit** (trades opened since 2026-11-24; trust a result after 30+ trades)
 - [accounts.csv](accounts.csv): one row per $100 account
