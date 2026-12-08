@@ -1,6 +1,6 @@
-# Crypto $100 accounts - updated Tue Dec 08, 11:16 AM ET
+# Crypto $100 accounts - updated Tue Dec 08, 12:19 PM ET
 
-All 72 crypto accounts: **$6,281.53** (-918.47, -12.76%) | 4057 plays finished
+All 72 crypto accounts: **$6,280.97** (-919.03, -12.76%) | 4057 plays finished
 
 | Account | Rule | Balance | Gain | Plays | Wins | Now |
 |---|---|---|---|---|---|---|
@@ -70,7 +70,7 @@ All 72 crypto accounts: **$6,281.53** (-918.47, -12.76%) | 4057 plays finished
 | C64 | Strength (within 1.5% of 24h high) · +0.8%/-3.0% | $99.30 | -0.70% | 17 | 13 | Waiting for a signal |
 | C65 | Strength (within 2.5% of 24h high) · +0.8%/-3.0% | $105.10 | +5.10% | 20 | 18 | Waiting for a signal |
 | C66 | Strength (within 4.0% of 24h high) · +0.8%/-3.0% | $104.28 | +4.28% | 20 | 18 | Waiting for a signal |
-| C67 | Strength (within 1.5% of 24h high) · +1.5%/-2.5% | $96.31 | -3.69% | 12 | 7 | Holding LTC/USD (-1.89%) |
+| C67 | Strength (within 1.5% of 24h high) · +1.5%/-2.5% | $95.76 | -4.24% | 12 | 7 | Holding LTC/USD (-2.46%) |
 | C68 | Strength (within 2.5% of 24h high) · +1.5%/-2.5% | $91.60 | -8.40% | 17 | 10 | Waiting for a signal |
 | C69 | Strength (within 4.0% of 24h high) · +1.5%/-2.5% | $95.76 | -4.24% | 13 | 8 | Waiting for a signal |
 | C70 | Strength (within 1.5% of 24h high) · +1.5%/-4.0% | $97.33 | -2.67% | 11 | 9 | Waiting for a signal |
