@@ -1,12 +1,2 @@
 Account,Strategy,Coin,Bought,$ in,Value now (after fee),Change,Why bought
-C05,Momentum 0.15% · +1.5%/-2.5%,XRP/USD,2026-12-07 03:51 PM,66.19,66.19,+0.01%,"trigger met - momentum: +0.17% in 15 min (trigger 0.15%, skipped above 0.5%), above its 1h average"
-C06,Momentum 0.30% · +1.5%/-2.5%,XRP/USD,2026-12-07 09:31 PM,74.59,74.53,-0.08%,"trigger met - momentum: +0.46% in 15 min (trigger 0.30%, skipped above 0.5%), above its 1h average"
-C07,Momentum 0.15% · +1.5%/-4.0%,XRP/USD,2026-12-07 03:51 PM,99.73,99.74,+0.01%,"trigger met - momentum: +0.17% in 15 min (trigger 0.15%, skipped above 0.5%), above its 1h average"
-C26,Follow #2 best,XRP/USD,2026-12-07 03:51 PM,82.39,82.37,-0.02%,"trigger met - momentum: +0.17% in 15 min (trigger 0.15%, skipped above 0.5%), above its 1h average (copying C07 (Momentum 0.15% · +1.5%/-4.0%): #2 best by average, +0.59% avg over 20 plays, 85% wins)"
-C27,Follow #3 best,XRP/USD,2026-12-08 12:22 AM,85.53,85.56,+0.03%,"trigger met - momentum: +0.27% in 15 min (trigger 0.15%, skipped above 0.5%), above its 1h average (copying C07 (Momentum 0.15% · +1.5%/-4.0%): #3 best by average, +0.59% avg over 20 plays, 85% wins)"
-C28,Follow #4 best,XRP/USD,2026-12-07 09:35 PM,71.73,71.67,-0.08%,"trigger met - momentum: +0.49% in 15 min (trigger 0.30%, skipped above 0.5%), above its 1h average (copying C08 (Momentum 0.30% · +1.5%/-4.0%): #4 best by average, +0.31% avg over 20 plays, 80% wins)"
-C53,Momentum 0.15% · +1.5%/-1.5% tight,XRP/USD,2026-12-07 03:51 PM,1.04,1.04,-0.02%,
-C66,Strength (within 4.0% of 24h high) · +0.8%/-3.0%,XRP/USD,2026-12-07 01:31 PM,99.23,98.28,-0.96%,"trigger met - strength: -2.03% from its 24h high (trigger within 4.0%), hourly RSI 54, hourly trend +0.17%, BTC +4.7% in 24h"
 C67,Strength (within 1.5% of 24h high) · +1.5%/-2.5%,LTC/USD,2026-12-07 09:35 PM,98.05,97.18,-0.88%,"trigger met - strength: -0.60% from its 24h high (trigger within 1.5%), hourly RSI 61, hourly trend +0.42%, BTC +1.1% in 24h"
-C69,Strength (within 4.0% of 24h high) · +1.5%/-2.5%,XRP/USD,2026-12-08 12:04 AM,94.11,93.96,-0.16%,"trigger met - strength: -2.80% from its 24h high (trigger within 4.0%), hourly RSI 56, hourly trend +0.01%, BTC -0.1% in 24h"
-C71,Strength (within 2.5% of 24h high) · +1.5%/-4.0%,XRP/USD,2026-12-07 11:02 AM,92.06,91.28,-0.85%,"trigger met - strength: -2.22% from its 24h high (trigger within 2.5%), hourly RSI 63, hourly trend +0.19%, BTC +2.7% in 24h"
