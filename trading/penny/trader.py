@@ -8,7 +8,7 @@ import journal
 import ledger as ledger_mod
 import risk
 import strategies
-from penny.config import MAX_PRICE, NEAR_BUY, NO_NEW_ENTRIES_BEFORE_CLOSE_MIN
+from penny.config import MAX_PRICE, NEAR_BUY, NO_NEW_ENTRIES_BEFORE_CLOSE_MIN, PAUSED
 from penny.rl_model import DQNAgent
 from penny.features import extract_state, explain
 from penny.logger import log_event
@@ -100,6 +100,9 @@ def run_cycle(agent: DQNAgent, watchlist: list[str]):
         agent.save()
 
     # --- ENTRIES ---
+    if PAUSED:
+        log_event("[Penny] New buys paused (penny bot has lost under every setting) - open trades still managed.")
+        return
     if mins_to_close < NO_NEW_ENTRIES_BEFORE_CLOSE_MIN:
         return
 

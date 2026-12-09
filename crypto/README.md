@@ -25,6 +25,9 @@ keeps the take profit at Alpaca for everyone and tests **how wide the stop shoul
 The summary's "Stop width test" line compares the four stop widths. Fees are 0.5% a round
 trip, so a +0.8% target needs about a 1.3% rise.
 
+**Dec 9:** C47-C54 (the tight-stop test, losing in every period) now run momentum 0.15%
+specialists on DOT, LTC, AVAX and BCH with +1.0% or +1.5% targets and -2.0% stops.
+
 **Market filter (Dec 3):** no account buys while Bitcoin is down more than 1% over 24 hours
 or more than 1% in the last hour (measured from 5-minute bars, so a fast drop is caught within
 a minute). Open trades keep their take profit and stop. Past buys made with BTC down >1% in 24h

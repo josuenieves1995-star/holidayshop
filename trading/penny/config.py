@@ -34,3 +34,9 @@ RETRAIN_EPISODES = 200     # episodes per daily retrain
 
 MODEL_DIR = os.path.join(STATE_DIR, "rl_checkpoints")
 WATCHLIST_FILE = os.path.join(STATE_DIR, "penny_watchlist.json")
+
+
+# Dec 9: new penny buys paused. Every setting tried has lost (all time about -$710; Dec 7-8 the
+# pullback group went 0 for 9). Open penny trades still exit normally; the scan, retraining and
+# exit handling keep running, so this can be switched back on by setting it to False.
+PAUSED = True

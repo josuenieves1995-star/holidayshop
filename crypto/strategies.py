@@ -11,8 +11,9 @@ and its own take profit / stop loss, so every account is its own test.
 Added Dec 2 (stops are now checked every 30 seconds, not hourly):
 - C31-C46 coin specialists: each trades only DOT, LTC, AVAX or BCH (the coins winning
   88-97% of plays), with a dip or momentum trigger and a small or big exit
-- C47-C54 tight stops: -1.0% / -1.5% stops, worth retesting now that they are watched
-  every 30 seconds (round 3's tight stops were only checked hourly)
+- C47-C54 (from Dec 9): momentum 0.15% specialists on DOT/LTC/AVAX/BCH, +1.0% or +1.5% / -2.0%
+  (the tight-stop test that used these accounts lost in every period: -1.0% / -1.5% stops,
+  even watched every 30 seconds)
 - C61-C72 strength (added Dec 2, from the technical-analysis study): buy only a coin within
   1.5% / 2.5% / 4% of its 24-hour high, with its hourly trend rising, hourly RSI above 50 and
   BTC not falling 1.3%+ in 24 hours. Past trades in that setup won 88-94%; dip setups 68-71%.
@@ -107,6 +108,20 @@ def _specialists(first: int) -> list:
     return out
 
 
+def _momentum_specialists(first: int) -> list:
+    """C47-C54 (from Dec 9, replacing the tight-stop test, 57% wins and losing in every period):
+    one coin each, momentum 0.15% - the best specialist rule (Dec 2-8 every momentum specialist
+    on DOT/AVAX/BCH made money) - with two new exits next to the winning ones."""
+    out, n = [], first
+    for coin in ("DOT/USD", "LTC/USD", "AVAX/USD", "BCH/USD"):
+        c = coin.split("/")[0]
+        for target, stop in ((0.010, 0.020), (0.015, 0.020)):
+            out.append(Strategy(f"S{n:02d}", f"{c} only · Momentum 0.15% · +{target:.1%}/-{stop:.1%}",
+                                (f"C{n:02d}",), "momentum", 0.0015, stop, target, coins=(coin,)))
+            n += 1
+    return out
+
+
 def _tight(first: int) -> list:
     """C47-C54: tight stops, now that stops are checked every 30 seconds."""
     out, n = [], first
@@ -125,7 +140,7 @@ STRATEGIES = (
     + [Strategy(f"F{n:02d}", f"Follow #{rank} best", (f"C{n:02d}",), "follow", rank)
        for rank, n in enumerate(range(25, 31), start=1)]
     + _specialists(31)
-    + _tight(47)
+    + _momentum_specialists(47)
     + [Strategy(f"F{n:02d}", f"Follow #{rank} best win rate", (f"C{n:02d}",), "follow", rank, rank_by="wins")
        for rank, n in enumerate(range(55, 61), start=1)]
     + _family("strength", 61, [0.015, 0.025, 0.04], lambda v: f"Strength (within {v:.1%} of 24h high)")
@@ -133,7 +148,9 @@ STRATEGIES = (
 
 TRADERS = [s for s in STRATEGIES if s.rule != "follow"]
 _BY_ACCOUNT = {s.account: s for s in STRATEGIES}
-_BY_KEY = {s.key: s for s in STRATEGIES}
+# Retired rules stay findable by key so their past trades still read correctly.
+RETIRED = _tight(47)   # T47-T54, replaced Dec 9
+_BY_KEY = {s.key: s for s in RETIRED + list(STRATEGIES)}
 
 
 def for_account(account_id: str) -> Strategy:
