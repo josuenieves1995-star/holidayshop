@@ -107,7 +107,7 @@ def learning_lines() -> list[str]:
     out = [stat("Trigger met", met), stat("Trigger not met (closest coin)", fallback)]
     for width in ("-1.0%", "-1.5%", "-2.0%", "-2.5%", "-3.0%", "-4.0%"):   # how wide the stop should be
         out.append(stat(f"Stop {width}", [r for r in rows if f"/{width}" in r.get("strategy", "")]))
-    out.append(stat("Coin specialists (C31-C46)", [r for r in rows if " only · " in r.get("strategy", "")]))
+    out.append(stat("Coin specialists (C31-C54)", [r for r in rows if " only · " in r.get("strategy", "")]))
     for fam in ("momentum", "dip", "strength"):
         out.append(stat(fam.capitalize(), [r for r in rows if f"- {fam}:" in r.get("entry_reason", "")
                                            or (r.get("entry_reason", "").startswith("trigger not met")

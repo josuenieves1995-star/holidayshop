@@ -1,5 +1,8 @@
 # Trading AI Agents (paper trading, separate $100 accounts)
 
+**Dec 9: penny bot paused.** No new penny buys (A31-A42 sit in cash); it lost under every setting
+tried (about -$710 all time). Open penny trades still exit normally. Switch: `PAUSED` in `penny/config.py`.
+
 The bots trade an Alpaca **paper (fake money)** account split into **60 separate $100
 accounts**: A31-A42 trade penny stocks, the rest (A01-A30, A43-A60) regular stocks (main bot). Each account makes one trade at a time with all of its money, but
 **never more than $100 per trade** until it grows to $1,000. From then on a trade can use
