@@ -1,4 +1,4 @@
-# Crypto $100 accounts - updated Tue Dec 08, 09:14 PM ET
+# Crypto $100 accounts - updated Tue Dec 08, 10:13 PM ET
 
 All 72 crypto accounts: **$6,280.49** (-919.51, -12.77%) | 4058 plays finished
 
@@ -50,14 +50,14 @@ All 72 crypto accounts: **$6,280.49** (-919.51, -12.77%) | 4058 plays finished
 | C44 | BCH only · Dip RSI<35 · +1.5%/-2.5% | $93.20 | -6.80% | 6 | 3 | Waiting for a signal |
 | C45 | BCH only · Momentum 0.15% · +0.8%/-2.0% | $103.17 | +3.17% | 15 | 12 | Waiting for a signal |
 | C46 | BCH only · Momentum 0.15% · +1.5%/-2.5% | $106.71 | +6.71% | 8 | 7 | Waiting for a signal |
-| C47 | Dip RSI<30 · +0.8%/-1.0% tight | $81.28 | -18.72% | 33 | 13 | Waiting for a signal |
-| C48 | Dip RSI<35 · +0.8%/-1.0% tight | $76.27 | -23.73% | 36 | 12 | Waiting for a signal |
-| C49 | Momentum 0.15% · +0.8%/-1.0% tight | $92.95 | -7.05% | 44 | 25 | Waiting for a signal |
-| C50 | Momentum 0.30% · +0.8%/-1.0% tight | $80.44 | -19.56% | 50 | 23 | Waiting for a signal |
-| C51 | Dip RSI<30 · +1.5%/-1.5% tight | $90.30 | -9.70% | 16 | 7 | Waiting for a signal |
-| C52 | Dip RSI<35 · +1.5%/-1.5% tight | $89.10 | -10.90% | 23 | 11 | Waiting for a signal |
-| C53 | Momentum 0.15% · +1.5%/-1.5% tight | $95.90 | -4.10% | 21 | 12 | Waiting for a signal |
-| C54 | Momentum 0.30% · +1.5%/-1.5% tight | $95.63 | -4.37% | 21 | 12 | Waiting for a signal |
+| C47 | DOT only · Momentum 0.15% · +1.0%/-2.0% | $81.28 | -18.72% | 33 | 13 | Waiting for a signal |
+| C48 | DOT only · Momentum 0.15% · +1.5%/-2.0% | $76.27 | -23.73% | 36 | 12 | Waiting for a signal |
+| C49 | LTC only · Momentum 0.15% · +1.0%/-2.0% | $92.95 | -7.05% | 44 | 25 | Waiting for a signal |
+| C50 | LTC only · Momentum 0.15% · +1.5%/-2.0% | $80.44 | -19.56% | 50 | 23 | Waiting for a signal |
+| C51 | AVAX only · Momentum 0.15% · +1.0%/-2.0% | $90.30 | -9.70% | 16 | 7 | Waiting for a signal |
+| C52 | AVAX only · Momentum 0.15% · +1.5%/-2.0% | $89.10 | -10.90% | 23 | 11 | Waiting for a signal |
+| C53 | BCH only · Momentum 0.15% · +1.0%/-2.0% | $95.90 | -4.10% | 21 | 12 | Waiting for a signal |
+| C54 | BCH only · Momentum 0.15% · +1.5%/-2.0% | $95.63 | -4.37% | 21 | 12 | Waiting for a signal |
 | C55 | Follow #1 best win rate | $93.76 | -6.24% | 20 | 12 | Waiting for a signal |
 | C56 | Follow #2 best win rate | $108.61 | +8.61% | 34 | 28 | Waiting for a signal |
 | C57 | Follow #3 best win rate | $104.34 | +4.34% | 32 | 25 | Waiting for a signal |
@@ -119,7 +119,7 @@ All 72 crypto accounts: **$6,280.49** (-919.51, -12.77%) | 4058 plays finished
 - Stop -2.5%: 711 plays, 72% wins, +0.17% avg
 - Stop -3.0%: 693 plays, 82% wins, -0.02% avg
 - Stop -4.0%: 403 plays, 74% wins, -0.05% avg
-- Coin specialists (C31-C46): 750 plays, 89% wins, +0.54% avg
+- Coin specialists (C31-C54): 750 plays, 89% wins, +0.54% avg
 - Momentum: 1241 plays, 77% wins, +0.21% avg
 - Dip: 2000 plays, 73% wins, -0.08% avg
 - Strength: 363 plays, 83% wins, +0.25% avg
