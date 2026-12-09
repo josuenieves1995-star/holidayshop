@@ -1,10 +1,10 @@
 Account,Strategy,Balance,Started with,Gain/Loss $,Gain/Loss %,Trades done,Wins,Losses,Win rate,Best trade,Worst trade,Max trade size,Status
-A01,Stocks control (old baseline),98.61,100.0,-1.39,-1.39%,48,22,26,46%,+6.75%,-11.26%,100.0,Trading NVDA
-A02,Stocks control (old baseline),76.46,100.0,-23.54,-23.54%,54,22,32,41%,+10.53%,-7.25%,100.0,Trading HPE
-A03,Stocks control (old baseline),37.55,100.0,-62.45,-62.45%,54,14,40,26%,+7.39%,-13.72%,100.0,Trading MU
-A04,Stocks control (old baseline),60.78,100.0,-39.22,-39.22%,36,13,23,36%,+7.82%,-7.93%,100.0,Trading INTC
+A01,Stocks control (old baseline),98.43,100.0,-1.57,-1.57%,49,23,26,47%,+6.75%,-11.26%,100.0,Trading NVDA
+A02,Stocks control (old baseline),76.47,100.0,-23.53,-23.53%,54,22,32,41%,+10.53%,-7.25%,100.0,Trading HPE
+A03,Stocks control (old baseline),37.82,100.0,-62.18,-62.18%,54,14,40,26%,+7.39%,-13.72%,100.0,Trading MU
+A04,Stocks control (old baseline),60.79,100.0,-39.21,-39.21%,36,13,23,36%,+7.82%,-7.93%,100.0,Trading INTC
 A05,Stocks control (old baseline),59.82,100.0,-40.18,-40.18%,58,21,37,36%,+9.61%,-8.64%,100.0,Waiting for a signal
-A06,Stocks control (old baseline),55.81,100.0,-44.19,-44.19%,53,16,37,30%,+13.38%,-7.23%,100.0,Trading SOFI
+A06,Stocks control (old baseline),55.73,100.0,-44.27,-44.27%,53,16,37,30%,+13.38%,-7.23%,100.0,Trading SOFI
 A07,Stocks deep intraday dip,52.92,100.0,-47.08,-47.08%,13,3,10,23%,+5.81%,-29.85%,100.0,Waiting for a signal
 A08,Stocks deep intraday dip,71.64,100.0,-28.36,-28.36%,13,4,9,31%,+12.46%,-9.87%,100.0,Waiting for a signal
 A09,Stocks deep intraday dip,57.05,100.0,-42.95,-42.95%,13,2,11,15%,+3.43%,-11.83%,100.0,Waiting for a signal
@@ -21,7 +21,7 @@ A19,Stocks wide targets,84.44,100.0,-15.56,-15.56%,13,4,9,31%,+9.86%,-7.32%,100.
 A20,Stocks wide targets,84.82,100.0,-15.18,-15.18%,13,4,9,31%,+9.98%,-6.90%,100.0,Waiting for a signal
 A21,Stocks wide targets,119.01,100.0,19.01,+19.01%,12,4,8,33%,+19.98%,-8.23%,100.0,Trading INTC
 A22,Stocks wide targets,80.25,100.0,-19.75,-19.75%,13,4,9,31%,+8.06%,-9.56%,100.0,Waiting for a signal
-A23,Stocks wide targets,72.65,100.0,-27.35,-27.35%,12,3,9,25%,+11.61%,-7.65%,100.0,Trading SOFI
+A23,Stocks wide targets,72.55,100.0,-27.45,-27.45%,12,3,9,25%,+11.61%,-7.65%,100.0,Trading SOFI
 A24,Stocks wide targets,87.67,100.0,-12.33,-12.33%,13,5,8,38%,+7.25%,-9.52%,100.0,Waiting for a signal
 A25,Stocks oversold,68.39,100.0,-31.61,-31.61%,21,5,16,24%,+8.08%,-7.02%,100.0,Waiting for a signal
 A26,Stocks oversold,65.21,100.0,-34.79,-34.79%,21,5,16,24%,+5.99%,-7.93%,100.0,Waiting for a signal
@@ -39,7 +39,7 @@ A37,Penny pullback,101.13,100.0,1.13,+1.13%,2,1,1,50%,+4.03%,-3.00%,100.0,Waitin
 A38,Penny pullback,97.0,100.0,-3.0,-3.00%,1,0,1,0%,-3.07%,-3.07%,100.0,Waiting for a signal
 A39,Penny pullback,93.73,100.0,-6.27,-6.27%,2,0,2,0%,-3.19%,-3.28%,100.0,Waiting for a signal
 A40,Penny pullback,93.66,100.0,-6.34,-6.34%,2,0,2,0%,-2.80%,-3.64%,100.0,Waiting for a signal
-A41,Penny pullback,96.4,100.0,-3.6,-3.60%,1,0,1,0%,-3.63%,-3.63%,100.0,Trading GRAB
+A41,Penny pullback,96.62,100.0,-3.38,-3.38%,1,0,1,0%,-3.63%,-3.63%,100.0,Trading GRAB
 A42,Penny pullback,93.76,100.0,-6.24,-6.24%,2,0,2,0%,-3.13%,-3.22%,100.0,Waiting for a signal
 A43,"Stocks deep dip, afternoon",106.33,100.0,6.33,+6.33%,1,1,0,100%,+6.82%,+6.82%,100.0,Waiting for a signal
 A44,"Stocks deep dip, afternoon",105.31,100.0,5.31,+5.31%,1,1,0,100%,+6.04%,+6.04%,100.0,Waiting for a signal
@@ -55,8 +55,8 @@ A53,Stocks big 5-day drop,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a si
 A54,Stocks big 5-day drop,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
 A55,"Stocks big 5-day drop, wide exits",102.45,100.0,2.45,+2.45%,1,1,0,100%,+2.38%,+2.38%,100.0,Waiting for a signal
 A56,"Stocks big 5-day drop, wide exits",97.09,100.0,-2.91,-2.91%,1,0,1,0%,-2.96%,-2.96%,100.0,Waiting for a signal
-A57,"Stocks big 5-day drop, wide exits",105.04,100.0,5.04,+5.04%,0,0,0,,,,100.0,Trading ORCL
+A57,"Stocks big 5-day drop, wide exits",105.0,100.0,5.0,+5.00%,0,0,0,,,,100.0,Trading ORCL
 A58,"Stocks big 5-day drop, wide exits",102.0,100.0,2.0,+2.00%,0,0,0,,,,100.0,Trading INTC
 A59,"Stocks big 5-day drop, wide exits",100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
 A60,"Stocks big 5-day drop, wide exits",100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
-TOTAL,,5305.94,6000.0,-694.06,-11.57%,720,220,500,31%,,,,
+TOTAL,,5306.05,6000.0,-693.95,-11.57%,721,221,500,31%,,,,
