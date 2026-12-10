@@ -1,32 +1,32 @@
-# Crypto $100 accounts - updated Wed Dec 09, 07:14 PM ET
+# Crypto $100 accounts - updated Wed Dec 09, 08:16 PM ET
 
-All 72 crypto accounts: **$6,281.16** (-918.84, -12.76%) | 4299 plays finished
+All 72 crypto accounts: **$6,274.49** (-925.51, -12.85%) | 4299 plays finished
 
 | Account | Rule | Balance | Gain | Plays | Wins | Now |
 |---|---|---|---|---|---|---|
-| C01 | Momentum 0.15% · +0.8%/-2.0% | $85.75 | -14.25% | 127 | 83 | Waiting for a signal |
-| C02 | Momentum 0.30% · +0.8%/-2.0% | $72.23 | -27.77% | 137 | 88 | Waiting for a signal |
+| C01 | Momentum 0.15% · +0.8%/-2.0% | $85.78 | -14.22% | 127 | 83 | Holding BCH/USD (+0.04%) |
+| C02 | Momentum 0.30% · +0.8%/-2.0% | $72.22 | -27.78% | 137 | 88 | Holding BCH/USD (-0.02%) |
 | C03 | Momentum 0.15% · +0.8%/-3.0% | $77.26 | -22.74% | 118 | 83 | Holding BCH/USD (-2.93%) |
-| C04 | Momentum 0.30% · +0.8%/-3.0% | $87.64 | -12.36% | 106 | 75 | Waiting for a signal |
+| C04 | Momentum 0.30% · +0.8%/-3.0% | $87.63 | -12.37% | 106 | 75 | Holding BCH/USD (-0.02%) |
 | C05 | Momentum 0.15% · +1.5%/-2.5% | $68.57 | -31.43% | 97 | 47 | Holding LTC/USD (-0.85%) |
-| C06 | Momentum 0.30% · +1.5%/-2.5% | $77.79 | -22.21% | 91 | 46 | Holding XRP/USD (-0.89%) |
+| C06 | Momentum 0.30% · +1.5%/-2.5% | $77.56 | -22.44% | 91 | 46 | Holding XRP/USD (-1.18%) |
 | C07 | Momentum 0.15% · +1.5%/-4.0% | $109.51 | +9.51% | 82 | 56 | Holding LTC/USD (-2.99%) |
 | C08 | Momentum 0.30% · +1.5%/-4.0% | $95.57 | -4.43% | 54 | 35 | Holding LTC/USD (-2.99%) | fresh $100 start 2026-11-11 after a bookkeeping bug |
 | C09 | Dip RSI<25 · +0.8%/-2.0% | $69.47 | -30.53% | 150 | 101 | Waiting for a signal |
-| C10 | Dip RSI<30 · +0.8%/-2.0% | $65.70 | -34.30% | 161 | 105 | Waiting for a signal |
-| C11 | Dip RSI<35 · +0.8%/-2.0% | $61.91 | -38.09% | 155 | 102 | Waiting for a signal |
+| C10 | Dip RSI<30 · +0.8%/-2.0% | $65.50 | -34.50% | 161 | 105 | Holding AVAX/USD (-0.30%) |
+| C11 | Dip RSI<35 · +0.8%/-2.0% | $61.43 | -38.57% | 155 | 102 | Holding AVAX/USD (-0.78%) |
 | C12 | Dip RSI<40 · +0.8%/-2.0% | $70.16 | -29.84% | 188 | 127 | Holding BCH/USD (-1.41%) |
 | C13 | Dip RSI<25 · +0.8%/-3.0% | $86.29 | -13.71% | 118 | 88 | Waiting for a signal |
-| C14 | Dip RSI<30 · +0.8%/-3.0% | $95.83 | -4.17% | 92 | 73 | Waiting for a signal |
-| C15 | Dip RSI<35 · +0.8%/-3.0% | $62.90 | -37.10% | 102 | 65 | Holding XRP/USD (-0.88%) |
+| C14 | Dip RSI<30 · +0.8%/-3.0% | $95.55 | -4.45% | 92 | 73 | Holding AVAX/USD (-0.30%) |
+| C15 | Dip RSI<35 · +0.8%/-3.0% | $62.71 | -37.29% | 102 | 65 | Holding XRP/USD (-1.17%) |
 | C16 | Dip RSI<40 · +0.8%/-3.0% | $58.75 | -41.25% | 104 | 69 | Holding BCH/USD (-1.41%) |
 | C17 | Dip RSI<25 · +1.5%/-2.5% | $56.45 | -43.55% | 88 | 37 | Waiting for a signal |
-| C18 | Dip RSI<30 · +1.5%/-2.5% | $52.90 | -47.10% | 130 | 60 | Waiting for a signal |
-| C19 | Dip RSI<35 · +1.5%/-2.5% | $53.56 | -46.44% | 123 | 59 | Waiting for a signal |
+| C18 | Dip RSI<30 · +1.5%/-2.5% | $52.74 | -47.26% | 130 | 60 | Holding AVAX/USD (-0.30%) |
+| C19 | Dip RSI<35 · +1.5%/-2.5% | $53.15 | -46.85% | 123 | 59 | Holding AVAX/USD (-0.78%) |
 | C20 | Dip RSI<40 · +1.5%/-2.5% | $70.61 | -29.39% | 106 | 55 | Holding BCH/USD (-1.41%) |
 | C21 | Dip RSI<25 · +1.5%/-4.0% | $54.59 | -45.41% | 63 | 32 | Waiting for a signal |
-| C22 | Dip RSI<30 · +1.5%/-4.0% | $86.49 | -13.51% | 71 | 45 | Waiting for a signal |
-| C23 | Dip RSI<35 · +1.5%/-4.0% | $72.35 | -27.65% | 74 | 41 | Holding XRP/USD (-0.93%) |
+| C22 | Dip RSI<30 · +1.5%/-4.0% | $86.23 | -13.77% | 71 | 45 | Holding AVAX/USD (-0.30%) |
+| C23 | Dip RSI<35 · +1.5%/-4.0% | $72.13 | -27.87% | 74 | 41 | Holding XRP/USD (-1.22%) |
 | C24 | Dip RSI<40 · +1.5%/-4.0% | $80.68 | -19.32% | 80 | 49 | Holding BCH/USD (-1.41%) |
 | C25 | Follow #1 best | $89.77 | -10.23% | 107 | 74 | Holding BCH/USD (-0.36%) |
 | C26 | Follow #2 best | $86.52 | -13.48% | 82 | 59 | Holding BCH/USD (+0.52%) | fresh $100 start 2026-11-13 after a bookkeeping bug |
@@ -42,8 +42,8 @@ All 72 crypto accounts: **$6,281.16** (-918.84, -12.76%) | 4299 plays finished
 | C36 | LTC only · Dip RSI<35 · +1.5%/-2.5% | $91.98 | -8.02% | 5 | 2 | Holding LTC/USD (-1.19%) |
 | C37 | LTC only · Momentum 0.15% · +0.8%/-2.0% | $95.60 | -4.40% | 19 | 14 | Waiting for a signal |
 | C38 | LTC only · Momentum 0.15% · +1.5%/-2.5% | $98.51 | -1.49% | 13 | 9 | Holding LTC/USD (-0.70%) |
-| C39 | AVAX only · Dip RSI<35 · +0.8%/-2.0% | $100.53 | +0.53% | 28 | 22 | Waiting for a signal |
-| C40 | AVAX only · Dip RSI<35 · +1.5%/-2.5% | $93.53 | -6.47% | 18 | 12 | Waiting for a signal |
+| C39 | AVAX only · Dip RSI<35 · +0.8%/-2.0% | $99.75 | -0.25% | 28 | 22 | Holding AVAX/USD (-0.78%) |
+| C40 | AVAX only · Dip RSI<35 · +1.5%/-2.5% | $92.80 | -7.20% | 18 | 12 | Holding AVAX/USD (-0.78%) |
 | C41 | AVAX only · Momentum 0.15% · +0.8%/-2.0% | $116.69 | +16.69% | 45 | 40 | Waiting for a signal |
 | C42 | AVAX only · Momentum 0.15% · +1.5%/-2.5% | $110.77 | +10.77% | 24 | 19 | Waiting for a signal |
 | C43 | BCH only · Dip RSI<35 · +0.8%/-2.0% | $90.70 | -9.30% | 10 | 6 | Holding BCH/USD (-0.50%) |
@@ -60,21 +60,21 @@ All 72 crypto accounts: **$6,281.16** (-918.84, -12.76%) | 4299 plays finished
 | C54 | BCH only · Momentum 0.15% · +1.5%/-2.0% | $95.72 | -4.28% | 24 | 14 | Holding BCH/USD (-0.70%) |
 | C55 | Follow #1 best win rate | $87.89 | -12.11% | 23 | 14 | Waiting for a signal |
 | C56 | Follow #2 best win rate | $105.46 | +5.46% | 36 | 29 | Holding LTC/USD (-0.90%) |
-| C57 | Follow #3 best win rate | $102.95 | +2.95% | 35 | 27 | Waiting for a signal |
+| C57 | Follow #3 best win rate | $102.34 | +2.34% | 35 | 27 | Holding DOT/USD (-0.61%) |
 | C58 | Follow #4 best win rate | $104.13 | +4.13% | 24 | 20 | Holding LTC/USD (-2.83%) |
 | C59 | Follow #5 best win rate | $100.47 | +0.47% | 19 | 15 | Holding BCH/USD (-2.80%) |
 | C60 | Follow #6 best win rate | $99.61 | -0.39% | 20 | 16 | Holding LTC/USD (-2.89%) |
-| C61 | Strength (within 1.5% of 24h high) · +0.8%/-2.0% | $95.42 | -4.58% | 29 | 22 | Waiting for a signal |
+| C61 | Strength (within 1.5% of 24h high) · +0.8%/-2.0% | $94.84 | -5.16% | 29 | 22 | Holding DOT/USD (-0.61%) |
 | C62 | Strength (within 2.5% of 24h high) · +0.8%/-2.0% | $92.08 | -7.92% | 36 | 26 | Holding LTC/USD (-0.95%) |
-| C63 | Strength (within 4.0% of 24h high) · +0.8%/-2.0% | $44.34 | -55.66% | 33 | 26 | Holding XRP/USD (-1.20%) |
+| C63 | Strength (within 4.0% of 24h high) · +0.8%/-2.0% | $44.20 | -55.80% | 33 | 26 | Holding XRP/USD (-1.50%) |
 | C64 | Strength (within 1.5% of 24h high) · +0.8%/-3.0% | $97.16 | -2.84% | 18 | 14 | Holding BCH/USD (-2.96%) |
-| C65 | Strength (within 2.5% of 24h high) · +0.8%/-3.0% | $104.74 | +4.74% | 26 | 23 | Holding XRP/USD (-0.88%) |
+| C65 | Strength (within 2.5% of 24h high) · +0.8%/-3.0% | $104.45 | +4.45% | 26 | 23 | Holding XRP/USD (-1.17%) |
 | C66 | Strength (within 4.0% of 24h high) · +0.8%/-3.0% | $104.34 | +4.34% | 24 | 22 | Holding LTC/USD (-2.75%) |
-| C67 | Strength (within 1.5% of 24h high) · +1.5%/-2.5% | $93.65 | -6.35% | 15 | 8 | Waiting for a signal |
+| C67 | Strength (within 1.5% of 24h high) · +1.5%/-2.5% | $93.08 | -6.92% | 15 | 8 | Holding DOT/USD (-0.61%) |
 | C68 | Strength (within 2.5% of 24h high) · +1.5%/-2.5% | $90.68 | -9.32% | 18 | 11 | Holding BCH/USD (-2.48%) |
-| C69 | Strength (within 4.0% of 24h high) · +1.5%/-2.5% | $97.20 | -2.80% | 19 | 13 | Holding XRP/USD (-0.99%) |
+| C69 | Strength (within 4.0% of 24h high) · +1.5%/-2.5% | $96.91 | -3.09% | 19 | 13 | Holding XRP/USD (-1.28%) |
 | C70 | Strength (within 1.5% of 24h high) · +1.5%/-4.0% | $96.55 | -3.45% | 12 | 10 | Holding BCH/USD (-2.27%) |
-| C71 | Strength (within 2.5% of 24h high) · +1.5%/-4.0% | $98.61 | -1.39% | 14 | 11 | Holding XRP/USD (-1.74%) |
+| C71 | Strength (within 2.5% of 24h high) · +1.5%/-4.0% | $98.33 | -1.67% | 14 | 11 | Holding XRP/USD (-2.03%) |
 | C72 | Strength (within 4.0% of 24h high) · +1.5%/-4.0% | $100.85 | +0.85% | 10 | 9 | Holding LTC/USD (-2.96%) |
 
 **Latest plays:**
