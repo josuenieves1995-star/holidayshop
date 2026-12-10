@@ -1,6 +1,6 @@
-# Crypto $100 accounts - updated Thu Dec 10, 02:22 PM ET
+# Crypto $100 accounts - updated Thu Dec 10, 03:24 PM ET
 
-All 72 crypto accounts: **$6,293.65** (-906.35, -12.59%) | 4489 plays finished
+All 72 crypto accounts: **$6,296.44** (-903.56, -12.55%) | 4489 plays finished
 
 | Account | Rule | Balance | Gain | Plays | Wins | Now |
 |---|---|---|---|---|---|---|
@@ -18,14 +18,14 @@ All 72 crypto accounts: **$6,293.65** (-906.35, -12.59%) | 4489 plays finished
 | C12 | Dip RSI<40 · +0.8%/-2.0% | $68.33 | -31.67% | 191 | 128 | Waiting for a signal |
 | C13 | Dip RSI<25 · +0.8%/-3.0% | $86.98 | -13.02% | 119 | 89 | Waiting for a signal |
 | C14 | Dip RSI<30 · +0.8%/-3.0% | $98.13 | -1.87% | 95 | 76 | Waiting for a signal |
-| C15 | Dip RSI<35 · +0.8%/-3.0% | $62.27 | -37.73% | 103 | 66 | Holding XRP/USD (-2.66%) |
+| C15 | Dip RSI<35 · +0.8%/-3.0% | $62.58 | -37.42% | 103 | 66 | Holding XRP/USD (-2.18%) |
 | C16 | Dip RSI<40 · +0.8%/-3.0% | $57.68 | -42.32% | 105 | 69 | Waiting for a signal |
-| C17 | Dip RSI<25 · +1.5%/-2.5% | $55.29 | -44.71% | 88 | 37 | Holding XRP/USD (-2.07%) |
-| C18 | Dip RSI<30 · +1.5%/-2.5% | $53.34 | -46.66% | 132 | 62 | Holding XRP/USD (-2.10%) |
+| C17 | Dip RSI<25 · +1.5%/-2.5% | $55.56 | -44.44% | 88 | 37 | Holding XRP/USD (-1.58%) |
+| C18 | Dip RSI<30 · +1.5%/-2.5% | $53.61 | -46.39% | 132 | 62 | Holding XRP/USD (-1.62%) |
 | C19 | Dip RSI<35 · +1.5%/-2.5% | $53.63 | -46.37% | 124 | 60 | Holding BCH/USD (-1.36%) |
 | C20 | Dip RSI<40 · +1.5%/-2.5% | $68.62 | -31.38% | 107 | 55 | Holding BCH/USD (-1.00%) |
-| C21 | Dip RSI<25 · +1.5%/-4.0% | $53.47 | -46.53% | 63 | 32 | Holding XRP/USD (-2.06%) |
-| C22 | Dip RSI<30 · +1.5%/-4.0% | $86.61 | -13.39% | 73 | 47 | Holding XRP/USD (-2.10%) |
+| C21 | Dip RSI<25 · +1.5%/-4.0% | $53.73 | -46.27% | 63 | 32 | Holding XRP/USD (-1.57%) |
+| C22 | Dip RSI<30 · +1.5%/-4.0% | $87.04 | -12.96% | 73 | 47 | Holding XRP/USD (-1.62%) |
 | C23 | Dip RSI<35 · +1.5%/-4.0% | $70.76 | -29.24% | 75 | 41 | Waiting for a signal |
 | C24 | Dip RSI<40 · +1.5%/-4.0% | $78.19 | -21.81% | 81 | 49 | Waiting for a signal |
 | C25 | Follow #1 best | $87.85 | -12.15% | 107 | 74 | Holding BCH/USD (-2.51%) |
@@ -60,8 +60,8 @@ All 72 crypto accounts: **$6,293.65** (-906.35, -12.59%) | 4489 plays finished
 | C54 | BCH only · Momentum 0.15% · +1.5%/-2.0% | $91.42 | -8.58% | 26 | 14 | Waiting for a signal |
 | C55 | Follow #1 best win rate | $85.54 | -14.46% | 26 | 15 | Waiting for a signal |
 | C56 | Follow #2 best win rate | $111.68 | +11.68% | 41 | 34 | Waiting for a signal |
-| C57 | Follow #3 best win rate | $104.32 | +4.32% | 38 | 30 | Holding DOT/USD (-3.12%) |
-| C58 | Follow #4 best win rate | $104.97 | +4.97% | 25 | 21 | Holding DOT/USD (-2.79%) |
+| C57 | Follow #3 best win rate | $104.37 | +4.37% | 38 | 30 | Holding DOT/USD (-3.08%) |
+| C58 | Follow #4 best win rate | $105.01 | +5.01% | 25 | 21 | Holding DOT/USD (-2.75%) |
 | C59 | Follow #5 best win rate | $97.38 | -2.62% | 21 | 16 | Holding BCH/USD (-1.67%) |
 | C60 | Follow #6 best win rate | $99.57 | -0.43% | 21 | 16 | Waiting for a signal |
 | C61 | Strength (within 1.5% of 24h high) · +0.8%/-2.0% | $100.22 | +0.22% | 40 | 32 | Waiting for a signal |
@@ -71,7 +71,7 @@ All 72 crypto accounts: **$6,293.65** (-906.35, -12.59%) | 4489 plays finished
 | C65 | Strength (within 2.5% of 24h high) · +0.8%/-3.0% | $108.20 | +8.20% | 31 | 27 | Waiting for a signal |
 | C66 | Strength (within 4.0% of 24h high) · +0.8%/-3.0% | $104.57 | +4.57% | 26 | 23 | Waiting for a signal |
 | C67 | Strength (within 1.5% of 24h high) · +1.5%/-2.5% | $95.19 | -4.81% | 21 | 13 | Waiting for a signal |
-| C68 | Strength (within 2.5% of 24h high) · +1.5%/-2.5% | $88.57 | -11.43% | 21 | 12 | Holding LTC/USD (-1.42%) |
+| C68 | Strength (within 2.5% of 24h high) · +1.5%/-2.5% | $89.73 | -10.27% | 21 | 12 | Holding LTC/USD (-0.12%) |
 | C69 | Strength (within 4.0% of 24h high) · +1.5%/-2.5% | $95.23 | -4.77% | 20 | 13 | Waiting for a signal |
 | C70 | Strength (within 1.5% of 24h high) · +1.5%/-4.0% | $94.92 | -5.08% | 13 | 10 | Waiting for a signal |
 | C71 | Strength (within 2.5% of 24h high) · +1.5%/-4.0% | $96.66 | -3.34% | 15 | 11 | Waiting for a signal |
