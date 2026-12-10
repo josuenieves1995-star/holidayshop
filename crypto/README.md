@@ -1,6 +1,6 @@
-# Crypto $100 accounts - updated Thu Dec 10, 04:22 PM ET
+# Crypto $100 accounts - updated Thu Dec 10, 05:20 PM ET
 
-All 72 crypto accounts: **$6,290.95** (-909.05, -12.63%) | 4493 plays finished
+All 72 crypto accounts: **$6,291.08** (-908.92, -12.62%) | 4493 plays finished
 
 | Account | Rule | Balance | Gain | Plays | Wins | Now |
 |---|---|---|---|---|---|---|
@@ -24,8 +24,8 @@ All 72 crypto accounts: **$6,290.95** (-909.05, -12.63%) | 4493 plays finished
 | C18 | Dip RSI<30 · +1.5%/-2.5% | $53.10 | -46.90% | 133 | 62 | Waiting for a signal |
 | C19 | Dip RSI<35 · +1.5%/-2.5% | $53.63 | -46.37% | 124 | 60 | Holding BCH/USD (-1.36%) |
 | C20 | Dip RSI<40 · +1.5%/-2.5% | $68.62 | -31.38% | 107 | 55 | Holding BCH/USD (-1.00%) |
-| C21 | Dip RSI<25 · +1.5%/-4.0% | $53.21 | -46.79% | 63 | 32 | Holding XRP/USD (-2.54%) |
-| C22 | Dip RSI<30 · +1.5%/-4.0% | $86.19 | -13.81% | 73 | 47 | Holding XRP/USD (-2.59%) |
+| C21 | Dip RSI<25 · +1.5%/-4.0% | $53.26 | -46.74% | 63 | 32 | Holding XRP/USD (-2.45%) |
+| C22 | Dip RSI<30 · +1.5%/-4.0% | $86.27 | -13.73% | 73 | 47 | Holding XRP/USD (-2.49%) |
 | C23 | Dip RSI<35 · +1.5%/-4.0% | $70.76 | -29.24% | 75 | 41 | Waiting for a signal |
 | C24 | Dip RSI<40 · +1.5%/-4.0% | $78.19 | -21.81% | 81 | 49 | Waiting for a signal |
 | C25 | Follow #1 best | $87.85 | -12.15% | 107 | 74 | Holding BCH/USD (-2.51%) |
