@@ -2,7 +2,7 @@ Account,Rule,Balance,Started with,Gain/Loss $,Gain/Loss %,Trades done,Wins,Losse
 C01,Momentum 0.15% · +0.8%/-2.0%,83.42,100.0,-16.58,-16.58%,128,83,45,65%,+0.80%,-7.45%,Waiting for a signal
 C02,Momentum 0.30% · +0.8%/-2.0%,70.23,100.0,-29.77,-29.77%,138,88,50,64%,+0.80%,-3.93%,Waiting for a signal
 C03,Momentum 0.15% · +0.8%/-3.0%,77.98,100.0,-22.02,-22.02%,127,90,37,71%,+1.50%,-5.18%,Waiting for a signal
-C04,Momentum 0.30% · +0.8%/-3.0%,85.75,100.0,-14.25,-14.25%,106,75,31,71%,+1.50%,-6.06%,Holding BCH/USD (-2.17%)
+C04,Momentum 0.30% · +0.8%/-3.0%,85.44,100.0,-14.56,-14.56%,107,75,32,70%,+1.50%,-6.06%,Waiting for a signal
 C05,Momentum 0.15% · +1.5%/-2.5%,74.48,100.0,-25.52,-25.52%,102,52,50,51%,+1.50%,-3.96%,Waiting for a signal
 C06,Momentum 0.30% · +1.5%/-2.5%,76.52,100.0,-23.48,-23.48%,92,46,46,50%,+1.50%,-4.25%,Waiting for a signal
 C07,Momentum 0.15% · +1.5%/-4.0%,108.52,100.0,8.52,+8.52%,83,56,27,67%,+2.50%,-5.73%,Waiting for a signal
@@ -66,7 +66,7 @@ C64,Strength (within 1.5% of 24h high) · +0.8%/-3.0%,97.99,100.0,-2.01,-2.01%,3
 C65,Strength (within 2.5% of 24h high) · +0.8%/-3.0%,108.2,100.0,8.2,+8.20%,31,27,4,87%,+0.80%,-4.14%,Waiting for a signal
 C66,Strength (within 4.0% of 24h high) · +0.8%/-3.0%,104.57,100.0,4.57,+4.57%,26,23,3,88%,+0.80%,-3.60%,Waiting for a signal
 C67,Strength (within 1.5% of 24h high) · +1.5%/-2.5%,95.19,100.0,-4.81,-4.81%,21,13,8,62%,+1.50%,-4.47%,Waiting for a signal
-C68,Strength (within 2.5% of 24h high) · +1.5%/-2.5%,89.93,100.0,-10.07,-10.07%,21,12,9,57%,+1.50%,-4.49%,Holding LTC/USD (+0.10%)
+C68,Strength (within 2.5% of 24h high) · +1.5%/-2.5%,91.18,100.0,-8.82,-8.82%,22,13,9,59%,+1.50%,-4.49%,Waiting for a signal
 C69,Strength (within 4.0% of 24h high) · +1.5%/-2.5%,95.23,100.0,-4.77,-4.77%,20,13,7,65%,+1.50%,-4.46%,Waiting for a signal
 C70,Strength (within 1.5% of 24h high) · +1.5%/-4.0%,94.92,100.0,-5.08,-5.08%,13,10,3,77%,+1.50%,-5.27%,Waiting for a signal
 C71,Strength (within 2.5% of 24h high) · +1.5%/-4.0%,96.66,100.0,-3.34,-3.34%,15,11,4,73%,+1.50%,-6.33%,Waiting for a signal
