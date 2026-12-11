@@ -1,6 +1,6 @@
-# Crypto $100 accounts - updated Thu Dec 10, 11:14 PM ET
+# Crypto $100 accounts - updated Fri Dec 11, 12:15 AM ET
 
-All 72 crypto accounts: **$6,285.14** (-914.86, -12.71%) | 4500 plays finished
+All 72 crypto accounts: **$6,284.69** (-915.31, -12.71%) | 4502 plays finished
 
 | Account | Rule | Balance | Gain | Plays | Wins | Now |
 |---|---|---|---|---|---|---|
@@ -22,8 +22,8 @@ All 72 crypto accounts: **$6,285.14** (-914.86, -12.71%) | 4500 plays finished
 | C16 | Dip RSI<40 · +0.8%/-3.0% | $57.68 | -42.32% | 105 | 69 | Waiting for a signal |
 | C17 | Dip RSI<25 · +1.5%/-2.5% | $55.07 | -44.93% | 89 | 37 | Waiting for a signal |
 | C18 | Dip RSI<30 · +1.5%/-2.5% | $53.10 | -46.90% | 133 | 62 | Waiting for a signal |
-| C19 | Dip RSI<35 · +1.5%/-2.5% | $53.24 | -46.76% | 124 | 60 | Holding BCH/USD (-2.10%) |
-| C20 | Dip RSI<40 · +1.5%/-2.5% | $68.11 | -31.89% | 107 | 55 | Holding BCH/USD (-1.73%) |
+| C19 | Dip RSI<35 · +1.5%/-2.5% | $53.23 | -46.77% | 125 | 60 | Waiting for a signal |
+| C20 | Dip RSI<40 · +1.5%/-2.5% | $67.94 | -32.06% | 108 | 55 | Waiting for a signal |
 | C21 | Dip RSI<25 · +1.5%/-4.0% | $51.99 | -48.01% | 64 | 32 | Waiting for a signal |
 | C22 | Dip RSI<30 · +1.5%/-4.0% | $84.40 | -15.60% | 74 | 47 | Waiting for a signal |
 | C23 | Dip RSI<35 · +1.5%/-4.0% | $70.76 | -29.24% | 75 | 41 | Waiting for a signal |
@@ -62,7 +62,7 @@ All 72 crypto accounts: **$6,285.14** (-914.86, -12.71%) | 4500 plays finished
 | C56 | Follow #2 best win rate | $111.68 | +11.68% | 41 | 34 | Waiting for a signal |
 | C57 | Follow #3 best win rate | $102.82 | +2.82% | 39 | 30 | Waiting for a signal |
 | C58 | Follow #4 best win rate | $103.12 | +3.12% | 26 | 21 | Waiting for a signal |
-| C59 | Follow #5 best win rate | $96.65 | -3.35% | 21 | 16 | Holding BCH/USD (-2.40%) |
+| C59 | Follow #5 best win rate | $96.37 | -3.63% | 21 | 16 | Holding BCH/USD (-2.69%) |
 | C60 | Follow #6 best win rate | $99.57 | -0.43% | 21 | 16 | Waiting for a signal |
 | C61 | Strength (within 1.5% of 24h high) · +0.8%/-2.0% | $100.22 | +0.22% | 40 | 32 | Waiting for a signal |
 | C62 | Strength (within 2.5% of 24h high) · +0.8%/-2.0% | $95.65 | -4.35% | 44 | 33 | Waiting for a signal |
@@ -78,6 +78,8 @@ All 72 crypto accounts: **$6,285.14** (-914.86, -12.71%) | 4500 plays finished
 | C72 | Strength (within 4.0% of 24h high) · +1.5%/-4.0% | $100.86 | +0.86% | 11 | 9 | Waiting for a signal |
 
 **Latest plays:**
+- C20 BCH/USD: -1.97% ($-1.37), sold 12:08 AM ET
+- C19 BCH/USD: -2.10% ($-1.13), sold 11:54 PM ET
 - C04 BCH/USD: -2.53% ($-2.20), sold 08:09 PM ET
 - C68 LTC/USD: +1.50% ($+1.34), sold 07:57 PM ET by its take profit
 - C21 XRP/USD: -4.79% ($-2.60), sold 07:14 PM ET
@@ -86,8 +88,6 @@ All 72 crypto accounts: **$6,285.14** (-914.86, -12.71%) | 4500 plays finished
 - C58 DOT/USD: -4.65% ($-4.63), sold 06:02 PM ET
 - C57 DOT/USD: -4.62% ($-4.62), sold 05:51 PM ET
 - C17 XRP/USD: -2.45% ($-1.38), sold 03:55 PM ET
-- C18 XRP/USD: -2.55% ($-1.38), sold 03:55 PM ET
-- C15 XRP/USD: -3.46% ($-2.21), sold 03:55 PM ET
 
 **Best accounts so far** (3+ plays):
 - C42 AVAX only · Momentum 0.15% · +1.5%/-2.5%: +0.96% avg, 20 plays, 90% wins
@@ -111,17 +111,17 @@ All 72 crypto accounts: **$6,285.14** (-914.86, -12.71%) | 4500 plays finished
 - C60 Follow #6 best win rate: copying C61 (Strength (within 1.5% of 24h high) · +0.8%/-2.0%): #6 best by win rate, +0.22% avg over 20 plays, 85% wins
 
 **What's working** (plays since 2026-11-13):
-- Trigger met: 2845 plays, 75% wins, +0.15% avg
+- Trigger met: 2847 plays, 75% wins, +0.15% avg
 - Trigger not met (closest coin): 1429 plays, 74% wins, -0.03% avg
 - Stop -1.0%: 228 plays, 50% wins, -0.27% avg
 - Stop -1.5%: 186 plays, 32% wins, -0.27% avg
 - Stop -2.0%: 1723 plays, 81% wins, +0.17% avg
-- Stop -2.5%: 823 plays, 73% wins, +0.22% avg
+- Stop -2.5%: 825 plays, 73% wins, +0.22% avg
 - Stop -3.0%: 804 plays, 82% wins, +0.03% avg
 - Stop -4.0%: 476 plays, 74% wins, -0.04% avg
 - Coin specialists (C31-C54): 1004 plays, 87% wins, +0.54% avg
 - Momentum: 1649 plays, 75% wins, +0.24% avg
-- Dip: 2088 plays, 73% wins, -0.07% avg
+- Dip: 2090 plays, 73% wins, -0.07% avg
 - Strength: 537 plays, 82% wins, +0.23% avg
 Every play with why it bought and sold: trades.csv in the crypto folder of the trading-data branch.
 
