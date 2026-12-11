@@ -1,6 +1,6 @@
-# Crypto $100 accounts - updated Thu Dec 10, 09:14 PM ET
+# Crypto $100 accounts - updated Thu Dec 10, 10:14 PM ET
 
-All 72 crypto accounts: **$6,286.77** (-913.23, -12.68%) | 4500 plays finished
+All 72 crypto accounts: **$6,285.14** (-914.86, -12.71%) | 4500 plays finished
 
 | Account | Rule | Balance | Gain | Plays | Wins | Now |
 |---|---|---|---|---|---|---|
@@ -22,8 +22,8 @@ All 72 crypto accounts: **$6,286.77** (-913.23, -12.68%) | 4500 plays finished
 | C16 | Dip RSI<40 · +0.8%/-3.0% | $57.68 | -42.32% | 105 | 69 | Waiting for a signal |
 | C17 | Dip RSI<25 · +1.5%/-2.5% | $55.07 | -44.93% | 89 | 37 | Waiting for a signal |
 | C18 | Dip RSI<30 · +1.5%/-2.5% | $53.10 | -46.90% | 133 | 62 | Waiting for a signal |
-| C19 | Dip RSI<35 · +1.5%/-2.5% | $53.63 | -46.37% | 124 | 60 | Holding BCH/USD (-1.36%) |
-| C20 | Dip RSI<40 · +1.5%/-2.5% | $68.62 | -31.38% | 107 | 55 | Holding BCH/USD (-1.00%) |
+| C19 | Dip RSI<35 · +1.5%/-2.5% | $53.24 | -46.76% | 124 | 60 | Holding BCH/USD (-2.10%) |
+| C20 | Dip RSI<40 · +1.5%/-2.5% | $68.11 | -31.89% | 107 | 55 | Holding BCH/USD (-1.73%) |
 | C21 | Dip RSI<25 · +1.5%/-4.0% | $51.99 | -48.01% | 64 | 32 | Waiting for a signal |
 | C22 | Dip RSI<30 · +1.5%/-4.0% | $84.40 | -15.60% | 74 | 47 | Waiting for a signal |
 | C23 | Dip RSI<35 · +1.5%/-4.0% | $70.76 | -29.24% | 75 | 41 | Waiting for a signal |
@@ -62,7 +62,7 @@ All 72 crypto accounts: **$6,286.77** (-913.23, -12.68%) | 4500 plays finished
 | C56 | Follow #2 best win rate | $111.68 | +11.68% | 41 | 34 | Waiting for a signal |
 | C57 | Follow #3 best win rate | $102.82 | +2.82% | 39 | 30 | Waiting for a signal |
 | C58 | Follow #4 best win rate | $103.12 | +3.12% | 26 | 21 | Waiting for a signal |
-| C59 | Follow #5 best win rate | $97.38 | -2.62% | 21 | 16 | Holding BCH/USD (-1.67%) |
+| C59 | Follow #5 best win rate | $96.65 | -3.35% | 21 | 16 | Holding BCH/USD (-2.40%) |
 | C60 | Follow #6 best win rate | $99.57 | -0.43% | 21 | 16 | Waiting for a signal |
 | C61 | Strength (within 1.5% of 24h high) · +0.8%/-2.0% | $100.22 | +0.22% | 40 | 32 | Waiting for a signal |
 | C62 | Strength (within 2.5% of 24h high) · +0.8%/-2.0% | $95.65 | -4.35% | 44 | 33 | Waiting for a signal |

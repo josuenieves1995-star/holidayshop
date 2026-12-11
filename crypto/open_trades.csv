@@ -1,4 +1,4 @@
 Account,Strategy,Coin,Bought,$ in,Value now (after fee),Change,Why bought
-C19,Dip RSI<35 · +1.5%/-2.5%,BCH/USD,2026-12-09 11:53 PM,53.87,53.14,-1.36%,"trigger met - dip: 5-minute RSI 32 (trigger <35), -0.39% in 15 min"
-C20,Dip RSI<40 · +1.5%/-2.5%,BCH/USD,2026-12-10 12:06 AM,69.25,68.56,-1.00%,"trigger met - dip: 5-minute RSI 26 (trigger <40), -0.43% in 15 min"
-C59,Follow #5 best win rate,BCH/USD,2026-12-10 12:35 AM,99.02,97.37,-1.67%,"trigger met - momentum: +0.35% in 15 min (trigger 0.30%, skipped above 0.5%), above its 1h average (copying C04 (Momentum 0.30% · +0.8%/-3.0%): #5 best by win rate, +0.35% avg over 20 plays, 90% wins)"
+C19,Dip RSI<35 · +1.5%/-2.5%,BCH/USD,2026-12-09 11:53 PM,53.87,52.74,-2.10%,"trigger met - dip: 5-minute RSI 32 (trigger <35), -0.39% in 15 min"
+C20,Dip RSI<40 · +1.5%/-2.5%,BCH/USD,2026-12-10 12:06 AM,69.25,68.05,-1.73%,"trigger met - dip: 5-minute RSI 26 (trigger <40), -0.43% in 15 min"
+C59,Follow #5 best win rate,BCH/USD,2026-12-10 12:35 AM,99.02,96.65,-2.40%,"trigger met - momentum: +0.35% in 15 min (trigger 0.30%, skipped above 0.5%), above its 1h average (copying C04 (Momentum 0.30% · +0.8%/-3.0%): #5 best by win rate, +0.35% avg over 20 plays, 90% wins)"
