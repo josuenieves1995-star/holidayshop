@@ -1,17 +1,17 @@
-# Crypto $100 accounts - updated Fri Dec 11, 11:14 PM ET
+# Crypto $100 accounts - updated Sat Dec 12, 12:16 AM ET
 
-All 72 crypto accounts: **$6,285.09** (-914.91, -12.71%) | 4503 plays finished
+All 72 crypto accounts: **$6,295.58** (-904.42, -12.56%) | 4521 plays finished
 
 | Account | Rule | Balance | Gain | Plays | Wins | Now |
 |---|---|---|---|---|---|---|
-| C01 | Momentum 0.15% · +0.8%/-2.0% | $83.42 | -16.58% | 128 | 83 | Waiting for a signal |
-| C02 | Momentum 0.30% · +0.8%/-2.0% | $70.23 | -29.77% | 138 | 88 | Waiting for a signal |
-| C03 | Momentum 0.15% · +0.8%/-3.0% | $77.98 | -22.02% | 127 | 90 | Waiting for a signal |
-| C04 | Momentum 0.30% · +0.8%/-3.0% | $85.44 | -14.56% | 107 | 75 | Waiting for a signal |
-| C05 | Momentum 0.15% · +1.5%/-2.5% | $74.48 | -25.52% | 102 | 52 | Waiting for a signal |
-| C06 | Momentum 0.30% · +1.5%/-2.5% | $76.52 | -23.48% | 92 | 46 | Waiting for a signal |
-| C07 | Momentum 0.15% · +1.5%/-4.0% | $108.52 | +8.52% | 83 | 56 | Waiting for a signal |
-| C08 | Momentum 0.30% · +1.5%/-4.0% | $94.58 | -5.42% | 55 | 35 | Waiting for a signal | fresh $100 start 2026-11-11 after a bookkeeping bug |
+| C01 | Momentum 0.15% · +0.8%/-2.0% | $83.54 | -16.46% | 128 | 83 | Holding BCH/USD (+0.15%) |
+| C02 | Momentum 0.30% · +0.8%/-2.0% | $69.88 | -30.12% | 138 | 88 | Holding BCH/USD (-0.50%) |
+| C03 | Momentum 0.15% · +0.8%/-3.0% | $78.60 | -21.40% | 128 | 91 | Waiting for a signal |
+| C04 | Momentum 0.30% · +0.8%/-3.0% | $85.02 | -14.98% | 107 | 75 | Holding BCH/USD (-0.50%) |
+| C05 | Momentum 0.15% · +1.5%/-2.5% | $74.60 | -25.40% | 102 | 52 | Holding BCH/USD (+0.15%) |
+| C06 | Momentum 0.30% · +1.5%/-2.5% | $76.12 | -23.88% | 92 | 46 | Holding BCH/USD (-0.52%) |
+| C07 | Momentum 0.15% · +1.5%/-4.0% | $108.70 | +8.70% | 83 | 56 | Holding BCH/USD (+0.18%) |
+| C08 | Momentum 0.30% · +1.5%/-4.0% | $94.09 | -5.91% | 55 | 35 | Holding BCH/USD (-0.52%) | fresh $100 start 2026-11-11 after a bookkeeping bug |
 | C09 | Dip RSI<25 · +0.8%/-2.0% | $70.03 | -29.97% | 151 | 102 | Waiting for a signal |
 | C10 | Dip RSI<30 · +0.8%/-2.0% | $67.27 | -32.73% | 164 | 108 | Waiting for a signal |
 | C11 | Dip RSI<35 · +0.8%/-2.0% | $61.58 | -38.42% | 158 | 104 | Waiting for a signal |
@@ -31,98 +31,98 @@ All 72 crypto accounts: **$6,285.09** (-914.91, -12.71%) | 4503 plays finished
 | C25 | Follow #1 best | $87.07 | -12.93% | 108 | 74 | Waiting for a signal |
 | C26 | Follow #2 best | $84.30 | -15.70% | 83 | 59 | Waiting for a signal | fresh $100 start 2026-11-13 after a bookkeeping bug |
 | C27 | Follow #3 best | $87.30 | -12.70% | 111 | 73 | Waiting for a signal |
-| C28 | Follow #4 best | $72.61 | -27.39% | 124 | 82 | Waiting for a signal |
-| C29 | Follow #5 best | $77.16 | -22.84% | 139 | 98 | Waiting for a signal |
-| C30 | Follow #6 best | $67.57 | -32.43% | 116 | 75 | Waiting for a signal |
+| C28 | Follow #4 best | $72.74 | -27.26% | 124 | 82 | Holding BCH/USD (+0.18%) |
+| C29 | Follow #5 best | $78.31 | -21.69% | 140 | 99 | Waiting for a signal |
+| C30 | Follow #6 best | $68.11 | -31.89% | 117 | 76 | Waiting for a signal |
 | C31 | DOT only · Dip RSI<35 · +0.8%/-2.0% | $119.43 | +19.43% | 48 | 42 | Waiting for a signal |
 | C32 | DOT only · Dip RSI<35 · +1.5%/-2.5% | $99.62 | -0.38% | 16 | 11 | Waiting for a signal |
 | C33 | DOT only · Momentum 0.15% · +0.8%/-2.0% | $120.58 | +20.58% | 43 | 39 | Waiting for a signal |
 | C34 | DOT only · Momentum 0.15% · +1.5%/-2.5% | $106.78 | +6.78% | 22 | 17 | Waiting for a signal |
 | C35 | LTC only · Dip RSI<35 · +0.8%/-2.0% | $93.11 | -6.89% | 9 | 5 | Waiting for a signal |
 | C36 | LTC only · Dip RSI<35 · +1.5%/-2.5% | $94.42 | -5.58% | 6 | 3 | Waiting for a signal |
-| C37 | LTC only · Momentum 0.15% · +0.8%/-2.0% | $101.07 | +1.07% | 26 | 21 | Waiting for a signal |
-| C38 | LTC only · Momentum 0.15% · +1.5%/-2.5% | $108.17 | +8.17% | 19 | 15 | Waiting for a signal |
+| C37 | LTC only · Momentum 0.15% · +0.8%/-2.0% | $101.86 | +1.86% | 27 | 22 | Waiting for a signal |
+| C38 | LTC only · Momentum 0.15% · +1.5%/-2.5% | $109.67 | +9.67% | 20 | 16 | Waiting for a signal |
 | C39 | AVAX only · Dip RSI<35 · +0.8%/-2.0% | $101.33 | +1.33% | 29 | 23 | Waiting for a signal |
 | C40 | AVAX only · Dip RSI<35 · +1.5%/-2.5% | $94.31 | -5.69% | 19 | 13 | Waiting for a signal |
 | C41 | AVAX only · Momentum 0.15% · +0.8%/-2.0% | $119.08 | +19.08% | 48 | 43 | Waiting for a signal |
 | C42 | AVAX only · Momentum 0.15% · +1.5%/-2.5% | $112.27 | +12.27% | 25 | 20 | Waiting for a signal |
 | C43 | BCH only · Dip RSI<35 · +0.8%/-2.0% | $87.51 | -12.49% | 13 | 7 | Waiting for a signal |
 | C44 | BCH only · Dip RSI<35 · +1.5%/-2.5% | $90.20 | -9.80% | 7 | 3 | Waiting for a signal |
-| C45 | BCH only · Momentum 0.15% · +0.8%/-2.0% | $102.21 | +2.21% | 22 | 17 | Waiting for a signal |
-| C46 | BCH only · Momentum 0.15% · +1.5%/-2.5% | $103.17 | +3.17% | 12 | 9 | Waiting for a signal |
+| C45 | BCH only · Momentum 0.15% · +0.8%/-2.0% | $102.36 | +2.36% | 22 | 17 | Holding BCH/USD (+0.15%) |
+| C46 | BCH only · Momentum 0.15% · +1.5%/-2.5% | $103.32 | +3.32% | 12 | 9 | Holding BCH/USD (+0.15%) |
 | C47 | DOT only · Momentum 0.15% · +1.0%/-2.0% | $86.57 | -13.43% | 43 | 22 | Waiting for a signal |
 | C48 | DOT only · Momentum 0.15% · +1.5%/-2.0% | $75.91 | -24.09% | 43 | 17 | Waiting for a signal |
-| C49 | LTC only · Momentum 0.15% · +1.0%/-2.0% | $97.27 | -2.73% | 53 | 33 | Waiting for a signal |
-| C50 | LTC only · Momentum 0.15% · +1.5%/-2.0% | $87.61 | -12.39% | 59 | 31 | Waiting for a signal |
+| C49 | LTC only · Momentum 0.15% · +1.0%/-2.0% | $98.24 | -1.76% | 54 | 34 | Waiting for a signal |
+| C50 | LTC only · Momentum 0.15% · +1.5%/-2.0% | $88.92 | -11.08% | 60 | 32 | Waiting for a signal |
 | C51 | AVAX only · Momentum 0.15% · +1.0%/-2.0% | $56.34 | -43.66% | 16 | 7 | Waiting for a signal |
 | C52 | AVAX only · Momentum 0.15% · +1.5%/-2.0% | $87.68 | -12.32% | 32 | 18 | Waiting for a signal |
-| C53 | BCH only · Momentum 0.15% · +1.0%/-2.0% | $90.53 | -9.47% | 27 | 15 | Waiting for a signal |
-| C54 | BCH only · Momentum 0.15% · +1.5%/-2.0% | $91.42 | -8.58% | 26 | 14 | Waiting for a signal |
+| C53 | BCH only · Momentum 0.15% · +1.0%/-2.0% | $90.66 | -9.34% | 27 | 15 | Holding BCH/USD (+0.14%) |
+| C54 | BCH only · Momentum 0.15% · +1.5%/-2.0% | $91.55 | -8.45% | 26 | 14 | Holding BCH/USD (+0.14%) |
 | C55 | Follow #1 best win rate | $85.54 | -14.46% | 26 | 15 | Waiting for a signal |
 | C56 | Follow #2 best win rate | $111.68 | +11.68% | 41 | 34 | Waiting for a signal |
 | C57 | Follow #3 best win rate | $102.82 | +2.82% | 39 | 30 | Waiting for a signal |
-| C58 | Follow #4 best win rate | $103.12 | +3.12% | 26 | 21 | Waiting for a signal |
-| C59 | Follow #5 best win rate | $96.77 | -3.23% | 22 | 16 | Waiting for a signal |
-| C60 | Follow #6 best win rate | $99.57 | -0.43% | 21 | 16 | Waiting for a signal |
-| C61 | Strength (within 1.5% of 24h high) · +0.8%/-2.0% | $100.22 | +0.22% | 40 | 32 | Waiting for a signal |
-| C62 | Strength (within 2.5% of 24h high) · +0.8%/-2.0% | $95.65 | -4.35% | 44 | 33 | Waiting for a signal |
-| C63 | Strength (within 4.0% of 24h high) · +0.8%/-2.0% | $44.70 | -55.30% | 41 | 32 | Waiting for a signal |
-| C64 | Strength (within 1.5% of 24h high) · +0.8%/-3.0% | $97.99 | -2.01% | 32 | 26 | Waiting for a signal |
-| C65 | Strength (within 2.5% of 24h high) · +0.8%/-3.0% | $108.20 | +8.20% | 31 | 27 | Waiting for a signal |
-| C66 | Strength (within 4.0% of 24h high) · +0.8%/-3.0% | $104.57 | +4.57% | 26 | 23 | Waiting for a signal |
-| C67 | Strength (within 1.5% of 24h high) · +1.5%/-2.5% | $95.19 | -4.81% | 21 | 13 | Waiting for a signal |
-| C68 | Strength (within 2.5% of 24h high) · +1.5%/-2.5% | $91.18 | -8.82% | 22 | 13 | Waiting for a signal |
-| C69 | Strength (within 4.0% of 24h high) · +1.5%/-2.5% | $95.23 | -4.77% | 20 | 13 | Waiting for a signal |
-| C70 | Strength (within 1.5% of 24h high) · +1.5%/-4.0% | $94.92 | -5.08% | 13 | 10 | Waiting for a signal |
-| C71 | Strength (within 2.5% of 24h high) · +1.5%/-4.0% | $96.66 | -3.34% | 15 | 11 | Waiting for a signal |
-| C72 | Strength (within 4.0% of 24h high) · +1.5%/-4.0% | $100.86 | +0.86% | 11 | 9 | Waiting for a signal |
+| C58 | Follow #4 best win rate | $103.91 | +3.91% | 27 | 22 | Waiting for a signal |
+| C59 | Follow #5 best win rate | $96.78 | -3.22% | 23 | 17 | Holding XRP/USD (-0.79%) |
+| C60 | Follow #6 best win rate | $100.17 | +0.17% | 22 | 17 | Waiting for a signal |
+| C61 | Strength (within 1.5% of 24h high) · +0.8%/-2.0% | $100.03 | +0.03% | 41 | 33 | Holding XRP/USD (-0.79%) |
+| C62 | Strength (within 2.5% of 24h high) · +0.8%/-2.0% | $96.22 | -3.78% | 45 | 34 | Waiting for a signal |
+| C63 | Strength (within 4.0% of 24h high) · +0.8%/-2.0% | $44.77 | -55.23% | 41 | 32 | Holding BCH/USD (+0.14%) |
+| C64 | Strength (within 1.5% of 24h high) · +0.8%/-3.0% | $98.58 | -1.42% | 33 | 27 | Waiting for a signal |
+| C65 | Strength (within 2.5% of 24h high) · +0.8%/-3.0% | $108.06 | +8.06% | 32 | 28 | Holding DOT/USD (-0.73%) |
+| C66 | Strength (within 4.0% of 24h high) · +0.8%/-3.0% | $104.71 | +4.71% | 26 | 23 | Holding BCH/USD (+0.14%) |
+| C67 | Strength (within 1.5% of 24h high) · +1.5%/-2.5% | $94.41 | -5.59% | 21 | 13 | Holding XRP/USD (-0.83%) |
+| C68 | Strength (within 2.5% of 24h high) · +1.5%/-2.5% | $91.67 | -8.33% | 23 | 14 | Holding DOT/USD (-0.75%) |
+| C69 | Strength (within 4.0% of 24h high) · +1.5%/-2.5% | $95.94 | -4.06% | 21 | 14 | Holding BCH/USD (-0.54%) |
+| C70 | Strength (within 1.5% of 24h high) · +1.5%/-4.0% | $94.20 | -5.80% | 13 | 10 | Holding XRP/USD (-0.76%) |
+| C71 | Strength (within 2.5% of 24h high) · +1.5%/-4.0% | $97.91 | -2.09% | 16 | 12 | Waiting for a signal |
+| C72 | Strength (within 4.0% of 24h high) · +1.5%/-4.0% | $101.64 | +1.64% | 12 | 10 | Holding BCH/USD (-0.53%) |
 
 **Latest plays:**
-- C59 BCH/USD: -2.61% ($-2.33), sold 12:35 AM ET
-- C20 BCH/USD: -1.97% ($-1.37), sold 12:08 AM ET
-- C19 BCH/USD: -2.10% ($-1.13), sold 11:54 PM ET
-- C04 BCH/USD: -2.53% ($-2.20), sold 08:09 PM ET
-- C68 LTC/USD: +1.50% ($+1.34), sold 07:57 PM ET by its take profit
-- C21 XRP/USD: -4.79% ($-2.60), sold 07:14 PM ET
-- C22 XRP/USD: -4.61% ($-4.06), sold 07:14 PM ET
-- C25 BCH/USD: -3.37% ($-3.03), sold 06:37 PM ET
-- C58 DOT/USD: -4.65% ($-4.63), sold 06:02 PM ET
-- C57 DOT/USD: -4.62% ($-4.62), sold 05:51 PM ET
+- C03 BCH/USD: +0.80% ($+0.62), sold 12:14 AM ET by its take profit
+- C50 LTC/USD: +1.50% ($+1.31), sold 12:07 AM ET by its take profit
+- C38 LTC/USD: +1.50% ($+1.49), sold 12:07 AM ET by its take profit
+- C29 LTC/USD: +1.50% ($+1.15), sold 12:07 AM ET by its take profit
+- C49 LTC/USD: +1.00% ($+0.97), sold 12:07 AM ET by its take profit
+- C58 LTC/USD: +0.80% ($+0.80), sold 12:06 AM ET by its take profit
+- C37 LTC/USD: +0.80% ($+0.80), sold 12:06 AM ET by its take profit
+- C30 LTC/USD: +0.80% ($+0.54), sold 12:06 AM ET by its take profit
+- C61 XRP/USD: +0.60% ($+0.60), sold 12:05 AM ET by its take profit
+- C59 XRP/USD: +0.80% ($+0.77), sold 12:05 AM ET by its take profit
 
 **Best accounts so far** (3+ plays):
 - C42 AVAX only · Momentum 0.15% · +1.5%/-2.5%: +0.96% avg, 20 plays, 90% wins
 - C33 DOT only · Momentum 0.15% · +0.8%/-2.0%: +0.61% avg, 20 plays, 95% wins
 - C41 AVAX only · Momentum 0.15% · +0.8%/-2.0%: +0.59% avg, 20 plays, 95% wins
 - C05 Momentum 0.15% · +1.5%/-2.5%: +0.58% avg, 20 plays, 80% wins
-- C38 LTC only · Momentum 0.15% · +1.5%/-2.5%: +0.45% avg, 19 plays, 79% wins
+- C38 LTC only · Momentum 0.15% · +1.5%/-2.5%: +0.50% avg, 20 plays, 80% wins
 
 **Followers now:**
 - C25 Follow #1 best: copying C42 (AVAX only · Momentum 0.15% · +1.5%/-2.5%): #1 best by average, +0.96% avg over 20 plays, 90% wins
 - C26 Follow #2 best: copying C33 (DOT only · Momentum 0.15% · +0.8%/-2.0%): #2 best by average, +0.61% avg over 20 plays, 95% wins
 - C27 Follow #3 best: copying C41 (AVAX only · Momentum 0.15% · +0.8%/-2.0%): #3 best by average, +0.59% avg over 20 plays, 95% wins
 - C28 Follow #4 best: copying C05 (Momentum 0.15% · +1.5%/-2.5%): #4 best by average, +0.58% avg over 20 plays, 80% wins
-- C29 Follow #5 best: copying C38 (LTC only · Momentum 0.15% · +1.5%/-2.5%): #5 best by average, +0.45% avg over 19 plays, 79% wins
+- C29 Follow #5 best: copying C38 (LTC only · Momentum 0.15% · +1.5%/-2.5%): #5 best by average, +0.50% avg over 20 plays, 80% wins
 - C30 Follow #6 best: copying C37 (LTC only · Momentum 0.15% · +0.8%/-2.0%): #6 best by average, +0.43% avg over 20 plays, 90% wins
 - C55 Follow #1 best win rate: copying C33 (DOT only · Momentum 0.15% · +0.8%/-2.0%): #1 best by win rate, +0.61% avg over 20 plays, 95% wins
 - C56 Follow #2 best win rate: copying C41 (AVAX only · Momentum 0.15% · +0.8%/-2.0%): #2 best by win rate, +0.59% avg over 20 plays, 95% wins
 - C57 Follow #3 best win rate: copying C42 (AVAX only · Momentum 0.15% · +1.5%/-2.5%): #3 best by win rate, +0.96% avg over 20 plays, 90% wins
 - C58 Follow #4 best win rate: copying C37 (LTC only · Momentum 0.15% · +0.8%/-2.0%): #4 best by win rate, +0.43% avg over 20 plays, 90% wins
 - C59 Follow #5 best win rate: copying C66 (Strength (within 4.0% of 24h high) · +0.8%/-3.0%): #5 best by win rate, +0.25% avg over 20 plays, 90% wins
-- C60 Follow #6 best win rate: copying C61 (Strength (within 1.5% of 24h high) · +0.8%/-2.0%): #6 best by win rate, +0.22% avg over 20 plays, 85% wins
+- C60 Follow #6 best win rate: copying C65 (Strength (within 2.5% of 24h high) · +0.8%/-3.0%): #6 best by win rate, +0.21% avg over 20 plays, 85% wins
 
 **What's working** (plays since 2026-11-13):
-- Trigger met: 2848 plays, 75% wins, +0.15% avg
+- Trigger met: 2870 plays, 75% wins, +0.15% avg
 - Trigger not met (closest coin): 1429 plays, 74% wins, -0.03% avg
 - Stop -1.0%: 228 plays, 50% wins, -0.27% avg
 - Stop -1.5%: 186 plays, 32% wins, -0.27% avg
-- Stop -2.0%: 1723 plays, 81% wins, +0.17% avg
-- Stop -2.5%: 825 plays, 73% wins, +0.22% avg
-- Stop -3.0%: 805 plays, 82% wins, +0.02% avg
-- Stop -4.0%: 476 plays, 74% wins, -0.04% avg
-- Coin specialists (C31-C54): 1004 plays, 87% wins, +0.54% avg
-- Momentum: 1650 plays, 75% wins, +0.24% avg
+- Stop -2.0%: 1733 plays, 81% wins, +0.17% avg
+- Stop -2.5%: 830 plays, 73% wins, +0.22% avg
+- Stop -3.0%: 810 plays, 82% wins, +0.03% avg
+- Stop -4.0%: 478 plays, 74% wins, -0.03% avg
+- Coin specialists (C31-C54): 1011 plays, 87% wins, +0.54% avg
+- Momentum: 1657 plays, 75% wins, +0.25% avg
 - Dip: 2090 plays, 73% wins, -0.07% avg
-- Strength: 537 plays, 82% wins, +0.23% avg
+- Strength: 552 plays, 82% wins, +0.25% avg
 Every play with why it bought and sold: trades.csv in the crypto folder of the trading-data branch.
 
 - [strategies.csv](strategies.csv): **which scalping rule earns the most per trade?** (needs 30+ trades and a profit after fees)
