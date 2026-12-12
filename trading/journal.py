@@ -269,12 +269,17 @@ def threshold() -> float:
 
 
 def adapt_threshold(window: int = 20, min_trades: int = 8):
-    """Learn from results: be pickier after losing streaks, looser after winning ones."""
+    """Learn from results: be pickier after losing streaks, looser after winning ones.
+    At most one step per trading day (Dec 12: it ran after every sell, so one bad session of
+    13 stop-losses pushed the bar 55% -> 68% in a day and stopped all buying)."""
     recent = closed_trades("main")[-window:]
     if len(recent) < min_trades:
         return
-    win_rate = sum(float(r["pnl"]) > 0 for r in recent) / len(recent)
     learn = _load_json(LEARN_PATH, {})
+    today = now_et().date().isoformat()
+    if learn.get("last_adapt") == today:
+        return
+    win_rate = sum(float(r["pnl"]) > 0 for r in recent) / len(recent)
     old = learn.get("main_threshold", MIN_SIGNAL_CONFIDENCE)
     lo, hi = CONFIDENCE_BOUNDS
     if win_rate < 0.45:
@@ -286,7 +291,7 @@ def adapt_threshold(window: int = 20, min_trades: int = 8):
     if abs(new - old) < 1e-9:
         return
     new = round(new, 2)
-    learn["main_threshold"] = new
+    learn["main_threshold"], learn["last_adapt"] = new, today
     _save_json(LEARN_PATH, learn)
     direction = "pickier" if new > old else "less picky"
     post(f"🧠 **Learning:** last {len(recent)} stock trades won {win_rate:.0%}, so the main bot is "
@@ -303,7 +308,7 @@ def unstick_threshold(step: float = 0.03):
         learn["main_threshold"], learn["threshold_reset"] = THRESHOLD_RESET[1], THRESHOLD_RESET[0]
         _save_json(LEARN_PATH, learn)
         post(f"🧠 **Owner reset:** the stock bot's buy bar goes from {old:.0%} to {THRESHOLD_RESET[1]:.0%} "
-             f"(no stock trade had closed in 6 trading days). It keeps adjusting from its results after this.")
+             f"({THRESHOLD_RESET[2]}). It keeps adjusting from its results after this.")
         return
     last = learn.get("last_main_buy")
     if not last:

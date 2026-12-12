@@ -9,9 +9,9 @@ and its own take profit / stop loss, so every account is its own test.
   C26 the second best, and so on (an account needs 3 finished plays to be copied)
 
 Added Dec 2 (stops are now checked every 30 seconds, not hourly):
-- C31-C46 coin specialists: each trades only DOT, LTC, AVAX or BCH (the coins winning
+- C31-C46 coin specialists: each trades only DOT, LTC, AVAX or (from Dec 12) AVAX+DOT (the coins winning
   88-97% of plays), with a dip or momentum trigger and a small or big exit
-- C47-C54 (from Dec 9): momentum 0.15% specialists on DOT/LTC/AVAX/BCH, +1.0% or +1.5% / -2.0%
+- C47-C54 (from Dec 9): momentum 0.15% specialists on DOT/LTC/AVAX/AVAX+DOT (BCH until Dec 12), +1.0% or +1.5% / -2.0%
   (the tight-stop test that used these accounts lost in every period: -1.0% / -1.5% stops,
   even watched every 30 seconds)
 - C61-C72 strength (added Dec 2, from the technical-analysis study): buy only a coin within
@@ -95,29 +95,35 @@ def _family(rule: str, first: int, levels: list, label) -> list:
     return out
 
 
-def _specialists(first: int) -> list:
-    """C31-C46: one coin each, dip RSI<35 or momentum 0.15%, small or big exit."""
+# BCH dropped Dec 12 (the only losing coin Dec 6-12: 207 trades, 69% wins). Its specialist
+# accounts (C43-C46, C53-C54) now trade AVAX and DOT together, the two best coins that week
+# (AVAX +$93, DOT +$74), under new keys (P..) so their record starts fresh.
+_LANES = (("DOT", ("DOT/USD",), "S"), ("LTC", ("LTC/USD",), "S"), ("AVAX", ("AVAX/USD",), "S"),
+          ("AVAX+DOT", ("AVAX/USD", "DOT/USD"), "P"))
+_BCH_LANE = ("BCH", ("BCH/USD",), "S")
+
+
+def _specialists(first: int, lanes=_LANES) -> list:
+    """C31-C46: one coin (or coin pair) each, dip RSI<35 or momentum 0.15%, small or big exit."""
     out, n = [], first
-    for coin in ("DOT/USD", "LTC/USD", "AVAX/USD", "BCH/USD"):
-        c = coin.split("/")[0]
+    for c, coins, prefix in lanes:
         for rule, lv, label in (("dip", 35, "Dip RSI<35"), ("momentum", 0.0015, "Momentum 0.15%")):
             for target, stop in ((0.008, 0.020), (0.015, 0.025)):
-                out.append(Strategy(f"S{n:02d}", f"{c} only · {label} · +{target:.1%}/-{stop:.1%}",
-                                    (f"C{n:02d}",), rule, lv, stop, target, coins=(coin,)))
+                out.append(Strategy(f"{prefix}{n:02d}", f"{c} only · {label} · +{target:.1%}/-{stop:.1%}",
+                                    (f"C{n:02d}",), rule, lv, stop, target, coins=coins))
                 n += 1
     return out
 
 
-def _momentum_specialists(first: int) -> list:
+def _momentum_specialists(first: int, lanes=_LANES) -> list:
     """C47-C54 (from Dec 9, replacing the tight-stop test, 57% wins and losing in every period):
-    one coin each, momentum 0.15% - the best specialist rule (Dec 2-8 every momentum specialist
-    on DOT/AVAX/BCH made money) - with two new exits next to the winning ones."""
+    one coin (or pair) each, momentum 0.15% - the best specialist rule (Dec 2-8 every momentum
+    specialist on DOT/AVAX/BCH made money) - with two new exits next to the winning ones."""
     out, n = [], first
-    for coin in ("DOT/USD", "LTC/USD", "AVAX/USD", "BCH/USD"):
-        c = coin.split("/")[0]
+    for c, coins, prefix in lanes:
         for target, stop in ((0.010, 0.020), (0.015, 0.020)):
-            out.append(Strategy(f"S{n:02d}", f"{c} only · Momentum 0.15% · +{target:.1%}/-{stop:.1%}",
-                                (f"C{n:02d}",), "momentum", 0.0015, stop, target, coins=(coin,)))
+            out.append(Strategy(f"{prefix}{n:02d}", f"{c} only · Momentum 0.15% · +{target:.1%}/-{stop:.1%}",
+                                (f"C{n:02d}",), "momentum", 0.0015, stop, target, coins=coins))
             n += 1
     return out
 
@@ -149,7 +155,8 @@ STRATEGIES = (
 TRADERS = [s for s in STRATEGIES if s.rule != "follow"]
 _BY_ACCOUNT = {s.account: s for s in STRATEGIES}
 # Retired rules stay findable by key so their past trades still read correctly.
-RETIRED = _tight(47)   # T47-T54, replaced Dec 9
+RETIRED = (_tight(47)   # T47-T54, replaced Dec 9
+           + _specialists(43, (_BCH_LANE,)) + _momentum_specialists(53, (_BCH_LANE,))[:2])   # BCH, Dec 12
 _BY_KEY = {s.key: s for s in RETIRED + list(STRATEGIES)}
 
 

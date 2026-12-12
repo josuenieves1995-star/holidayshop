@@ -37,7 +37,8 @@ trips it stays on for at least 6 hours, then until BTC is above its price 24 hou
 **Also since Dec 4:** no buys without a real signal (the old "closest coin" buys lost $187 in the
 Dec 3-4 drop), and no momentum buys after a jump of more than 0.5% in 15 minutes.
 
-Coins: XRP, AVAX, LTC, BCH, DOT (USD pairs; SOL dropped Dec 7, DOGE Dec 2). BTC and ETH were dropped on Nov 23
+Coins: XRP, AVAX, LTC, DOT (USD pairs; BCH dropped Dec 12, SOL Dec 7, DOGE Dec 2). The former BCH
+specialists (C43-C46, C53-C54) trade AVAX and DOT together. BTC and ETH were dropped on Nov 23
 (they move too little to reach the targets after fees); UNI, AAVE and LINK on Nov 13; SHIB on Nov 11.
 
 ## Where to see it
