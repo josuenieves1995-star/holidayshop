@@ -66,8 +66,10 @@ MIN_SIGNAL_CONFIDENCE = 0.52    # starting bar; the bot adjusts it from its own 
 CONFIDENCE_BOUNDS = (0.50, 0.70)
 # One-time owner reset of the main buy bar (applied once at the next morning prep, then the bot
 # keeps adjusting it as usual). Dec 7: no stock trade closed in 6 trading days with the bar
-# easing 70% -> 61%, so it goes straight to 55%.
-THRESHOLD_RESET = ("2026-12-07", 0.55)
+# easing 70% -> 61%, so it went straight to 55%. Dec 14: back to 55% after the learning rule
+# (then run after every sell) jumped it 55% -> 68% in one bad session.
+THRESHOLD_RESET = ("2026-12-14", 0.55,
+                   "one bad session had pushed it to 68%; the learning rule now moves it at most once a day")
 REQUIRE_MODEL_EDGE = False      # learning mode: trade even if backtests don't show an edge
 RETRAIN_INTERVAL_DAYS = 7
 LOOKBACK_DAYS = 730             # 2 years of daily bars for training

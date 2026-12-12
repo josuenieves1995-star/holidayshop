@@ -52,8 +52,10 @@ FEE = 0.0025
 # (Nov 13-23: BTC 47% wins / -$132, ETH 60% / -$71). UNI, AAVE, LINK dropped Nov 13; SHIB Nov 11.
 # SOL dropped Dec 7: the worst coin in both the Dec 3-4 crash and the Dec 6 rebound
 # (Dec 3-6: 98 trades, about -$118; Dec 6 alone 54% wins, -$26 while the rest won 85%).
+# BCH dropped Dec 12: the only losing coin Dec 6-12 (207 trades, 69% wins, -$4; Dec 10 alone
+# 29% wins, -$48). Open BCH trades still exit normally.
 UNIVERSE = [
-    "XRP/USD", "AVAX/USD", "LTC/USD", "BCH/USD", "DOT/USD",
+    "XRP/USD", "AVAX/USD", "LTC/USD", "DOT/USD",
 ]
 
 
