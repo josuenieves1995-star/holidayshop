@@ -226,8 +226,8 @@ def _fetch_orders(client: TradingClient, status: QueryOrderStatus, nested: bool,
 # ---- order cache (Dec 14) -------------------------------------------------------------------
 # Reading the whole order history every cycle took ~2 minutes per agent (the account also holds
 # tens of thousands of crypto orders), so the stock bots only checked about every 5-6 minutes.
-# Finished bot orders older than a day are kept in state/orders_cache.json; each cycle reads only
-# the last day from Alpaca, plus any older bot order that wasn't finished yet (e.g. a bracket whose
+# Bot orders are kept in state/orders_cache.json; each cycle reads only the last ~3 hours from
+# Alpaca, plus any older bot order that wasn't finished yet (e.g. a bracket whose
 # stop/target is still waiting), fetched by id. Delete the file to force a full re-read.
 ORDER_CACHE = os.path.join(STATE_DIR, "orders_cache.json")
 CACHE_VERSION = 1
@@ -275,7 +275,7 @@ def _cached_orders(client: TradingClient) -> list[dict]:
         tmp = ORDER_CACHE + ".tmp"
         with open(tmp, "w", encoding="utf-8") as f:
             json.dump({"version": CACHE_VERSION, "start": LEDGER_START,
-                       "until": (datetime.now(timezone.utc) - timedelta(days=1)).isoformat(),
+                       "until": (datetime.now(timezone.utc) - timedelta(hours=2)).isoformat(),
                        "orders": list(orders.values())}, f)
         os.replace(tmp, ORDER_CACHE)
     except OSError as e:
