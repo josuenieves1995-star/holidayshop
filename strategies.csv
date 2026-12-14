@@ -1,17 +1,17 @@
 Rank,Strategy,Rules,Accounts,Finished trades,Win rate,Avg gain per trade,Avg $ per trade,Total profit $,Open trades,Open trades now $,Enough data?,Rules since
 1,"M5 Stocks deep dip, afternoon","main: -3.0%/+6.0%/3d | buys only if 5-minute RSI < 30, not up today, after 14:00 ET, stop + target held at Alpaca",A43-A48,3,67%,+3.29%,2.94,8.83,0,0,need 27 more trades,2026-12-02
 2,"M7 Stocks big 5-day drop, wide exits","main: -3.0%/+8.0%/5d | buys only if 5-day move -20% to -12%, not up today, stop + target held at Alpaca",A55-A60,2,50%,+2.56%,3.03,6.06,0,0,need 28 more trades,2026-12-02
-3,M1 Stocks deep intraday dip,"main: -2.0%/+3.0%/3d | buys only if 5-minute RSI < 30, not up today, stop + target held at Alpaca",A07-A12,5,60%,+1.25%,0.95,4.77,6,-0.23,need 25 more trades,2026-12-02
+3,M1 Stocks deep intraday dip,"main: -2.0%/+3.0%/3d | buys only if 5-minute RSI < 30, not up today, stop + target held at Alpaca",A07-A12,5,60%,+1.25%,0.95,4.77,6,0.74,need 25 more trades,2026-12-02
 4,M6 Stocks big 5-day drop,"main: -3.0%/+6.0%/3d | buys only if 5-day move -20% to -12%, not up today, stop + target held at Alpaca",A49-A54,2,50%,+1.50%,2.03,4.06,0,0,need 28 more trades,2026-12-02
-5,M4 Stocks oversold,"main: -3.0%/+6.0%/3d | buys only if RSI < 35, after 10:30 ET, stop + target held at Alpaca",A25-A30,1,100%,+8.08%,3.14,3.14,2,-0.04,need 29 more trades,2026-11-24
-6,M3 Stocks wide targets,"main: -3.0%/+8.0%/5d | buys only if after 10:30 ET, stop + target held at Alpaca",A19-A24,7,29%,+0.61%,0.43,3.04,6,-1.98,need 23 more trades,2026-11-24
+5,M4 Stocks oversold,"main: -3.0%/+6.0%/3d | buys only if RSI < 35, after 10:30 ET, stop + target held at Alpaca",A25-A30,1,100%,+8.08%,3.14,3.14,2,0.21,need 29 more trades,2026-11-24
+6,M3 Stocks wide targets,"main: -3.0%/+8.0%/5d | buys only if after 10:30 ET, stop + target held at Alpaca",A19-A24,7,29%,+0.61%,0.43,3.04,6,-1.14,need 23 more trades,2026-11-24
 7,Q0 Penny control (old baseline),"penny: -3.0%/+5.0%/2d | buys only if penny model's top choice is BUY, penny model can sell",A31-A36,5,60%,+0.54%,0.57,2.86,0,0,need 25 more trades,2026-11-24
-8,M0 Stocks control (old baseline),main: -2.0%/+3.0%/3d,A01-A06,37,49%,+0.31%,0.04,1.54,6,-1.64,yes,2026-11-24
-9,"M2 Stocks deep intraday dip, wide exits","main: -4.0%/+8.0%/3d | buys only if 5-minute RSI < 30, not up today, stop + target held at Alpaca",A13-A18,4,50%,+0.51%,0.14,0.58,6,-0.23,need 26 more trades,2026-12-02
-10,N1 News: any good headline,"news: -2.0%/+3.0%/3d | buys on any good news under 15 min old, stock at most +10% today",A61-A64,1,0%,-1.93%,-1.93,-1.93,4,-2.96,need 29 more trades,2026-12-14
-11,N3 News: analyst upgrade,"news: -2.0%/+4.0%/3d | buys on news: analyst under 15 min old, stock at most +10% today",A69-A72,1,0%,-1.99%,-1.99,-1.99,4,-0.6,need 29 more trades,2026-12-14
-12,"N5 News: strong news, price confirms","news: -2.0%/+4.0%/2d | buys on any good news with 2+ good signals under 15 min old, stock +1% or more today, stock at most +8% today",A77-A80,1,0%,-1.99%,-1.99,-1.99,1,1.31,need 29 more trades,2026-12-14
+8,M0 Stocks control (old baseline),main: -2.0%/+3.0%/3d,A01-A06,37,49%,+0.31%,0.04,1.54,6,-1.2,yes,2026-11-24
+9,"M2 Stocks deep intraday dip, wide exits","main: -4.0%/+8.0%/3d | buys only if 5-minute RSI < 30, not up today, stop + target held at Alpaca",A13-A18,4,50%,+0.51%,0.14,0.58,6,0.74,need 26 more trades,2026-12-02
+10,N1 News: any good headline,"news: -2.0%/+3.0%/3d | buys on any good news under 15 min old, stock at most +10% today",A61-A64,1,0%,-1.93%,-1.93,-1.93,4,-2.47,need 29 more trades,2026-12-14
+11,N3 News: analyst upgrade,"news: -2.0%/+4.0%/3d | buys on news: analyst under 15 min old, stock at most +10% today",A69-A72,1,0%,-1.99%,-1.99,-1.99,4,-0.45,need 29 more trades,2026-12-14
+12,"N5 News: strong news, price confirms","news: -2.0%/+4.0%/2d | buys on any good news with 2+ good signals under 15 min old, stock +1% or more today, stock at most +8% today",A77-A80,1,0%,-1.99%,-1.99,-1.99,1,1.05,need 29 more trades,2026-12-14
 13,Q1 Penny pullback,"penny: -3.0%/+5.0%/3d | buys only if 5-day move -12% to -3%, after 10:30 ET, penny model can't sell, stop + target held at Alpaca",A37-A42,11,9%,-2.27%,-2.21,-24.32,0,0,need 19 more trades,2026-11-24
 14,N2 News: earnings beat / raised guidance,"news: -3.0%/+6.0%/3d | buys on news: earnings under 15 min old, stock at most +10% today",A65-A68,0,,,,0,0,0,need 30 more trades,2026-12-14
-15,N4 News: deal or approval,"news: -4.0%/+10.0%/5d | buys on news: deal / approval under 15 min old, stock at most +10% today",A73-A76,0,,,,0,1,-0.55,need 30 more trades,2026-12-14
+15,N4 News: deal or approval,"news: -4.0%/+10.0%/5d | buys on news: deal / approval under 15 min old, stock at most +10% today",A73-A76,0,,,,0,1,-0.42,need 30 more trades,2026-12-14
 16,N6 News: bounce after bad news,"news: -4.0%/+6.0%/3d | buys on bad news under 60 min old, stock at most -5% today",A81-A84,0,,,,0,0,0,need 30 more trades,2026-12-14
