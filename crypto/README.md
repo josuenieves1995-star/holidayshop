@@ -1,6 +1,6 @@
-# Crypto $100 accounts - updated Mon Dec 14, 04:15 AM ET
+# Crypto $100 accounts - updated Mon Dec 14, 05:16 AM ET
 
-All 72 crypto accounts: **$6,690.97** (-509.03, -7.07%) | 5146 plays finished
+All 72 crypto accounts: **$6,691.49** (-508.51, -7.06%) | 5146 plays finished
 
 | Account | Rule | Balance | Gain | Plays | Wins | Now |
 |---|---|---|---|---|---|---|
@@ -72,7 +72,7 @@ All 72 crypto accounts: **$6,690.97** (-509.03, -7.07%) | 5146 plays finished
 | C66 | Strength (within 4.0% of 24h high) · +0.8%/-3.0% | $111.58 | +11.58% | 35 | 31 | Waiting for a signal |
 | C67 | Strength (within 1.5% of 24h high) · +1.5%/-2.5% | $98.57 | -1.43% | 28 | 19 | Holding AVAX/USD (-2.22%) |
 | C68 | Strength (within 2.5% of 24h high) · +1.5%/-2.5% | $93.88 | -6.12% | 30 | 20 | Holding AVAX/USD (-2.48%) |
-| C69 | Strength (within 4.0% of 24h high) · +1.5%/-2.5% | $97.10 | -2.90% | 27 | 19 | Holding XRP/USD (-2.41%) |
+| C69 | Strength (within 4.0% of 24h high) · +1.5%/-2.5% | $97.63 | -2.37% | 27 | 19 | Holding XRP/USD (-1.88%) |
 | C70 | Strength (within 1.5% of 24h high) · +1.5%/-4.0% | $104.88 | +4.88% | 21 | 18 | Waiting for a signal |
 | C71 | Strength (within 2.5% of 24h high) · +1.5%/-4.0% | $101.64 | +1.64% | 21 | 17 | Holding AVAX/USD (-2.22%) |
 | C72 | Strength (within 4.0% of 24h high) · +1.5%/-4.0% | $105.11 | +5.11% | 16 | 14 | Waiting for a signal |
