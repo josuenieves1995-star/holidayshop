@@ -1,5 +1,19 @@
 # Trading AI Agents (paper trading, separate $100 accounts)
 
+**Dec 14: news agent (A61-A84).** `news_agent.py` reads Alpaca's free news feed (Benzinga) every
+minute and buys a stock on a story under 15 minutes old. `news.py` sorts headlines by keyword rules.
+
+| Group | Accounts | Buys on | Exits (stop / target / days) |
+|---|---|---|---|
+| N1 | A61-A64 | any good headline about 1-3 stocks | -2% / +3% / 3 |
+| N2 | A65-A68 | earnings beat or raised guidance | -3% / +6% / 3 |
+| N3 | A69-A72 | analyst upgrade or price target raised | -2% / +4% / 3 |
+| N4 | A73-A76 | deal or approval (buyout target, big contract, FDA) | -4% / +10% / 5 |
+| N5 | A77-A80 | strong good news (2+ signals), stock up 1-8% today | -2% / +4% / 2 |
+| N6 | A81-A84 | bounce: bad news (under 60 min) with the stock down 5%+ today | -4% / +6% / 3 |
+
+No stocks under $3, nothing already up 10%+ today, each story used once per group.
+
 **Dec 9: penny bot paused.** No new penny buys (A31-A42 sit in cash); it lost under every setting
 tried (about -$710 all time). Open penny trades still exit normally. Switch: `PAUSED` in `penny/config.py`.
 
