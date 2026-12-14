@@ -71,3 +71,15 @@ C69,Strength (within 4.0% of 24h high) · +1.5%/-2.5%,96.71,100.0,-3.29,-3.29%,2
 C70,Strength (within 1.5% of 24h high) · +1.5%/-4.0%,104.88,100.0,4.88,+4.88%,21,18,3,86%,+1.50%,-5.27%,Waiting for a signal
 C71,Strength (within 2.5% of 24h high) · +1.5%/-4.0%,101.22,100.0,1.22,+1.22%,22,17,5,77%,+1.50%,-6.33%,Waiting for a signal
 C72,Strength (within 4.0% of 24h high) · +1.5%/-4.0%,105.11,100.0,5.11,+5.11%,16,14,2,88%,+1.50%,-6.39%,Waiting for a signal
+C73,Coin news · +0.8%/-2.0%,100.0,100.0,0.0,+0.00%,0,0,0,,,,Waiting for a signal
+C74,Coin news · +0.8%/-3.0%,100.0,100.0,0.0,+0.00%,0,0,0,,,,Waiting for a signal
+C75,Coin news · +1.5%/-2.5%,100.0,100.0,0.0,+0.00%,0,0,0,,,,Waiting for a signal
+C76,Coin news · +1.5%/-4.0%,100.0,100.0,0.0,+0.00%,0,0,0,,,,Waiting for a signal
+C77,Market news · +0.8%/-2.0%,100.0,100.0,0.0,+0.00%,0,0,0,,,,Waiting for a signal
+C78,Market news · +0.8%/-3.0%,100.0,100.0,0.0,+0.00%,0,0,0,,,,Waiting for a signal
+C79,Market news · +1.5%/-2.5%,100.0,100.0,0.0,+0.00%,0,0,0,,,,Waiting for a signal
+C80,Market news · +1.5%/-4.0%,100.0,100.0,0.0,+0.00%,0,0,0,,,,Waiting for a signal
+C81,Strong market news · +0.8%/-2.0%,100.0,100.0,0.0,+0.00%,0,0,0,,,,Waiting for a signal
+C82,Strong market news · +0.8%/-3.0%,100.0,100.0,0.0,+0.00%,0,0,0,,,,Waiting for a signal
+C83,Strong market news · +1.5%/-2.5%,100.0,100.0,0.0,+0.00%,0,0,0,,,,Waiting for a signal
+C84,Strong market news · +1.5%/-4.0%,100.0,100.0,0.0,+0.00%,0,0,0,,,,Waiting for a signal

@@ -1,6 +1,6 @@
-# Crypto $100 accounts - updated Mon Dec 14, 10:16 AM ET
+# Crypto $100 accounts - updated Mon Dec 14, 11:17 AM ET
 
-All 72 crypto accounts: **$6,686.72** (-513.28, -7.13%) | 5155 plays finished
+All 84 crypto accounts: **$7,886.72** (-513.28, -6.11%) | 5155 plays finished
 
 | Account | Rule | Balance | Gain | Plays | Wins | Now |
 |---|---|---|---|---|---|---|
@@ -76,6 +76,18 @@ All 72 crypto accounts: **$6,686.72** (-513.28, -7.13%) | 5155 plays finished
 | C70 | Strength (within 1.5% of 24h high) · +1.5%/-4.0% | $104.88 | +4.88% | 21 | 18 | Waiting for a signal |
 | C71 | Strength (within 2.5% of 24h high) · +1.5%/-4.0% | $101.22 | +1.22% | 22 | 17 | Waiting for a signal |
 | C72 | Strength (within 4.0% of 24h high) · +1.5%/-4.0% | $105.11 | +5.11% | 16 | 14 | Waiting for a signal |
+| C73 | Coin news · +0.8%/-2.0% | $100.00 | +0.00% | 0 | 0 | Waiting for a signal |
+| C74 | Coin news · +0.8%/-3.0% | $100.00 | +0.00% | 0 | 0 | Waiting for a signal |
+| C75 | Coin news · +1.5%/-2.5% | $100.00 | +0.00% | 0 | 0 | Waiting for a signal |
+| C76 | Coin news · +1.5%/-4.0% | $100.00 | +0.00% | 0 | 0 | Waiting for a signal |
+| C77 | Market news · +0.8%/-2.0% | $100.00 | +0.00% | 0 | 0 | Waiting for a signal |
+| C78 | Market news · +0.8%/-3.0% | $100.00 | +0.00% | 0 | 0 | Waiting for a signal |
+| C79 | Market news · +1.5%/-2.5% | $100.00 | +0.00% | 0 | 0 | Waiting for a signal |
+| C80 | Market news · +1.5%/-4.0% | $100.00 | +0.00% | 0 | 0 | Waiting for a signal |
+| C81 | Strong market news · +0.8%/-2.0% | $100.00 | +0.00% | 0 | 0 | Waiting for a signal |
+| C82 | Strong market news · +0.8%/-3.0% | $100.00 | +0.00% | 0 | 0 | Waiting for a signal |
+| C83 | Strong market news · +1.5%/-2.5% | $100.00 | +0.00% | 0 | 0 | Waiting for a signal |
+| C84 | Strong market news · +1.5%/-4.0% | $100.00 | +0.00% | 0 | 0 | Waiting for a signal |
 
 **Latest plays:**
 - C71 AVAX/USD: -2.64% ($-2.63), sold 08:55 AM ET
@@ -123,6 +135,8 @@ All 72 crypto accounts: **$6,686.72** (-513.28, -7.13%) | 5155 plays finished
 - Momentum: 2083 plays, 77% wins, +0.35% avg
 - Dip: 2281 plays, 75% wins, +0.00% avg
 - Strength: 851 plays, 85% wins, +0.39% avg
+- News: no plays yet
+- Market news: no plays yet
 Every play with why it bought and sold: trades.csv in the crypto folder of the trading-data branch.
 
 - [strategies.csv](strategies.csv): **which scalping rule earns the most per trade?** (needs 30+ trades and a profit after fees)
