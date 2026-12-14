@@ -30,7 +30,9 @@ POSITIVE = {
         r"strong (?:results|quarter|earnings|guidance|demand)", r"surpass(?:es|ed)? (?:estimates|expectations)",
     ],
     "analyst": [
-        r"\bupgrades?\b", r"\bupgraded\b", r"raises? (?:\w+ )?price target", r"boosts? (?:\w+ )?price target",
+        # an analyst rating change, not a product "upgrade": "Goldman Upgrades Intel to Buy"
+        r"\b(?:upgrades?|upgraded)\b.{0,60}\b(?:to|at)\s+(?:buy|strong buy|outperform|overweight|positive|accumulate|add|neutral|hold|equal[- ]weight|market perform|sector perform|peer perform|in[- ]line)\b", r"\banalyst upgrade", r"\bupgraded (?:to|by)\b",
+        r"raises? (?:\w+ )?price target", r"boosts? (?:\w+ )?price target",
         r"lifts? (?:\w+ )?price target", r"(?:initiates?|starts?|resumes?) (?:coverage )?.{0,40}\b(?:buy|outperform|overweight)\b",
         r"\bto (?:buy|outperform|overweight)\b", r"top pick",
     ],
@@ -38,6 +40,7 @@ POSITIVE = {
         r"to be acquired", r"agrees? to be (?:acquired|bought)", r"acquired by", r"\bbuyout\b", r"takeover (?:offer|bid|approach)",
         r"receives? .{0,40}(?:offer|bid|proposal)", r"go(?:es|ing)? private", r"merger agreement",
         r"(?:wins?|awarded|secures?|lands?) .{0,40}contract", r"\bcontract (?:award|win)\b",
+        r"(?:receives?|wins?|secures?|lands?|books?) .{0,40}(?:million|billion)[- ]dollar orders?",
         r"strategic partnership", r"partner(?:s|ship)? with (?:nvidia|microsoft|amazon|google|apple|meta|openai)",
     ],
     "approval": [
@@ -59,7 +62,8 @@ POSITIVE = {
 NEGATIVE = [
     r"\bmiss(?:es|ed)?\b", r"below (?:estimates|expectations|consensus)", r"worse[- ]than[- ]expected",
     r"(?:cuts?|lowers?|slashes?|reduces?|trims?) (?:\w+ )?(?:guidance|outlook|forecast)", r"guidance cut",
-    r"\bdowngrades?\b", r"\bdowngraded\b", r"(?:cuts?|lowers?|slashes?) (?:\w+ )?price target",
+    r"\b(?:downgrades?|downgraded)\b.{0,60}\b(?:to|at)\s+(?:sell|strong sell|underperform|underweight|negative|reduce|neutral|hold|equal[- ]weight|market perform|sector perform|peer perform|in[- ]line)\b", r"\banalyst downgrade", r"\bdowngraded (?:to|by)\b",
+    r"(?:cuts?|lowers?|slashes?) (?:\w+ )?price target",
     r"\bto (?:sell|underperform|underweight)\b",
     r"(?:public |secondary |stock |share |equity )offering", r"prices? .{0,30}offering", r"\bdilution\b", r"at[- ]the[- ]market",
     r"\b(?:probe|investigation|subpoena|lawsuit|sued|class action|fraud|indict)", r"\bsec (?:charges|investigat|probe)",

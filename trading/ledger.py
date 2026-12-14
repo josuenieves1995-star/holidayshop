@@ -8,6 +8,8 @@ bot order is tagged with its account, e.g. "tb-main-buy-A07-1a2b3c4d5e". Replayi
 the filled orders gives each account's cash, open trade, finished trades and day
 trades. Nothing has to survive between runs for this to be right.
 """
+import json
+import os
 import re
 import uuid
 from dataclasses import dataclass, field
@@ -21,7 +23,7 @@ from alpaca.common.enums import Sort
 
 from config import (
     ALPACA_API_KEY, ALPACA_SECRET_KEY, PAPER, ORDER_PREFIX, LEDGER_START, ACCOUNT_OPENED,
-    NUM_ACCOUNTS, ACCOUNT_START, MIN_ORDER,
+    NUM_ACCOUNTS, ACCOUNT_START, MIN_ORDER, STATE_DIR,
 )
 
 ET = ZoneInfo("America/New_York")
@@ -189,11 +191,12 @@ _OPEN_STATUSES = {"new", "accepted", "held", "pending_new", "partially_filled", 
                   "pending_cancel", "pending_replace", "calculated"}
 
 
-def _fetch_orders(client: TradingClient, status: QueryOrderStatus, nested: bool) -> list[dict]:
-    """Every order since LEDGER_START, read in time windows. A window that comes back full
+def _fetch_orders(client: TradingClient, status: QueryOrderStatus, nested: bool,
+                  since: datetime | None = None) -> list[dict]:
+    """Every order since LEDGER_START (or `since`), read in time windows. A window that comes back full
     (400+ orders, legs included) is split in half and read again, so nothing depends on how Alpaca sorts or
     pages the list. Windows overlap by a second and duplicates are dropped."""
-    start = _ts(LEDGER_START)
+    start = since or _ts(LEDGER_START)
     end = datetime.now(timezone.utc) + timedelta(minutes=5)
     out, seen = [], set()
 
@@ -220,10 +223,70 @@ def _fetch_orders(client: TradingClient, status: QueryOrderStatus, nested: bool)
     return out
 
 
+# ---- order cache (Dec 14) -------------------------------------------------------------------
+# Reading the whole order history every cycle took ~2 minutes per agent (the account also holds
+# tens of thousands of crypto orders), so the stock bots only checked about every 5-6 minutes.
+# Finished bot orders older than a day are kept in state/orders_cache.json; each cycle reads only
+# the last day from Alpaca, plus any older bot order that wasn't finished yet (e.g. a bracket whose
+# stop/target is still waiting), fetched by id. Delete the file to force a full re-read.
+ORDER_CACHE = os.path.join(STATE_DIR, "orders_cache.json")
+CACHE_VERSION = 1
+_FINAL = {"filled", "canceled", "expired", "rejected", "replaced"}
+_KEEP = ("id", "client_order_id", "symbol", "side", "status", "filled_qty", "filled_avg_price", "filled_at",
+         "submitted_at", "type", "order_class", "limit_price", "stop_price", "notional", "qty")
+
+
+def _slim(o: dict) -> dict:
+    d = {k: o.get(k) for k in _KEEP}
+    d["legs"] = [{k: leg.get(k) for k in _KEEP} for leg in (o.get("legs") or [])]
+    return d
+
+
+def _finished(o: dict) -> bool:
+    return o.get("status") in _FINAL and all(leg.get("status") in _FINAL for leg in o.get("legs") or [])
+
+
+def _cached_orders(client: TradingClient) -> list[dict]:
+    """All bot orders since LEDGER_START (nested legs included), using the cache when it's valid."""
+    from alpaca.trading.requests import GetOrderByIdRequest
+    cache = {}
+    try:
+        with open(ORDER_CACHE, encoding="utf-8") as f:
+            cache = json.load(f)
+    except (OSError, ValueError):
+        pass
+    valid = cache.get("version") == CACHE_VERSION and cache.get("start") == LEDGER_START and cache.get("until")
+    orders = {o["id"]: o for o in cache.get("orders", [])} if valid else {}
+    since = _ts(cache["until"]) - timedelta(hours=1) if valid else None
+    fresh = [o for o in _fetch_orders(client, QueryOrderStatus.ALL, nested=True, since=since)
+             if _agent_of(o.get("client_order_id"))]
+    fresh_ids = set()
+    for o in fresh:
+        orders[o["id"]] = _slim(o)
+        fresh_ids.add(o["id"])
+    for oid, o in list(orders.items()):
+        if oid in fresh_ids or _finished(o):
+            continue
+        try:   # an older order that was still working: read its current state
+            orders[oid] = _slim(client.get_order_by_id(oid, GetOrderByIdRequest(nested=True)))
+        except Exception as e:
+            print(f"(couldn't refresh order {oid}: {e})")
+    try:
+        tmp = ORDER_CACHE + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump({"version": CACHE_VERSION, "start": LEDGER_START,
+                       "until": (datetime.now(timezone.utc) - timedelta(days=1)).isoformat(),
+                       "orders": list(orders.values())}, f)
+        os.replace(tmp, ORDER_CACHE)
+    except OSError as e:
+        print(f"(couldn't save the order cache: {e})")
+    return sorted(orders.values(), key=lambda o: o.get("submitted_at") or "")
+
+
 def _bot_orders(client: TradingClient, status: QueryOrderStatus = QueryOrderStatus.ALL) -> list[dict]:
     """All bot orders since LEDGER_START, oldest first. The stop/target legs of bracket
     orders are listed too, carrying their parent's tag so they map to its account."""
-    orders = _fetch_orders(client, status, nested=True)
+    orders = _cached_orders(client) if status == QueryOrderStatus.ALL else _fetch_orders(client, status, nested=True)
     out, seen = [], set()
     for o in orders:
         if not _agent_of(o.get("client_order_id")) or o["id"] in seen:
