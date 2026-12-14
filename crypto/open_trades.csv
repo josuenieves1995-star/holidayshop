@@ -1,5 +1,5 @@
 Account,Strategy,Coin,Bought,$ in,Value now (after fee),Change,Why bought
-C08,Momentum 0.30% · +1.5%/-4.0%,AVAX/USD,2026-12-13 08:28 AM,97.46,95.08,-2.44%,"trigger met - momentum: +0.30% in 15 min (trigger 0.30%, skipped above 0.5%), above its 1h average"
-C53,AVAX+DOT only · Momentum 0.15% · +1.0%/-2.0%,AVAX/USD,2026-12-13 09:35 AM,1.16,1.13,-2.36%,"trigger met - momentum: +0.16% in 15 min (trigger 0.15%, skipped above 0.5%), above its 1h average"
-C57,Follow #3 best win rate,AVAX/USD,2026-12-13 11:11 AM,1.09,1.07,-1.85%,"trigger met - dip: 5-minute RSI 35 (trigger <35), -0.44% in 15 min (copying C40 (AVAX only · Dip RSI<35 · +1.5%/-2.5%): #3 best by win rate, +1.03% avg over 20 plays, 95% wins)"
-C71,Strength (within 2.5% of 24h high) · +1.5%/-4.0%,AVAX/USD,2026-12-13 08:55 AM,99.75,97.17,-2.58%,"trigger met - strength: -0.98% from its 24h high (trigger within 2.5%), hourly RSI 57, hourly trend +0.23%, BTC +0.2% in 24h"
+C08,Momentum 0.30% · +1.5%/-4.0%,AVAX/USD,2026-12-13 08:28 AM,97.46,95.05,-2.47%,"trigger met - momentum: +0.30% in 15 min (trigger 0.30%, skipped above 0.5%), above its 1h average"
+C53,AVAX+DOT only · Momentum 0.15% · +1.0%/-2.0%,AVAX/USD,2026-12-13 09:35 AM,1.16,1.13,-2.40%,"trigger met - momentum: +0.16% in 15 min (trigger 0.15%, skipped above 0.5%), above its 1h average"
+C57,Follow #3 best win rate,AVAX/USD,2026-12-13 11:11 AM,1.09,1.07,-1.89%,"trigger met - dip: 5-minute RSI 35 (trigger <35), -0.44% in 15 min (copying C40 (AVAX only · Dip RSI<35 · +1.5%/-2.5%): #3 best by win rate, +1.03% avg over 20 plays, 95% wins)"
+C71,Strength (within 2.5% of 24h high) · +1.5%/-4.0%,AVAX/USD,2026-12-13 08:55 AM,99.75,97.13,-2.62%,"trigger met - strength: -0.98% from its 24h high (trigger within 2.5%), hourly RSI 57, hourly trend +0.23%, BTC +0.2% in 24h"
