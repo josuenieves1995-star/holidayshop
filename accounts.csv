@@ -1,5 +1,5 @@
 Account,Strategy,Balance,Started with,Gain/Loss $,Gain/Loss %,Trades done,Wins,Losses,Win rate,Best trade,Worst trade,Max trade size,Status
-A01,Stocks control (old baseline),94.35,100.0,-5.65,-5.65%,51,23,28,45%,+6.75%,-11.26%,100.0,Trading NVDA
+A01,Stocks control (old baseline),93.57,100.0,-6.43,-6.43%,51,23,28,45%,+6.75%,-11.26%,100.0,Trading NVDA
 A02,Stocks control (old baseline),71.69,100.0,-28.31,-28.31%,56,22,34,39%,+10.53%,-7.25%,100.0,Waiting for a signal
 A03,Stocks control (old baseline),39.03,100.0,-60.97,-60.97%,56,15,41,27%,+7.39%,-13.72%,100.0,Waiting for a signal
 A04,Stocks control (old baseline),57.48,100.0,-42.52,-42.52%,41,14,27,34%,+7.82%,-7.93%,100.0,Waiting for a signal
@@ -14,14 +14,14 @@ A12,Stocks deep intraday dip,79.06,100.0,-20.94,-20.94%,13,3,10,23%,+4.83%,-5.54
 A13,"Stocks deep intraday dip, wide exits",69.81,100.0,-30.19,-30.19%,22,5,17,23%,+4.75%,-9.14%,100.0,Waiting for a signal
 A14,"Stocks deep intraday dip, wide exits",79.0,100.0,-21.0,-21.00%,22,4,18,18%,+14.06%,-9.09%,100.0,Waiting for a signal
 A15,"Stocks deep intraday dip, wide exits",90.4,100.0,-9.6,-9.60%,22,7,15,32%,+9.93%,-6.76%,100.0,Waiting for a signal
-A16,"Stocks deep intraday dip, wide exits",68.52,100.0,-31.48,-31.48%,21,3,18,14%,+9.40%,-6.52%,100.0,Trading INTC
+A16,"Stocks deep intraday dip, wide exits",67.93,100.0,-32.07,-32.07%,21,3,18,14%,+9.40%,-6.52%,100.0,Trading INTC
 A17,"Stocks deep intraday dip, wide exits",79.11,100.0,-20.89,-20.89%,21,5,16,24%,+12.57%,-7.40%,100.0,Waiting for a signal
 A18,"Stocks deep intraday dip, wide exits",60.41,100.0,-39.59,-39.59%,21,3,18,14%,+11.61%,-8.29%,100.0,Waiting for a signal
 A19,Stocks wide targets,83.06,100.0,-16.94,-16.94%,14,4,10,29%,+9.86%,-7.32%,100.0,Waiting for a signal
 A20,Stocks wide targets,82.48,100.0,-17.52,-17.52%,14,4,10,29%,+9.98%,-6.90%,100.0,Waiting for a signal
-A21,Stocks wide targets,115.9,100.0,15.9,+15.90%,13,4,9,31%,+19.98%,-8.23%,100.0,Trading INTC
+A21,Stocks wide targets,115.31,100.0,15.31,+15.31%,13,4,9,31%,+19.98%,-8.23%,100.0,Trading INTC
 A22,Stocks wide targets,80.25,100.0,-19.75,-19.75%,13,4,9,31%,+8.06%,-9.56%,100.0,Waiting for a signal
-A23,Stocks wide targets,69.38,100.0,-30.62,-30.62%,12,3,9,25%,+11.61%,-7.65%,100.0,Trading SOFI
+A23,Stocks wide targets,69.0,100.0,-31.0,-31.00%,12,3,9,25%,+11.61%,-7.65%,100.0,Trading SOFI
 A24,Stocks wide targets,87.67,100.0,-12.33,-12.33%,13,5,8,38%,+7.25%,-9.52%,100.0,Waiting for a signal
 A25,Stocks oversold,68.39,100.0,-31.61,-31.61%,21,5,16,24%,+8.08%,-7.02%,100.0,Waiting for a signal
 A26,Stocks oversold,65.21,100.0,-34.79,-34.79%,21,5,16,24%,+5.99%,-7.93%,100.0,Waiting for a signal
@@ -59,28 +59,28 @@ A57,"Stocks big 5-day drop, wide exits",107.71,100.0,7.71,+7.71%,1,1,0,100%,+8.1
 A58,"Stocks big 5-day drop, wide exits",98.35,100.0,-1.65,-1.65%,1,0,1,0%,-3.02%,-3.02%,100.0,Waiting for a signal
 A59,"Stocks big 5-day drop, wide exits",100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
 A60,"Stocks big 5-day drop, wide exits",100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
-A61,News: any good headline,100.2,100.0,0.2,+0.20%,0,0,0,,,,100.0,Trading GILT
-A62,News: any good headline,98.19,100.0,-1.81,-1.81%,0,0,0,,,,100.0,Trading COHR
-A63,News: any good headline,100.12,100.0,0.12,+0.12%,0,0,0,,,,100.0,Trading PEP
-A64,News: any good headline,99.79,100.0,-0.21,-0.21%,0,0,0,,,,100.0,Trading ARGX
+A61,News: any good headline,99.3,100.0,-0.7,-0.70%,0,0,0,,,,100.0,Trading GILT
+A62,News: any good headline,98.07,100.0,-1.93,-1.93%,1,0,1,0%,-1.93%,-1.93%,100.0,Waiting for a signal
+A63,News: any good headline,99.64,100.0,-0.36,-0.36%,0,0,0,,,,100.0,Trading PEP
+A64,News: any good headline,99.5,100.0,-0.5,-0.50%,0,0,0,,,,100.0,Trading ARGX
 A65,News: earnings beat / raised guidance,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
 A66,News: earnings beat / raised guidance,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
 A67,News: earnings beat / raised guidance,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
 A68,News: earnings beat / raised guidance,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
-A69,News: analyst upgrade,100.2,100.0,0.2,+0.20%,0,0,0,,,,100.0,Trading GILT
-A70,News: analyst upgrade,98.19,100.0,-1.81,-1.81%,0,0,0,,,,100.0,Trading COHR
-A71,News: analyst upgrade,99.79,100.0,-0.21,-0.21%,0,0,0,,,,100.0,Trading ARGX
-A72,News: analyst upgrade,100.4,100.0,0.4,+0.40%,0,0,0,,,,100.0,Trading LINC
-A73,News: deal or approval,100.12,100.0,0.12,+0.12%,0,0,0,,,,100.0,Trading PEP
+A69,News: analyst upgrade,99.3,100.0,-0.7,-0.70%,0,0,0,,,,100.0,Trading GILT
+A70,News: analyst upgrade,98.01,100.0,-1.99,-1.99%,1,0,1,0%,-1.99%,-1.99%,100.0,Waiting for a signal
+A71,News: analyst upgrade,99.5,100.0,-0.5,-0.50%,0,0,0,,,,100.0,Trading ARGX
+A72,News: analyst upgrade,100.12,100.0,0.12,+0.12%,0,0,0,,,,100.0,Trading LINC
+A73,News: deal or approval,99.64,100.0,-0.36,-0.36%,0,0,0,,,,100.0,Trading PEP
 A74,News: deal or approval,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
 A75,News: deal or approval,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
 A76,News: deal or approval,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
-A77,"News: strong news, price confirms",98.19,100.0,-1.81,-1.81%,0,0,0,,,,100.0,Trading COHR
-A78,"News: strong news, price confirms",100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
+A77,"News: strong news, price confirms",98.01,100.0,-1.99,-1.99%,1,0,1,0%,-1.99%,-1.99%,100.0,Waiting for a signal
+A78,"News: strong news, price confirms",98.77,100.0,-1.23,-1.23%,0,0,0,,,,100.0,Trading LINC
 A79,"News: strong news, price confirms",100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
 A80,"News: strong news, price confirms",100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
 A81,News: bounce after bad news,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
 A82,News: bounce after bad news,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
 A83,News: bounce after bad news,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
 A84,News: bounce after bad news,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
-TOTAL,,7668.73,8400.0,-731.27,-8.71%,747,226,521,30%,,,,
+TOTAL,,7661.06,8400.0,-738.94,-8.80%,750,226,524,30%,,,,
