@@ -1,4 +1,5 @@
 """5-minute price data from Alpaca and the indicators the scalping rules use."""
+import re
 from datetime import datetime, timedelta, timezone
 
 import pandas as pd
@@ -115,3 +116,35 @@ def fetch_signals(symbols: list[str]) -> dict[str, dict]:
             out[sym] = {"symbol": sym, "fast": fast, "trend": trend_indicators(bars), "btc24": btc,
                         "btc1h": btc1h, "btc_drop_h": btc_drop_h}
     return out
+
+
+# ---------------------------------------------------------------- news (C73-C84, from Dec 14)
+NEWS_MAX_AGE = 30   # minutes: a story older than this no longer counts
+_MARKET_WORDS = re.compile(r"\b(?:bitcoin|crypto|cryptocurrency|ether(?:eum)?|btc|digital assets?)\b", re.I)
+
+
+def attach_news(sigs: dict, universe: list[str]):
+    """Adds the freshest good story about each coin ("news") and about the crypto market as a
+    whole ("mnews": Bitcoin/Ether/crypto stories) to every coin's signals. A bad market story in
+    the same window cancels the market news."""
+    import news
+    try:
+        arts = [a for a in news.fetch(ALPACA_API_KEY, ALPACA_SECRET_KEY, minutes=NEWS_MAX_AGE)
+                if a.read.kinds or a.read.bad]
+    except Exception as e:
+        print(f"[Crypto] Couldn't read the news feed: {e}")
+        return
+    def tags(a):
+        return {s.replace("/", "").upper() for s in a.symbols}
+    market = [a for a in arts if tags(a) & {"BTCUSD", "ETHUSD", "BTC", "ETH"} or _MARKET_WORDS.search(a.headline)]
+    bad_market = any(a.read.score < 0 for a in market)
+    good_market = None if bad_market else next((a for a in market if a.read.good), None)
+    for sym, sg in sigs.items():
+        base = sym.split("/")[0].upper()
+        mine = [a for a in arts if tags(a) & {base + "USD", base}]
+        sg["news"] = None if any(a.read.score < 0 for a in mine) else next((a for a in mine if a.read.good), None)
+        sg["mnews"] = good_market
+    n_coin = sum(1 for sg in sigs.values() if sg.get("news"))
+    print(f"[Crypto] news: {len(arts)} stories with a clear event in {NEWS_MAX_AGE} min | "
+          f"market {'GOOD: ' + good_market.short() if good_market else ('BAD' if bad_market else 'none')} | "
+          f"{n_coin} coin(s) with good news")

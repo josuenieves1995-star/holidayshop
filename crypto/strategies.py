@@ -14,6 +14,8 @@ Added Dec 2 (stops are now checked every 30 seconds, not hourly):
 - C47-C54 (from Dec 9): momentum 0.15% specialists on DOT/LTC/AVAX/AVAX+DOT (BCH until Dec 12), +1.0% or +1.5% / -2.0%
   (the tight-stop test that used these accounts lost in every period: -1.0% / -1.5% stops,
   even watched every 30 seconds)
+- C73-C84 news (from Dec 14): buy on a fresh good story about the coin (C73-C76), about the
+  crypto market (C77-C80) or a strong market story with 2+ good signals (C81-C84); see news.py
 - C61-C72 strength (added Dec 2, from the technical-analysis study): buy only a coin within
   1.5% / 2.5% / 4% of its 24-hour high, with its hourly trend rising, hourly RSI above 50 and
   BTC not falling 1.3%+ in 24 hours. Past trades in that setup won 88-94%; dip setups 68-71%.
@@ -67,6 +69,11 @@ class Strategy:
         if self.rule == "strength":
             return (f"within {self.level:.1%} of its 24h high, hourly trend rising, hourly RSI > 50, "
                     f"BTC not down 1.3%+ in 24h")
+        if self.rule == "news":
+            return f"a good news story about the coin in the last 30 min (score {self.level:.0f}+)"
+        if self.rule == "mnews":
+            return (f"a good crypto-market story (Bitcoin/Ether/crypto) in the last 30 min (score "
+                    f"{self.level:.0f}+, no bad market story) - buys the coin rising most (up to 0.5% in 15 min)")
         how = "win rate" if self.rank_by == "wins" else "average return"
         return f"copies the #{self.level:.0f} best account by {how}"
 
@@ -150,6 +157,11 @@ STRATEGIES = (
     + [Strategy(f"F{n:02d}", f"Follow #{rank} best win rate", (f"C{n:02d}",), "follow", rank, rank_by="wins")
        for rank, n in enumerate(range(55, 61), start=1)]
     + _family("strength", 61, [0.015, 0.025, 0.04], lambda v: f"Strength (within {v:.1%} of 24h high)")
+    # C73-C84 (from Dec 14): news. Coin news (C73-C76), market news (C77-C80), strong market
+    # news with 2+ good signals (C81-C84), each with the four exit pairs.
+    + _family("news", 73, [1], lambda v: "Coin news")
+    + _family("mnews", 77, [1], lambda v: "Market news")
+    + _family("mnews", 81, [2], lambda v: "Strong market news")
 )
 
 TRADERS = [s for s in STRATEGIES if s.rule != "follow"]
@@ -225,6 +237,17 @@ def wants(st: Strategy, sig: dict) -> str | None:
             return (f"strength: {t['below_high24']:+.2%} from its 24h high (trigger within {st.level:.1%}), "
                     f"hourly RSI {t['rsi_1h']:.0f}, hourly trend {t['ema20_1h_slope']:+.2%}, {btc_txt}")
         return None
+    if st.rule == "news":
+        a = sig.get("news")
+        if a and a.read.score >= st.level:
+            return f"news: {a.short()} - {a.explain()}, {a.age_min():.0f} min old"
+        return None
+    if st.rule == "mnews":
+        a = sig.get("mnews")
+        if a and a.read.score >= st.level and 0 <= f["ret15"] <= MOMENTUM_MAX:
+            return (f"market news: {a.short()} - {a.explain()}, {a.age_min():.0f} min old; "
+                    f"coin {f['ret15']:+.2%} in 15 min")
+        return None
     if st.rule == "breakout" and f["close"] > f["high60"] * (1 + st.level):
         return f"breakout: {f['close'] / f['high60'] - 1:+.2%} above its last-hour high (trigger {st.level:.1%})"
     return None
@@ -238,6 +261,8 @@ def _score(rule: str, f: dict, t: dict | None = None) -> float:
         return -f["rsi5"]
     if rule == "strength":
         return (t or {}).get("below_high24", -1.0)
+    if rule in ("news", "mnews"):
+        return f["ret15"]
     return f["close"] / f["high60"] - 1   # breakout
 
 

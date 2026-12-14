@@ -31,9 +31,9 @@ os.makedirs(STATE_DIR, exist_ok=True)
 # Balances are rebuilt from the bots' own tagged Alpaca orders every run, so the rest
 # of the paper account is ignored. See ledger.py and the spreadsheet in sheets.py.
 # ---------------------------------------------------------------------------
-NUM_ACCOUNTS = 60   # A01-A30 regular stocks, A31-A60 penny stocks (from Nov 24)
+NUM_ACCOUNTS = 84   # A01-A30 + A43-A60 regular stocks, A31-A42 penny (paused), A61-A84 news (from Dec 14)
 ACCOUNT_START = 100.0
-BUDGET = NUM_ACCOUNTS * ACCOUNT_START   # $6,000 across all accounts
+BUDGET = NUM_ACCOUNTS * ACCOUNT_START   # $8,400 across all accounts
 MAX_TRADE = 100.0               # no trade is ever bigger than this...
 SCALE_UP_AT = 1000.0            # ...until an account grows to this balance,
 SCALED_TRADE_PCT = 0.25         # then a trade can use 25% of the account (never less than $100)
@@ -41,7 +41,8 @@ MIN_ORDER = 1.0                 # Alpaca's minimum fractional order; below this 
 ORDER_PREFIX = "tb"             # client_order_id prefix for bot orders
 LEDGER_START = "2026-10-26T00:00:00Z"  # ignore orders before the bots started
 # Accounts added later start empty on this date: older orders never land in them.
-ACCOUNT_OPENED = {f"A{i:02d}": "2026-11-24T00:00:00Z" for i in range(31, 61)}
+ACCOUNT_OPENED = {**{f"A{i:02d}": "2026-11-24T00:00:00Z" for i in range(31, 61)},
+                  **{f"A{i:02d}": "2026-12-14T00:00:00Z" for i in range(61, 85)}}
 STRATEGY_START = "2026-11-24"  # strategies.csv only ranks trades opened on/after this date
 
 # Small-account day-trade limit (3 same-day round trips per 5 days). Off while paper trading,

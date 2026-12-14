@@ -98,7 +98,7 @@ class Strategy:
     key: str
     name: str
     accounts: tuple                      # account ids in this group
-    exits: dict                          # bot ("main"/"penny") -> Exits; a bot not listed doesn't use this group
+    exits: dict                          # bot ("main"/"penny"/"news") -> Exits; a bot not listed doesn't use this group
     entry: Entry = ANY                   # buy filters
     rl_sell: bool = True                 # penny: also sell when its model says SELL
     per_bot: dict = field(default_factory=dict)  # bot -> max accounts it may use in this group
@@ -119,6 +119,13 @@ class Strategy:
             extra.append("buys only if " + self.entry.describe())
         if "penny" in self.exits:
             extra.append("penny model can sell" if self.rl_sell else "penny model can't sell")
+        if "news" in self.exits:
+            try:
+                from news_agent import RULES
+                if self.key in RULES:
+                    extra.append("buys on " + RULES[self.key].describe())
+            except Exception:
+                pass
         if self.protected_only:
             extra.append("stop + target held at Alpaca")
         return "; ".join(parts) + (" | " + ", ".join(extra) if extra else "")
@@ -164,6 +171,7 @@ OVERSOLD_MAIN = Exits(stop=0.03, target=0.06, hold_days=3)
 # its control (Q0) and the near-buy test (Q1); A43-A60 move to large-stock dip groups.
 DEEP_DIP = Entry(rsi5m_max=30, today_max=0.0)
 DIP_SINCE = "2026-12-02"
+NEWS_SINCE = "2026-12-14"
 
 STRATEGIES = [
     # ---- Regular stocks (main bot), A01-A30 + A43-A60 ----
@@ -184,6 +192,19 @@ STRATEGIES = [
     Strategy("Q0", "Penny control (old baseline)", _accts(31, 36),
              {"penny": BASE_PENNY}, Entry(qmargin_min=0.0), protected_only=False),
     Strategy("Q1", "Penny pullback", _accts(37, 42), {"penny": P_PENNY}, PULLBACK, rl_sell=False),
+    # ---- News (news agent, from Dec 15), A61-A84: buy on fresh headlines (rules in news_agent.py) ----
+    Strategy("N1", "News: any good headline", _accts(61, 64), {"news": Exits(0.02, 0.03, 3)},
+             protected_only=False, since=NEWS_SINCE),
+    Strategy("N2", "News: earnings beat / raised guidance", _accts(65, 68), {"news": Exits(0.03, 0.06, 3)},
+             protected_only=False, since=NEWS_SINCE),
+    Strategy("N3", "News: analyst upgrade", _accts(69, 72), {"news": Exits(0.02, 0.04, 3)},
+             protected_only=False, since=NEWS_SINCE),
+    Strategy("N4", "News: deal or approval", _accts(73, 76), {"news": Exits(0.04, 0.10, 5)},
+             protected_only=False, since=NEWS_SINCE),
+    Strategy("N5", "News: strong news, price confirms", _accts(77, 80), {"news": Exits(0.02, 0.04, 2)},
+             protected_only=False, since=NEWS_SINCE),
+    Strategy("N6", "News: bounce after bad news", _accts(81, 84), {"news": Exits(0.04, 0.06, 3)},
+             protected_only=False, since=NEWS_SINCE),
 ]
 
 # ---- Promoted rules (see evolution.py) ------------------------------------------------

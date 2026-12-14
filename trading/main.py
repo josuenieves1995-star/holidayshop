@@ -3,6 +3,7 @@ Main stock agent.
 Usage:
     python main.py            # run on a loop (PC mode)
     python main.py once       # run one cycle now (used by the cloud bot)
+    python main.py news       # run one news-agent cycle now (accounts A61-A84)
     python main.py train      # retrain the model now
     python main.py status     # print the $100 accounts and open trades
     python main.py recap      # post the end-of-day recap (only near the close, once per day)
@@ -103,6 +104,9 @@ def main():
         retrain()
     elif cmd == "once":
         run_cycle()
+    elif cmd == "news":
+        import news_agent
+        news_agent.run_cycle()
     elif cmd == "status":
         print_status()
     elif cmd == "recap":

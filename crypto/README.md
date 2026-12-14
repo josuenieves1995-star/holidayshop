@@ -25,6 +25,12 @@ keeps the take profit at Alpaca for everyone and tests **how wide the stop shoul
 The summary's "Stop width test" line compares the four stop widths. Fees are 0.5% a round
 trip, so a +0.8% target needs about a 1.3% rise.
 
+**Dec 14: news accounts C73-C84.** They read Alpaca's free news feed (Benzinga) every cycle and
+buy on a good story under 30 minutes old: about the coin itself (C73-C76), about the crypto
+market - Bitcoin, Ether, "crypto" (C77-C80), or a strong market story with 2+ good signals
+(C81-C84). Headlines are sorted by keyword rules in `news.py` (earnings, analyst, deal, approval,
+buyback, "trading higher"; bad news cancels). The Bitcoin market filter still applies.
+
 **Dec 9:** C47-C54 (the tight-stop test, losing in every period) now run momentum 0.15%
 specialists on DOT, LTC, AVAX and BCH with +1.0% or +1.5% targets and -2.0% stops.
 
