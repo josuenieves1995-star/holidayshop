@@ -3,6 +3,8 @@ Separate $100 crypto accounts (C01-C60), rebuilt from the crypto bot's own Alpac
 on every run. Every order is tagged with its account, e.g. "cb-C1-buy-C07-1a2b3c4d5e".
 A 0.25% fee per buy and per sell is charged in the bookkeeping (config.FEE).
 """
+import json
+import os
 import re
 import uuid
 from dataclasses import dataclass, field
@@ -15,7 +17,7 @@ from alpaca.common.enums import Sort
 
 from config import (
     ALPACA_API_KEY, ALPACA_SECRET_KEY, PAPER, ORDER_PREFIX, LEDGER_START,
-    NUM_ACCOUNTS, ACCOUNT_START, MIN_ORDER, FEE, ACCOUNT_RESETS,
+    NUM_ACCOUNTS, ACCOUNT_START, MIN_ORDER, FEE, ACCOUNT_RESETS, STATE_DIR,
 )
 
 EPS = 1e-12
@@ -169,11 +171,12 @@ def raw_client() -> TradingClient:
     return TradingClient(ALPACA_API_KEY, ALPACA_SECRET_KEY, paper=PAPER, raw_data=True)
 
 
-def _fetch_orders(client: TradingClient, status: QueryOrderStatus, nested: bool) -> list[dict]:
+def _fetch_orders(client: TradingClient, status: QueryOrderStatus, nested: bool,
+                  since: datetime | None = None) -> list[dict]:
     """Every order since LEDGER_START, read in time windows. A window that comes back full
     (400+ orders, legs included) is split in half and read again, so nothing depends on how Alpaca sorts or
     pages the list. Windows overlap by a second and duplicates are dropped."""
-    start = _ts(LEDGER_START)
+    start = since or _ts(LEDGER_START)
     end = datetime.now(timezone.utc) + timedelta(minutes=5)
     out, seen = [], set()
 
@@ -206,8 +209,67 @@ def _before_reset(o: dict) -> bool:
     return bool(reset) and _ts(o["submitted_at"]) < _ts(reset)
 
 
+# ---- order cache (Dec 14) -------------------------------------------------------------------
+# Reading every closed order since Nov 7 took minutes per cycle (tens of thousands of orders), so
+# the bot checked about every 3.5 minutes instead of every 30 seconds. Closed bot orders are kept
+# in state/orders_cache.json; each cycle reads only the last 2 hours of closed orders, plus, by id,
+# any older order that was still open last cycle and has closed since. Delete the file to re-read.
+ORDER_CACHE = os.path.join(STATE_DIR, "orders_cache.json")
+CACHE_VERSION = 1
+_CLOSED_STATUSES = {"filled", "canceled", "expired", "rejected", "replaced", "done_for_day"}
+_KEEP = ("id", "client_order_id", "symbol", "side", "status", "filled_qty", "filled_avg_price", "filled_at",
+         "submitted_at", "type", "limit_price", "stop_price", "notional", "qty")
+
+
+def _slim(o: dict) -> dict:
+    return {k: o.get(k) for k in _KEEP}
+
+
+def _closed_bot_orders(client: TradingClient) -> list[dict]:
+    cache = {}
+    try:
+        with open(ORDER_CACHE, encoding="utf-8") as f:
+            cache = json.load(f)
+    except (OSError, ValueError):
+        pass
+    valid = cache.get("version") == CACHE_VERSION and cache.get("start") == LEDGER_START and cache.get("until")
+    closed = {o["id"]: o for o in cache.get("closed", [])} if valid else {}
+    since = _ts(cache["until"]) - timedelta(hours=1) if valid else None
+    for o in _fetch_orders(client, QueryOrderStatus.CLOSED, nested=False, since=since):
+        if _is_bot(o.get("client_order_id")):
+            closed[o["id"]] = _slim(o)
+    open_now = {o["id"] for o in _fetch_orders(client, QueryOrderStatus.OPEN, nested=False)
+                if _is_bot(o.get("client_order_id"))}
+    for oid in cache.get("open_ids", []) if valid else []:
+        if oid in open_now or oid in closed:
+            continue
+        try:   # was open last time, submitted before the window, closed since: read it by id
+            o = client.get_order_by_id(oid)
+            if o.get("status") in _CLOSED_STATUSES:
+                closed[oid] = _slim(o)
+            else:
+                open_now.add(oid)
+        except Exception as e:
+            print(f"(couldn't refresh order {oid}: {e})")
+            open_now.add(oid)
+    try:
+        tmp = ORDER_CACHE + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump({"version": CACHE_VERSION, "start": LEDGER_START,
+                       "until": (datetime.now(timezone.utc) - timedelta(hours=2)).isoformat(),
+                       "closed": list(closed.values()), "open_ids": sorted(open_now)}, f)
+        os.replace(tmp, ORDER_CACHE)
+    except OSError as e:
+        print(f"(couldn't save the order cache: {e})")
+    return sorted(closed.values(), key=lambda o: o.get("submitted_at") or "")
+
+
 def _bot_orders(client: TradingClient, status: QueryOrderStatus) -> list[dict]:
-    orders = [o for o in _fetch_orders(client, status, nested=False) if not _before_reset(o)]
+    if status == QueryOrderStatus.CLOSED:
+        orders = _closed_bot_orders(client)
+    else:
+        orders = _fetch_orders(client, status, nested=False)
+    orders = [o for o in orders if not _before_reset(o)]
     return [o for o in orders if _is_bot(o.get("client_order_id"))]
 
 
