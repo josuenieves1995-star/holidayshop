@@ -121,6 +121,33 @@ def fetch_signals(symbols: list[str]) -> dict[str, dict]:
 # ---------------------------------------------------------------- news (C73-C84, from Dec 14)
 NEWS_MAX_AGE = 30   # minutes: a story older than this no longer counts
 _MARKET_WORDS = re.compile(r"\b(?:bitcoin|crypto|cryptocurrency|ether(?:eum)?|btc|digital assets?)\b", re.I)
+# Coins are often named in the headline without the feed tagging them.
+_COIN_NAMES = {
+    "AVAX": re.compile(r"\bavalanche\b|\bAVAX\b", re.I),
+    "DOT": re.compile(r"\b(?i:polkadot)\b|\bDOT\b"),          # case-sensitive: "dot" is a common word
+    "LTC": re.compile(r"\blitecoin\b|\bLTC\b", re.I),
+    "XRP": re.compile(r"\bXRP\b|\bripple\b", re.I),
+}
+# Crypto events the stock-news classifier doesn't know about.
+_CRYPTO_GOOD = re.compile(
+    r"\b(?:ETFs?\b.{0,40}\b(?:approv\w*|launch\w*|inflows?)|spot ETF|partners(?:hip)? with|integrat(?:es|ion)|"
+    r"mainnet|network upgrade|lists?\b|listing|adoption|treasury (?:buy|purchase)|inflows?|"
+    r"(?:surges?|soars?|jumps?|rall(?:y|ies)|climbs?)\b|all-time high|record high)", re.I)
+_CRYPTO_BAD = re.compile(
+    r"\b(?:hack\w*|exploit\w*|delist\w*|outage|halt\w*|lawsuit|sues|charges?|probe|ban\w*|"
+    r"plunges?|tumbles?|crash\w*|slides?|sinks?|falls?|drops?|outflows?|liquidat\w*|sell-?off)\b", re.I)
+
+
+def _crypto_read(a):
+    """Adds crypto-specific events to an article's reading (only for crypto, not stocks)."""
+    text = f"{a.headline}. {a.summary}"
+    r = a.read
+    good, bad = _CRYPTO_GOOD.search(text), _CRYPTO_BAD.search(text)
+    if bad and not any(bad.group(0).lower() in b.lower() for b in r.bad):
+        r.bad.append(bad.group(0)); r.score -= 1
+    if good and "crypto" not in r.kinds:
+        r.kinds.add("crypto"); r.score += 1
+    return a
 
 
 def attach_news(sigs: dict, universe: list[str]):
@@ -129,8 +156,8 @@ def attach_news(sigs: dict, universe: list[str]):
     the same window cancels the market news."""
     import news
     try:
-        arts = [a for a in news.fetch(ALPACA_API_KEY, ALPACA_SECRET_KEY, minutes=NEWS_MAX_AGE)
-                if a.read.kinds or a.read.bad]
+        arts = [_crypto_read(a) for a in news.fetch(ALPACA_API_KEY, ALPACA_SECRET_KEY, minutes=NEWS_MAX_AGE)]
+        arts = [a for a in arts if a.read.kinds or a.read.bad]
     except Exception as e:
         print(f"[Crypto] Couldn't read the news feed: {e}")
         return
@@ -141,7 +168,8 @@ def attach_news(sigs: dict, universe: list[str]):
     good_market = None if bad_market else next((a for a in market if a.read.good), None)
     for sym, sg in sigs.items():
         base = sym.split("/")[0].upper()
-        mine = [a for a in arts if tags(a) & {base + "USD", base}]
+        name = _COIN_NAMES.get(base)
+        mine = [a for a in arts if tags(a) & {base + "USD", base} or (name and name.search(a.headline))]
         sg["news"] = None if any(a.read.score < 0 for a in mine) else next((a for a in mine if a.read.good), None)
         sg["mnews"] = good_market
     n_coin = sum(1 for sg in sigs.values() if sg.get("news"))

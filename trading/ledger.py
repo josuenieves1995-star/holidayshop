@@ -145,6 +145,10 @@ class Ledger:
         ids = set(account_ids)
         return {self.accounts[a].symbol for a in ids if self.accounts[a].symbol}
 
+    def holders_of(self, symbol: str) -> int:
+        """How many accounts hold (or are buying) this stock."""
+        return sum(1 for a in self.accounts.values() if a.symbol == symbol)
+
     def account_balance(self, acct: Account, prices: dict) -> float:
         h = self.holdings.get(acct.id)
         return acct.cash + (h.qty * prices.get(h.symbol, h.avg_price) if h else 0.0)

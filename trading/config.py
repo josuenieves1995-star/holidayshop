@@ -34,6 +34,7 @@ os.makedirs(STATE_DIR, exist_ok=True)
 NUM_ACCOUNTS = 84   # A01-A30 + A43-A60 regular stocks, A31-A42 penny (paused), A61-A84 news (from Dec 14)
 ACCOUNT_START = 100.0
 BUDGET = NUM_ACCOUNTS * ACCOUNT_START   # $8,400 across all accounts
+MAX_ACCOUNTS_PER_STOCK = 5     # main bot: at most this many accounts hold the same stock at once
 MAX_TRADE = 100.0               # no trade is ever bigger than this...
 SCALE_UP_AT = 1000.0            # ...until an account grows to this balance,
 SCALED_TRADE_PCT = 0.25         # then a trade can use 25% of the account (never less than $100)

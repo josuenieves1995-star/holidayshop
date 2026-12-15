@@ -142,3 +142,5 @@ Commands: `python main.py status | once | train | recap`,
 `python -m penny.main status | once | train | scan`.
 
 This is an experiment, not investment advice.
+
+**Dec 15:** the main bot holds any one stock in at most 5 accounts at a time (`MAX_ACCOUNTS_PER_STOCK`). Once a stock reaches 5, the other groups take the next-best signal instead, so one bad day for one stock can't hit every account.

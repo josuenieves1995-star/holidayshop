@@ -8,7 +8,7 @@ import ledger as ledger_mod
 import model as ml
 import risk
 import strategies
-from config import WATCHLIST, REQUIRE_MODEL_EDGE, NO_NEW_ENTRIES_BEFORE_CLOSE_MIN
+from config import WATCHLIST, REQUIRE_MODEL_EDGE, NO_NEW_ENTRIES_BEFORE_CLOSE_MIN, MAX_ACCOUNTS_PER_STOCK
 from logger import log_event
 
 AGENT = "main"
@@ -117,6 +117,7 @@ def run_cycle():
     # Each signal is offered to every strategy group that accepts it, so the groups'
     # results compare their rules on the same trades.
     now_mins = strategies.et_minutes()
+    capped = set()
     for symbol, prob, features in signals:
         info = {"rsi": features.get("rsi"), "d5": features.get("return_5d"), "mins": now_mins,
                 **broker.intraday_snapshot(symbol, data_client)}
@@ -128,6 +129,9 @@ def run_cycle():
                 continue  # too late in the day to start a same-day trade
             if symbol in book.symbols_in(strat.accounts):
                 continue
+            if book.holders_of(symbol) >= MAX_ACCOUNTS_PER_STOCK:
+                capped.add(symbol)
+                continue   # spread the risk: later groups try the next-best signal instead
             acct = book.idle_account(strat.accounts, AGENT, strat.cap(AGENT))
             if acct is None:
                 continue
@@ -149,3 +153,5 @@ def run_cycle():
                                      balance_before, strat.name)
             except Exception as e:
                 log_event(f"Buy error for {symbol} ({acct.id}): {e}")
+    if capped:
+        log_event(f"Account cap: {', '.join(sorted(capped))} already held by {MAX_ACCOUNTS_PER_STOCK} accounts - no more buys of it.")
