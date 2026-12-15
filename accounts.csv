@@ -1,11 +1,11 @@
 Account,Strategy,Balance,Started with,Gain/Loss $,Gain/Loss %,Trades done,Wins,Losses,Win rate,Best trade,Worst trade,Max trade size,Status
-A01,Stocks control (old baseline),90.79,100.0,-9.21,-9.21%,52,23,29,44%,+6.75%,-11.26%,100.0,Trading CRM
-A02,Stocks control (old baseline),71.71,100.0,-28.29,-28.29%,56,22,34,39%,+10.53%,-7.25%,100.0,Trading BAC
+A01,Stocks control (old baseline),91.32,100.0,-8.68,-8.68%,52,23,29,44%,+6.75%,-11.26%,100.0,Trading CRM
+A02,Stocks control (old baseline),71.75,100.0,-28.25,-28.25%,56,22,34,39%,+10.53%,-7.25%,100.0,Trading BAC
 A03,Stocks control (old baseline),38.24,100.0,-61.76,-61.76%,57,15,42,26%,+7.39%,-13.72%,100.0,Waiting for a signal
-A04,Stocks control (old baseline),57.51,100.0,-42.49,-42.49%,41,14,27,34%,+7.82%,-7.93%,100.0,Trading BAC
+A04,Stocks control (old baseline),57.55,100.0,-42.45,-42.45%,41,14,27,34%,+7.82%,-7.93%,100.0,Trading BAC
 A05,Stocks control (old baseline),62.22,100.0,-37.78,-37.78%,59,22,37,37%,+9.61%,-8.64%,100.0,Trading WFC
-A06,Stocks control (old baseline),52.77,100.0,-47.23,-47.23%,56,16,40,29%,+13.38%,-7.23%,100.0,Trading JPM
-A07,Stocks deep intraday dip,52.94,100.0,-47.06,-47.06%,13,3,10,23%,+5.81%,-29.85%,100.0,Trading BAC
+A06,Stocks control (old baseline),52.79,100.0,-47.21,-47.21%,56,16,40,29%,+13.38%,-7.23%,100.0,Trading JPM
+A07,Stocks deep intraday dip,52.97,100.0,-47.03,-47.03%,13,3,10,23%,+5.81%,-29.85%,100.0,Trading BAC
 A08,Stocks deep intraday dip,71.28,100.0,-28.72,-28.72%,13,4,9,31%,+12.46%,-9.87%,100.0,Trading WFC
 A09,Stocks deep intraday dip,56.72,100.0,-43.28,-43.28%,13,2,11,15%,+3.43%,-11.83%,100.0,Trading WFC
 A10,Stocks deep intraday dip,121.65,100.0,21.65,+21.65%,13,6,7,46%,+19.70%,-6.67%,100.0,Trading WFC
@@ -15,18 +15,18 @@ A13,"Stocks deep intraday dip, wide exits",69.47,100.0,-30.53,-30.53%,22,5,17,23
 A14,"Stocks deep intraday dip, wide exits",78.65,100.0,-21.35,-21.35%,22,4,18,18%,+14.06%,-9.09%,100.0,Trading WFC
 A15,"Stocks deep intraday dip, wide exits",90.06,100.0,-9.94,-9.94%,22,7,15,32%,+9.93%,-6.76%,100.0,Trading WFC
 A16,"Stocks deep intraday dip, wide exits",66.98,100.0,-33.02,-33.02%,22,3,19,14%,+9.40%,-6.52%,100.0,Trading WFC
-A17,"Stocks deep intraday dip, wide exits",79.13,100.0,-20.87,-20.87%,21,5,16,24%,+12.57%,-7.40%,100.0,Trading BAC
+A17,"Stocks deep intraday dip, wide exits",79.16,100.0,-20.84,-20.84%,21,5,16,24%,+12.57%,-7.40%,100.0,Trading BAC
 A18,"Stocks deep intraday dip, wide exits",60.14,100.0,-39.86,-39.86%,21,3,18,14%,+11.61%,-8.29%,100.0,Trading WFC
 A19,Stocks wide targets,82.77,100.0,-17.23,-17.23%,14,4,10,29%,+9.86%,-7.32%,100.0,Trading WFC
 A20,Stocks wide targets,82.14,100.0,-17.86,-17.86%,14,4,10,29%,+9.98%,-6.90%,100.0,Trading WFC
 A21,Stocks wide targets,114.37,100.0,14.37,+14.37%,14,4,10,29%,+19.98%,-8.23%,100.0,Trading WFC
-A22,Stocks wide targets,80.27,100.0,-19.73,-19.73%,13,4,9,31%,+8.06%,-9.56%,100.0,Trading BAC
+A22,Stocks wide targets,80.31,100.0,-19.69,-19.69%,13,4,9,31%,+8.06%,-9.56%,100.0,Trading BAC
 A23,Stocks wide targets,68.43,100.0,-31.57,-31.57%,13,3,10,23%,+11.61%,-7.65%,100.0,Waiting for a signal
 A24,Stocks wide targets,87.31,100.0,-12.69,-12.69%,13,5,8,38%,+7.25%,-9.52%,100.0,Trading WFC
 A25,Stocks oversold,68.03,100.0,-31.97,-31.97%,21,5,16,24%,+8.08%,-7.02%,100.0,Trading WFC
 A26,Stocks oversold,65.21,100.0,-34.79,-34.79%,21,5,16,24%,+5.99%,-7.93%,100.0,Waiting for a signal
 A27,Stocks oversold,76.59,100.0,-23.41,-23.41%,21,4,17,19%,+21.31%,-9.36%,100.0,Waiting for a signal
-A28,Stocks oversold,70.68,100.0,-29.32,-29.32%,20,5,15,25%,+7.91%,-9.19%,100.0,Trading BAC
+A28,Stocks oversold,70.71,100.0,-29.29,-29.29%,20,5,15,25%,+7.91%,-9.19%,100.0,Trading BAC
 A29,Stocks oversold,67.84,100.0,-32.16,-32.16%,21,5,16,24%,+10.53%,-7.72%,100.0,Waiting for a signal
 A30,Stocks oversold,80.22,100.0,-19.78,-19.78%,11,4,7,36%,+7.26%,-10.50%,100.0,Waiting for a signal
 A31,Penny control (old baseline),94.2,100.0,-5.8,-5.80%,1,0,1,0%,-5.88%,-5.88%,100.0,Waiting for a signal
@@ -59,28 +59,28 @@ A57,"Stocks big 5-day drop, wide exits",107.71,100.0,7.71,+7.71%,1,1,0,100%,+8.1
 A58,"Stocks big 5-day drop, wide exits",98.35,100.0,-1.65,-1.65%,1,0,1,0%,-3.02%,-3.02%,100.0,Waiting for a signal
 A59,"Stocks big 5-day drop, wide exits",100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
 A60,"Stocks big 5-day drop, wide exits",100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
-A61,News: any good headline,97.83,100.0,-2.17,-2.17%,2,0,2,0%,-1.42%,-2.58%,100.0,Trading NVO
-A62,News: any good headline,95.56,100.0,-4.44,-4.44%,2,0,2,0%,-1.93%,-2.43%,100.0,Trading STM
-A63,News: any good headline,99.77,100.0,-0.23,-0.23%,0,0,0,,,,100.0,Trading PEP
-A64,News: any good headline,100.03,100.0,0.03,+0.03%,0,0,0,,,,100.0,Trading ARGX
+A61,News: any good headline,97.79,100.0,-2.21,-2.21%,2,0,2,0%,-1.42%,-2.58%,100.0,Trading NVO
+A62,News: any good headline,95.64,100.0,-4.36,-4.36%,2,0,2,0%,-1.93%,-2.43%,100.0,Trading STM
+A63,News: any good headline,99.76,100.0,-0.24,-0.24%,0,0,0,,,,100.0,Trading PEP
+A64,News: any good headline,99.59,100.0,-0.41,-0.41%,0,0,0,,,,100.0,Trading ARGX
 A65,News: earnings beat / raised guidance,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
 A66,News: earnings beat / raised guidance,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
 A67,News: earnings beat / raised guidance,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
 A68,News: earnings beat / raised guidance,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
-A69,News: analyst upgrade,96.42,100.0,-3.58,-3.58%,2,0,2,0%,-1.42%,-2.58%,100.0,Trading DIS
-A70,News: analyst upgrade,102.61,100.0,2.61,+2.61%,2,1,1,50%,+4.21%,-1.99%,100.0,Trading AVPT
-A71,News: analyst upgrade,100.03,100.0,0.03,+0.03%,0,0,0,,,,100.0,Trading ARGX
-A72,News: analyst upgrade,101.81,100.0,1.81,+1.81%,2,1,1,50%,+4.11%,-2.13%,100.0,Trading STM
+A69,News: analyst upgrade,96.43,100.0,-3.57,-3.57%,2,0,2,0%,-1.42%,-2.58%,100.0,Trading DIS
+A70,News: analyst upgrade,103.03,100.0,3.03,+3.03%,2,1,1,50%,+4.21%,-1.99%,100.0,Trading AVPT
+A71,News: analyst upgrade,99.59,100.0,-0.41,-0.41%,0,0,0,,,,100.0,Trading ARGX
+A72,News: analyst upgrade,101.89,100.0,1.89,+1.89%,2,1,1,50%,+4.11%,-2.13%,100.0,Trading STM
 A73,News: deal or approval,99.76,100.0,-0.24,-0.24%,0,0,0,,,,100.0,Trading PEP
-A74,News: deal or approval,97.85,100.0,-2.15,-2.15%,0,0,0,,,,100.0,Trading REGN
-A75,News: deal or approval,101.88,100.0,1.88,+1.88%,0,0,0,,,,100.0,Trading NVO
-A76,News: deal or approval,99.6,100.0,-0.4,-0.40%,0,0,0,,,,100.0,Trading GOOG
+A74,News: deal or approval,97.79,100.0,-2.21,-2.21%,0,0,0,,,,100.0,Trading REGN
+A75,News: deal or approval,101.83,100.0,1.83,+1.83%,0,0,0,,,,100.0,Trading NVO
+A76,News: deal or approval,99.33,100.0,-0.67,-0.67%,0,0,0,,,,100.0,Trading GOOG
 A77,"News: strong news, price confirms",98.01,100.0,-1.99,-1.99%,1,0,1,0%,-1.99%,-1.99%,100.0,Waiting for a signal
 A78,"News: strong news, price confirms",104.69,100.0,4.69,+4.69%,1,1,0,100%,+4.69%,+4.69%,100.0,Waiting for a signal
 A79,"News: strong news, price confirms",99.44,100.0,-0.56,-0.56%,0,0,0,,,,100.0,Trading RRR
 A80,"News: strong news, price confirms",97.75,100.0,-2.25,-2.25%,1,0,1,0%,-2.58%,-2.58%,100.0,Waiting for a signal
-A81,News: bounce after bad news,102.27,100.0,2.27,+2.27%,0,0,0,,,,100.0,Trading AAOI
+A81,News: bounce after bad news,102.3,100.0,2.3,+2.30%,0,0,0,,,,100.0,Trading AAOI
 A82,News: bounce after bad news,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
 A83,News: bounce after bad news,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
 A84,News: bounce after bad news,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
-TOTAL,,7655.87,8400.0,-744.13,-8.86%,765,229,536,30%,,,,
+TOTAL,,7655.94,8400.0,-744.06,-8.86%,765,229,536,30%,,,,
