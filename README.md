@@ -1,10 +1,10 @@
-# $100 accounts - updated Tue Dec 15, 04:06 PM ET
+# $100 accounts - updated Wed Dec 16, 09:11 AM ET
 
 **Leading strategy:** M5 Stocks deep dip, afternoon - 3 trades, 67% wins, $+8.83 | trailing: Q1 Penny pullback $-24.32
 
-**$100 accounts:** 18 up, 50 down, 16 even | best A10 $121.28 | worst A03 $38.24
+**$100 accounts:** 19 up, 49 down, 16 even | best A10 $121.35 | worst A03 $38.24
 
-All 84 accounts together: **$7,639.61** (-760.39) | 766 finished trades, 30% winners
+All 84 accounts together: **$7,654.63** (-745.37) | 766 finished trades, 30% winners
 
 - [strategies.csv](strategies.csv): **strategy groups ranked by profit** (trades opened since 2026-11-24; trust a result after 30+ trades)
 - [accounts.csv](accounts.csv): one row per $100 account
