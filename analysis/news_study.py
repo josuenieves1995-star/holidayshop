@@ -95,27 +95,21 @@ def names_company(headline: str, sym: str, asset_name: str) -> bool:
 
 # ----------------------------------------------------------------------------- data
 def fetch_news(days: int) -> list:
+    """All stories, one day at a time (alpaca-py follows the pages itself when limit is None)."""
     client = NewsClient(KEY, SECRET, raw_data=True)
     end = datetime.now(timezone.utc)
-    start = end - timedelta(days=days)
-    out, token, pages = [], None, 0
-    while True:
-        req = dict(start=start, end=end, sort="desc", limit=50, include_content=False)
-        if token:
-            req["page_token"] = token
-        raw = call(client.get_news, NewsRequest(**req))
+    out = []
+    for d in range(days):
+        hi, lo = end - timedelta(days=d), end - timedelta(days=d + 1)
+        raw = call(client.get_news, NewsRequest(start=lo, end=hi, sort="desc", limit=None, include_content=False))
         items = raw.get("news", []) if isinstance(raw, dict) else raw
-        token = raw.get("next_page_token") if isinstance(raw, dict) else None
-        pages += 1
         for it in items or []:
             h, s = it.get("headline") or "", it.get("summary") or ""
             out.append(news.Article(str(it.get("id")), h, s, list(it.get("symbols") or []),
                                     news._when(it.get("created_at")), it.get("source") or "", news.classify(h, s)))
-        if pages % 100 == 0:
-            print(f"  news pages {pages}, {len(out)} stories, back to {out[-1].created:%Y-%m-%d}")
-        if not token:
-            break
-    print(f"news: {len(out)} stories in {pages} pages")
+        if d % 10 == 0:
+            print(f"  news back to {lo:%Y-%m-%d}: {len(out)} stories")
+    print(f"news: {len(out)} stories")
     return out
 
 
