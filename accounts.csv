@@ -1,30 +1,30 @@
 Account,Strategy,Balance,Started with,Gain/Loss $,Gain/Loss %,Trades done,Wins,Losses,Win rate,Best trade,Worst trade,Max trade size,Status
-A01,Stocks control (old baseline),89.35,100.0,-10.65,-10.65%,54,23,31,43%,+6.75%,-11.26%,100.0,Trading CRM
-A02,Stocks control (old baseline),72.93,100.0,-27.07,-27.07%,56,22,34,39%,+10.53%,-7.25%,100.0,Trading BAC
+A01,Stocks control (old baseline),89.28,100.0,-10.72,-10.72%,54,23,31,43%,+6.75%,-11.26%,100.0,Trading CRM
+A02,Stocks control (old baseline),73.03,100.0,-26.97,-26.97%,56,22,34,39%,+10.53%,-7.25%,100.0,Trading BAC
 A03,Stocks control (old baseline),40.65,100.0,-59.35,-59.35%,58,16,42,28%,+7.39%,-13.72%,100.0,Waiting for a signal
 A04,Stocks control (old baseline),58.6,100.0,-41.4,-41.40%,42,15,27,36%,+7.82%,-7.93%,100.0,Waiting for a signal
-A05,Stocks control (old baseline),65.19,100.0,-34.81,-34.81%,59,22,37,37%,+9.61%,-8.64%,100.0,Trading WFC
+A05,Stocks control (old baseline),65.25,100.0,-34.75,-34.75%,59,22,37,37%,+9.61%,-8.64%,100.0,Trading WFC
 A06,Stocks control (old baseline),53.3,100.0,-46.7,-46.70%,57,17,40,30%,+13.38%,-7.23%,100.0,Waiting for a signal
 A07,Stocks deep intraday dip,53.76,100.0,-46.24,-46.24%,14,4,10,29%,+5.81%,-29.85%,100.0,Waiting for a signal
-A08,Stocks deep intraday dip,74.25,100.0,-25.75,-25.75%,13,4,9,31%,+12.46%,-9.87%,100.0,Trading WFC
-A09,Stocks deep intraday dip,59.69,100.0,-40.31,-40.31%,13,2,11,15%,+3.43%,-11.83%,100.0,Trading WFC
-A10,Stocks deep intraday dip,124.62,100.0,24.62,+24.62%,13,6,7,46%,+19.70%,-6.67%,100.0,Trading WFC
-A11,Stocks deep intraday dip,104.07,100.0,4.07,+4.07%,13,6,7,46%,+11.64%,-9.79%,100.0,Trading WFC
-A12,Stocks deep intraday dip,81.72,100.0,-18.28,-18.28%,13,3,10,23%,+4.83%,-5.54%,100.0,Trading WFC
-A13,"Stocks deep intraday dip, wide exits",72.44,100.0,-27.56,-27.56%,22,5,17,23%,+4.75%,-9.14%,100.0,Trading WFC
-A14,"Stocks deep intraday dip, wide exits",81.62,100.0,-18.38,-18.38%,22,4,18,18%,+14.06%,-9.09%,100.0,Trading WFC
-A15,"Stocks deep intraday dip, wide exits",93.03,100.0,-6.97,-6.97%,22,7,15,32%,+9.93%,-6.76%,100.0,Trading WFC
-A16,"Stocks deep intraday dip, wide exits",69.95,100.0,-30.05,-30.05%,22,3,19,14%,+9.40%,-6.52%,100.0,Trading WFC
+A08,Stocks deep intraday dip,74.31,100.0,-25.69,-25.69%,13,4,9,31%,+12.46%,-9.87%,100.0,Trading WFC
+A09,Stocks deep intraday dip,59.75,100.0,-40.25,-40.25%,13,2,11,15%,+3.43%,-11.83%,100.0,Trading WFC
+A10,Stocks deep intraday dip,124.68,100.0,24.68,+24.68%,13,6,7,46%,+19.70%,-6.67%,100.0,Trading WFC
+A11,Stocks deep intraday dip,104.13,100.0,4.13,+4.13%,13,6,7,46%,+11.64%,-9.79%,100.0,Trading WFC
+A12,Stocks deep intraday dip,81.78,100.0,-18.22,-18.22%,13,3,10,23%,+4.83%,-5.54%,100.0,Trading WFC
+A13,"Stocks deep intraday dip, wide exits",72.5,100.0,-27.5,-27.50%,22,5,17,23%,+4.75%,-9.14%,100.0,Trading WFC
+A14,"Stocks deep intraday dip, wide exits",81.68,100.0,-18.32,-18.32%,22,4,18,18%,+14.06%,-9.09%,100.0,Trading WFC
+A15,"Stocks deep intraday dip, wide exits",93.09,100.0,-6.91,-6.91%,22,7,15,32%,+9.93%,-6.76%,100.0,Trading WFC
+A16,"Stocks deep intraday dip, wide exits",70.01,100.0,-29.99,-29.99%,22,3,19,14%,+9.40%,-6.52%,100.0,Trading WFC
 A17,"Stocks deep intraday dip, wide exits",79.94,100.0,-20.06,-20.06%,22,6,16,27%,+12.57%,-7.40%,100.0,Waiting for a signal
-A18,"Stocks deep intraday dip, wide exits",63.11,100.0,-36.89,-36.89%,21,3,18,14%,+11.61%,-8.29%,100.0,Trading WFC
-A19,Stocks wide targets,85.74,100.0,-14.26,-14.26%,14,4,10,29%,+9.86%,-7.32%,100.0,Trading WFC
-A20,Stocks wide targets,85.11,100.0,-14.89,-14.89%,14,4,10,29%,+9.98%,-6.90%,100.0,Trading WFC
-A21,Stocks wide targets,117.34,100.0,17.34,+17.34%,14,4,10,29%,+19.98%,-8.23%,100.0,Trading WFC
-A22,Stocks wide targets,81.49,100.0,-18.51,-18.51%,13,4,9,31%,+8.06%,-9.56%,100.0,Trading BAC
+A18,"Stocks deep intraday dip, wide exits",63.17,100.0,-36.83,-36.83%,21,3,18,14%,+11.61%,-8.29%,100.0,Trading WFC
+A19,Stocks wide targets,85.8,100.0,-14.2,-14.20%,14,4,10,29%,+9.86%,-7.32%,100.0,Trading WFC
+A20,Stocks wide targets,85.17,100.0,-14.83,-14.83%,14,4,10,29%,+9.98%,-6.90%,100.0,Trading WFC
+A21,Stocks wide targets,117.4,100.0,17.4,+17.40%,14,4,10,29%,+19.98%,-8.23%,100.0,Trading WFC
+A22,Stocks wide targets,81.59,100.0,-18.41,-18.41%,13,4,9,31%,+8.06%,-9.56%,100.0,Trading BAC
 A23,Stocks wide targets,72.68,100.0,-27.32,-27.32%,14,4,10,29%,+11.61%,-7.65%,100.0,Waiting for a signal
-A24,Stocks wide targets,90.28,100.0,-9.72,-9.72%,13,5,8,38%,+7.25%,-9.52%,100.0,Trading WFC
-A25,Stocks oversold,71.0,100.0,-29.0,-29.00%,21,5,16,24%,+8.08%,-7.02%,100.0,Trading WFC
-A26,Stocks oversold,65.8,100.0,-34.2,-34.20%,21,5,16,24%,+5.99%,-7.93%,100.0,Trading PFE
+A24,Stocks wide targets,90.34,100.0,-9.66,-9.66%,13,5,8,38%,+7.25%,-9.52%,100.0,Trading WFC
+A25,Stocks oversold,71.06,100.0,-28.94,-28.94%,21,5,16,24%,+8.08%,-7.02%,100.0,Trading WFC
+A26,Stocks oversold,65.74,100.0,-34.26,-34.26%,21,5,16,24%,+5.99%,-7.93%,100.0,Trading PFE
 A27,Stocks oversold,76.59,100.0,-23.41,-23.41%,21,4,17,19%,+21.31%,-9.36%,100.0,Waiting for a signal
 A28,Stocks oversold,71.49,100.0,-28.51,-28.51%,21,6,15,29%,+7.91%,-9.19%,100.0,Waiting for a signal
 A29,Stocks oversold,67.84,100.0,-32.16,-32.16%,21,5,16,24%,+10.53%,-7.72%,100.0,Waiting for a signal
@@ -45,7 +45,7 @@ A43,"Stocks deep dip, afternoon",106.33,100.0,6.33,+6.33%,1,1,0,100%,+6.82%,+6.8
 A44,"Stocks deep dip, afternoon",105.31,100.0,5.31,+5.31%,1,1,0,100%,+6.04%,+6.04%,100.0,Waiting for a signal
 A45,"Stocks deep dip, afternoon",97.19,100.0,-2.81,-2.81%,1,0,1,0%,-2.99%,-2.99%,100.0,Waiting for a signal
 A46,"Stocks deep dip, afternoon",109.78,100.0,9.78,+9.78%,1,1,0,100%,+9.68%,+9.68%,100.0,Waiting for a signal
-A47,"Stocks deep dip, afternoon",100.59,100.0,0.59,+0.59%,0,0,0,,,,100.0,Trading PFE
+A47,"Stocks deep dip, afternoon",100.52,100.0,0.52,+0.52%,0,0,0,,,,100.0,Trading PFE
 A48,"Stocks deep dip, afternoon",100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
 A49,Stocks big 5-day drop,109.78,100.0,9.78,+9.78%,1,1,0,100%,+9.68%,+9.68%,100.0,Waiting for a signal
 A50,Stocks big 5-day drop,105.72,100.0,5.72,+5.72%,1,1,0,100%,+6.04%,+6.04%,100.0,Waiting for a signal
@@ -59,28 +59,28 @@ A57,"Stocks big 5-day drop, wide exits",107.71,100.0,7.71,+7.71%,1,1,0,100%,+8.1
 A58,"Stocks big 5-day drop, wide exits",98.35,100.0,-1.65,-1.65%,1,0,1,0%,-3.02%,-3.02%,100.0,Waiting for a signal
 A59,"Stocks big 5-day drop, wide exits",100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
 A60,"Stocks big 5-day drop, wide exits",100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
-A61,News: any good headline,97.44,100.0,-2.56,-2.56%,2,0,2,0%,-1.42%,-2.58%,100.0,Trading NVO
-A62,News: any good headline,103.43,100.0,3.43,+3.43%,5,2,3,40%,+6.88%,-2.43%,100.0,Trading AIR
-A63,News: any good headline,96.6,100.0,-3.4,-3.40%,2,0,2,0%,-2.29%,-2.57%,100.0,Trading ALV
-A64,News: any good headline,102.24,100.0,2.24,+2.24%,2,1,1,50%,+2.35%,-0.67%,100.0,Trading HSBC
-A65,News: earnings beat / raised guidance,100.02,100.0,0.02,+0.02%,0,0,0,,,,100.0,Trading CTAS
+A61,News: any good headline,97.49,100.0,-2.51,-2.51%,2,0,2,0%,-1.42%,-2.58%,100.0,Trading NVO
+A62,News: any good headline,103.49,100.0,3.49,+3.49%,5,2,3,40%,+6.88%,-2.43%,100.0,Trading AIR
+A63,News: any good headline,96.63,100.0,-3.37,-3.37%,2,0,2,0%,-2.29%,-2.57%,100.0,Trading ALV
+A64,News: any good headline,102.65,100.0,2.65,+2.65%,2,1,1,50%,+2.35%,-0.67%,100.0,Trading HSBC
+A65,News: earnings beat / raised guidance,100.38,100.0,0.38,+0.38%,0,0,0,,,,100.0,Trading CTAS
 A66,News: earnings beat / raised guidance,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
 A67,News: earnings beat / raised guidance,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
 A68,News: earnings beat / raised guidance,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
-A69,News: analyst upgrade,90.7,100.0,-9.3,-9.30%,4,0,4,0%,-1.42%,-5.06%,100.0,Trading ALV
-A70,News: analyst upgrade,103.39,100.0,3.39,+3.39%,4,2,2,50%,+4.21%,-2.29%,100.0,Trading SNPS
-A71,News: analyst upgrade,103.54,100.0,3.54,+3.54%,2,1,1,50%,+4.31%,-0.67%,100.0,Trading SHOP
-A72,News: analyst upgrade,115.28,100.0,15.28,+15.28%,4,3,1,75%,+7.37%,-2.13%,100.0,Trading ABM
+A69,News: analyst upgrade,90.73,100.0,-9.27,-9.27%,4,0,4,0%,-1.42%,-5.06%,100.0,Trading ALV
+A70,News: analyst upgrade,103.64,100.0,3.64,+3.64%,4,2,2,50%,+4.21%,-2.29%,100.0,Trading SNPS
+A71,News: analyst upgrade,104.41,100.0,4.41,+4.41%,2,1,1,50%,+4.31%,-0.67%,100.0,Trading SHOP
+A72,News: analyst upgrade,115.64,100.0,15.64,+15.64%,4,3,1,75%,+7.37%,-2.13%,100.0,Trading ABM
 A73,News: deal or approval,98.56,100.0,-1.44,-1.44%,0,0,0,,,,100.0,Trading PEP
-A74,News: deal or approval,99.29,100.0,-0.71,-0.71%,0,0,0,,,,100.0,Trading REGN
-A75,News: deal or approval,101.39,100.0,1.39,+1.39%,0,0,0,,,,100.0,Trading NVO
-A76,News: deal or approval,104.32,100.0,4.32,+4.32%,0,0,0,,,,100.0,Trading GOOG
+A74,News: deal or approval,99.11,100.0,-0.89,-0.89%,0,0,0,,,,100.0,Trading REGN
+A75,News: deal or approval,101.45,100.0,1.45,+1.45%,0,0,0,,,,100.0,Trading NVO
+A76,News: deal or approval,104.86,100.0,4.86,+4.86%,0,0,0,,,,100.0,Trading GOOG
 A77,"News: strong news, price confirms",101.95,100.0,1.95,+1.95%,2,1,1,50%,+4.01%,-1.99%,100.0,Waiting for a signal
 A78,"News: strong news, price confirms",107.66,100.0,7.66,+7.66%,2,2,0,100%,+4.69%,+2.97%,100.0,Waiting for a signal
-A79,"News: strong news, price confirms",98.13,100.0,-1.87,-1.87%,1,0,1,0%,-2.08%,-2.08%,100.0,Trading SNPS
+A79,"News: strong news, price confirms",98.37,100.0,-1.63,-1.63%,1,0,1,0%,-2.08%,-2.08%,100.0,Trading SNPS
 A80,"News: strong news, price confirms",97.75,100.0,-2.25,-2.25%,1,0,1,0%,-2.58%,-2.58%,100.0,Waiting for a signal
 A81,News: bounce after bad news,107.85,100.0,7.85,+7.85%,1,1,0,100%,+8.42%,+8.42%,100.0,Waiting for a signal
 A82,News: bounce after bad news,105.46,100.0,5.46,+5.46%,1,1,0,100%,+5.57%,+5.57%,100.0,Waiting for a signal
 A83,News: bounce after bad news,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
 A84,News: bounce after bad news,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
-TOTAL,,7755.98,8400.0,-644.02,-7.67%,794,247,547,31%,,,,
+TOTAL,,7760.02,8400.0,-639.98,-7.62%,794,247,547,31%,,,,
