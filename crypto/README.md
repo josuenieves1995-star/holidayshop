@@ -1,4 +1,4 @@
-# Crypto $100 accounts - updated Wed Dec 16, 07:13 PM ET
+# Crypto $100 accounts - updated Wed Dec 16, 08:13 PM ET
 
 All 84 crypto accounts: **$7,886.72** (-513.28, -6.11%) | 5155 plays finished
 
