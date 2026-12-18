@@ -1,6 +1,6 @@
-# Crypto $100 accounts - updated Fri Dec 18, 01:14 PM ET
+# Crypto $100 accounts - updated Fri Dec 18, 02:13 PM ET
 
-All 84 crypto accounts: **$8,121.88** (-278.12, -3.31%) | 5782 plays finished
+All 84 crypto accounts: **$8,124.31** (-275.69, -3.28%) | 5784 plays finished
 
 | Account | Rule | Balance | Gain | Plays | Wins | Now |
 |---|---|---|---|---|---|---|
@@ -18,7 +18,7 @@ All 84 crypto accounts: **$8,121.88** (-278.12, -3.31%) | 5782 plays finished
 | C12 | Dip RSI<40 · +0.8%/-2.0% | $71.76 | -28.24% | 210 | 144 | Waiting for a signal |
 | C13 | Dip RSI<25 · +0.8%/-3.0% | $90.18 | -9.82% | 124 | 94 | Waiting for a signal |
 | C14 | Dip RSI<30 · +0.8%/-3.0% | $103.34 | +3.34% | 102 | 83 | Waiting for a signal |
-| C15 | Dip RSI<35 · +0.8%/-3.0% | $65.73 | -34.27% | 113 | 74 | Holding LTC/USD (+0.03%) |
+| C15 | Dip RSI<35 · +0.8%/-3.0% | $66.23 | -33.77% | 114 | 75 | Waiting for a signal |
 | C16 | Dip RSI<40 · +0.8%/-3.0% | $59.93 | -40.07% | 117 | 80 | Waiting for a signal |
 | C17 | Dip RSI<25 · +1.5%/-2.5% | $57.58 | -42.42% | 92 | 40 | Waiting for a signal |
 | C18 | Dip RSI<30 · +1.5%/-2.5% | $56.71 | -43.29% | 138 | 67 | Waiting for a signal |
@@ -26,7 +26,7 @@ All 84 crypto accounts: **$8,121.88** (-278.12, -3.31%) | 5782 plays finished
 | C20 | Dip RSI<40 · +1.5%/-2.5% | $72.48 | -27.52% | 118 | 63 | Waiting for a signal |
 | C21 | Dip RSI<25 · +1.5%/-4.0% | $53.81 | -46.19% | 66 | 34 | Waiting for a signal |
 | C22 | Dip RSI<30 · +1.5%/-4.0% | $88.78 | -11.22% | 79 | 52 | Waiting for a signal |
-| C23 | Dip RSI<35 · +1.5%/-4.0% | $76.36 | -23.64% | 81 | 47 | Holding XRP/USD (-0.58%) |
+| C23 | Dip RSI<35 · +1.5%/-4.0% | $77.07 | -22.93% | 81 | 47 | Holding XRP/USD (+0.36%) |
 | C24 | Dip RSI<40 · +1.5%/-4.0% | $82.21 | -17.79% | 89 | 56 | Waiting for a signal |
 | C25 | Follow #1 best | $108.31 | +8.31% | 133 | 95 | Waiting for a signal |
 | C26 | Follow #2 best | $94.47 | -5.53% | 99 | 73 | Waiting for a signal | fresh $100 start 2026-11-13 after a bookkeeping bug |
@@ -71,7 +71,7 @@ All 84 crypto accounts: **$8,121.88** (-278.12, -3.31%) | 5782 plays finished
 | C65 | Strength (within 2.5% of 24h high) · +0.8%/-3.0% | $121.27 | +21.27% | 67 | 60 | Waiting for a signal |
 | C66 | Strength (within 4.0% of 24h high) · +0.8%/-3.0% | $112.79 | +12.79% | 52 | 46 | Waiting for a signal |
 | C67 | Strength (within 1.5% of 24h high) · +1.5%/-2.5% | $104.06 | +4.06% | 37 | 26 | Waiting for a signal |
-| C68 | Strength (within 2.5% of 24h high) · +1.5%/-2.5% | $97.02 | -2.98% | 37 | 25 | Holding LTC/USD (+0.21%) |
+| C68 | Strength (within 2.5% of 24h high) · +1.5%/-2.5% | $98.25 | -1.75% | 38 | 26 | Waiting for a signal |
 | C69 | Strength (within 4.0% of 24h high) · +1.5%/-2.5% | $101.47 | +1.47% | 35 | 25 | Waiting for a signal |
 | C70 | Strength (within 1.5% of 24h high) · +1.5%/-4.0% | $111.82 | +11.82% | 30 | 26 | Waiting for a signal |
 | C71 | Strength (within 2.5% of 24h high) · +1.5%/-4.0% | $104.34 | +4.34% | 28 | 22 | Waiting for a signal |
@@ -90,6 +90,8 @@ All 84 crypto accounts: **$8,121.88** (-278.12, -3.31%) | 5782 plays finished
 | C84 | Strong market news · +1.5%/-4.0% | $100.00 | +0.00% | 0 | 0 | Waiting for a signal |
 
 **Latest plays:**
+- C68 LTC/USD: +1.50% ($+1.43), sold 01:15 PM ET by its take profit
+- C15 LTC/USD: +0.80% ($+0.52), sold 01:15 PM ET by its take profit
 - C24 XRP/USD: -3.97% ($-3.38), sold 08:21 AM ET
 - C19 XRP/USD: -2.39% ($-1.38), sold 05:00 AM ET
 - C70 XRP/USD: -4.08% ($-4.02), sold 04:10 AM ET
@@ -98,8 +100,6 @@ All 84 crypto accounts: **$8,121.88** (-278.12, -3.31%) | 5782 plays finished
 - C04 XRP/USD: -2.98% ($-2.94), sold 03:52 AM ET
 - C66 XRP/USD: -2.91% ($-2.89), sold 02:33 AM ET
 - C28 XRP/USD: -3.90% ($-3.33), sold 02:33 AM ET
-- C16 XRP/USD: -2.91% ($-1.79), sold 11:59 PM ET
-- C54 AVAX/USD: -2.46% ($-2.45), sold 10:21 PM ET
 
 **Best accounts so far** (3+ plays):
 - C34 DOT only · Momentum 0.15% · +1.5%/-2.5%: +1.26% avg, 20 plays, 95% wins
@@ -123,18 +123,18 @@ All 84 crypto accounts: **$8,121.88** (-278.12, -3.31%) | 5782 plays finished
 - C60 Follow #6 best win rate: copying C33 (DOT only · Momentum 0.15% · +0.8%/-2.0%): #6 best by win rate, +0.77% avg over 20 plays, 100% wins
 
 **What's working** (plays since 2026-11-13):
-- Trigger met: 5234 plays, 80% wins, +0.40% avg
+- Trigger met: 5236 plays, 80% wins, +0.40% avg
 - Trigger not met (closest coin): 1429 plays, 74% wins, -0.03% avg
 - Stop -1.0%: 228 plays, 50% wins, -0.27% avg
 - Stop -1.5%: 214 plays, 30% wins, -0.29% avg
 - Stop -2.0%: 3016 plays, 82% wins, +0.32% avg
-- Stop -2.5%: 1404 plays, 81% wins, +0.59% avg
-- Stop -3.0%: 1131 plays, 84% wins, +0.16% avg
+- Stop -2.5%: 1405 plays, 81% wins, +0.59% avg
+- Stop -3.0%: 1132 plays, 84% wins, +0.17% avg
 - Stop -4.0%: 638 plays, 78% wins, +0.21% avg
 - Coin specialists (C31-C54): 2311 plays, 85% wins, +0.64% avg
 - Momentum: 3113 plays, 79% wins, +0.47% avg
-- Dip: 2372 plays, 74% wins, +0.00% avg
-- Strength: 1178 plays, 86% wins, +0.46% avg
+- Dip: 2373 plays, 74% wins, +0.00% avg
+- Strength: 1179 plays, 86% wins, +0.46% avg
 - News: no plays yet
 - Market news: no plays yet
 Every play with why it bought and sold: trades.csv in the crypto folder of the trading-data branch.
