@@ -1,10 +1,10 @@
-# $100 accounts - updated Fri Dec 18, 09:51 AM ET
+# $100 accounts - updated Fri Dec 18, 10:06 AM ET
 
 **Leading strategy:** N6 News: bounce after bad news - 2 trades, 100% wins, $+13.31 | trailing: Q1 Penny pullback $-24.32
 
-**$100 accounts:** 28 up, 44 down, 12 even | best A10 $125.99 | worst A03 $40.65
+**$100 accounts:** 27 up, 45 down, 12 even | best A10 $126.11 | worst A03 $40.65
 
-All 84 accounts together: **$7,793.90** (-606.10) | 797 finished trades, 31% winners
+All 84 accounts together: **$7,790.46** (-609.54) | 797 finished trades, 31% winners
 
 - [strategies.csv](strategies.csv): **strategy groups ranked by profit** (trades opened since 2026-11-24; trust a result after 30+ trades)
 - [accounts.csv](accounts.csv): one row per $100 account
