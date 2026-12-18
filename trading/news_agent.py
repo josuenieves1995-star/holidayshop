@@ -164,6 +164,8 @@ def run_cycle():
     seen = _load_seen()
     today_cache: dict[str, float | None] = {}
     tradable: dict[str, bool] = {}
+    names: dict[str, str] = {}
+    wrong = set()
     bought = 0
     for a in stories:                                   # newest first
         for sym in a.symbols:
@@ -176,10 +178,14 @@ def run_cycle():
                 try:
                     asset = raw.get_asset(sym)
                     tradable[sym] = bool(asset.get("tradable")) and asset.get("exchange") not in ("OTC", None)
+                    names[sym] = asset.get("name") or ""
                 except Exception:
                     tradable[sym] = False
             if not tradable[sym]:
                 continue
+            if not news.names_company(a.headline, sym, names.get(sym, "")):
+                wrong.add(f"{sym} ({names.get(sym, '')[:30]})")
+                continue   # the headline is about a different company
             if sym not in today_cache:
                 today_cache[sym] = broker.intraday_snapshot(sym, data_client).get("today")
             today = today_cache[sym]
@@ -218,5 +224,7 @@ def run_cycle():
                 except Exception as e:
                     log_event(f"[News] Buy error for {sym} ({strat.key}): {e}")
     _save_seen(seen)
+    if wrong:
+        log_event(f"[News] Skipped tags the headline doesn't name: {', '.join(sorted(wrong)[:8])}")
     if not bought:
         log_event("[News] No news trades this cycle.")

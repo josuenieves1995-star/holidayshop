@@ -144,3 +144,5 @@ Commands: `python main.py status | once | train | recap`,
 This is an experiment, not investment advice.
 
 **Dec 15:** the main bot holds any one stock in at most 5 accounts at a time (`MAX_ACCOUNTS_PER_STOCK`). Once a stock reaches 5, the other groups take the next-best signal instead, so one bad day for one stock can't hit every account.
+
+**Dec 18:** news accounts only buy when the headline names the tagged company (its name or ticker). The feed sometimes tags a US ticker on a foreign company with a similar name ("Polenergia" -> PEP, "Erste Group" -> EBS, "Allianz" -> ALV); 8 of the first 34 news trades were on the wrong company. Skipped tags are listed in the log.
