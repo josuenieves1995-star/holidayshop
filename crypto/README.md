@@ -1,6 +1,6 @@
-# Crypto $100 accounts - updated Fri Dec 18, 11:14 AM ET
+# Crypto $100 accounts - updated Fri Dec 18, 12:13 PM ET
 
-All 84 crypto accounts: **$8,118.85** (-281.15, -3.35%) | 5782 plays finished
+All 84 crypto accounts: **$8,121.74** (-278.26, -3.31%) | 5782 plays finished
 
 | Account | Rule | Balance | Gain | Plays | Wins | Now |
 |---|---|---|---|---|---|---|
@@ -18,7 +18,7 @@ All 84 crypto accounts: **$8,118.85** (-281.15, -3.35%) | 5782 plays finished
 | C12 | Dip RSI<40 · +0.8%/-2.0% | $71.76 | -28.24% | 210 | 144 | Waiting for a signal |
 | C13 | Dip RSI<25 · +0.8%/-3.0% | $90.18 | -9.82% | 124 | 94 | Waiting for a signal |
 | C14 | Dip RSI<30 · +0.8%/-3.0% | $103.34 | +3.34% | 102 | 83 | Waiting for a signal |
-| C15 | Dip RSI<35 · +0.8%/-3.0% | $64.63 | -35.37% | 113 | 74 | Holding LTC/USD (-1.67%) |
+| C15 | Dip RSI<35 · +0.8%/-3.0% | $65.73 | -34.27% | 113 | 74 | Holding LTC/USD (+0.03%) |
 | C16 | Dip RSI<40 · +0.8%/-3.0% | $59.93 | -40.07% | 117 | 80 | Waiting for a signal |
 | C17 | Dip RSI<25 · +1.5%/-2.5% | $57.58 | -42.42% | 92 | 40 | Waiting for a signal |
 | C18 | Dip RSI<30 · +1.5%/-2.5% | $56.71 | -43.29% | 138 | 67 | Waiting for a signal |
@@ -26,7 +26,7 @@ All 84 crypto accounts: **$8,118.85** (-281.15, -3.35%) | 5782 plays finished
 | C20 | Dip RSI<40 · +1.5%/-2.5% | $72.48 | -27.52% | 118 | 63 | Waiting for a signal |
 | C21 | Dip RSI<25 · +1.5%/-4.0% | $53.81 | -46.19% | 66 | 34 | Waiting for a signal |
 | C22 | Dip RSI<30 · +1.5%/-4.0% | $88.78 | -11.22% | 79 | 52 | Waiting for a signal |
-| C23 | Dip RSI<35 · +1.5%/-4.0% | $76.06 | -23.94% | 81 | 47 | Holding XRP/USD (-0.97%) |
+| C23 | Dip RSI<35 · +1.5%/-4.0% | $76.22 | -23.78% | 81 | 47 | Holding XRP/USD (-0.76%) |
 | C24 | Dip RSI<40 · +1.5%/-4.0% | $82.21 | -17.79% | 89 | 56 | Waiting for a signal |
 | C25 | Follow #1 best | $108.31 | +8.31% | 133 | 95 | Waiting for a signal |
 | C26 | Follow #2 best | $94.47 | -5.53% | 99 | 73 | Waiting for a signal | fresh $100 start 2026-11-13 after a bookkeeping bug |
@@ -71,7 +71,7 @@ All 84 crypto accounts: **$8,118.85** (-281.15, -3.35%) | 5782 plays finished
 | C65 | Strength (within 2.5% of 24h high) · +0.8%/-3.0% | $121.27 | +21.27% | 67 | 60 | Waiting for a signal |
 | C66 | Strength (within 4.0% of 24h high) · +0.8%/-3.0% | $112.79 | +12.79% | 52 | 46 | Waiting for a signal |
 | C67 | Strength (within 1.5% of 24h high) · +1.5%/-2.5% | $104.06 | +4.06% | 37 | 26 | Waiting for a signal |
-| C68 | Strength (within 2.5% of 24h high) · +1.5%/-2.5% | $95.39 | -4.61% | 37 | 25 | Holding LTC/USD (-1.49%) |
+| C68 | Strength (within 2.5% of 24h high) · +1.5%/-2.5% | $97.02 | -2.98% | 37 | 25 | Holding LTC/USD (+0.21%) |
 | C69 | Strength (within 4.0% of 24h high) · +1.5%/-2.5% | $101.47 | +1.47% | 35 | 25 | Waiting for a signal |
 | C70 | Strength (within 1.5% of 24h high) · +1.5%/-4.0% | $111.82 | +11.82% | 30 | 26 | Waiting for a signal |
 | C71 | Strength (within 2.5% of 24h high) · +1.5%/-4.0% | $104.34 | +4.34% | 28 | 22 | Waiting for a signal |

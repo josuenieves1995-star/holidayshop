@@ -54,7 +54,7 @@ Rank,Strategy,Rules,Account,Group return,Finished trades,Win rate,Avg gain per t
 53,Dip RSI<35 · +0.8%/-2.0%,"buys when 5-minute RSI below 35; take profit +0.8%, stop -2.0% (after fees); take profit waits at Alpaca",C11,-34.01%,130,75%,-0.06%,98,-6.86,,no - losing money
 54,Dip RSI<35 · +1.5%/-2.5%,"buys when 5-minute RSI below 35; take profit +1.5%, stop -2.5% (after fees); take profit waits at Alpaca",C19,-43.19%,84,64%,-0.09%,53,-5.5,,no - losing money
 55,AVAX only · Momentum 0.15% · +1.0%/-2.0%,"buys when up 0.15%+ in 15 min, above its 1h average (only AVAX); take profit +1.0%, stop -2.0% (after fees); take profit waits at Alpaca",C51,-49.95%,28,57%,-0.09%,17,-4.64,,too early (28/30 trades)
-56,Strength (within 2.5% of 24h high) · +1.5%/-2.5%,"buys when within 2.5% of its 24h high, hourly trend rising, hourly RSI > 50, BTC not down 1.3%+ in 24h; take profit +1.5%, stop -2.5% (after fees); take profit waits at Alpaca",C68,-4.61%,37,68%,-0.09%,25,-6.66,yes,no - losing money
+56,Strength (within 2.5% of 24h high) · +1.5%/-2.5%,"buys when within 2.5% of its 24h high, hourly trend rising, hourly RSI > 50, BTC not down 1.3%+ in 24h; take profit +1.5%, stop -2.5% (after fees); take profit waits at Alpaca",C68,-2.98%,37,68%,-0.09%,25,-6.66,yes,no - losing money
 57,Dip RSI<40 · +1.5%/-2.5%,"buys when 5-minute RSI below 40; take profit +1.5%, stop -2.5% (after fees); take profit waits at Alpaca",C20,-27.52%,82,66%,-0.09%,55,-7.12,,no - losing money
 58,Dip RSI<30 · +0.8%/-2.0%,"buys when 5-minute RSI below 30; take profit +0.8%, stop -2.0% (after fees); take profit waits at Alpaca",C10,-28.89%,115,74%,-0.09%,85,-9.37,,no - losing money
 59,Follow #1 best win rate,"copies the #1 best account by win rate (its trigger, take profit and stop)",C55,-11.74%,39,64%,-0.11%,28,-5.44,,no - losing money
@@ -62,9 +62,9 @@ Rank,Strategy,Rules,Account,Group return,Finished trades,Win rate,Avg gain per t
 61,AVAX only · Momentum 0.15% · +1.5%/-2.0%,"buys when up 0.15%+ in 15 min, above its 1h average (only AVAX); take profit +1.5%, stop -2.0% (after fees); take profit waits at Alpaca",C52,-14.77%,44,57%,-0.12%,25,-6.23,,no - losing money
 62,Dip RSI<25 · +0.8%/-2.0%,"buys when 5-minute RSI below 25; take profit +0.8%, stop -2.0% (after fees); take profit waits at Alpaca",C09,-27.56%,114,73%,-0.14%,83,-14.48,,no - losing money
 63,LTC only · Dip RSI<35 · +1.5%/-2.5%,"buys when 5-minute RSI below 35 (only LTC); take profit +1.5%, stop -2.5% (after fees); take profit waits at Alpaca",C36,-2.79%,11,64%,-0.22%,7,-2.79,,too early (11/30 trades)
-64,Dip RSI<35 · +0.8%/-3.0%,"buys when 5-minute RSI below 35; take profit +0.8%, stop -3.0% (after fees); take profit waits at Alpaca",C15,-35.37%,89,73%,-0.23%,66,-16.49,yes,no - losing money
+64,Dip RSI<35 · +0.8%/-3.0%,"buys when 5-minute RSI below 35; take profit +0.8%, stop -3.0% (after fees); take profit waits at Alpaca",C15,-34.27%,89,73%,-0.23%,66,-16.49,yes,no - losing money
 65,AVAX+DOT only · Dip RSI<35 · +1.5%/-2.5%,"buys when 5-minute RSI below 35 (only AVAX, DOT); take profit +1.5%, stop -2.5% (after fees); take profit waits at Alpaca",C44,-2.00%,13,69%,-0.24%,9,-3.41,,too early (13/30 trades)
-66,Dip RSI<35 · +1.5%/-4.0%,"buys when 5-minute RSI below 35; take profit +1.5%, stop -4.0% (after fees); take profit waits at Alpaca",C23,-23.94%,52,65%,-0.24%,36,-12.09,yes,no - losing money
+66,Dip RSI<35 · +1.5%/-4.0%,"buys when 5-minute RSI below 35; take profit +1.5%, stop -4.0% (after fees); take profit waits at Alpaca",C23,-23.78%,52,65%,-0.24%,36,-12.09,yes,no - losing money
 67,AVAX+DOT only · Dip RSI<35 · +0.8%/-2.0%,"buys when 5-minute RSI below 35 (only AVAX, DOT); take profit +0.8%, stop -2.0% (after fees); take profit waits at Alpaca",C43,-5.30%,22,73%,-0.27%,16,-6.72,,too early (22/30 trades)
 68,Dip RSI<40 · +0.8%/-3.0%,"buys when 5-minute RSI below 40; take profit +0.8%, stop -3.0% (after fees); take profit waits at Alpaca",C16,-40.07%,93,75%,-0.33%,70,-23.12,,no - losing money
 69,Dip RSI<25 · +1.5%/-2.5%,"buys when 5-minute RSI below 25; take profit +1.5%, stop -2.5% (after fees); take profit waits at Alpaca",C17,-42.42%,50,58%,-0.36%,29,-12.53,,no - losing money
