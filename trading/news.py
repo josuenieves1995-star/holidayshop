@@ -178,3 +178,18 @@ def fetch(api_key: str, secret: str, minutes: int = 30, symbols: list | None = N
 def about_one_stock(a: Article, max_symbols: int = 3) -> bool:
     """True when the article is about a few specific stocks, not a market roundup."""
     return 0 < len(a.symbols) <= max_symbols and not _ROUNDUP.search(a.headline)
+
+
+# The feed sometimes tags a US ticker on a foreign company with a similar name
+# ("Polenergia" -> PEP, "Erste Group" -> EBS). Only trade when the headline names the company.
+_NAME_JUNK = re.compile(r"\b(?:the|inc|corp|corporation|co|company|companies|ltd|limited|plc|holdings?|group|"
+                        r"class [a-z]|common stock|ordinary shares|ads|adr|american depositary shares?|n\.?v|s\.?a|"
+                        r"a/s|ag|se|lp|trust|incorporated)\b\.?", re.I)
+
+
+def names_company(headline: str, symbol: str, company_name: str) -> bool:
+    """True when the headline names the tagged company (its first name word) or its ticker."""
+    if re.search(rf"\b{re.escape(symbol)}\b", headline):
+        return True
+    words = [w for w in re.split(r"[^A-Za-z0-9&']+", _NAME_JUNK.sub(" ", company_name or "")) if len(w) >= 3]
+    return bool(words) and re.search(rf"\b{re.escape(words[0])}", headline, re.I) is not None
