@@ -1,6 +1,6 @@
-# Crypto $100 accounts - updated Fri Dec 18, 05:13 AM ET
+# Crypto $100 accounts - updated Fri Dec 18, 06:14 AM ET
 
-All 84 crypto accounts: **$8,116.49** (-283.51, -3.38%) | 5781 plays finished
+All 84 crypto accounts: **$8,118.35** (-281.65, -3.35%) | 5781 plays finished
 
 | Account | Rule | Balance | Gain | Plays | Wins | Now |
 |---|---|---|---|---|---|---|
@@ -26,8 +26,8 @@ All 84 crypto accounts: **$8,116.49** (-283.51, -3.38%) | 5781 plays finished
 | C20 | Dip RSI<40 · +1.5%/-2.5% | $72.48 | -27.52% | 118 | 63 | Waiting for a signal |
 | C21 | Dip RSI<25 · +1.5%/-4.0% | $53.81 | -46.19% | 66 | 34 | Waiting for a signal |
 | C22 | Dip RSI<30 · +1.5%/-4.0% | $88.78 | -11.22% | 79 | 52 | Waiting for a signal |
-| C23 | Dip RSI<35 · +1.5%/-4.0% | $74.90 | -25.10% | 81 | 47 | Holding XRP/USD (-2.48%) |
-| C24 | Dip RSI<40 · +1.5%/-4.0% | $82.25 | -17.75% | 88 | 56 | Holding XRP/USD (-3.92%) |
+| C23 | Dip RSI<35 · +1.5%/-4.0% | $75.79 | -24.21% | 81 | 47 | Holding XRP/USD (-1.32%) |
+| C24 | Dip RSI<40 · +1.5%/-4.0% | $83.23 | -16.77% | 88 | 56 | Holding XRP/USD (-2.77%) |
 | C25 | Follow #1 best | $108.31 | +8.31% | 133 | 95 | Waiting for a signal |
 | C26 | Follow #2 best | $94.47 | -5.53% | 99 | 73 | Waiting for a signal | fresh $100 start 2026-11-13 after a bookkeeping bug |
 | C27 | Follow #3 best | $89.80 | -10.20% | 125 | 84 | Waiting for a signal |
