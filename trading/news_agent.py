@@ -12,12 +12,24 @@ four $100 accounts, each testing a different kind of news:
   N5 A77-A80  strong good news (2+ signals) that the price confirms (up 1%-8% today)
   N6 A81-A84  bounce: bad news that knocked the stock down 5%+ today
 
-Freshness matters: N1-N5 only act on stories under 15 minutes old (N6 under 60), so a trade
-isn't late to the news. Each story is used once per group. Long only, like the other bots.
+From Dec 21, four groups of three accounts test the rules the 120-day news replay
+(analysis/news_study2.py) supported, in both the older and newer part of the data:
+
+  N7  A85-A87  crash bounce: bad news, stock down 5%+ today ($5+), -5%/+10%, up to 5 days
+  N8  A88-A90  crash bounce: any news, stock down 5%+ today ($5+), -8% stop, no target, 3 days
+  N9  A91-A93  overnight news (after the close / before the open), stock opened 8%+ higher:
+               buy at 10:00, -8% stop, sell before the close
+  N10 A94-A96  overnight good news, stock opened 3-15% higher: buy at 10:00, -3%/+6%, same day
+
+Freshness matters: N1-N5, N7 and N8 only act on stories under 15 minutes old (N6 under 60), so
+a trade isn't late to the news. Overnight groups act once, between 10:00 and 10:30.
+Each story is used once per group. Long only, like the other bots.
 """
 import json
 import os
 from dataclasses import dataclass
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
 
 import broker
 import journal
@@ -30,6 +42,9 @@ from logger import log_event
 
 AGENT = "news"
 SEEN_PATH = os.path.join(STATE_DIR, "news_seen.json")
+OVERNIGHT_PATH = os.path.join(STATE_DIR, "news_overnight_done.txt")
+ET = ZoneInfo("America/New_York")
+OVERNIGHT_WINDOW = (10 * 60, 10 * 60 + 30)   # overnight groups buy between 10:00 and 10:30 ET
 MIN_PRICE = 3.0        # no penny stocks (the penny bot lost under every setting)
 MAX_TODAY = 0.10       # don't chase a stock already up 10%+ today
 
@@ -42,29 +57,57 @@ class NewsRule:
     today_max: float | None = MAX_TODAY
     bad_news: bool = False       # True = buy the bounce after bad news instead
     max_age_min: float = 15
+    any_news: bool = False       # True = any story with a clear event, good or bad
+    overnight: bool = False      # True = stories from after the last close / before the open
+    gap_min: float | None = None # how far the stock opened above (+) / below (-) the last close
+    gap_max: float | None = None
+    min_price: float = 3.0
 
-    def matches(self, a: news.Article, today: float | None) -> bool:
+    def matches(self, a: news.Article, snap: dict) -> bool:
         r = a.read
-        if self.bad_news:
+        if self.any_news:
+            ok = bool(r.kinds or r.bad)
+        elif self.bad_news:
             ok = bool(r.bad) and r.score < 0
         else:
             ok = r.good and r.score >= self.min_score and (not self.kinds or r.kinds & set(self.kinds))
-        if not ok or a.age_min() > self.max_age_min:
+        if not ok:
             return False
+        if self.overnight:
+            if not (is_overnight(a.created) and in_overnight_window()):
+                return False
+        elif a.age_min() > self.max_age_min:
+            return False
+        today, gap = snap.get("today"), snap.get("gap")
         if self.today_min is not None and (today is None or today < self.today_min):
             return False
         if self.today_max is not None and (today is None or today > self.today_max):
             return False
+        if self.gap_min is not None and (gap is None or gap < self.gap_min):
+            return False
+        if self.gap_max is not None and (gap is None or gap > self.gap_max):
+            return False
         return True
 
     def describe(self) -> str:
-        if self.bad_news:
+        if self.any_news:
+            what = "any news"
+        elif self.bad_news:
             what = "bad news"
         else:
             what = ("news: " + " / ".join(self.kinds)) if self.kinds else "any good news"
             if self.min_score > 1:
                 what += f" with {self.min_score}+ good signals"
-        parts = [f"{what} under {self.max_age_min:.0f} min old"]
+        if self.overnight:
+            parts = [f"{what} from after the last close / before the open, bought 10:00-10:30"]
+        else:
+            parts = [f"{what} under {self.max_age_min:.0f} min old"]
+        if self.gap_min is not None:
+            parts.append(f"stock opened {self.gap_min:+.0%} or more")
+        if self.gap_max is not None:
+            parts.append(f"opened at most {self.gap_max:+.0%}")
+        if self.min_price > 3:
+            parts.append(f"price ${self.min_price:.0f}+")
         if self.today_min is not None:
             parts.append(f"stock {self.today_min:+.0%} or more today")
         if self.today_max is not None:
@@ -79,7 +122,52 @@ RULES = {
     "N4": NewsRule(kinds=("deal", "approval")),
     "N5": NewsRule(min_score=2, today_min=0.01, today_max=0.08),
     "N6": NewsRule(bad_news=True, today_min=None, today_max=-0.05, max_age_min=60),
+    "N7": NewsRule(bad_news=True, today_max=-0.05, min_price=5),
+    "N8": NewsRule(any_news=True, today_max=-0.05, min_price=5),
+    "N9": NewsRule(any_news=True, overnight=True, today_max=None, gap_min=0.08),
+    "N10": NewsRule(overnight=True, today_max=None, gap_min=0.03, gap_max=0.15),
 }
+
+
+def _last_close(now: datetime) -> datetime:
+    """4 PM ET on the previous weekday (holidays aside)."""
+    d = now.astimezone(ET).date() - timedelta(days=1)
+    while d.weekday() >= 5:
+        d -= timedelta(days=1)
+    return datetime(d.year, d.month, d.day, 16, 0, tzinfo=ET)
+
+
+def is_overnight(t: datetime, now: datetime | None = None) -> bool:
+    """Published after the last close and before this morning's open."""
+    now = (now or datetime.now(ET)).astimezone(ET)
+    opening = now.replace(hour=9, minute=30, second=0, microsecond=0)
+    return _last_close(now) <= t.astimezone(ET) < opening
+
+
+def in_overnight_window(now: datetime | None = None) -> bool:
+    now = (now or datetime.now(ET)).astimezone(ET)
+    return OVERNIGHT_WINDOW[0] <= now.hour * 60 + now.minute < OVERNIGHT_WINDOW[1]
+
+
+def _overnight_stories() -> list:
+    """Once a day, in the 10:00-10:30 window: every story since the last close."""
+    if not in_overnight_window():
+        return []
+    today = datetime.now(ET).date().isoformat()
+    try:
+        with open(OVERNIGHT_PATH, encoding="utf-8") as f:
+            if f.read().strip() == today:
+                return []
+    except OSError:
+        pass
+    now = datetime.now(ET)
+    minutes = int((now - _last_close(now)).total_seconds() / 60) + 5
+    arts = news.fetch(ALPACA_API_KEY, ALPACA_SECRET_KEY, minutes=minutes)
+    with open(OVERNIGHT_PATH, "w", encoding="utf-8") as f:
+        f.write(today)
+    out = [a for a in arts if is_overnight(a.created)]
+    log_event(f"[News] Overnight scan: {len(out)} stories since the last close")
+    return out
 
 
 def _load_seen() -> dict:
@@ -155,6 +243,11 @@ def run_cycle():
     except Exception as e:
         log_event(f"[News] Couldn't read the news feed: {e}")
         return
+    try:
+        have = {a.id for a in articles}
+        articles += [a for a in _overnight_stories() if a.id not in have]
+    except Exception as e:
+        log_event(f"[News] Overnight scan failed: {e}")
     stories = [a for a in articles if news.about_one_stock(a) and (a.read.kinds or a.read.bad)]
     fresh = sum(1 for a in stories if a.age_min() <= 15)
     groups = [s for s in strategies.STRATEGIES if AGENT in s.exits and s.key in RULES]
@@ -162,7 +255,7 @@ def run_cycle():
               f"({fresh} under 15 min) | {len(book.held_by(AGENT))} open news trades")
 
     seen = _load_seen()
-    today_cache: dict[str, float | None] = {}
+    snaps: dict[str, dict] = {}
     tradable: dict[str, bool] = {}
     names: dict[str, str] = {}
     wrong = set()
@@ -186,12 +279,13 @@ def run_cycle():
             if not news.names_company(a.headline, sym, names.get(sym, "")):
                 wrong.add(f"{sym} ({names.get(sym, '')[:30]})")
                 continue   # the headline is about a different company
-            if sym not in today_cache:
-                today_cache[sym] = broker.intraday_snapshot(sym, data_client).get("today")
-            today = today_cache[sym]
+            if sym not in snaps:
+                snaps[sym] = broker.intraday_snapshot(sym, data_client)
+            snap = snaps[sym]
+            today = snap.get("today")
             for strat in wanted:
                 rule = RULES[strat.key]
-                if not rule.matches(a, today):
+                if not rule.matches(a, snap):
                     continue
                 seen[f"{strat.key}:{a.id}:{sym}"] = a.created.isoformat()
                 if sym in book.symbols_in(strat.accounts):
@@ -201,7 +295,7 @@ def run_cycle():
                     continue
                 try:
                     price = price_of(sym)
-                    if price < MIN_PRICE:
+                    if price < max(MIN_PRICE, rule.min_price):
                         continue
                     ex = strat.exits[AGENT]
                     dollars = risk.trade_dollars(acct)
@@ -214,6 +308,8 @@ def run_cycle():
                     book.note_buy(acct, AGENT, sym, spent)
                     bought += 1
                     today_txt = f"{today:+.1%} today" if today is not None else "today's move n/a"
+                    if snap.get("gap") is not None:
+                        today_txt += f", opened {snap['gap']:+.1%}"
                     reasons = [f"news {a.age_min():.0f} min old: {a.short()}", a.explain(),
                                f"score {a.read.score:+d}", f"stock {today_txt}", f"rule: {rule.describe()}"]
                     if protected:

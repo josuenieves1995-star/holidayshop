@@ -172,6 +172,7 @@ OVERSOLD_MAIN = Exits(stop=0.03, target=0.06, hold_days=3)
 DEEP_DIP = Entry(rsi5m_max=30, today_max=0.0)
 DIP_SINCE = "2026-12-02"
 NEWS_SINCE = "2026-12-14"
+NEWS2_SINCE = "2026-12-21"
 
 STRATEGIES = [
     # ---- Regular stocks (main bot), A01-A30 + A43-A60 ----
@@ -205,6 +206,15 @@ STRATEGIES = [
              protected_only=False, since=NEWS_SINCE),
     Strategy("N6", "News: bounce after bad news", _accts(81, 84), {"news": Exits(0.04, 0.06, 3)},
              protected_only=False, since=NEWS_SINCE),
+    # ---- News part 2 (from Dec 21), A85-A96: the rules the 120-day news replay supported ----
+    Strategy("N7", "News: crash bounce, bad news", _accts(85, 87), {"news": Exits(0.05, 0.10, 5)},
+             protected_only=False, since=NEWS2_SINCE),
+    Strategy("N8", "News: crash bounce, any news", _accts(88, 90), {"news": Exits(0.08, 1.00, 3)},
+             protected_only=False, since=NEWS2_SINCE),
+    Strategy("N9", "News: overnight gap up 8%+", _accts(91, 93), {"news": Exits(0.08, 1.00, 0)},
+             protected_only=False, since=NEWS2_SINCE),
+    Strategy("N10", "News: overnight good news, gap up 3-15%", _accts(94, 96), {"news": Exits(0.03, 0.06, 0)},
+             protected_only=False, since=NEWS2_SINCE),
 ]
 
 # ---- Promoted rules (see evolution.py) ------------------------------------------------

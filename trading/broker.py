@@ -143,6 +143,8 @@ def intraday_snapshot(symbol: str, data_client: StockHistoricalDataClient) -> di
         today = end.astimezone(et).date()
         prev = [b for b in bars if b.timestamp.astimezone(et).date() < today]
         move = closes[-1] / float(prev[-1].close) - 1 if prev else None
-        return {"rsi5m": rsi, "today": move}
+        todays = [b for b in bars if b.timestamp.astimezone(et).date() == today]
+        gap = float(todays[0].open) / float(prev[-1].close) - 1 if prev and todays else None
+        return {"rsi5m": rsi, "today": move, "gap": gap}
     except Exception:
         return {}
