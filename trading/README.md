@@ -146,3 +146,14 @@ This is an experiment, not investment advice.
 **Dec 15:** the main bot holds any one stock in at most 5 accounts at a time (`MAX_ACCOUNTS_PER_STOCK`). Once a stock reaches 5, the other groups take the next-best signal instead, so one bad day for one stock can't hit every account.
 
 **Dec 18:** news accounts only buy when the headline names the tagged company (its name or ticker). The feed sometimes tags a US ticker on a foreign company with a similar name ("Polenergia" -> PEP, "Erste Group" -> EBS, "Allianz" -> ALV); 8 of the first 34 news trades were on the wrong company. Skipped tags are listed in the log.
+
+**Dec 21 - news part 2 (A85-A96).** A 120-day replay of past headlines (analysis/news_study2.py, report analysis/NEWS2.md on the trading-data branch) found that buying after good news - upgrades, price-target raises, FDA approvals, contracts, buybacks - lost money on average, during market hours and overnight. Four ideas held up in both the older and newer part of the data; each gets three $100 accounts:
+
+| Group | Accounts | Rule | Exit | Replay |
+|---|---|---|---|---|
+| N7 | A85-A87 | bad news during market hours, stock down 5%+ today, $5+ | -5% / +10%, up to 5 days | 114 trades, +1.16% avg |
+| N8 | A88-A90 | any news during market hours, stock down 5%+ today, $5+ | -8% stop, no target, 3 days | 195 trades, +0.95% avg |
+| N9 | A91-A93 | overnight news, stock opened 8%+ higher; buy 10:00 | -8% stop, sell before the close | 193 trades, +1.28% avg |
+| N10 | A94-A96 | overnight good news, opened 3-15% higher; buy 10:00 | -3% / +6%, same day | 509 trades, +0.35% avg |
+
+The news feed is now read in full each cycle (it used to stop at the newest 50 stories).

@@ -158,7 +158,9 @@ def fetch(api_key: str, secret: str, minutes: int = 30, symbols: list | None = N
     end = datetime.now(timezone.utc)
     out, token = [], None
     for _ in range(pages):
-        req = dict(start=end - timedelta(minutes=minutes), end=end, sort="desc", limit=50)
+        # limit=None: alpaca-py follows the pages itself (with a number it stops there - it used
+        # to return only the newest 50 stories)
+        req = dict(start=end - timedelta(minutes=minutes), end=end, sort="desc", limit=None)
         if symbols:
             req["symbols"] = ",".join(symbols)
         if token:
