@@ -68,3 +68,5 @@ Run on a PC: `pip install -r requirements.txt`, put your keys in `.env`, then
 `python main.py once` / `status` / `sheet DIR`.
 
 **Dec 15:** the news accounts also match a coin by name in the headline (Avalanche, Polkadot, Litecoin, Ripple/XRP), not only by the feed's tag, and recognise crypto events the stock classifier misses (ETF approvals or inflows, partnerships, listings, mainnet/network upgrades, rallies, record highs). Hacks, exploits, delistings, outages, lawsuits and sell-offs count as bad news.
+
+**Dec 19:** the crypto news accounts (C73-C84) were removed - news trading is for stocks only. They never traded (the free news feed carries almost no crypto news). The crypto bot is back to C01-C72.

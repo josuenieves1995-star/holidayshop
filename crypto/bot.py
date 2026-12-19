@@ -184,7 +184,6 @@ def run_cycle() -> tuple:
     free = _free_coins(raw, book)
 
     sigs = signals.fetch_signals(universe)
-    signals.attach_news(sigs, universe)
     prices = latest_prices(sorted(set(universe) | {h.symbol for h in book.holdings.values()}))
     trend = [f"{sym.split('/')[0]} {t['below_high24']:+.1%}/RSI{t['rsi_1h']:.0f}/{t['ema20_1h_slope']:+.2%}"
              for sym, sg in sorted(sigs.items()) if (t := sg.get("trend"))]

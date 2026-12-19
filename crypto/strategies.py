@@ -14,8 +14,7 @@ Added Dec 2 (stops are now checked every 30 seconds, not hourly):
 - C47-C54 (from Dec 9): momentum 0.15% specialists on DOT/LTC/AVAX/AVAX+DOT (BCH until Dec 12), +1.0% or +1.5% / -2.0%
   (the tight-stop test that used these accounts lost in every period: -1.0% / -1.5% stops,
   even watched every 30 seconds)
-- C73-C84 news (from Dec 14): buy on a fresh good story about the coin (C73-C76), about the
-  crypto market (C77-C80) or a strong market story with 2+ good signals (C81-C84); see news.py
+- (C73-C84 were crypto news accounts Dec 14-19; removed - news trading is for stocks only)
 - C61-C72 strength (added Dec 2, from the technical-analysis study): buy only a coin within
   1.5% / 2.5% / 4% of its 24-hour high, with its hourly trend rising, hourly RSI above 50 and
   BTC not falling 1.3%+ in 24 hours. Past trades in that setup won 88-94%; dip setups 68-71%.
@@ -157,11 +156,7 @@ STRATEGIES = (
     + [Strategy(f"F{n:02d}", f"Follow #{rank} best win rate", (f"C{n:02d}",), "follow", rank, rank_by="wins")
        for rank, n in enumerate(range(55, 61), start=1)]
     + _family("strength", 61, [0.015, 0.025, 0.04], lambda v: f"Strength (within {v:.1%} of 24h high)")
-    # C73-C84 (from Dec 14): news. Coin news (C73-C76), market news (C77-C80), strong market
-    # news with 2+ good signals (C81-C84), each with the four exit pairs.
-    + _family("news", 73, [1], lambda v: "Coin news")
-    + _family("mnews", 77, [1], lambda v: "Market news")
-    + _family("mnews", 81, [2], lambda v: "Strong market news")
+    # C73-C84 (crypto news, Dec 14-19) were removed: news trading is for stocks only.
 )
 
 TRADERS = [s for s in STRATEGIES if s.rule != "follow"]

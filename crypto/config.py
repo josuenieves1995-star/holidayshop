@@ -21,12 +21,12 @@ STATE_DIR = os.getenv("CRYPTO_STATE_DIR", os.path.join(BASE_DIR, "state"))
 os.makedirs(STATE_DIR, exist_ok=True)
 
 # ---------------------------------------------------------------------------
-# Separate $100 accounts (C01-C84; C31-C72 added Dec 2, C73-C84 news Dec 14), same idea as the stock bot. Each account makes
+# Separate $100 accounts (C01-C72; C31-C72 added Dec 2), same idea as the stock bot. Each account makes
 # one trade at a time with all its money, never more than $100 per trade until it
 # reaches $1,000 (then 25% of its balance). Balances are rebuilt every run from the
 # crypto bot's own tagged Alpaca orders ("cb-..."), so stock-bot orders are ignored.
 # ---------------------------------------------------------------------------
-NUM_ACCOUNTS = 84   # C73-C84 (news) added Dec 14
+NUM_ACCOUNTS = 72   # C73-C84 (crypto news, Dec 14-19) removed: news trading is stocks only
 ACCOUNT_START = 100.0
 BUDGET = NUM_ACCOUNTS * ACCOUNT_START
 MAX_TRADE = 100.0
