@@ -1,6 +1,6 @@
-# Crypto $100 accounts - updated Sun Dec 20, 10:13 AM ET
+# Crypto $100 accounts - updated Sun Dec 20, 11:14 AM ET
 
-All 72 crypto accounts: **$7,271.81** (+71.81, +1.00%) | 6337 plays finished
+All 72 crypto accounts: **$7,272.95** (+72.95, +1.01%) | 6337 plays finished
 
 | Account | Rule | Balance | Gain | Plays | Wins | Now |
 |---|---|---|---|---|---|---|
@@ -10,7 +10,7 @@ All 72 crypto accounts: **$7,271.81** (+71.81, +1.00%) | 6337 plays finished
 | C04 | Momentum 0.30% · +0.8%/-3.0% | $109.30 | +9.30% | 143 | 109 | Waiting for a signal |
 | C05 | Momentum 0.15% · +1.5%/-2.5% | $101.50 | +1.50% | 130 | 78 | Waiting for a signal |
 | C06 | Momentum 0.30% · +1.5%/-2.5% | $89.08 | -10.92% | 116 | 65 | Waiting for a signal |
-| C07 | Momentum 0.15% · +1.5%/-4.0% | $128.11 | +28.11% | 102 | 74 | Holding LTC/USD (-2.33%) |
+| C07 | Momentum 0.15% · +1.5%/-4.0% | $129.25 | +29.25% | 102 | 74 | Holding LTC/USD (-1.18%) |
 | C08 | Momentum 0.30% · +1.5%/-4.0% | $112.40 | +12.40% | 76 | 53 | Waiting for a signal | fresh $100 start 2026-11-11 after a bookkeeping bug |
 | C09 | Dip RSI<25 · +0.8%/-2.0% | $74.17 | -25.83% | 159 | 110 | Waiting for a signal |
 | C10 | Dip RSI<30 · +0.8%/-2.0% | $72.07 | -27.93% | 176 | 119 | Waiting for a signal |
