@@ -1,6 +1,6 @@
-# Crypto $100 accounts - updated Sun Dec 20, 02:13 PM ET
+# Crypto $100 accounts - updated Sun Dec 20, 03:13 PM ET
 
-All 72 crypto accounts: **$7,275.02** (+75.02, +1.04%) | 6337 plays finished
+All 72 crypto accounts: **$7,274.24** (+74.24, +1.03%) | 6337 plays finished
 
 | Account | Rule | Balance | Gain | Plays | Wins | Now |
 |---|---|---|---|---|---|---|
@@ -10,7 +10,7 @@ All 72 crypto accounts: **$7,275.02** (+75.02, +1.04%) | 6337 plays finished
 | C04 | Momentum 0.30% · +0.8%/-3.0% | $109.30 | +9.30% | 143 | 109 | Waiting for a signal |
 | C05 | Momentum 0.15% · +1.5%/-2.5% | $101.50 | +1.50% | 130 | 78 | Waiting for a signal |
 | C06 | Momentum 0.30% · +1.5%/-2.5% | $89.08 | -10.92% | 116 | 65 | Waiting for a signal |
-| C07 | Momentum 0.15% · +1.5%/-4.0% | $130.28 | +30.28% | 102 | 74 | Holding LTC/USD (-0.16%) |
+| C07 | Momentum 0.15% · +1.5%/-4.0% | $129.42 | +29.42% | 102 | 74 | Holding LTC/USD (-1.02%) |
 | C08 | Momentum 0.30% · +1.5%/-4.0% | $112.40 | +12.40% | 76 | 53 | Waiting for a signal | fresh $100 start 2026-11-11 after a bookkeeping bug |
 | C09 | Dip RSI<25 · +0.8%/-2.0% | $74.17 | -25.83% | 159 | 110 | Waiting for a signal |
 | C10 | Dip RSI<30 · +0.8%/-2.0% | $72.07 | -27.93% | 176 | 119 | Waiting for a signal |
@@ -25,7 +25,7 @@ All 72 crypto accounts: **$7,275.02** (+75.02, +1.04%) | 6337 plays finished
 | C19 | Dip RSI<35 · +1.5%/-2.5% | $57.05 | -42.95% | 135 | 68 | Waiting for a signal |
 | C20 | Dip RSI<40 · +1.5%/-2.5% | $79.94 | -20.06% | 125 | 70 | Waiting for a signal |
 | C21 | Dip RSI<25 · +1.5%/-4.0% | $56.25 | -43.75% | 69 | 37 | Waiting for a signal |
-| C22 | Dip RSI<30 · +1.5%/-4.0% | $90.92 | -9.08% | 82 | 55 | Holding AVAX/USD (-1.35%) |
+| C22 | Dip RSI<30 · +1.5%/-4.0% | $91.01 | -8.99% | 82 | 55 | Holding AVAX/USD (-1.26%) |
 | C23 | Dip RSI<35 · +1.5%/-4.0% | $80.41 | -19.59% | 85 | 51 | Waiting for a signal |
 | C24 | Dip RSI<40 · +1.5%/-4.0% | $89.11 | -10.89% | 96 | 63 | Waiting for a signal |
 | C25 | Follow #1 best | $124.34 | +24.34% | 146 | 107 | Waiting for a signal |
