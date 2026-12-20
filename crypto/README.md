@@ -1,6 +1,6 @@
-# Crypto $100 accounts - updated Sun Dec 20, 04:13 PM ET
+# Crypto $100 accounts - updated Sun Dec 20, 05:14 PM ET
 
-All 72 crypto accounts: **$7,273.87** (+73.87, +1.03%) | 6338 plays finished
+All 72 crypto accounts: **$7,272.62** (+72.62, +1.01%) | 6338 plays finished
 
 | Account | Rule | Balance | Gain | Plays | Wins | Now |
 |---|---|---|---|---|---|---|
@@ -25,7 +25,7 @@ All 72 crypto accounts: **$7,273.87** (+73.87, +1.03%) | 6338 plays finished
 | C19 | Dip RSI<35 · +1.5%/-2.5% | $57.05 | -42.95% | 135 | 68 | Waiting for a signal |
 | C20 | Dip RSI<40 · +1.5%/-2.5% | $79.94 | -20.06% | 125 | 70 | Waiting for a signal |
 | C21 | Dip RSI<25 · +1.5%/-4.0% | $56.25 | -43.75% | 69 | 37 | Waiting for a signal |
-| C22 | Dip RSI<30 · +1.5%/-4.0% | $91.01 | -8.99% | 82 | 55 | Holding AVAX/USD (-1.26%) |
+| C22 | Dip RSI<30 · +1.5%/-4.0% | $89.76 | -10.24% | 82 | 55 | Holding AVAX/USD (-2.62%) |
 | C23 | Dip RSI<35 · +1.5%/-4.0% | $80.41 | -19.59% | 85 | 51 | Waiting for a signal |
 | C24 | Dip RSI<40 · +1.5%/-4.0% | $89.11 | -10.89% | 96 | 63 | Waiting for a signal |
 | C25 | Follow #1 best | $124.34 | +24.34% | 146 | 107 | Waiting for a signal |
