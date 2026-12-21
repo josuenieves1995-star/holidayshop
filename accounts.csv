@@ -1,8 +1,8 @@
 Account,Strategy,Balance,Started with,Gain/Loss $,Gain/Loss %,Trades done,Wins,Losses,Win rate,Best trade,Worst trade,Max trade size,Status
-A01,Stocks control (old baseline),89.69,100.0,-10.31,-10.31%,55,24,31,44%,+6.75%,-11.26%,100.0,Trading DK
-A02,Stocks control (old baseline),74.17,100.0,-25.83,-25.83%,56,22,34,39%,+10.53%,-7.25%,100.0,Trading BAC
+A01,Stocks control (old baseline),89.83,100.0,-10.17,-10.17%,55,24,31,44%,+6.75%,-11.26%,100.0,Trading DK
+A02,Stocks control (old baseline),74.23,100.0,-25.77,-25.77%,56,22,34,39%,+10.53%,-7.25%,100.0,Trading BAC
 A03,Stocks control (old baseline),40.65,100.0,-59.35,-59.35%,58,16,42,28%,+7.39%,-13.72%,100.0,Waiting for a signal
-A04,Stocks control (old baseline),58.72,100.0,-41.28,-41.28%,42,15,27,36%,+7.82%,-7.93%,100.0,Trading MU
+A04,Stocks control (old baseline),58.77,100.0,-41.23,-41.23%,42,15,27,36%,+7.82%,-7.93%,100.0,Trading MU
 A05,Stocks control (old baseline),66.92,100.0,-33.08,-33.08%,60,23,37,38%,+9.61%,-8.64%,100.0,Waiting for a signal
 A06,Stocks control (old baseline),53.3,100.0,-46.7,-46.70%,57,17,40,30%,+13.38%,-7.23%,100.0,Waiting for a signal
 A07,Stocks deep intraday dip,53.76,100.0,-46.24,-46.24%,14,4,10,29%,+5.81%,-29.85%,100.0,Waiting for a signal
@@ -23,8 +23,8 @@ A21,Stocks wide targets,119.2,100.0,19.2,+19.20%,15,5,10,33%,+19.98%,-8.23%,100.
 A22,Stocks wide targets,82.56,100.0,-17.44,-17.44%,14,5,9,36%,+8.06%,-9.56%,100.0,Waiting for a signal
 A23,Stocks wide targets,72.68,100.0,-27.32,-27.32%,14,4,10,29%,+11.61%,-7.65%,100.0,Waiting for a signal
 A24,Stocks wide targets,91.98,100.0,-8.02,-8.02%,14,6,8,43%,+7.25%,-9.52%,100.0,Waiting for a signal
-A25,Stocks oversold,72.54,100.0,-27.46,-27.46%,21,5,16,24%,+8.08%,-7.02%,100.0,Trading WFC
-A26,Stocks oversold,66.7,100.0,-33.3,-33.30%,21,5,16,24%,+5.99%,-7.93%,100.0,Trading PFE
+A25,Stocks oversold,72.66,100.0,-27.34,-27.34%,21,5,16,24%,+8.08%,-7.02%,100.0,Trading WFC
+A26,Stocks oversold,66.62,100.0,-33.38,-33.38%,21,5,16,24%,+5.99%,-7.93%,100.0,Trading PFE
 A27,Stocks oversold,76.59,100.0,-23.41,-23.41%,21,4,17,19%,+21.31%,-9.36%,100.0,Waiting for a signal
 A28,Stocks oversold,71.49,100.0,-28.51,-28.51%,21,6,15,29%,+7.91%,-9.19%,100.0,Waiting for a signal
 A29,Stocks oversold,67.84,100.0,-32.16,-32.16%,21,5,16,24%,+10.53%,-7.72%,100.0,Waiting for a signal
@@ -59,40 +59,40 @@ A57,"Stocks big 5-day drop, wide exits",107.71,100.0,7.71,+7.71%,1,1,0,100%,+8.1
 A58,"Stocks big 5-day drop, wide exits",98.35,100.0,-1.65,-1.65%,1,0,1,0%,-3.02%,-3.02%,100.0,Waiting for a signal
 A59,"Stocks big 5-day drop, wide exits",100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
 A60,"Stocks big 5-day drop, wide exits",100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
-A61,News: any good headline,95.54,100.0,-4.46,-4.46%,3,0,3,0%,-0.61%,-2.58%,100.0,Trading GEN
-A62,News: any good headline,104.43,100.0,4.43,+4.43%,6,3,3,50%,+6.88%,-2.43%,100.0,Trading KLAC
-A63,News: any good headline,98.67,100.0,-1.33,-1.33%,3,1,2,33%,+2.97%,-2.57%,100.0,Trading SOFI
-A64,News: any good headline,104.17,100.0,4.17,+4.17%,2,1,1,50%,+2.35%,-0.67%,100.0,Trading HSBC
-A65,News: earnings beat / raised guidance,101.3,100.0,1.3,+1.30%,0,0,0,,,,100.0,Trading CTAS
+A61,News: any good headline,95.8,100.0,-4.2,-4.20%,3,0,3,0%,-0.61%,-2.58%,100.0,Trading GEN
+A62,News: any good headline,104.68,100.0,4.68,+4.68%,6,3,3,50%,+6.88%,-2.43%,100.0,Trading KLAC
+A63,News: any good headline,99.07,100.0,-0.93,-0.93%,3,1,2,33%,+2.97%,-2.57%,100.0,Trading SOFI
+A64,News: any good headline,104.28,100.0,4.28,+4.28%,2,1,1,50%,+2.35%,-0.67%,100.0,Trading HSBC
+A65,News: earnings beat / raised guidance,101.25,100.0,1.25,+1.25%,0,0,0,,,,100.0,Trading CTAS
 A66,News: earnings beat / raised guidance,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
 A67,News: earnings beat / raised guidance,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
 A68,News: earnings beat / raised guidance,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
-A69,News: analyst upgrade,90.06,100.0,-9.94,-9.94%,6,1,5,17%,+3.95%,-5.06%,100.0,Trading KLAC
-A70,News: analyst upgrade,105.32,100.0,5.32,+5.32%,4,2,2,50%,+4.21%,-2.29%,100.0,Trading SNPS
-A71,News: analyst upgrade,106.61,100.0,6.61,+6.61%,2,1,1,50%,+4.31%,-0.67%,100.0,Trading SHOP
-A72,News: analyst upgrade,119.73,100.0,19.73,+19.73%,6,5,1,83%,+7.37%,-2.13%,100.0,Trading GEN
-A73,News: deal or approval,99.59,100.0,-0.41,-0.41%,1,0,1,0%,-0.37%,-0.37%,100.0,Trading PSMT
-A74,News: deal or approval,98.36,100.0,-1.64,-1.64%,1,0,1,0%,-0.65%,-0.65%,100.0,Trading GEHC
-A75,News: deal or approval,97.48,100.0,-2.52,-2.52%,0,0,0,,,,100.0,Trading NVO
-A76,News: deal or approval,109.95,100.0,9.95,+9.95%,1,1,0,100%,+10.53%,+10.53%,100.0,Trading EVR
-A77,"News: strong news, price confirms",101.91,100.0,1.91,+1.91%,2,1,1,50%,+4.01%,-1.99%,100.0,Trading PBF
-A78,"News: strong news, price confirms",109.27,100.0,9.27,+9.27%,2,2,0,100%,+4.69%,+2.97%,100.0,Trading VLO
+A69,News: analyst upgrade,90.28,100.0,-9.72,-9.72%,6,1,5,17%,+3.95%,-5.06%,100.0,Trading KLAC
+A70,News: analyst upgrade,105.39,100.0,5.39,+5.39%,4,2,2,50%,+4.21%,-2.29%,100.0,Trading SNPS
+A71,News: analyst upgrade,107.45,100.0,7.45,+7.45%,2,1,1,50%,+4.31%,-0.67%,100.0,Trading SHOP
+A72,News: analyst upgrade,119.99,100.0,19.99,+19.99%,6,5,1,83%,+7.37%,-2.13%,100.0,Trading GEN
+A73,News: deal or approval,99.19,100.0,-0.81,-0.81%,1,0,1,0%,-0.37%,-0.37%,100.0,Trading PSMT
+A74,News: deal or approval,98.37,100.0,-1.63,-1.63%,1,0,1,0%,-0.65%,-0.65%,100.0,Trading GEHC
+A75,News: deal or approval,97.62,100.0,-2.38,-2.38%,0,0,0,,,,100.0,Trading NVO
+A76,News: deal or approval,110.39,100.0,10.39,+10.39%,1,1,0,100%,+10.53%,+10.53%,100.0,Trading EVR
+A77,"News: strong news, price confirms",102.1,100.0,2.1,+2.10%,2,1,1,50%,+4.01%,-1.99%,100.0,Trading PBF
+A78,"News: strong news, price confirms",109.4,100.0,9.4,+9.40%,2,2,0,100%,+4.69%,+2.97%,100.0,Trading VLO
 A79,"News: strong news, price confirms",100.03,100.0,0.03,+0.03%,2,1,1,50%,+2.07%,-2.08%,100.0,Waiting for a signal
-A80,"News: strong news, price confirms",97.51,100.0,-2.49,-2.49%,1,0,1,0%,-2.58%,-2.58%,100.0,Trading DK
-A81,News: bounce after bad news,106.65,100.0,6.65,+6.65%,1,1,0,100%,+8.42%,+8.42%,100.0,Trading WYFI
-A82,News: bounce after bad news,104.35,100.0,4.35,+4.35%,1,1,0,100%,+5.57%,+5.57%,100.0,Trading MARA
-A83,News: bounce after bad news,101.86,100.0,1.86,+1.86%,0,0,0,,,,100.0,Trading JBS
+A80,"News: strong news, price confirms",97.65,100.0,-2.35,-2.35%,1,0,1,0%,-2.58%,-2.58%,100.0,Trading DK
+A81,News: bounce after bad news,107.55,100.0,7.55,+7.55%,1,1,0,100%,+8.42%,+8.42%,100.0,Trading WYFI
+A82,News: bounce after bad news,104.49,100.0,4.49,+4.49%,1,1,0,100%,+5.57%,+5.57%,100.0,Trading MARA
+A83,News: bounce after bad news,101.58,100.0,1.58,+1.58%,0,0,0,,,,100.0,Trading JBS
 A84,News: bounce after bad news,93.71,100.0,-6.29,-6.29%,1,0,1,0%,-6.29%,-6.29%,100.0,Waiting for a signal
 A85,"News: crash bounce, bad news",100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
 A86,"News: crash bounce, bad news",100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
 A87,"News: crash bounce, bad news",100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
-A88,"News: crash bounce, any news",99.09,100.0,-0.91,-0.91%,0,0,0,,,,100.0,Trading KLAC
+A88,"News: crash bounce, any news",99.33,100.0,-0.67,-0.67%,0,0,0,,,,100.0,Trading KLAC
 A89,"News: crash bounce, any news",100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
 A90,"News: crash bounce, any news",100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
-A91,News: overnight gap up 8%+,102.44,100.0,2.44,+2.44%,0,0,0,,,,100.0,Trading GYRE
+A91,News: overnight gap up 8%+,102.46,100.0,2.46,+2.46%,0,0,0,,,,100.0,Trading GYRE
 A92,News: overnight gap up 8%+,93.34,100.0,-6.66,-6.66%,1,0,1,0%,-7.76%,-7.76%,100.0,Waiting for a signal
 A93,News: overnight gap up 8%+,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
 A94,"News: overnight good news, gap up 3-15%",103.99,100.0,3.99,+3.99%,1,1,0,100%,+4.05%,+4.05%,100.0,Waiting for a signal
-A95,"News: overnight good news, gap up 3-15%",99.61,100.0,-0.39,-0.39%,0,0,0,,,,100.0,Trading LPTH
-A96,"News: overnight good news, gap up 3-15%",102.97,100.0,2.97,+2.97%,0,0,0,,,,100.0,Trading PDYN
-TOTAL,,9000.43,9600.0,-599.57,-6.25%,826,273,553,33%,,,,
+A95,"News: overnight good news, gap up 3-15%",100.39,100.0,0.39,+0.39%,0,0,0,,,,100.0,Trading LPTH
+A96,"News: overnight good news, gap up 3-15%",101.81,100.0,1.81,+1.81%,0,0,0,,,,100.0,Trading PDYN
+TOTAL,,9004.37,9600.0,-595.63,-6.20%,826,273,553,33%,,,,
