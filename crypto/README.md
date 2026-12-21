@@ -1,6 +1,6 @@
-# Crypto $100 accounts - updated Sun Dec 20, 07:13 PM ET
+# Crypto $100 accounts - updated Sun Dec 20, 08:14 PM ET
 
-All 72 crypto accounts: **$7,272.62** (+72.62, +1.01%) | 6338 plays finished
+All 72 crypto accounts: **$7,271.47** (+71.47, +0.99%) | 6339 plays finished
 
 | Account | Rule | Balance | Gain | Plays | Wins | Now |
 |---|---|---|---|---|---|---|
@@ -25,7 +25,7 @@ All 72 crypto accounts: **$7,272.62** (+72.62, +1.01%) | 6338 plays finished
 | C19 | Dip RSI<35 · +1.5%/-2.5% | $57.05 | -42.95% | 135 | 68 | Waiting for a signal |
 | C20 | Dip RSI<40 · +1.5%/-2.5% | $79.94 | -20.06% | 125 | 70 | Waiting for a signal |
 | C21 | Dip RSI<25 · +1.5%/-4.0% | $56.25 | -43.75% | 69 | 37 | Waiting for a signal |
-| C22 | Dip RSI<30 · +1.5%/-4.0% | $89.76 | -10.24% | 82 | 55 | Holding AVAX/USD (-2.62%) |
+| C22 | Dip RSI<30 · +1.5%/-4.0% | $88.61 | -11.39% | 83 | 55 | Waiting for a signal |
 | C23 | Dip RSI<35 · +1.5%/-4.0% | $80.41 | -19.59% | 85 | 51 | Waiting for a signal |
 | C24 | Dip RSI<40 · +1.5%/-4.0% | $89.11 | -10.89% | 96 | 63 | Waiting for a signal |
 | C25 | Follow #1 best | $124.34 | +24.34% | 146 | 107 | Waiting for a signal |
@@ -78,6 +78,7 @@ All 72 crypto accounts: **$7,272.62** (+72.62, +1.01%) | 6338 plays finished
 | C72 | Strength (within 4.0% of 24h high) · +1.5%/-4.0% | $108.59 | +8.59% | 28 | 24 | Waiting for a signal |
 
 **Latest plays:**
+- C22 AVAX/USD: -3.88% ($-3.55), sold 07:56 PM ET
 - C07 LTC/USD: -1.40% ($-1.40), sold 03:56 PM ET
 - C36 LTC/USD: +1.50% ($+1.49), sold 09:36 AM ET by its take profit
 - C64 LTC/USD: +0.80% ($+0.80), sold 09:36 AM ET by its take profit
@@ -87,7 +88,6 @@ All 72 crypto accounts: **$7,272.62** (+72.62, +1.01%) | 6338 plays finished
 - C21 LTC/USD: +1.50% ($+0.83), sold 08:28 AM ET by its take profit
 - C14 LTC/USD: +0.80% ($+0.80), sold 08:28 AM ET by its take profit
 - C13 LTC/USD: +0.80% ($+0.73), sold 08:28 AM ET by its take profit
-- C24 XRP/USD: +1.50% ($+1.30), sold 08:27 AM ET by its take profit
 
 **Best accounts so far** (3+ plays):
 - C40 AVAX only · Dip RSI<35 · +1.5%/-2.5%: +1.18% avg, 20 plays, 95% wins
@@ -111,17 +111,17 @@ All 72 crypto accounts: **$7,272.62** (+72.62, +1.01%) | 6338 plays finished
 - C60 Follow #6 best win rate: copying C39 (AVAX only · Dip RSI<35 · +0.8%/-2.0%): #6 best by win rate, +0.78% avg over 20 plays, 100% wins
 
 **What's working** (plays since 2026-11-13):
-- Trigger met: 6739 plays, 79% wins, +0.46% avg
+- Trigger met: 6740 plays, 79% wins, +0.46% avg
 - Trigger not met (closest coin): 1429 plays, 74% wins, -0.03% avg
 - Stop -1.0%: 228 plays, 50% wins, -0.27% avg
 - Stop -1.5%: 214 plays, 30% wins, -0.29% avg
 - Stop -2.0%: 4073 plays, 79% wins, +0.36% avg
 - Stop -2.5%: 1684 plays, 83% wins, +0.70% avg
 - Stop -3.0%: 1225 plays, 85% wins, +0.22% avg
-- Stop -4.0%: 712 plays, 80% wins, +0.32% avg
+- Stop -4.0%: 713 plays, 80% wins, +0.31% avg
 - Coin specialists (C31-C54): 3378 plays, 80% wins, +0.62% avg
 - Momentum: 4109 plays, 79% wins, +0.56% avg
-- Dip: 2703 plays, 73% wins, +0.03% avg
+- Dip: 2704 plays, 73% wins, +0.03% avg
 - Strength: 1356 plays, 88% wins, +0.50% avg
 Every play with why it bought and sold: trades.csv in the crypto folder of the trading-data branch.
 
