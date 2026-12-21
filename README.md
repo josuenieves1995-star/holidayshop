@@ -1,10 +1,10 @@
-# $100 accounts - updated Mon Dec 21, 12:06 PM ET
+# $100 accounts - updated Mon Dec 21, 12:21 PM ET
 
 **Leading strategy:** M1 Stocks deep intraday dip - 11 trades, 82% wins, $+27.67 | trailing: Q1 Penny pullback $-24.32
 
-**$100 accounts:** 31 up, 48 down, 17 even | best A10 $126.39 | worst A03 $40.65
+**$100 accounts:** 30 up, 49 down, 17 even | best A10 $126.39 | worst A03 $40.65
 
-All 96 accounts together: **$9,008.15** (-591.85) | 826 finished trades, 33% winners
+All 96 accounts together: **$9,000.43** (-599.57) | 826 finished trades, 33% winners
 
 - [strategies.csv](strategies.csv): **strategy groups ranked by profit** (trades opened since 2026-11-24; trust a result after 30+ trades)
 - [accounts.csv](accounts.csv): one row per $100 account
