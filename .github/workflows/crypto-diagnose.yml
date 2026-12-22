@@ -1,0 +1,40 @@
+name: Crypto bookkeeping check (read-only)
+
+# Compares the crypto bot's books (built from its order cache) with books rebuilt from Alpaca's
+# full order history and with the coins Alpaca actually holds. Places no orders and never saves
+# the bot's state.
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: crypto
+    env:
+      ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+      ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+      ALPACA_MODE: paper
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: crypto
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r requirements.txt
+      - name: Restore bot state (read-only copy)
+        uses: actions/cache/restore@v4
+        with:
+          path: crypto/state
+          key: crypto-state-none
+          restore-keys: crypto-state-
+      - name: Check
+        run: |
+          python diagnose.py | tee "$RUNNER_TEMP/report.txt"
+          { echo '```'; cat "$RUNNER_TEMP/report.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
