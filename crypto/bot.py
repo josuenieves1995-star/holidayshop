@@ -7,6 +7,7 @@ One crypto scalping cycle (runs every ~30 seconds, 24/7):
      fills the moment it's reached; the other side is checked every run.
 """
 import math
+from datetime import datetime, timezone
 import re
 import time
 
@@ -213,6 +214,14 @@ def run_cycle() -> tuple:
                 h.sl_id, h.sl_qty, h.sl_limit = None, 0.0, 0.0
             else:
                 continue
+        if reason and reason.startswith("stop loss") and h.last_buy_at and h.last_buy_px and \
+                (datetime.now(timezone.utc) - h.last_buy_at).total_seconds() < 120 and \
+                price >= h.last_buy_px * (1 - st.stop / 2):
+            # Safety net: a stop loss within 2 minutes of a buy while the price is still near
+            # that buy's price means the books are wrong (see ledger: freed holdings), not the market.
+            print(f"[Crypto] {acct_id} {h.symbol}: stop loss right after buying with the price near the "
+                  f"buy price - books look wrong, not selling.")
+            reason = None
         if not reason or alpaca_has_it:
             if not h.guard_ids:
                 qty = min(h.qty, free.get(h.symbol, 0.0))

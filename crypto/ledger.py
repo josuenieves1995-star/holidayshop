@@ -74,6 +74,8 @@ class Holding:
     sl_id: str | None = None        # stop-loss order waiting at Alpaca
     sl_qty: float = 0.0
     sl_limit: float = 0.0           # its limit price (the stop sells no lower than this)
+    last_buy_at: datetime | None = None   # latest buy fill (safety check in bot.py)
+    last_buy_px: float = 0.0
 
     @property
     def guard_ids(self) -> list:
@@ -281,6 +283,7 @@ def load(client: TradingClient | None = None) -> Ledger:
     filled = [o for o in _bot_orders(client, QueryOrderStatus.CLOSED) if float(o.get("filled_qty") or 0) > 0]
     filled.sort(key=lambda o: o.get("filled_at") or o["submitted_at"])
 
+    freed = _load_freed()
     for o in filled:
         acct_id = _account_of(o["client_order_id"])
         if acct_id not in accounts:
@@ -292,11 +295,21 @@ def load(client: TradingClient | None = None) -> Ledger:
         h = book.holdings.get(acct_id)
 
         if o["side"] == "buy":
+            if h is not None and h.symbol == sym and _freed_key(h) in freed:
+                # This holding was freed earlier (its coins were gone from Alpaca) and refunded
+                # at cost. A new buy is a new trade: never merge it into the old one. Merging
+                # gave the new trade the old, higher average price, so the bot saw an instant
+                # stop loss and sold every 30 seconds (Dec 17-22: ~830 buy/sell loops, -$450).
+                acct.cash += h.cost
+                acct.symbol = None
+                del book.holdings[acct_id]
+                h = None
             if h is None or h.symbol != sym:
                 h = book.holdings[acct_id] = Holding(sym, acct_id, opened_at=when,
                                                      key=_parts(o["client_order_id"])[1])
                 acct.symbol = sym
             cost = qty * px * (1 + FEE)
+            h.last_buy_at, h.last_buy_px = when, px
             h.qty += qty
             h.cost += cost
             acct.cash -= cost
@@ -352,6 +365,32 @@ def load(client: TradingClient | None = None) -> Ledger:
     return book
 
 
+FREED_PATH = os.path.join(STATE_DIR, "freed_holdings.json")
+
+
+def _freed_key(h: Holding) -> str:
+    return f"{h.account}|{h.symbol}|{h.opened_at.isoformat() if h.opened_at else ''}"
+
+
+def _load_freed() -> set:
+    try:
+        with open(FREED_PATH, encoding="utf-8") as f:
+            return set(json.load(f))
+    except (OSError, ValueError):
+        return set()
+
+
+def _remember_freed(h: Holding):
+    keys = _load_freed() | {_freed_key(h)}
+    try:
+        tmp = FREED_PATH + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(sorted(keys), f)
+        os.replace(tmp, FREED_PATH)
+    except OSError as e:
+        print(f"(couldn't save freed holdings: {e})")
+
+
 def _drop_missing(book: Ledger, client: TradingClient):
     """Free holdings whose coins are no longer in the Alpaca account (another account's sale
     used them). Without this the account keeps trying to sell coins it doesn't have and can
@@ -379,6 +418,7 @@ def _drop_missing(book: Ledger, client: TradingClient):
             acct.cash += h.cost
             acct.symbol = None
             book.dropped.append(h)
+            _remember_freed(h)
             del book.holdings[h.account]
             print(f"[Crypto] {h.account}: {sym} isn't in the Alpaca account anymore - account freed "
                   f"(${h.cost:.2f} back at cost)")
