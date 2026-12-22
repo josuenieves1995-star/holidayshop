@@ -47,7 +47,7 @@ jobs:
         if: inputs.accounts != ''
         env:
           ACCTS: ${{ inputs.accounts }}
-        run: python diagnose_orders.py "$ACCTS" > "$RUNNER_TEMP/orders.csv"
+        run: python diagnose_orders.py "$ACCTS" | tee "$RUNNER_TEMP/orders.csv" | sed "s/^/ORD,/"
       - uses: actions/upload-artifact@v4
         if: inputs.accounts != ''
         with:
