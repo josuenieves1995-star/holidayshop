@@ -39,6 +39,11 @@ LEDGER_START = "2026-11-07T09:09:00Z"  # fresh start for the scalping groups
 ACCOUNT_RESETS = {
     "C08": "2026-11-11T16:05:00Z",   # ~$48 lost from its books by the Nov 9-10 order-history bug
     "C26": "2026-11-13T23:05:00Z",   # books showed an XRP position that wasn't in the Alpaca account
+    "C39": "2026-12-22T21:15:00Z",   # Dec 22: restarted at $100 after the buy/sell loop on freed holdings (PR #72)
+    "C47": "2026-12-22T21:15:00Z",   # Dec 22: restarted at $100 after the buy/sell loop on freed holdings (PR #72)
+    "C48": "2026-12-22T21:15:00Z",   # Dec 22: restarted at $100 after the buy/sell loop on freed holdings (PR #72)
+    "C59": "2026-12-22T21:15:00Z",   # Dec 22: restarted at $100 after the buy/sell loop on freed holdings (PR #72)
+    "C60": "2026-12-22T21:15:00Z",   # Dec 22: restarted at $100 after the buy/sell loop on freed holdings (PR #72)
 }
 
 # Trading fee assumed per buy and per sell (Alpaca's crypto taker fee for small accounts).
