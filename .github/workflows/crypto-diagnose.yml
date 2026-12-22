@@ -4,7 +4,11 @@ name: Crypto bookkeeping check (read-only)
 # full order history and with the coins Alpaca actually holds. Places no orders and never saves
 # the bot's state.
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      accounts:
+        description: "Accounts to dump every order for (comma separated)"
+        default: ""
 
 permissions:
   contents: read
@@ -35,6 +39,17 @@ jobs:
           key: crypto-state-none
           restore-keys: crypto-state-
       - name: Check
+        if: inputs.accounts == ''
         run: |
           python diagnose.py | tee "$RUNNER_TEMP/report.txt"
           { echo '```'; cat "$RUNNER_TEMP/report.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Order dump
+        if: inputs.accounts != ''
+        env:
+          ACCTS: ${{ inputs.accounts }}
+        run: python diagnose_orders.py "$ACCTS" > "$RUNNER_TEMP/orders.csv"
+      - uses: actions/upload-artifact@v4
+        if: inputs.accounts != ''
+        with:
+          name: orders
+          path: ${{ runner.temp }}/orders.csv
