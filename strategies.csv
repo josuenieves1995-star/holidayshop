@@ -2,20 +2,20 @@ Rank,Strategy,Rules,Accounts,Finished trades,Win rate,Avg gain per trade,Avg $ p
 1,M1 Stocks deep intraday dip,"main: -2.0%/+3.0%/3d | buys only if 5-minute RSI < 30, not up today, stop + target held at Alpaca",A07-A12,11,82%,+3.45%,2.52,27.67,0,0,need 19 more trades,2026-12-02
 2,M3 Stocks wide targets,"main: -3.0%/+8.0%/5d | buys only if after 10:30 ET, stop + target held at Alpaca",A19-A24,14,57%,+2.74%,1.81,25.36,0,0,need 16 more trades,2026-11-24
 3,"M2 Stocks deep intraday dip, wide exits","main: -4.0%/+8.0%/3d | buys only if 5-minute RSI < 30, not up today, stop + target held at Alpaca",A13-A18,10,80%,+3.40%,2.36,23.65,0,0,need 20 more trades,2026-12-02
-4,"N10 News: overnight good news, gap up 3-15%","news: -3.0%/+6.0%/same day | buys on any good news from after the last close / before the open, bought 10:00-10:30, stock opened +3% or more, opened at most +15%",A94-A96,3,100%,+4.04%,3.98,11.94,2,0.66,need 27 more trades,2026-12-21
-5,N3 News: analyst upgrade,"news: -2.0%/+4.0%/3d | buys on news: analyst under 15 min old, stock at most +10% today",A69-A72,21,48%,+0.62%,0.57,11.89,4,-0.89,need 9 more trades,2026-12-14
+4,"N10 News: overnight good news, gap up 3-15%","news: -3.0%/+6.0%/same day | buys on any good news from after the last close / before the open, bought 10:00-10:30, stock opened +3% or more, opened at most +15%",A94-A96,3,100%,+4.04%,3.98,11.94,2,0.81,need 27 more trades,2026-12-21
+5,N3 News: analyst upgrade,"news: -2.0%/+4.0%/3d | buys on news: analyst under 15 min old, stock at most +10% today",A69-A72,21,48%,+0.62%,0.57,11.89,4,-1.41,need 9 more trades,2026-12-14
 6,"N5 News: strong news, price confirms","news: -2.0%/+4.0%/2d | buys on any good news with 2+ good signals under 15 min old, stock +1% or more today, stock at most +8% today",A77-A80,10,70%,+1.04%,1.07,10.67,0,0,need 20 more trades,2026-12-14
 7,"M5 Stocks deep dip, afternoon","main: -3.0%/+6.0%/3d | buys only if 5-minute RSI < 30, not up today, after 14:00 ET, stop + target held at Alpaca",A43-A48,4,75%,+2.49%,2.23,8.91,0,0,need 26 more trades,2026-12-02
-8,N4 News: deal or approval,"news: -4.0%/+10.0%/5d | buys on news: deal / approval under 15 min old, stock at most +10% today",A73-A76,4,25%,+2.06%,2.06,8.23,4,-2.65,need 26 more trades,2026-12-14
+8,N4 News: deal or approval,"news: -4.0%/+10.0%/5d | buys on news: deal / approval under 15 min old, stock at most +10% today",A73-A76,4,25%,+2.06%,2.06,8.23,4,-3.03,need 26 more trades,2026-12-14
 9,"M7 Stocks big 5-day drop, wide exits","main: -3.0%/+8.0%/5d | buys only if 5-day move -20% to -12%, not up today, stop + target held at Alpaca",A55-A60,2,50%,+2.56%,3.03,6.06,0,0,need 28 more trades,2026-12-02
-10,M0 Stocks control (old baseline),main: -2.0%/+3.0%/3d,A01-A06,48,50%,+0.45%,0.11,5.13,1,0.66,yes,2026-11-24
-11,M4 Stocks oversold,"main: -3.0%/+6.0%/3d | buys only if RSI < 35, after 10:30 ET, stop + target held at Alpaca",A25-A30,2,100%,+5.16%,2.07,4.13,2,6.49,need 28 more trades,2026-11-24
+10,M0 Stocks control (old baseline),main: -2.0%/+3.0%/3d,A01-A06,48,50%,+0.45%,0.11,5.13,1,0.81,yes,2026-11-24
+11,M4 Stocks oversold,"main: -3.0%/+6.0%/3d | buys only if RSI < 35, after 10:30 ET, stop + target held at Alpaca",A25-A30,2,100%,+5.16%,2.07,4.13,2,6.61,need 28 more trades,2026-11-24
 12,M6 Stocks big 5-day drop,"main: -3.0%/+6.0%/3d | buys only if 5-day move -20% to -12%, not up today, stop + target held at Alpaca",A49-A54,2,50%,+1.50%,2.03,4.06,0,0,need 28 more trades,2026-12-02
 13,Q0 Penny control (old baseline),"penny: -3.0%/+5.0%/2d | buys only if penny model's top choice is BUY, penny model can sell",A31-A36,5,60%,+0.54%,0.57,2.86,0,0,need 25 more trades,2026-11-24
 14,N2 News: earnings beat / raised guidance,"news: -3.0%/+6.0%/3d | buys on news: earnings under 15 min old, stock at most +10% today",A65-A68,1,100%,+2.21%,2.21,2.21,0,0,need 29 more trades,2026-12-14
-15,N9 News: overnight gap up 8%+,"news: -8.0%/+100.0%/same day | buys on any news from after the last close / before the open, bought 10:00-10:30, stock opened +8% or more",A91-A93,2,50%,+0.39%,0.85,1.71,1,-0.4,need 28 more trades,2026-12-21
-16,N1 News: any good headline,"news: -2.0%/+3.0%/3d | buys on any good news under 15 min old, stock at most +10% today",A61-A64,17,35%,-0.16%,-0.21,-3.51,4,-0.61,need 13 more trades,2026-12-14
-17,N6 News: bounce after bad news,"news: -4.0%/+6.0%/3d | buys on bad news under 60 min old, stock at most -5% today",A81-A84,9,33%,-2.12%,-2.2,-19.81,2,2.59,need 21 more trades,2026-12-14
+15,N9 News: overnight gap up 8%+,"news: -8.0%/+100.0%/same day | buys on any news from after the last close / before the open, bought 10:00-10:30, stock opened +8% or more",A91-A93,2,50%,+0.39%,0.85,1.71,1,-0.35,need 28 more trades,2026-12-21
+16,N1 News: any good headline,"news: -2.0%/+3.0%/3d | buys on any good news under 15 min old, stock at most +10% today",A61-A64,17,35%,-0.16%,-0.21,-3.51,4,-0.83,need 13 more trades,2026-12-14
+17,N6 News: bounce after bad news,"news: -4.0%/+6.0%/3d | buys on bad news under 60 min old, stock at most -5% today",A81-A84,9,33%,-2.12%,-2.2,-19.81,2,2.34,need 21 more trades,2026-12-14
 18,Q1 Penny pullback,"penny: -3.0%/+5.0%/3d | buys only if 5-day move -12% to -3%, after 10:30 ET, penny model can't sell, stop + target held at Alpaca",A37-A42,11,9%,-2.27%,-2.21,-24.32,0,0,need 19 more trades,2026-11-24
-19,"N7 News: crash bounce, bad news","news: -5.0%/+10.0%/5d | buys on bad news under 15 min old, price $5+, stock at most -5% today",A85-A87,0,,,,0,1,0.03,need 30 more trades,2026-12-21
-20,"N8 News: crash bounce, any news","news: -8.0%/+100.0%/3d | buys on any news under 15 min old, price $5+, stock at most -5% today",A88-A90,0,,,,0,3,-5.12,need 30 more trades,2026-12-21
+19,"N7 News: crash bounce, bad news","news: -5.0%/+10.0%/5d | buys on bad news under 15 min old, price $5+, stock at most -5% today",A85-A87,0,,,,0,1,-0.26,need 30 more trades,2026-12-21
+20,"N8 News: crash bounce, any news","news: -8.0%/+100.0%/3d | buys on any news under 15 min old, price $5+, stock at most -5% today",A88-A90,0,,,,0,3,-5.01,need 30 more trades,2026-12-21
