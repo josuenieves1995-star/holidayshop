@@ -1,12 +1,12 @@
 Account,Rule,Balance,Started with,Gain/Loss $,Gain/Loss %,Trades done,Wins,Losses,Win rate,Best trade,Worst trade,Status
-C01,Momentum 0.15% · +0.8%/-2.0%,108.12,100.0,8.12,+8.12%,180,130,50,72%,+0.80%,-7.45%,Holding AVAX/USD (-0.76%)
-C02,Momentum 0.30% · +0.8%/-2.0%,91.53,100.0,-8.47,-8.47%,187,132,55,71%,+1.50%,-3.93%,Holding AVAX/USD (-0.16%)
-C03,Momentum 0.15% · +0.8%/-3.0%,105.94,100.0,5.94,+5.94%,176,137,39,78%,+1.50%,-5.18%,Holding AVAX/USD (-0.87%)
-C04,Momentum 0.30% · +0.8%/-3.0%,112.8,100.0,12.8,+12.80%,153,118,35,77%,+1.50%,-6.06%,Holding XRP/USD (-0.42%)
-C05,Momentum 0.15% · +1.5%/-2.5%,101.25,100.0,1.25,+1.25%,139,84,55,60%,+1.50%,-3.96%,Holding XRP/USD (-0.51%)
+C01,Momentum 0.15% · +0.8%/-2.0%,109.47,100.0,9.47,+9.47%,181,131,50,72%,+0.80%,-7.45%,Waiting for a signal
+C02,Momentum 0.30% · +0.8%/-2.0%,92.41,100.0,-7.59,-7.59%,188,133,55,71%,+1.50%,-3.93%,Waiting for a signal
+C03,Momentum 0.15% · +0.8%/-3.0%,107.41,100.0,7.41,+7.41%,177,138,39,78%,+1.50%,-5.18%,Waiting for a signal
+C04,Momentum 0.30% · +0.8%/-3.0%,112.45,100.0,12.45,+12.45%,153,118,35,77%,+1.50%,-6.06%,Holding XRP/USD (-0.76%)
+C05,Momentum 0.15% · +1.5%/-2.5%,100.91,100.0,0.91,+0.91%,139,84,55,60%,+1.50%,-3.96%,Holding XRP/USD (-0.86%)
 C06,Momentum 0.30% · +1.5%/-2.5%,89.08,100.0,-10.92,-10.92%,122,69,53,57%,+1.51%,-4.25%,Waiting for a signal
-C07,Momentum 0.15% · +1.5%/-4.0%,130.09,100.0,30.09,+30.09%,108,78,30,72%,+2.50%,-5.73%,Holding XRP/USD (-0.44%)
-C08,Momentum 0.30% · +1.5%/-4.0%,113.54,100.0,13.54,+13.54%,81,57,24,70%,+1.55%,-5.10%,Holding XRP/USD (-0.42%) | fresh $100 start 2026-11-11 after a bookkeeping bug
+C07,Momentum 0.15% · +1.5%/-4.0%,129.75,100.0,29.75,+29.75%,108,78,30,72%,+2.50%,-5.73%,Holding XRP/USD (-0.78%)
+C08,Momentum 0.30% · +1.5%/-4.0%,113.2,100.0,13.2,+13.20%,81,57,24,70%,+1.55%,-5.10%,Holding XRP/USD (-0.76%) | fresh $100 start 2026-11-11 after a bookkeeping bug
 C09,Dip RSI<25 · +0.8%/-2.0%,74.75,100.0,-25.25,-25.25%,160,111,49,69%,+0.80%,-5.96%,Waiting for a signal
 C10,Dip RSI<30 · +0.8%/-2.0%,72.94,100.0,-27.06,-27.06%,181,123,58,68%,+0.80%,-6.12%,Waiting for a signal
 C11,Dip RSI<35 · +0.8%/-2.0%,68.38,100.0,-31.62,-31.62%,188,130,58,69%,+0.80%,-4.78%,Waiting for a signal
@@ -23,51 +23,51 @@ C21,Dip RSI<25 · +1.5%/-4.0%,57.07,100.0,-42.93,-42.93%,70,38,32,54%,+2.47%,-7.
 C22,Dip RSI<30 · +1.5%/-4.0%,93.33,100.0,-6.67,-6.67%,87,59,28,68%,+2.04%,-6.37%,Waiting for a signal
 C23,Dip RSI<35 · +1.5%/-4.0%,84.06,100.0,-15.94,-15.94%,88,54,34,61%,+1.50%,-5.38%,Waiting for a signal
 C24,Dip RSI<40 · +1.5%/-4.0%,92.51,100.0,-7.49,-7.49%,99,66,33,67%,+2.62%,-6.26%,Waiting for a signal
-C25,Follow #1 best,124.9,100.0,24.9,+24.90%,147,108,39,73%,+1.55%,-5.89%,Holding AVAX/USD (-0.94%)
-C26,Follow #2 best,108.9,100.0,8.9,+8.90%,112,85,27,76%,+1.50%,-8.41%,Holding XRP/USD (-0.23%) | fresh $100 start 2026-11-13 after a bookkeeping bug
-C27,Follow #3 best,93.29,100.0,-6.71,-6.71%,134,91,43,68%,+1.72%,-4.96%,Holding XRP/USD (-0.42%)
-C28,Follow #4 best,104.91,100.0,4.91,+4.91%,162,118,44,73%,+1.50%,-6.25%,Holding XRP/USD (+0.25%)
-C29,Follow #5 best,119.65,100.0,19.65,+19.65%,192,148,44,77%,+1.50%,-6.78%,Holding AVAX/USD (+0.16%)
-C30,Follow #6 best,121.01,100.0,21.01,+21.01%,179,136,43,76%,+2.39%,-5.56%,Holding AVAX/USD (-0.41%)
+C25,Follow #1 best,127.31,100.0,27.31,+27.31%,148,109,39,74%,+1.55%,-5.89%,Waiting for a signal
+C26,Follow #2 best,108.56,100.0,8.56,+8.56%,112,85,27,76%,+1.50%,-8.41%,Holding XRP/USD (-0.57%) | fresh $100 start 2026-11-13 after a bookkeeping bug
+C27,Follow #3 best,92.97,100.0,-7.03,-7.03%,134,91,43,68%,+1.72%,-4.96%,Holding XRP/USD (-0.77%)
+C28,Follow #4 best,104.57,100.0,4.57,+4.57%,162,118,44,73%,+1.50%,-6.25%,Holding XRP/USD (-0.09%)
+C29,Follow #5 best,120.64,100.0,20.64,+20.64%,193,149,44,77%,+1.50%,-6.78%,Waiting for a signal
+C30,Follow #6 best,122.91,100.0,22.91,+22.91%,180,137,43,76%,+2.39%,-5.56%,Waiting for a signal
 C31,DOT only · Dip RSI<35 · +0.8%/-2.0%,136.9,100.0,36.9,+36.90%,87,78,9,90%,+1.25%,-3.08%,Waiting for a signal
 C32,DOT only · Dip RSI<35 · +1.5%/-2.5%,110.88,100.0,10.88,+10.88%,32,25,7,78%,+1.50%,-5.24%,Waiting for a signal
-C33,DOT only · Momentum 0.15% · +0.8%/-2.0%,199.77,100.0,99.77,+99.77%,149,142,7,95%,+1.52%,-2.79%,Holding DOT/USD (-0.43%)
-C34,DOT only · Momentum 0.15% · +1.5%/-2.5%,165.37,100.0,65.37,+65.37%,73,64,9,88%,+1.52%,-5.97%,Holding DOT/USD (-0.43%)
+C33,DOT only · Momentum 0.15% · +0.8%/-2.0%,201.0,100.0,101.0,+101.00%,150,143,7,95%,+1.52%,-2.79%,Waiting for a signal
+C34,DOT only · Momentum 0.15% · +1.5%/-2.5%,164.7,100.0,64.7,+64.70%,73,64,9,88%,+1.52%,-5.97%,Holding DOT/USD (-1.10%)
 C35,LTC only · Dip RSI<35 · +0.8%/-2.0%,93.57,100.0,-6.43,-6.43%,22,15,7,68%,+0.80%,-4.21%,Waiting for a signal
 C36,LTC only · Dip RSI<35 · +1.5%/-2.5%,107.56,100.0,7.56,+7.56%,18,14,4,78%,+1.50%,-4.90%,Waiting for a signal
 C37,LTC only · Momentum 0.15% · +0.8%/-2.0%,106.89,100.0,6.89,+6.89%,51,41,10,80%,+0.80%,-4.61%,Waiting for a signal
 C38,LTC only · Momentum 0.15% · +1.5%/-2.5%,117.0,100.0,17.0,+17.00%,38,29,9,76%,+1.50%,-4.17%,Waiting for a signal
 C39,AVAX only · Dip RSI<35 · +0.8%/-2.0%,101.58,100.0,1.58,+1.58%,2,2,0,100%,+0.80%,+0.80%,Waiting for a signal | fresh $100 start 2026-12-22 after a bookkeeping bug
-C40,AVAX only · Dip RSI<35 · +1.5%/-2.5%,120.19,100.0,20.19,+20.19%,42,35,7,83%,+1.50%,-4.68%,Holding AVAX/USD (-1.00%)
-C41,AVAX only · Momentum 0.15% · +0.8%/-2.0%,140.12,100.0,40.12,+40.12%,87,79,8,91%,+0.80%,-3.80%,Holding AVAX/USD (-0.48%)
-C42,AVAX only · Momentum 0.15% · +1.5%/-2.5%,117.82,100.0,17.82,+17.82%,41,32,9,78%,+1.50%,-3.79%,Holding AVAX/USD (-1.26%)
+C40,AVAX only · Dip RSI<35 · +1.5%/-2.5%,122.65,100.0,22.65,+22.65%,43,36,7,84%,+1.50%,-4.68%,Waiting for a signal
+C41,AVAX only · Momentum 0.15% · +0.8%/-2.0%,141.39,100.0,41.39,+41.39%,88,80,8,91%,+0.80%,-3.80%,Waiting for a signal
+C42,AVAX only · Momentum 0.15% · +1.5%/-2.5%,120.56,100.0,20.56,+20.56%,42,33,9,79%,+1.50%,-3.79%,Waiting for a signal
 C43,AVAX+DOT only · Dip RSI<35 · +0.8%/-2.0%,95.27,100.0,-4.73,-4.73%,38,30,8,79%,+0.80%,-4.60%,Waiting for a signal
-C44,AVAX+DOT only · Dip RSI<35 · +1.5%/-2.5%,95.54,100.0,-4.46,-4.46%,17,12,5,71%,+1.50%,-4.20%,Holding AVAX/USD (+0.01%)
-C45,AVAX+DOT only · Momentum 0.15% · +0.8%/-2.0%,168.9,100.0,68.9,+68.90%,114,107,7,94%,+1.56%,-2.61%,Holding AVAX/USD (-0.16%)
-C46,AVAX+DOT only · Momentum 0.15% · +1.5%/-2.5%,129.65,100.0,29.65,+29.65%,42,35,7,83%,+1.50%,-3.71%,Holding AVAX/USD (-1.23%)
-C47,DOT only · Momentum 0.15% · +1.0%/-2.0%,99.84,100.0,-0.16,-0.16%,9,7,2,78%,+1.00%,-2.82%,Holding DOT/USD (-0.43%) | fresh $100 start 2026-12-22 after a bookkeeping bug
-C48,DOT only · Momentum 0.15% · +1.5%/-2.0%,100.16,100.0,0.16,+0.16%,7,5,2,71%,+1.50%,-3.58%,Holding DOT/USD (-0.39%) | fresh $100 start 2026-12-22 after a bookkeeping bug
+C44,AVAX+DOT only · Dip RSI<35 · +1.5%/-2.5%,96.23,100.0,-3.77,-3.77%,18,13,5,72%,+1.50%,-4.20%,Waiting for a signal
+C45,AVAX+DOT only · Momentum 0.15% · +0.8%/-2.0%,169.47,100.0,69.47,+69.47%,115,108,7,94%,+1.56%,-2.61%,Waiting for a signal
+C46,AVAX+DOT only · Momentum 0.15% · +1.5%/-2.5%,132.36,100.0,32.36,+32.36%,43,36,7,84%,+1.50%,-3.71%,Waiting for a signal
+C47,DOT only · Momentum 0.15% · +1.0%/-2.0%,101.26,100.0,1.26,+1.26%,10,8,2,80%,+1.00%,-2.82%,Waiting for a signal | fresh $100 start 2026-12-22 after a bookkeeping bug
+C48,DOT only · Momentum 0.15% · +1.5%/-2.0%,99.49,100.0,-0.51,-0.51%,7,5,2,71%,+1.50%,-3.58%,Holding DOT/USD (-1.07%) | fresh $100 start 2026-12-22 after a bookkeeping bug
 C49,LTC only · Momentum 0.15% · +1.0%/-2.0%,105.76,100.0,5.76,+5.76%,77,52,25,68%,+1.00%,-4.23%,Waiting for a signal
 C50,LTC only · Momentum 0.15% · +1.5%/-2.0%,91.78,100.0,-8.22,-8.22%,78,44,34,56%,+1.50%,-3.33%,Waiting for a signal
-C51,AVAX only · Momentum 0.15% · +1.0%/-2.0%,53.17,100.0,-46.83,-46.83%,42,28,14,67%,+1.50%,-2.55%,Holding AVAX/USD (-0.48%)
-C52,AVAX only · Momentum 0.15% · +1.5%/-2.0%,86.37,100.0,-13.63,-13.63%,51,30,21,59%,+1.50%,-3.09%,Holding AVAX/USD (-0.52%)
-C53,AVAX+DOT only · Momentum 0.15% · +1.0%/-2.0%,136.67,100.0,36.67,+36.67%,78,64,14,82%,+1.50%,-3.84%,Holding AVAX/USD (-0.41%)
-C54,AVAX+DOT only · Momentum 0.15% · +1.5%/-2.0%,112.93,100.0,12.93,+12.93%,61,43,18,70%,+1.50%,-3.85%,Holding AVAX/USD (-0.41%)
+C51,AVAX only · Momentum 0.15% · +1.0%/-2.0%,53.64,100.0,-46.36,-46.36%,43,29,14,67%,+1.50%,-2.55%,Waiting for a signal
+C52,AVAX only · Momentum 0.15% · +1.5%/-2.0%,87.63,100.0,-12.37,-12.37%,52,31,21,60%,+1.50%,-3.09%,Waiting for a signal
+C53,AVAX+DOT only · Momentum 0.15% · +1.0%/-2.0%,138.07,100.0,38.07,+38.07%,79,65,14,82%,+1.50%,-3.84%,Waiting for a signal
+C54,AVAX+DOT only · Momentum 0.15% · +1.5%/-2.0%,114.02,100.0,14.02,+14.02%,62,44,18,71%,+1.50%,-3.85%,Waiting for a signal
 C55,Follow #1 best win rate,104.05,100.0,4.05,+4.05%,52,37,15,71%,+1.50%,-4.31%,Waiting for a signal
 C56,Follow #2 best win rate,118.17,100.0,18.17,+18.17%,68,56,12,82%,+1.50%,-4.05%,Waiting for a signal
-C57,Follow #3 best win rate,98.7,100.0,-1.3,-1.30%,55,44,11,80%,+1.50%,-4.62%,Holding AVAX/USD (-0.97%)
-C58,Follow #4 best win rate,110.68,100.0,10.68,+10.68%,59,51,8,86%,+1.50%,-4.65%,Holding DOT/USD (-0.39%)
-C59,Follow #5 best win rate,105.74,100.0,5.74,+5.74%,2,1,1,50%,+0.80%,-2.27%,Holding DOT/USD (-0.39%) | fresh $100 start 2026-12-22 after a bookkeeping bug
-C60,Follow #6 best win rate,101.11,100.0,1.11,+1.11%,3,3,0,100%,+0.80%,+0.40%,Holding AVAX/USD (-0.88%) | fresh $100 start 2026-12-22 after a bookkeeping bug
+C57,Follow #3 best win rate,100.32,100.0,0.32,+0.32%,56,45,11,80%,+1.50%,-4.62%,Waiting for a signal
+C58,Follow #4 best win rate,111.87,100.0,11.87,+11.87%,60,52,8,87%,+1.50%,-4.65%,Waiting for a signal
+C59,Follow #5 best win rate,106.9,100.0,6.9,+6.90%,2,1,1,50%,+0.80%,-2.27%,Holding DOT/USD (-1.07%) | fresh $100 start 2026-12-22 after a bookkeeping bug
+C60,Follow #6 best win rate,102.59,100.0,2.59,+2.59%,4,4,0,100%,+0.80%,+0.40%,Waiting for a signal | fresh $100 start 2026-12-22 after a bookkeeping bug
 C61,Strength (within 1.5% of 24h high) · +0.8%/-2.0%,131.79,100.0,31.79,+31.79%,109,95,14,87%,+0.80%,-4.50%,Waiting for a signal
-C62,Strength (within 2.5% of 24h high) · +0.8%/-2.0%,62.68,100.0,-37.32,-37.32%,97,81,16,84%,+0.91%,-4.51%,Holding LTC/USD (-0.97%)
-C63,Strength (within 4.0% of 24h high) · +0.8%/-2.0%,47.71,100.0,-52.29,-52.29%,91,74,17,81%,+0.80%,-4.43%,Holding LTC/USD (-0.97%)
+C62,Strength (within 2.5% of 24h high) · +0.8%/-2.0%,63.46,100.0,-36.54,-36.54%,98,82,16,84%,+0.91%,-4.51%,Holding LTC/USD (-0.54%)
+C63,Strength (within 4.0% of 24h high) · +0.8%/-2.0%,48.32,100.0,-51.68,-51.68%,92,75,17,82%,+0.80%,-4.43%,Holding XRP/USD (-0.50%)
 C64,Strength (within 1.5% of 24h high) · +0.8%/-3.0%,125.11,100.0,25.11,+25.11%,95,81,14,85%,+0.80%,-4.21%,Waiting for a signal
-C65,Strength (within 2.5% of 24h high) · +0.8%/-3.0%,126.27,100.0,26.27,+26.27%,78,71,7,91%,+0.80%,-4.14%,Holding LTC/USD (-0.94%)
-C66,Strength (within 4.0% of 24h high) · +0.8%/-3.0%,116.16,100.0,16.16,+16.16%,69,62,7,90%,+0.80%,-3.60%,Holding XRP/USD (-0.44%)
+C65,Strength (within 2.5% of 24h high) · +0.8%/-3.0%,127.47,100.0,27.47,+27.47%,79,72,7,91%,+0.80%,-4.14%,Holding LTC/USD (-0.55%)
+C66,Strength (within 4.0% of 24h high) · +0.8%/-3.0%,115.82,100.0,15.82,+15.82%,69,62,7,90%,+0.80%,-3.60%,Holding XRP/USD (-0.78%)
 C67,Strength (within 1.5% of 24h high) · +1.5%/-2.5%,126.66,100.0,26.66,+26.66%,45,31,14,69%,+1.50%,-4.47%,Waiting for a signal
-C68,Strength (within 2.5% of 24h high) · +1.5%/-2.5%,99.1,100.0,-0.9,-0.90%,48,33,15,69%,+1.50%,-4.49%,Holding LTC/USD (-0.94%)
-C69,Strength (within 4.0% of 24h high) · +1.5%/-2.5%,98.33,100.0,-1.67,-1.67%,42,29,13,69%,+1.50%,-4.46%,Holding AVAX/USD (-1.37%)
+C68,Strength (within 2.5% of 24h high) · +1.5%/-2.5%,101.0,100.0,1.0,+1.00%,49,34,15,69%,+1.50%,-4.49%,Holding LTC/USD (-0.55%)
+C69,Strength (within 4.0% of 24h high) · +1.5%/-2.5%,100.76,100.0,0.76,+0.76%,43,30,13,70%,+1.50%,-4.46%,Holding LTC/USD (-0.19%)
 C70,Strength (within 1.5% of 24h high) · +1.5%/-4.0%,109.86,100.0,9.86,+9.86%,37,31,6,84%,+1.50%,-5.27%,Waiting for a signal
-C71,Strength (within 2.5% of 24h high) · +1.5%/-4.0%,103.92,100.0,3.92,+3.92%,36,28,8,78%,+1.50%,-6.33%,Holding LTC/USD (-0.94%)
-C72,Strength (within 4.0% of 24h high) · +1.5%/-4.0%,109.65,100.0,9.65,+9.65%,33,28,5,85%,+1.50%,-6.39%,Holding XRP/USD (-0.44%)
+C71,Strength (within 2.5% of 24h high) · +1.5%/-4.0%,105.85,100.0,5.85,+5.85%,37,29,8,78%,+1.50%,-6.33%,Holding LTC/USD (-0.51%)
+C72,Strength (within 4.0% of 24h high) · +1.5%/-4.0%,109.3,100.0,9.3,+9.30%,33,28,5,85%,+1.50%,-6.39%,Holding XRP/USD (-0.78%)
