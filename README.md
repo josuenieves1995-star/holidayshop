@@ -1,10 +1,10 @@
-# $100 accounts - updated Thu Dec 24, 12:06 PM ET
+# $100 accounts - updated Thu Dec 24, 12:21 PM ET
 
 **Leading strategy:** M1 Stocks deep intraday dip - 11 trades, 82% wins, $+27.67 | trailing: N6 News: bounce after bad news $-29.76
 
-**$100 accounts:** 30 up, 53 down, 13 even | best A10 $126.39 | worst A03 $40.65
+**$100 accounts:** 29 up, 54 down, 13 even | best A10 $126.39 | worst A03 $40.65
 
-All 96 accounts together: **$8,971.83** (-628.17) | 864 finished trades, 34% winners
+All 96 accounts together: **$8,969.29** (-630.71) | 864 finished trades, 34% winners
 
 - [strategies.csv](strategies.csv): **strategy groups ranked by profit** (trades opened since 2026-11-24; trust a result after 30+ trades)
 - [accounts.csv](accounts.csv): one row per $100 account
