@@ -1,6 +1,6 @@
-# Crypto $100 accounts - updated Wed Dec 23, 07:14 PM ET
+# Crypto $100 accounts - updated Wed Dec 23, 08:14 PM ET
 
-All 72 crypto accounts: **$7,477.65** (+277.65, +3.86%) | 6496 plays finished
+All 72 crypto accounts: **$7,475.46** (+275.46, +3.83%) | 6496 plays finished
 
 | Account | Rule | Balance | Gain | Plays | Wins | Now |
 |---|---|---|---|---|---|---|
@@ -8,9 +8,9 @@ All 72 crypto accounts: **$7,477.65** (+277.65, +3.86%) | 6496 plays finished
 | C02 | Momentum 0.30% · +0.8%/-2.0% | $91.35 | -8.65% | 188 | 133 | Holding LTC/USD (-1.15%) |
 | C03 | Momentum 0.15% · +0.8%/-3.0% | $106.66 | +6.66% | 178 | 139 | Holding LTC/USD (-1.14%) |
 | C04 | Momentum 0.30% · +0.8%/-3.0% | $112.98 | +12.98% | 154 | 119 | Holding LTC/USD (-1.04%) |
-| C05 | Momentum 0.15% · +1.5%/-2.5% | $101.57 | +1.57% | 139 | 84 | Holding XRP/USD (-0.20%) |
+| C05 | Momentum 0.15% · +1.5%/-2.5% | $100.84 | +0.84% | 139 | 84 | Holding XRP/USD (-0.92%) |
 | C06 | Momentum 0.30% · +1.5%/-2.5% | $88.18 | -11.82% | 122 | 69 | Holding LTC/USD (-1.02%) |
-| C07 | Momentum 0.15% · +1.5%/-4.0% | $130.41 | +30.41% | 108 | 78 | Holding XRP/USD (-0.12%) |
+| C07 | Momentum 0.15% · +1.5%/-4.0% | $129.68 | +29.68% | 108 | 78 | Holding XRP/USD (-0.85%) |
 | C08 | Momentum 0.30% · +1.5%/-4.0% | $115.45 | +15.45% | 82 | 58 | Waiting for a signal | fresh $100 start 2026-11-11 after a bookkeeping bug |
 | C09 | Dip RSI<25 · +0.8%/-2.0% | $74.75 | -25.25% | 160 | 111 | Waiting for a signal |
 | C10 | Dip RSI<30 · +0.8%/-2.0% | $72.94 | -27.06% | 181 | 123 | Waiting for a signal |
@@ -75,7 +75,7 @@ All 72 crypto accounts: **$7,477.65** (+277.65, +3.86%) | 6496 plays finished
 | C69 | Strength (within 4.0% of 24h high) · +1.5%/-2.5% | $99.85 | -0.15% | 43 | 30 | Holding LTC/USD (-1.11%) |
 | C70 | Strength (within 1.5% of 24h high) · +1.5%/-4.0% | $109.86 | +9.86% | 37 | 31 | Waiting for a signal |
 | C71 | Strength (within 2.5% of 24h high) · +1.5%/-4.0% | $104.94 | +4.94% | 37 | 29 | Holding LTC/USD (-1.42%) |
-| C72 | Strength (within 4.0% of 24h high) · +1.5%/-4.0% | $109.96 | +9.96% | 33 | 28 | Holding XRP/USD (-0.12%) |
+| C72 | Strength (within 4.0% of 24h high) · +1.5%/-4.0% | $109.24 | +9.24% | 33 | 28 | Holding XRP/USD (-0.85%) |
 
 **Latest plays:**
 - C34 DOT/USD: +1.50% ($+1.49), sold 04:21 PM ET by its take profit
