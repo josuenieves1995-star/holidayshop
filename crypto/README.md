@@ -1,93 +1,93 @@
-# Crypto $100 accounts - updated Fri Dec 25, 08:14 AM ET
+# Crypto $100 accounts - updated Fri Dec 25, 09:14 AM ET
 
-All 72 crypto accounts: **$7,766.05** (+566.05, +7.86%) | 6924 plays finished
+All 72 crypto accounts: **$7,722.78** (+522.78, +7.26%) | 6933 plays finished
 
 | Account | Rule | Balance | Gain | Plays | Wins | Now |
 |---|---|---|---|---|---|---|
-| C01 | Momentum 0.15% · +0.8%/-2.0% | $119.73 | +19.73% | 199 | 148 | Waiting for a signal |
-| C02 | Momentum 0.30% · +0.8%/-2.0% | $93.52 | -6.48% | 199 | 142 | Holding AVAX/USD (-0.71%) |
-| C03 | Momentum 0.15% · +0.8%/-3.0% | $110.62 | +10.62% | 184 | 145 | Holding LTC/USD (-1.57%) |
-| C04 | Momentum 0.30% · +0.8%/-3.0% | $79.86 | -20.14% | 157 | 122 | Holding AVAX/USD (-0.71%) |
-| C05 | Momentum 0.15% · +1.5%/-2.5% | $107.80 | +7.80% | 147 | 91 | Holding AVAX/USD (-0.71%) |
-| C06 | Momentum 0.30% · +1.5%/-2.5% | $88.84 | -11.16% | 129 | 74 | Holding LTC/USD (-1.21%) |
-| C07 | Momentum 0.15% · +1.5%/-4.0% | $134.24 | +34.24% | 111 | 81 | Holding XRP/USD (-0.78%) |
-| C08 | Momentum 0.30% · +1.5%/-4.0% | $117.65 | +17.65% | 85 | 61 | Holding XRP/USD (-0.73%) | fresh $100 start 2026-11-11 after a bookkeeping bug |
+| C01 | Momentum 0.15% · +0.8%/-2.0% | $119.97 | +19.97% | 200 | 149 | Holding DOT/USD (-0.55%) |
+| C02 | Momentum 0.30% · +0.8%/-2.0% | $91.73 | -8.27% | 201 | 143 | Holding DOT/USD (-0.74%) |
+| C03 | Momentum 0.15% · +0.8%/-3.0% | $110.68 | +10.68% | 184 | 145 | Holding LTC/USD (-1.51%) |
+| C04 | Momentum 0.30% · +0.8%/-3.0% | $78.31 | -21.69% | 157 | 122 | Holding AVAX/USD (-2.27%) |
+| C05 | Momentum 0.15% · +1.5%/-2.5% | $106.25 | +6.25% | 147 | 91 | Holding AVAX/USD (-2.27%) |
+| C06 | Momentum 0.30% · +1.5%/-2.5% | $88.89 | -11.11% | 129 | 74 | Holding LTC/USD (-1.15%) |
+| C07 | Momentum 0.15% · +1.5%/-4.0% | $133.84 | +33.84% | 111 | 81 | Holding XRP/USD (-1.19%) |
+| C08 | Momentum 0.30% · +1.5%/-4.0% | $117.24 | +17.24% | 85 | 61 | Holding XRP/USD (-1.14%) | fresh $100 start 2026-11-11 after a bookkeeping bug |
 | C09 | Dip RSI<25 · +0.8%/-2.0% | $75.95 | -24.05% | 162 | 113 | Waiting for a signal |
 | C10 | Dip RSI<30 · +0.8%/-2.0% | $75.13 | -24.87% | 185 | 127 | Waiting for a signal |
-| C11 | Dip RSI<35 · +0.8%/-2.0% | $119.62 | +19.62% | 195 | 137 | Holding XRP/USD (-0.28%) |
-| C12 | Dip RSI<40 · +0.8%/-2.0% | $79.49 | -20.51% | 239 | 170 | Holding LTC/USD (-0.91%) |
+| C11 | Dip RSI<35 · +0.8%/-2.0% | $119.20 | +19.20% | 195 | 137 | Holding XRP/USD (-0.69%) |
+| C12 | Dip RSI<40 · +0.8%/-2.0% | $79.54 | -20.46% | 239 | 170 | Holding LTC/USD (-0.85%) |
 | C13 | Dip RSI<25 · +0.8%/-3.0% | $94.02 | -5.98% | 130 | 100 | Waiting for a signal |
-| C14 | Dip RSI<30 · +0.8%/-3.0% | $113.50 | +13.50% | 114 | 95 | Holding AVAX/USD (+0.83%) |
-| C15 | Dip RSI<35 · +0.8%/-3.0% | $75.34 | -24.66% | 131 | 92 | Holding DOT/USD (-0.36%) |
-| C16 | Dip RSI<40 · +0.8%/-3.0% | $72.80 | -27.20% | 144 | 107 | Holding LTC/USD (-0.91%) |
+| C14 | Dip RSI<30 · +0.8%/-3.0% | $111.94 | +11.94% | 114 | 95 | Holding AVAX/USD (-0.75%) |
+| C15 | Dip RSI<35 · +0.8%/-3.0% | $75.87 | -24.13% | 132 | 93 | Holding AVAX/USD (-0.46%) |
+| C16 | Dip RSI<40 · +0.8%/-3.0% | $72.84 | -27.16% | 144 | 107 | Holding LTC/USD (-0.85%) |
 | C17 | Dip RSI<25 · +1.5%/-2.5% | $61.98 | -38.02% | 97 | 45 | Waiting for a signal |
-| C18 | Dip RSI<30 · +1.5%/-2.5% | $62.91 | -37.09% | 147 | 75 | Holding AVAX/USD (+0.83%) |
-| C19 | Dip RSI<35 · +1.5%/-2.5% | $64.48 | -35.52% | 146 | 78 | Holding AVAX/USD (+0.83%) |
-| C20 | Dip RSI<40 · +1.5%/-2.5% | $89.14 | -10.86% | 133 | 78 | Holding LTC/USD (-0.94%) |
+| C18 | Dip RSI<30 · +1.5%/-2.5% | $61.94 | -38.06% | 147 | 75 | Holding AVAX/USD (-0.75%) |
+| C19 | Dip RSI<35 · +1.5%/-2.5% | $63.49 | -36.51% | 146 | 78 | Holding AVAX/USD (-0.75%) |
+| C20 | Dip RSI<40 · +1.5%/-2.5% | $89.19 | -10.81% | 133 | 78 | Holding LTC/USD (-0.88%) |
 | C21 | Dip RSI<25 · +1.5%/-4.0% | $57.92 | -42.08% | 71 | 39 | Waiting for a signal |
-| C22 | Dip RSI<30 · +1.5%/-4.0% | $95.49 | -4.51% | 88 | 60 | Holding AVAX/USD (+0.83%) |
-| C23 | Dip RSI<35 · +1.5%/-4.0% | $89.88 | -10.12% | 92 | 58 | Holding AVAX/USD (+0.79%) |
-| C24 | Dip RSI<40 · +1.5%/-4.0% | $98.67 | -1.33% | 104 | 71 | Holding LTC/USD (-0.94%) |
-| C25 | Follow #1 best | $131.08 | +31.08% | 150 | 111 | Holding AVAX/USD (+0.79%) |
-| C26 | Follow #2 best | $118.84 | +18.84% | 118 | 91 | Holding AVAX/USD (+0.79%) | fresh $100 start 2026-11-13 after a bookkeeping bug |
-| C27 | Follow #3 best | $97.06 | -2.94% | 139 | 95 | Holding AVAX/USD (+0.79%) |
-| C28 | Follow #4 best | $109.60 | +9.60% | 170 | 125 | Holding LTC/USD (-0.93%) |
-| C29 | Follow #5 best | $122.50 | +22.50% | 195 | 151 | Holding LTC/USD (-0.93%) |
-| C30 | Follow #6 best | $124.03 | +24.03% | 181 | 138 | Holding LTC/USD (-1.07%) |
-| C31 | DOT only · Dip RSI<35 · +0.8%/-2.0% | $139.73 | +39.73% | 91 | 82 | Holding DOT/USD (-0.36%) |
+| C22 | Dip RSI<30 · +1.5%/-4.0% | $94.02 | -5.98% | 88 | 60 | Holding AVAX/USD (-0.75%) |
+| C23 | Dip RSI<35 · +1.5%/-4.0% | $88.49 | -11.51% | 92 | 58 | Holding AVAX/USD (-0.78%) |
+| C24 | Dip RSI<40 · +1.5%/-4.0% | $98.73 | -1.27% | 104 | 71 | Holding LTC/USD (-0.88%) |
+| C25 | Follow #1 best | $129.53 | +29.53% | 150 | 111 | Holding AVAX/USD (-0.78%) |
+| C26 | Follow #2 best | $117.29 | +17.29% | 118 | 91 | Holding AVAX/USD (-0.78%) | fresh $100 start 2026-11-13 after a bookkeeping bug |
+| C27 | Follow #3 best | $95.57 | -4.43% | 139 | 95 | Holding AVAX/USD (-0.78%) |
+| C28 | Follow #4 best | $109.66 | +9.66% | 170 | 125 | Holding LTC/USD (-0.87%) |
+| C29 | Follow #5 best | $122.56 | +22.56% | 195 | 151 | Holding LTC/USD (-0.87%) |
+| C30 | Follow #6 best | $124.09 | +24.09% | 181 | 138 | Holding LTC/USD (-1.01%) |
+| C31 | DOT only · Dip RSI<35 · +0.8%/-2.0% | $140.89 | +40.89% | 92 | 83 | Waiting for a signal |
 | C32 | DOT only · Dip RSI<35 · +1.5%/-2.5% | $109.87 | +9.87% | 35 | 27 | Holding DOT/USD (-0.39%) |
 | C33 | DOT only · Momentum 0.15% · +0.8%/-2.0% | $205.10 | +105.10% | 161 | 153 | Holding DOT/USD (-1.56%) |
 | C34 | DOT only · Momentum 0.15% · +1.5%/-2.5% | $170.85 | +70.85% | 81 | 71 | Holding DOT/USD (-1.56%) |
 | C35 | LTC only · Dip RSI<35 · +0.8%/-2.0% | $95.81 | -4.19% | 25 | 18 | Waiting for a signal |
 | C36 | LTC only · Dip RSI<35 · +1.5%/-2.5% | $112.02 | +12.02% | 21 | 17 | Waiting for a signal |
-| C37 | LTC only · Momentum 0.15% · +0.8%/-2.0% | $107.77 | +7.77% | 58 | 47 | Holding LTC/USD (-1.40%) |
-| C38 | LTC only · Momentum 0.15% · +1.5%/-2.5% | $117.02 | +17.02% | 42 | 32 | Holding LTC/USD (-1.55%) |
-| C39 | AVAX only · Dip RSI<35 · +0.8%/-2.0% | $103.98 | +3.98% | 4 | 4 | Holding AVAX/USD (+0.81%) | fresh $100 start 2026-12-22 after a bookkeeping bug |
-| C40 | AVAX only · Dip RSI<35 · +1.5%/-2.5% | $125.83 | +25.83% | 45 | 38 | Holding AVAX/USD (+0.81%) |
-| C41 | AVAX only · Momentum 0.15% · +0.8%/-2.0% | $149.18 | +49.18% | 102 | 93 | Waiting for a signal |
-| C42 | AVAX only · Momentum 0.15% · +1.5%/-2.5% | $125.76 | +25.76% | 49 | 39 | Holding AVAX/USD (-0.71%) |
-| C43 | AVAX+DOT only · Dip RSI<35 · +0.8%/-2.0% | $100.51 | +0.51% | 44 | 36 | Holding AVAX/USD (+0.81%) |
-| C44 | AVAX+DOT only · Dip RSI<35 · +1.5%/-2.5% | $97.09 | -2.91% | 22 | 16 | Holding AVAX/USD (+0.81%) |
-| C45 | AVAX+DOT only · Momentum 0.15% · +0.8%/-2.0% | $152.15 | +52.15% | 130 | 122 | Waiting for a signal |
-| C46 | AVAX+DOT only · Momentum 0.15% · +1.5%/-2.5% | $136.78 | +36.78% | 50 | 42 | Holding AVAX/USD (-0.71%) |
+| C37 | LTC only · Momentum 0.15% · +0.8%/-2.0% | $107.83 | +7.83% | 58 | 47 | Holding LTC/USD (-1.34%) |
+| C38 | LTC only · Momentum 0.15% · +1.5%/-2.5% | $117.08 | +17.08% | 42 | 32 | Holding LTC/USD (-1.49%) |
+| C39 | AVAX only · Dip RSI<35 · +0.8%/-2.0% | $102.42 | +2.42% | 4 | 4 | Holding AVAX/USD (-0.77%) | fresh $100 start 2026-12-22 after a bookkeeping bug |
+| C40 | AVAX only · Dip RSI<35 · +1.5%/-2.5% | $124.28 | +24.28% | 45 | 38 | Holding AVAX/USD (-0.77%) |
+| C41 | AVAX only · Momentum 0.15% · +0.8%/-2.0% | $148.43 | +48.43% | 102 | 93 | Holding AVAX/USD (-0.75%) |
+| C42 | AVAX only · Momentum 0.15% · +1.5%/-2.5% | $124.21 | +24.21% | 49 | 39 | Holding AVAX/USD (-2.26%) |
+| C43 | AVAX+DOT only · Dip RSI<35 · +0.8%/-2.0% | $98.96 | -1.04% | 44 | 36 | Holding AVAX/USD (-0.77%) |
+| C44 | AVAX+DOT only · Dip RSI<35 · +1.5%/-2.5% | $95.60 | -4.40% | 22 | 16 | Holding AVAX/USD (-0.77%) |
+| C45 | AVAX+DOT only · Momentum 0.15% · +0.8%/-2.0% | $151.86 | +51.86% | 131 | 123 | Holding DOT/USD (-0.55%) |
+| C46 | AVAX+DOT only · Momentum 0.15% · +1.5%/-2.5% | $135.23 | +35.23% | 50 | 42 | Holding AVAX/USD (-2.26%) |
 | C47 | DOT only · Momentum 0.15% · +1.0%/-2.0% | $102.40 | +2.40% | 16 | 13 | Holding DOT/USD (-1.56%) | fresh $100 start 2026-12-22 after a bookkeeping bug |
 | C48 | DOT only · Momentum 0.15% · +1.5%/-2.0% | $101.63 | +1.63% | 11 | 8 | Holding DOT/USD (-1.56%) | fresh $100 start 2026-12-22 after a bookkeeping bug |
-| C49 | LTC only · Momentum 0.15% · +1.0%/-2.0% | $107.81 | +7.81% | 84 | 58 | Holding LTC/USD (-1.40%) |
-| C50 | LTC only · Momentum 0.15% · +1.5%/-2.0% | $91.83 | -8.17% | 82 | 47 | Holding LTC/USD (-1.54%) |
-| C51 | AVAX only · Momentum 0.15% · +1.0%/-2.0% | $56.32 | -43.68% | 53 | 38 | Holding AVAX/USD (-0.68%) |
-| C52 | AVAX only · Momentum 0.15% · +1.5%/-2.0% | $89.22 | -10.78% | 57 | 35 | Holding AVAX/USD (-0.68%) |
-| C53 | AVAX+DOT only · Momentum 0.15% · +1.0%/-2.0% | $137.94 | +37.94% | 84 | 69 | Holding AVAX/USD (-0.68%) |
-| C54 | AVAX+DOT only · Momentum 0.15% · +1.5%/-2.0% | $116.71 | +16.71% | 67 | 48 | Holding AVAX/USD (-0.68%) |
-| C55 | Follow #1 best win rate | $107.28 | +7.28% | 56 | 41 | Holding AVAX/USD (+0.81%) |
-| C56 | Follow #2 best win rate | $118.07 | +18.07% | 72 | 59 | Holding AVAX/USD (+0.81%) |
-| C57 | Follow #3 best win rate | $104.33 | +4.33% | 61 | 50 | Holding AVAX/USD (+0.81%) |
-| C58 | Follow #4 best win rate | $115.00 | +15.00% | 64 | 56 | Holding LTC/USD (-0.93%) |
-| C59 | Follow #5 best win rate | $169.11 | +69.11% | 7 | 4 | Holding AVAX/USD (+0.81%) | fresh $100 start 2026-12-22 after a bookkeeping bug |
-| C60 | Follow #6 best win rate | $106.74 | +6.74% | 10 | 10 | Holding AVAX/USD (+0.81%) | fresh $100 start 2026-12-22 after a bookkeeping bug |
-| C61 | Strength (within 1.5% of 24h high) · +0.8%/-2.0% | $132.86 | +32.86% | 122 | 106 | Holding LTC/USD (-1.48%) |
-| C62 | Strength (within 2.5% of 24h high) · +0.8%/-2.0% | $70.64 | -29.36% | 115 | 98 | Holding XRP/USD (-0.29%) |
-| C63 | Strength (within 4.0% of 24h high) · +0.8%/-2.0% | $50.46 | -49.54% | 104 | 86 | Holding LTC/USD (-0.78%) |
-| C64 | Strength (within 1.5% of 24h high) · +0.8%/-3.0% | $128.21 | +28.21% | 103 | 89 | Holding LTC/USD (-1.48%) |
-| C65 | Strength (within 2.5% of 24h high) · +0.8%/-3.0% | $133.52 | +33.52% | 95 | 87 | Holding LTC/USD (-1.40%) |
-| C66 | Strength (within 4.0% of 24h high) · +0.8%/-3.0% | $123.35 | +23.35% | 83 | 76 | Holding LTC/USD (-1.40%) |
-| C67 | Strength (within 1.5% of 24h high) · +1.5%/-2.5% | $129.13 | +29.13% | 52 | 37 | Holding XRP/USD (-1.39%) |
-| C68 | Strength (within 2.5% of 24h high) · +1.5%/-2.5% | $106.10 | +6.10% | 57 | 41 | Holding XRP/USD (-1.26%) |
-| C69 | Strength (within 4.0% of 24h high) · +1.5%/-2.5% | $104.61 | +4.61% | 51 | 37 | Holding LTC/USD (-1.01%) |
-| C70 | Strength (within 1.5% of 24h high) · +1.5%/-4.0% | $108.87 | +8.87% | 39 | 32 | Holding LTC/USD (-1.25%) |
+| C49 | LTC only · Momentum 0.15% · +1.0%/-2.0% | $107.87 | +7.87% | 84 | 58 | Holding LTC/USD (-1.34%) |
+| C50 | LTC only · Momentum 0.15% · +1.5%/-2.0% | $91.89 | -8.11% | 82 | 47 | Holding LTC/USD (-1.48%) |
+| C51 | AVAX only · Momentum 0.15% · +1.0%/-2.0% | $54.82 | -45.18% | 54 | 38 | Holding AVAX/USD (-0.75%) |
+| C52 | AVAX only · Momentum 0.15% · +1.5%/-2.0% | $86.83 | -13.17% | 58 | 35 | Holding AVAX/USD (-0.75%) |
+| C53 | AVAX+DOT only · Momentum 0.15% · +1.0%/-2.0% | $136.07 | +36.07% | 84 | 69 | Holding AVAX/USD (-2.23%) |
+| C54 | AVAX+DOT only · Momentum 0.15% · +1.5%/-2.0% | $114.76 | +14.76% | 67 | 48 | Holding AVAX/USD (-2.23%) |
+| C55 | Follow #1 best win rate | $105.73 | +5.73% | 56 | 41 | Holding AVAX/USD (-0.77%) |
+| C56 | Follow #2 best win rate | $116.51 | +16.51% | 72 | 59 | Holding AVAX/USD (-0.77%) |
+| C57 | Follow #3 best win rate | $102.77 | +2.77% | 61 | 50 | Holding AVAX/USD (-0.77%) |
+| C58 | Follow #4 best win rate | $115.06 | +15.06% | 64 | 56 | Holding LTC/USD (-0.87%) |
+| C59 | Follow #5 best win rate | $167.56 | +67.56% | 7 | 4 | Holding AVAX/USD (-0.77%) | fresh $100 start 2026-12-22 after a bookkeeping bug |
+| C60 | Follow #6 best win rate | $105.18 | +5.18% | 10 | 10 | Holding AVAX/USD (-0.77%) | fresh $100 start 2026-12-22 after a bookkeeping bug |
+| C61 | Strength (within 1.5% of 24h high) · +0.8%/-2.0% | $132.92 | +32.92% | 122 | 106 | Holding LTC/USD (-1.42%) |
+| C62 | Strength (within 2.5% of 24h high) · +0.8%/-2.0% | $70.35 | -29.65% | 115 | 98 | Holding XRP/USD (-0.70%) |
+| C63 | Strength (within 4.0% of 24h high) · +0.8%/-2.0% | $50.49 | -49.51% | 104 | 86 | Holding LTC/USD (-0.72%) |
+| C64 | Strength (within 1.5% of 24h high) · +0.8%/-3.0% | $128.27 | +28.27% | 103 | 89 | Holding LTC/USD (-1.42%) |
+| C65 | Strength (within 2.5% of 24h high) · +0.8%/-3.0% | $133.58 | +33.58% | 95 | 87 | Holding LTC/USD (-1.34%) |
+| C66 | Strength (within 4.0% of 24h high) · +0.8%/-3.0% | $123.41 | +23.41% | 83 | 76 | Holding LTC/USD (-1.34%) |
+| C67 | Strength (within 1.5% of 24h high) · +1.5%/-2.5% | $127.87 | +27.87% | 53 | 37 | Waiting for a signal |
+| C68 | Strength (within 2.5% of 24h high) · +1.5%/-2.5% | $105.69 | +5.69% | 57 | 41 | Holding XRP/USD (-1.67%) |
+| C69 | Strength (within 4.0% of 24h high) · +1.5%/-2.5% | $104.67 | +4.67% | 51 | 37 | Holding LTC/USD (-0.95%) |
+| C70 | Strength (within 1.5% of 24h high) · +1.5%/-4.0% | $108.93 | +8.93% | 39 | 32 | Holding LTC/USD (-1.19%) |
 | C71 | Strength (within 2.5% of 24h high) · +1.5%/-4.0% | $108.24 | +8.24% | 40 | 32 | Holding DOT/USD (-2.21%) |
-| C72 | Strength (within 4.0% of 24h high) · +1.5%/-4.0% | $114.56 | +14.56% | 37 | 32 | Holding AVAX/USD (-0.70%) |
+| C72 | Strength (within 4.0% of 24h high) · +1.5%/-4.0% | $113.01 | +13.01% | 37 | 32 | Holding AVAX/USD (-2.26%) |
 
 **Latest plays:**
+- C31 DOT/USD: +0.80% ($+0.80), sold 09:03 AM ET by its take profit
+- C15 DOT/USD: +0.80% ($+0.60), sold 09:03 AM ET by its take profit
+- C45 DOT/USD: +0.27% ($+0.27), sold 09:03 AM ET by its take profit
+- C02 DOT/USD: +0.80% ($+0.73), sold 09:03 AM ET by its take profit
+- C01 DOT/USD: +0.80% ($+0.79), sold 09:03 AM ET by its take profit
+- C52 AVAX/USD: -2.61% ($-2.33), sold 08:46 AM ET
+- C51 AVAX/USD: -2.61% ($-1.47), sold 08:46 AM ET
+- C02 AVAX/USD: -2.67% ($-2.51), sold 08:46 AM ET
+- C67 XRP/USD: -2.65% ($-2.65), sold 08:21 AM ET
 - C10 AVAX/USD: +0.80% ($+0.59), sold 08:08 AM ET by its take profit
-- C63 XRP/USD: +0.62% ($+0.31), sold 08:01 AM ET by its take profit
-- C62 XRP/USD: +0.62% ($+0.44), sold 08:01 AM ET by its take profit
-- C01 XRP/USD: +0.80% ($+0.80), sold 08:01 AM ET by its take profit
-- C45 AVAX/USD: +0.62% ($+0.61), sold 07:58 AM ET by its take profit
-- C41 AVAX/USD: +0.62% ($+0.61), sold 07:38 AM ET by its take profit
-- C48 DOT/USD: +0.77% ($+0.77), sold 07:06 AM ET by its take profit
-- C67 DOT/USD: +1.32% ($+1.31), sold 07:06 AM ET by its take profit
-- C34 DOT/USD: +1.50% ($+1.49), sold 07:06 AM ET by its take profit
-- C47 DOT/USD: +1.00% ($+1.00), sold 07:06 AM ET by its take profit
 
 **Best accounts so far** (3+ plays):
 - C40 AVAX only · Dip RSI<35 · +1.5%/-2.5%: +1.21% avg, 20 plays, 95% wins
@@ -111,18 +111,18 @@ All 72 crypto accounts: **$7,766.05** (+566.05, +7.86%) | 6924 plays finished
 - C60 Follow #6 best win rate: copying C23 (Dip RSI<35 · +1.5%/-4.0%): #6 best by win rate, +1.13% avg over 20 plays, 95% wins
 
 **What's working** (plays since 2026-11-13):
-- Trigger met: 8768 plays, 81% wins, +0.49% avg
+- Trigger met: 8779 plays, 80% wins, +0.49% avg
 - Trigger not met (closest coin): 1429 plays, 74% wins, -0.03% avg
 - Stop -1.0%: 228 plays, 50% wins, -0.27% avg
 - Stop -1.5%: 214 plays, 30% wins, -0.29% avg
-- Stop -2.0%: 5339 plays, 79% wins, +0.37% avg
-- Stop -2.5%: 2103 plays, 85% wins, +0.78% avg
-- Stop -3.0%: 1456 plays, 87% wins, +0.27% avg
+- Stop -2.0%: 5348 plays, 79% wins, +0.37% avg
+- Stop -2.5%: 2104 plays, 85% wins, +0.78% avg
+- Stop -3.0%: 1457 plays, 87% wins, +0.27% avg
 - Stop -4.0%: 826 plays, 82% wins, +0.42% avg
-- Coin specialists (C31-C54): 4647 plays, 80% wins, +0.61% avg
-- Momentum: 5399 plays, 80% wins, +0.58% avg
-- Dip: 3077 plays, 74% wins, +0.08% avg
-- Strength: 1721 plays, 89% wins, +0.52% avg
+- Coin specialists (C31-C54): 4653 plays, 80% wins, +0.61% avg
+- Momentum: 5407 plays, 80% wins, +0.58% avg
+- Dip: 3079 plays, 74% wins, +0.08% avg
+- Strength: 1722 plays, 89% wins, +0.51% avg
 Every play with why it bought and sold: trades.csv in the crypto folder of the trading-data branch.
 
 - [strategies.csv](strategies.csv): **which scalping rule earns the most per trade?** (needs 30+ trades and a profit after fees)
