@@ -1,6 +1,6 @@
-# Crypto $100 accounts - updated Fri Dec 25, 02:13 PM ET
+# Crypto $100 accounts - updated Fri Dec 25, 03:13 PM ET
 
-All 72 crypto accounts: **$7,640.98** (+440.98, +6.12%) | 6966 plays finished
+All 72 crypto accounts: **$7,643.70** (+443.70, +6.16%) | 6966 plays finished
 
 | Account | Rule | Balance | Gain | Plays | Wins | Now |
 |---|---|---|---|---|---|---|
@@ -10,8 +10,8 @@ All 72 crypto accounts: **$7,640.98** (+440.98, +6.12%) | 6966 plays finished
 | C04 | Momentum 0.30% · +0.8%/-3.0% | $76.67 | -23.33% | 158 | 122 | Holding LTC/USD (-1.16%) |
 | C05 | Momentum 0.15% · +1.5%/-2.5% | $104.33 | +4.33% | 148 | 91 | Holding LTC/USD (-1.16%) |
 | C06 | Momentum 0.30% · +1.5%/-2.5% | $88.55 | -11.45% | 129 | 74 | Holding LTC/USD (-1.53%) |
-| C07 | Momentum 0.15% · +1.5%/-4.0% | $132.34 | +32.34% | 111 | 81 | Holding XRP/USD (-2.69%) |
-| C08 | Momentum 0.30% · +1.5%/-4.0% | $115.74 | +15.74% | 85 | 61 | Holding XRP/USD (-2.64%) | fresh $100 start 2026-11-11 after a bookkeeping bug |
+| C07 | Momentum 0.15% · +1.5%/-4.0% | $133.24 | +33.24% | 111 | 81 | Holding XRP/USD (-1.79%) |
+| C08 | Momentum 0.30% · +1.5%/-4.0% | $116.65 | +16.65% | 85 | 61 | Holding XRP/USD (-1.73%) | fresh $100 start 2026-11-11 after a bookkeeping bug |
 | C09 | Dip RSI<25 · +0.8%/-2.0% | $76.55 | -23.45% | 163 | 114 | Waiting for a signal |
 | C10 | Dip RSI<30 · +0.8%/-2.0% | $76.14 | -23.86% | 187 | 129 | Holding AVAX/USD (-1.37%) |
 | C11 | Dip RSI<35 · +0.8%/-2.0% | $117.62 | +17.62% | 196 | 137 | Waiting for a signal |
@@ -70,7 +70,7 @@ All 72 crypto accounts: **$7,640.98** (+440.98, +6.12%) | 6966 plays finished
 | C64 | Strength (within 1.5% of 24h high) · +0.8%/-3.0% | $127.89 | +27.89% | 103 | 89 | Holding LTC/USD (-1.81%) |
 | C65 | Strength (within 2.5% of 24h high) · +0.8%/-3.0% | $133.19 | +33.19% | 95 | 87 | Holding LTC/USD (-1.73%) |
 | C66 | Strength (within 4.0% of 24h high) · +0.8%/-3.0% | $123.03 | +23.03% | 83 | 76 | Holding LTC/USD (-1.72%) |
-| C67 | Strength (within 1.5% of 24h high) · +1.5%/-2.5% | $125.67 | +25.67% | 53 | 37 | Holding XRP/USD (-2.21%) |
+| C67 | Strength (within 1.5% of 24h high) · +1.5%/-2.5% | $126.58 | +26.58% | 53 | 37 | Holding XRP/USD (-1.30%) |
 | C68 | Strength (within 2.5% of 24h high) · +1.5%/-2.5% | $103.46 | +3.46% | 58 | 41 | Holding LTC/USD (-0.77%) |
 | C69 | Strength (within 4.0% of 24h high) · +1.5%/-2.5% | $104.28 | +4.28% | 51 | 37 | Holding LTC/USD (-1.33%) |
 | C70 | Strength (within 1.5% of 24h high) · +1.5%/-4.0% | $108.54 | +8.54% | 39 | 32 | Holding LTC/USD (-1.58%) |
