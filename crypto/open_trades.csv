@@ -1,7 +1,7 @@
 Account,Strategy,Coin,Bought,$ in,Value now (after fee),Change,Why bought
-C05,Momentum 0.15% · +1.5%/-2.5%,AVAX/USD,2026-12-26 02:21 PM,99.52,98.38,-1.15%,"trigger met - momentum: +0.27% in 15 min (trigger 0.15%, skipped above 0.5%), above its 1h average"
-C07,Momentum 0.15% · +1.5%/-4.0%,XRP/USD,2026-12-26 02:22 PM,99.92,99.05,-0.87%,"trigger met - momentum: +0.28% in 15 min (trigger 0.15%, skipped above 0.5%), above its 1h average"
-C42,AVAX only · Momentum 0.15% · +1.5%/-2.5%,AVAX/USD,2026-12-26 02:21 PM,99.49,98.38,-1.12%,"trigger met - momentum: +0.27% in 15 min (trigger 0.15%, skipped above 0.5%), above its 1h average"
-C46,AVAX+DOT only · Momentum 0.15% · +1.5%/-2.5%,AVAX/USD,2026-12-26 02:21 PM,99.53,98.38,-1.15%,"trigger met - momentum: +0.27% in 15 min (trigger 0.15%, skipped above 0.5%), above its 1h average"
-C52,AVAX only · Momentum 0.15% · +1.5%/-2.0%,AVAX/USD,2026-12-26 02:21 PM,81.09,80.15,-1.15%,"trigger met - momentum: +0.27% in 15 min (trigger 0.15%, skipped above 0.5%), above its 1h average"
-C54,AVAX+DOT only · Momentum 0.15% · +1.5%/-2.0%,AVAX/USD,2026-12-26 02:21 PM,1.49,1.48,-1.12%,"trigger met - momentum: +0.27% in 15 min (trigger 0.15%, skipped above 0.5%), above its 1h average"
+C05,Momentum 0.15% · +1.5%/-2.5%,AVAX/USD,2026-12-26 02:21 PM,99.52,98.65,-0.88%,"trigger met - momentum: +0.27% in 15 min (trigger 0.15%, skipped above 0.5%), above its 1h average"
+C07,Momentum 0.15% · +1.5%/-4.0%,XRP/USD,2026-12-26 02:22 PM,99.92,98.45,-1.47%,"trigger met - momentum: +0.28% in 15 min (trigger 0.15%, skipped above 0.5%), above its 1h average"
+C42,AVAX only · Momentum 0.15% · +1.5%/-2.5%,AVAX/USD,2026-12-26 02:21 PM,99.49,98.65,-0.85%,"trigger met - momentum: +0.27% in 15 min (trigger 0.15%, skipped above 0.5%), above its 1h average"
+C46,AVAX+DOT only · Momentum 0.15% · +1.5%/-2.5%,AVAX/USD,2026-12-26 02:21 PM,99.53,98.65,-0.88%,"trigger met - momentum: +0.27% in 15 min (trigger 0.15%, skipped above 0.5%), above its 1h average"
+C52,AVAX only · Momentum 0.15% · +1.5%/-2.0%,AVAX/USD,2026-12-26 02:21 PM,81.09,80.37,-0.88%,"trigger met - momentum: +0.27% in 15 min (trigger 0.15%, skipped above 0.5%), above its 1h average"
+C54,AVAX+DOT only · Momentum 0.15% · +1.5%/-2.0%,AVAX/USD,2026-12-26 02:21 PM,1.49,1.48,-0.85%,"trigger met - momentum: +0.27% in 15 min (trigger 0.15%, skipped above 0.5%), above its 1h average"
