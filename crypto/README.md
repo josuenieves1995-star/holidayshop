@@ -1,6 +1,6 @@
-# Crypto $100 accounts - updated Sun Dec 27, 12:13 AM ET
+# Crypto $100 accounts - updated Sun Dec 27, 01:14 AM ET
 
-All 72 crypto accounts: **$7,537.03** (+337.03, +4.68%) | 7111 plays finished
+All 72 crypto accounts: **$7,537.50** (+337.50, +4.69%) | 7111 plays finished
 
 | Account | Rule | Balance | Gain | Plays | Wins | Now |
 |---|---|---|---|---|---|---|
@@ -10,7 +10,7 @@ All 72 crypto accounts: **$7,537.03** (+337.03, +4.68%) | 7111 plays finished
 | C04 | Momentum 0.30% · +0.8%/-3.0% | $77.14 | -22.86% | 160 | 123 | Waiting for a signal |
 | C05 | Momentum 0.15% · +1.5%/-2.5% | $100.25 | +0.25% | 151 | 92 | Holding AVAX/USD (-1.22%) |
 | C06 | Momentum 0.30% · +1.5%/-2.5% | $85.49 | -14.51% | 132 | 75 | Waiting for a signal |
-| C07 | Momentum 0.15% · +1.5%/-4.0% | $130.05 | +30.05% | 112 | 81 | Holding XRP/USD (-1.40%) |
+| C07 | Momentum 0.15% · +1.5%/-4.0% | $130.52 | +30.52% | 112 | 81 | Holding XRP/USD (-0.93%) |
 | C08 | Momentum 0.30% · +1.5%/-4.0% | $114.89 | +14.89% | 86 | 61 | Waiting for a signal | fresh $100 start 2026-11-11 after a bookkeeping bug |
 | C09 | Dip RSI<25 · +0.8%/-2.0% | $75.02 | -24.98% | 164 | 114 | Waiting for a signal |
 | C10 | Dip RSI<30 · +0.8%/-2.0% | $75.56 | -24.44% | 188 | 129 | Waiting for a signal |
