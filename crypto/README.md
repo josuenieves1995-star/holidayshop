@@ -1,6 +1,6 @@
-# Crypto $100 accounts - updated Sat Dec 26, 06:13 PM ET
+# Crypto $100 accounts - updated Sat Dec 26, 07:14 PM ET
 
-All 72 crypto accounts: **$7,535.63** (+335.63, +4.66%) | 7110 plays finished
+All 72 crypto accounts: **$7,536.20** (+336.20, +4.67%) | 7110 plays finished
 
 | Account | Rule | Balance | Gain | Plays | Wins | Now |
 |---|---|---|---|---|---|---|
@@ -10,7 +10,7 @@ All 72 crypto accounts: **$7,535.63** (+335.63, +4.66%) | 7110 plays finished
 | C04 | Momentum 0.30% · +0.8%/-3.0% | $77.14 | -22.86% | 160 | 123 | Waiting for a signal |
 | C05 | Momentum 0.15% · +1.5%/-2.5% | $100.33 | +0.33% | 151 | 92 | Holding AVAX/USD (-1.15%) |
 | C06 | Momentum 0.30% · +1.5%/-2.5% | $85.49 | -14.51% | 132 | 75 | Waiting for a signal |
-| C07 | Momentum 0.15% · +1.5%/-4.0% | $130.40 | +30.40% | 112 | 81 | Holding XRP/USD (-1.05%) |
+| C07 | Momentum 0.15% · +1.5%/-4.0% | $130.69 | +30.69% | 112 | 81 | Holding XRP/USD (-0.76%) |
 | C08 | Momentum 0.30% · +1.5%/-4.0% | $114.89 | +14.89% | 86 | 61 | Waiting for a signal | fresh $100 start 2026-11-11 after a bookkeeping bug |
 | C09 | Dip RSI<25 · +0.8%/-2.0% | $75.02 | -24.98% | 164 | 114 | Waiting for a signal |
 | C10 | Dip RSI<30 · +0.8%/-2.0% | $75.56 | -24.44% | 188 | 129 | Waiting for a signal |
@@ -31,7 +31,7 @@ All 72 crypto accounts: **$7,535.63** (+335.63, +4.66%) | 7110 plays finished
 | C25 | Follow #1 best | $125.72 | +25.72% | 151 | 111 | Waiting for a signal |
 | C26 | Follow #2 best | $113.48 | +13.48% | 119 | 91 | Waiting for a signal | fresh $100 start 2026-11-13 after a bookkeeping bug |
 | C27 | Follow #3 best | $93.27 | -6.73% | 141 | 96 | Waiting for a signal |
-| C28 | Follow #4 best | $108.99 | +8.99% | 173 | 127 | Holding XRP/USD (-1.95%) |
+| C28 | Follow #4 best | $109.28 | +9.28% | 173 | 127 | Holding XRP/USD (-1.67%) |
 | C29 | Follow #5 best | $122.20 | +22.20% | 196 | 151 | Waiting for a signal |
 | C30 | Follow #6 best | $126.22 | +26.22% | 184 | 140 | Waiting for a signal |
 | C31 | DOT only · Dip RSI<35 · +0.8%/-2.0% | $136.36 | +36.36% | 95 | 84 | Waiting for a signal |
