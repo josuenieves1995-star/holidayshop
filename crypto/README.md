@@ -1,16 +1,16 @@
-# Crypto $100 accounts - updated Sun Dec 27, 03:14 AM ET
+# Crypto $100 accounts - updated Sun Dec 27, 04:14 AM ET
 
-All 72 crypto accounts: **$7,547.61** (+347.61, +4.83%) | 7115 plays finished
+All 72 crypto accounts: **$7,538.02** (+338.02, +4.69%) | 7115 plays finished
 
 | Account | Rule | Balance | Gain | Plays | Wins | Now |
 |---|---|---|---|---|---|---|
-| C01 | Momentum 0.15% · +0.8%/-2.0% | $116.34 | +16.34% | 205 | 152 | Waiting for a signal |
+| C01 | Momentum 0.15% · +0.8%/-2.0% | $115.55 | +15.55% | 205 | 152 | Holding XRP/USD (-0.79%) |
 | C02 | Momentum 0.30% · +0.8%/-2.0% | $88.49 | -11.51% | 207 | 147 | Waiting for a signal |
-| C03 | Momentum 0.15% · +0.8%/-3.0% | $106.72 | +6.72% | 188 | 147 | Waiting for a signal |
+| C03 | Momentum 0.15% · +0.8%/-3.0% | $105.86 | +5.86% | 188 | 147 | Holding XRP/USD (-0.86%) |
 | C04 | Momentum 0.30% · +0.8%/-3.0% | $77.14 | -22.86% | 160 | 123 | Waiting for a signal |
-| C05 | Momentum 0.15% · +1.5%/-2.5% | $102.78 | +2.78% | 152 | 93 | Waiting for a signal |
+| C05 | Momentum 0.15% · +1.5%/-2.5% | $102.00 | +2.00% | 152 | 93 | Holding XRP/USD (-0.79%) |
 | C06 | Momentum 0.30% · +1.5%/-2.5% | $85.49 | -14.51% | 132 | 75 | Waiting for a signal |
-| C07 | Momentum 0.15% · +1.5%/-4.0% | $130.47 | +30.47% | 112 | 81 | Holding XRP/USD (-0.98%) |
+| C07 | Momentum 0.15% · +1.5%/-4.0% | $130.75 | +30.75% | 112 | 81 | Holding XRP/USD (-0.70%) |
 | C08 | Momentum 0.30% · +1.5%/-4.0% | $114.89 | +14.89% | 86 | 61 | Waiting for a signal | fresh $100 start 2026-11-11 after a bookkeeping bug |
 | C09 | Dip RSI<25 · +0.8%/-2.0% | $75.02 | -24.98% | 164 | 114 | Waiting for a signal |
 | C10 | Dip RSI<30 · +0.8%/-2.0% | $75.56 | -24.44% | 188 | 129 | Waiting for a signal |
@@ -65,17 +65,17 @@ All 72 crypto accounts: **$7,547.61** (+347.61, +4.83%) | 7115 plays finished
 | C59 | Follow #5 best win rate | $165.22 | +65.22% | 9 | 5 | Waiting for a signal | fresh $100 start 2026-12-22 after a bookkeeping bug |
 | C60 | Follow #6 best win rate | $101.50 | +1.50% | 10 | 10 | Waiting for a signal | fresh $100 start 2026-12-22 after a bookkeeping bug |
 | C61 | Strength (within 1.5% of 24h high) · +0.8%/-2.0% | $130.06 | +30.06% | 124 | 106 | Waiting for a signal |
-| C62 | Strength (within 2.5% of 24h high) · +0.8%/-2.0% | $66.44 | -33.56% | 119 | 99 | Waiting for a signal |
-| C63 | Strength (within 4.0% of 24h high) · +0.8%/-2.0% | $48.39 | -51.61% | 107 | 87 | Waiting for a signal |
-| C64 | Strength (within 1.5% of 24h high) · +0.8%/-3.0% | $127.45 | +27.45% | 105 | 90 | Waiting for a signal |
-| C65 | Strength (within 2.5% of 24h high) · +0.8%/-3.0% | $129.66 | +29.66% | 98 | 88 | Waiting for a signal |
-| C66 | Strength (within 4.0% of 24h high) · +0.8%/-3.0% | $119.21 | +19.21% | 86 | 77 | Waiting for a signal |
-| C67 | Strength (within 1.5% of 24h high) · +1.5%/-2.5% | $124.58 | +24.58% | 54 | 37 | Waiting for a signal |
-| C68 | Strength (within 2.5% of 24h high) · +1.5%/-2.5% | $103.39 | +3.39% | 59 | 41 | Waiting for a signal |
-| C69 | Strength (within 4.0% of 24h high) · +1.5%/-2.5% | $100.56 | +0.56% | 53 | 37 | Waiting for a signal |
-| C70 | Strength (within 1.5% of 24h high) · +1.5%/-4.0% | $107.62 | +7.62% | 40 | 32 | Waiting for a signal |
-| C71 | Strength (within 2.5% of 24h high) · +1.5%/-4.0% | $102.30 | +2.30% | 42 | 32 | Waiting for a signal |
-| C72 | Strength (within 4.0% of 24h high) · +1.5%/-4.0% | $109.09 | +9.09% | 38 | 32 | Waiting for a signal |
+| C62 | Strength (within 2.5% of 24h high) · +0.8%/-2.0% | $65.88 | -34.12% | 119 | 99 | Holding XRP/USD (-0.84%) |
+| C63 | Strength (within 4.0% of 24h high) · +0.8%/-2.0% | $47.97 | -52.03% | 107 | 87 | Holding XRP/USD (-0.86%) |
+| C64 | Strength (within 1.5% of 24h high) · +0.8%/-3.0% | $126.63 | +26.63% | 105 | 90 | Holding XRP/USD (-0.82%) |
+| C65 | Strength (within 2.5% of 24h high) · +0.8%/-3.0% | $128.87 | +28.87% | 98 | 88 | Holding XRP/USD (-0.80%) |
+| C66 | Strength (within 4.0% of 24h high) · +0.8%/-3.0% | $118.44 | +18.44% | 86 | 77 | Holding XRP/USD (-0.77%) |
+| C67 | Strength (within 1.5% of 24h high) · +1.5%/-2.5% | $123.84 | +23.84% | 54 | 37 | Holding XRP/USD (-0.74%) |
+| C68 | Strength (within 2.5% of 24h high) · +1.5%/-2.5% | $102.68 | +2.68% | 59 | 41 | Holding XRP/USD (-0.72%) |
+| C69 | Strength (within 4.0% of 24h high) · +1.5%/-2.5% | $99.84 | -0.16% | 53 | 37 | Holding XRP/USD (-0.72%) |
+| C70 | Strength (within 1.5% of 24h high) · +1.5%/-4.0% | $106.96 | +6.96% | 40 | 32 | Holding XRP/USD (-0.66%) |
+| C71 | Strength (within 2.5% of 24h high) · +1.5%/-4.0% | $101.69 | +1.69% | 42 | 32 | Holding XRP/USD (-0.62%) |
+| C72 | Strength (within 4.0% of 24h high) · +1.5%/-4.0% | $108.47 | +8.47% | 38 | 32 | Holding XRP/USD (-0.62%) |
 
 **Latest plays:**
 - C52 AVAX/USD: +1.50% ($+1.22), sold 02:13 AM ET by its take profit
