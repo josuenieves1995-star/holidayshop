@@ -1,7 +1,2 @@
 Account,Strategy,Coin,Bought,$ in,Value now (after fee),Change,Why bought
-C05,Momentum 0.15% · +1.5%/-2.5%,AVAX/USD,2026-12-26 02:21 PM,99.52,98.31,-1.22%,"trigger met - momentum: +0.27% in 15 min (trigger 0.15%, skipped above 0.5%), above its 1h average"
-C07,Momentum 0.15% · +1.5%/-4.0%,XRP/USD,2026-12-26 02:22 PM,99.92,98.98,-0.93%,"trigger met - momentum: +0.28% in 15 min (trigger 0.15%, skipped above 0.5%), above its 1h average"
-C42,AVAX only · Momentum 0.15% · +1.5%/-2.5%,AVAX/USD,2026-12-26 02:21 PM,99.49,98.31,-1.19%,"trigger met - momentum: +0.27% in 15 min (trigger 0.15%, skipped above 0.5%), above its 1h average"
-C46,AVAX+DOT only · Momentum 0.15% · +1.5%/-2.5%,AVAX/USD,2026-12-26 02:21 PM,99.53,98.31,-1.23%,"trigger met - momentum: +0.27% in 15 min (trigger 0.15%, skipped above 0.5%), above its 1h average"
-C52,AVAX only · Momentum 0.15% · +1.5%/-2.0%,AVAX/USD,2026-12-26 02:21 PM,81.09,80.09,-1.23%,"trigger met - momentum: +0.27% in 15 min (trigger 0.15%, skipped above 0.5%), above its 1h average"
-C54,AVAX+DOT only · Momentum 0.15% · +1.5%/-2.0%,AVAX/USD,2026-12-26 02:21 PM,1.49,1.48,-1.19%,"trigger met - momentum: +0.27% in 15 min (trigger 0.15%, skipped above 0.5%), above its 1h average"
+C07,Momentum 0.15% · +1.5%/-4.0%,XRP/USD,2026-12-26 02:22 PM,99.92,99.41,-0.51%,"trigger met - momentum: +0.28% in 15 min (trigger 0.15%, skipped above 0.5%), above its 1h average"
