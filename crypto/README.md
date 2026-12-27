@@ -1,6 +1,6 @@
-# Crypto $100 accounts - updated Sat Dec 26, 11:13 PM ET
+# Crypto $100 accounts - updated Sun Dec 27, 12:13 AM ET
 
-All 72 crypto accounts: **$7,538.37** (+338.37, +4.70%) | 7111 plays finished
+All 72 crypto accounts: **$7,537.03** (+337.03, +4.68%) | 7111 plays finished
 
 | Account | Rule | Balance | Gain | Plays | Wins | Now |
 |---|---|---|---|---|---|---|
@@ -8,9 +8,9 @@ All 72 crypto accounts: **$7,538.37** (+338.37, +4.70%) | 7111 plays finished
 | C02 | Momentum 0.30% · +0.8%/-2.0% | $88.49 | -11.51% | 207 | 147 | Waiting for a signal |
 | C03 | Momentum 0.15% · +0.8%/-3.0% | $106.72 | +6.72% | 188 | 147 | Waiting for a signal |
 | C04 | Momentum 0.30% · +0.8%/-3.0% | $77.14 | -22.86% | 160 | 123 | Waiting for a signal |
-| C05 | Momentum 0.15% · +1.5%/-2.5% | $100.60 | +0.60% | 151 | 92 | Holding AVAX/USD (-0.88%) |
+| C05 | Momentum 0.15% · +1.5%/-2.5% | $100.25 | +0.25% | 151 | 92 | Holding AVAX/USD (-1.22%) |
 | C06 | Momentum 0.30% · +1.5%/-2.5% | $85.49 | -14.51% | 132 | 75 | Waiting for a signal |
-| C07 | Momentum 0.15% · +1.5%/-4.0% | $130.07 | +30.07% | 112 | 81 | Holding XRP/USD (-1.39%) |
+| C07 | Momentum 0.15% · +1.5%/-4.0% | $130.05 | +30.05% | 112 | 81 | Holding XRP/USD (-1.40%) |
 | C08 | Momentum 0.30% · +1.5%/-4.0% | $114.89 | +14.89% | 86 | 61 | Waiting for a signal | fresh $100 start 2026-11-11 after a bookkeeping bug |
 | C09 | Dip RSI<25 · +0.8%/-2.0% | $75.02 | -24.98% | 164 | 114 | Waiting for a signal |
 | C10 | Dip RSI<30 · +0.8%/-2.0% | $75.56 | -24.44% | 188 | 129 | Waiting for a signal |
@@ -45,19 +45,19 @@ All 72 crypto accounts: **$7,538.37** (+338.37, +4.70%) | 7111 plays finished
 | C39 | AVAX only · Dip RSI<35 · +0.8%/-2.0% | $97.98 | -2.02% | 6 | 4 | Waiting for a signal | fresh $100 start 2026-12-22 after a bookkeeping bug |
 | C40 | AVAX only · Dip RSI<35 · +1.5%/-2.5% | $120.52 | +20.52% | 46 | 38 | Waiting for a signal |
 | C41 | AVAX only · Momentum 0.15% · +0.8%/-2.0% | $148.58 | +48.58% | 105 | 95 | Waiting for a signal |
-| C42 | AVAX only · Momentum 0.15% · +1.5%/-2.5% | $118.72 | +18.72% | 51 | 39 | Holding AVAX/USD (-0.85%) |
+| C42 | AVAX only · Momentum 0.15% · +1.5%/-2.5% | $118.38 | +18.38% | 51 | 39 | Holding AVAX/USD (-1.19%) |
 | C43 | AVAX+DOT only · Dip RSI<35 · +0.8%/-2.0% | $94.25 | -5.75% | 46 | 36 | Waiting for a signal |
 | C44 | AVAX+DOT only · Dip RSI<35 · +1.5%/-2.5% | $91.97 | -8.03% | 23 | 16 | Waiting for a signal |
 | C45 | AVAX+DOT only · Momentum 0.15% · +0.8%/-2.0% | $149.23 | +49.23% | 138 | 128 | Waiting for a signal |
-| C46 | AVAX+DOT only · Momentum 0.15% · +1.5%/-2.5% | $130.95 | +30.95% | 53 | 43 | Holding AVAX/USD (-0.88%) |
+| C46 | AVAX+DOT only · Momentum 0.15% · +1.5%/-2.5% | $130.61 | +30.61% | 53 | 43 | Holding AVAX/USD (-1.23%) |
 | C47 | DOT only · Momentum 0.15% · +1.0%/-2.0% | $99.31 | -0.69% | 21 | 16 | Waiting for a signal | fresh $100 start 2026-12-22 after a bookkeeping bug |
 | C48 | DOT only · Momentum 0.15% · +1.5%/-2.0% | $95.91 | -4.09% | 14 | 9 | Waiting for a signal | fresh $100 start 2026-12-22 after a bookkeeping bug |
 | C49 | LTC only · Momentum 0.15% · +1.0%/-2.0% | $106.09 | +6.09% | 87 | 59 | Waiting for a signal |
 | C50 | LTC only · Momentum 0.15% · +1.5%/-2.0% | $90.69 | -9.31% | 85 | 48 | Waiting for a signal |
 | C51 | AVAX only · Momentum 0.15% · +1.0%/-2.0% | $53.13 | -46.87% | 58 | 40 | Waiting for a signal |
-| C52 | AVAX only · Momentum 0.15% · +1.5%/-2.0% | $80.76 | -19.24% | 60 | 35 | Holding AVAX/USD (-0.88%) |
+| C52 | AVAX only · Momentum 0.15% · +1.5%/-2.0% | $80.48 | -19.52% | 60 | 35 | Holding AVAX/USD (-1.23%) |
 | C53 | AVAX+DOT only · Momentum 0.15% · +1.0%/-2.0% | $136.55 | +36.55% | 89 | 73 | Waiting for a signal |
-| C54 | AVAX+DOT only · Momentum 0.15% · +1.5%/-2.0% | $112.12 | +12.12% | 69 | 48 | Holding AVAX/USD (-0.85%) |
+| C54 | AVAX+DOT only · Momentum 0.15% · +1.5%/-2.0% | $112.11 | +12.11% | 69 | 48 | Holding AVAX/USD (-1.19%) |
 | C55 | Follow #1 best win rate | $106.96 | +6.96% | 60 | 44 | Waiting for a signal |
 | C56 | Follow #2 best win rate | $112.69 | +12.69% | 73 | 59 | Waiting for a signal |
 | C57 | Follow #3 best win rate | $98.94 | -1.06% | 62 | 50 | Waiting for a signal |
