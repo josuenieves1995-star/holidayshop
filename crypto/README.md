@@ -1,6 +1,6 @@
-# Crypto $100 accounts - updated Mon Dec 28, 12:13 AM ET
+# Crypto $100 accounts - updated Mon Dec 28, 01:13 AM ET
 
-All 72 crypto accounts: **$7,407.57** (+207.57, +2.88%) | 7239 plays finished
+All 72 crypto accounts: **$7,408.15** (+208.15, +2.89%) | 7239 plays finished
 
 | Account | Rule | Balance | Gain | Plays | Wins | Now |
 |---|---|---|---|---|---|---|
@@ -9,8 +9,8 @@ All 72 crypto accounts: **$7,407.57** (+207.57, +2.88%) | 7239 plays finished
 | C03 | Momentum 0.15% · +0.8%/-3.0% | $105.74 | +5.74% | 192 | 150 | Waiting for a signal |
 | C04 | Momentum 0.30% · +0.8%/-3.0% | $75.57 | -24.43% | 163 | 125 | Waiting for a signal |
 | C05 | Momentum 0.15% · +1.5%/-2.5% | $99.30 | -0.70% | 154 | 94 | Holding LTC/USD (-1.17%) |
-| C06 | Momentum 0.30% · +1.5%/-2.5% | $82.14 | -17.86% | 134 | 76 | Holding XRP/USD (-1.91%) |
-| C07 | Momentum 0.15% · +1.5%/-4.0% | $126.75 | +26.75% | 113 | 81 | Holding DOT/USD (-3.71%) |
+| C06 | Momentum 0.30% · +1.5%/-2.5% | $82.06 | -17.94% | 134 | 76 | Holding XRP/USD (-2.00%) |
+| C07 | Momentum 0.15% · +1.5%/-4.0% | $126.87 | +26.87% | 113 | 81 | Holding DOT/USD (-3.60%) |
 | C08 | Momentum 0.30% · +1.5%/-4.0% | $110.75 | +10.75% | 87 | 61 | Waiting for a signal | fresh $100 start 2026-11-11 after a bookkeeping bug |
 | C09 | Dip RSI<25 · +0.8%/-2.0% | $76.21 | -23.79% | 166 | 116 | Waiting for a signal |
 | C10 | Dip RSI<30 · +0.8%/-2.0% | $76.76 | -23.24% | 190 | 131 | Waiting for a signal |
@@ -26,17 +26,17 @@ All 72 crypto accounts: **$7,407.57** (+207.57, +2.88%) | 7239 plays finished
 | C20 | Dip RSI<40 · +1.5%/-2.5% | $86.64 | -13.36% | 139 | 81 | Waiting for a signal |
 | C21 | Dip RSI<25 · +1.5%/-4.0% | $56.37 | -43.63% | 74 | 41 | Waiting for a signal |
 | C22 | Dip RSI<30 · +1.5%/-4.0% | $89.91 | -10.09% | 90 | 61 | Holding LTC/USD (-2.08%) |
-| C23 | Dip RSI<35 · +1.5%/-4.0% | $82.30 | -17.70% | 93 | 58 | Holding DOT/USD (-3.35%) |
-| C24 | Dip RSI<40 · +1.5%/-4.0% | $96.27 | -3.73% | 106 | 72 | Holding DOT/USD (-3.58%) |
+| C23 | Dip RSI<35 · +1.5%/-4.0% | $82.39 | -17.61% | 93 | 58 | Holding DOT/USD (-3.24%) |
+| C24 | Dip RSI<40 · +1.5%/-4.0% | $96.38 | -3.62% | 106 | 72 | Holding DOT/USD (-3.47%) |
 | C25 | Follow #1 best | $124.06 | +24.06% | 153 | 112 | Waiting for a signal |
 | C26 | Follow #2 best | $111.05 | +11.05% | 119 | 91 | Holding LTC/USD (-2.45%) | fresh $100 start 2026-11-13 after a bookkeeping bug |
 | C27 | Follow #3 best | $92.10 | -7.90% | 143 | 97 | Waiting for a signal |
-| C28 | Follow #4 best | $104.96 | +4.96% | 174 | 127 | Holding DOT/USD (-3.51%) |
+| C28 | Follow #4 best | $105.07 | +5.07% | 174 | 127 | Holding DOT/USD (-3.40%) |
 | C29 | Follow #5 best | $117.29 | +17.29% | 197 | 151 | Waiting for a signal |
-| C30 | Follow #6 best | $122.88 | +22.88% | 184 | 140 | Holding DOT/USD (-3.35%) |
+| C30 | Follow #6 best | $122.99 | +22.99% | 184 | 140 | Holding DOT/USD (-3.24%) |
 | C31 | DOT only · Dip RSI<35 · +0.8%/-2.0% | $140.39 | +40.39% | 101 | 90 | Waiting for a signal |
 | C32 | DOT only · Dip RSI<35 · +1.5%/-2.5% | $101.01 | +1.01% | 38 | 27 | Waiting for a signal |
-| C33 | DOT only · Momentum 0.15% · +0.8%/-2.0% | $200.85 | +100.85% | 167 | 157 | Holding DOT/USD (-3.60%) |
+| C33 | DOT only · Momentum 0.15% · +0.8%/-2.0% | $200.85 | +100.85% | 167 | 157 | Holding DOT/USD (-3.49%) |
 | C34 | DOT only · Momentum 0.15% · +1.5%/-2.5% | $162.85 | +62.85% | 85 | 72 | Waiting for a signal |
 | C35 | LTC only · Dip RSI<35 · +0.8%/-2.0% | $93.11 | -6.89% | 29 | 20 | Waiting for a signal |
 | C36 | LTC only · Dip RSI<35 · +1.5%/-2.5% | $108.95 | +8.95% | 22 | 17 | Holding LTC/USD (-2.43%) |
@@ -63,7 +63,7 @@ All 72 crypto accounts: **$7,407.57** (+207.57, +2.88%) | 7239 plays finished
 | C57 | Follow #3 best win rate | $99.55 | -0.45% | 64 | 51 | Waiting for a signal |
 | C58 | Follow #4 best win rate | $111.94 | +11.94% | 66 | 56 | Waiting for a signal |
 | C59 | Follow #5 best win rate | $162.44 | +62.44% | 11 | 6 | Waiting for a signal | fresh $100 start 2026-12-22 after a bookkeeping bug |
-| C60 | Follow #6 best win rate | $95.04 | -4.96% | 10 | 10 | Holding DOT/USD (-3.49%) | fresh $100 start 2026-12-22 after a bookkeeping bug |
+| C60 | Follow #6 best win rate | $95.15 | -4.85% | 10 | 10 | Holding DOT/USD (-3.38%) | fresh $100 start 2026-12-22 after a bookkeeping bug |
 | C61 | Strength (within 1.5% of 24h high) · +0.8%/-2.0% | $126.90 | +26.90% | 126 | 107 | Waiting for a signal |
 | C62 | Strength (within 2.5% of 24h high) · +0.8%/-2.0% | $65.94 | -34.06% | 123 | 102 | Waiting for a signal |
 | C63 | Strength (within 4.0% of 24h high) · +0.8%/-2.0% | $47.91 | -52.09% | 111 | 90 | Waiting for a signal |
