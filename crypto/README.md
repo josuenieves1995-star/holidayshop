@@ -1,6 +1,6 @@
-# Crypto $100 accounts - updated Mon Dec 28, 03:13 AM ET
+# Crypto $100 accounts - updated Mon Dec 28, 04:13 AM ET
 
-All 72 crypto accounts: **$7,386.86** (+186.86, +2.60%) | 7253 plays finished
+All 72 crypto accounts: **$7,383.88** (+183.88, +2.55%) | 7255 plays finished
 
 | Account | Rule | Balance | Gain | Plays | Wins | Now |
 |---|---|---|---|---|---|---|
@@ -8,7 +8,7 @@ All 72 crypto accounts: **$7,386.86** (+186.86, +2.60%) | 7253 plays finished
 | C02 | Momentum 0.30% · +0.8%/-2.0% | $87.02 | -12.98% | 210 | 149 | Waiting for a signal |
 | C03 | Momentum 0.15% · +0.8%/-3.0% | $105.74 | +5.74% | 192 | 150 | Waiting for a signal |
 | C04 | Momentum 0.30% · +0.8%/-3.0% | $75.57 | -24.43% | 163 | 125 | Waiting for a signal |
-| C05 | Momentum 0.15% · +1.5%/-2.5% | $98.06 | -1.94% | 154 | 94 | Holding LTC/USD (-2.43%) |
+| C05 | Momentum 0.15% · +1.5%/-2.5% | $96.51 | -3.49% | 155 | 94 | Waiting for a signal |
 | C06 | Momentum 0.30% · +1.5%/-2.5% | $80.49 | -19.51% | 135 | 76 | Waiting for a signal |
 | C07 | Momentum 0.15% · +1.5%/-4.0% | $124.95 | +24.95% | 114 | 81 | Waiting for a signal |
 | C08 | Momentum 0.30% · +1.5%/-4.0% | $110.75 | +10.75% | 87 | 61 | Waiting for a signal | fresh $100 start 2026-11-11 after a bookkeeping bug |
@@ -25,7 +25,7 @@ All 72 crypto accounts: **$7,386.86** (+186.86, +2.60%) | 7253 plays finished
 | C19 | Dip RSI<35 · +1.5%/-2.5% | $59.32 | -40.68% | 148 | 78 | Waiting for a signal |
 | C20 | Dip RSI<40 · +1.5%/-2.5% | $86.64 | -13.36% | 139 | 81 | Waiting for a signal |
 | C21 | Dip RSI<25 · +1.5%/-4.0% | $56.37 | -43.63% | 74 | 41 | Waiting for a signal |
-| C22 | Dip RSI<30 · +1.5%/-4.0% | $88.78 | -11.22% | 90 | 61 | Holding LTC/USD (-3.33%) |
+| C22 | Dip RSI<30 · +1.5%/-4.0% | $87.35 | -12.65% | 91 | 61 | Waiting for a signal |
 | C23 | Dip RSI<35 · +1.5%/-4.0% | $80.94 | -19.06% | 94 | 58 | Waiting for a signal |
 | C24 | Dip RSI<40 · +1.5%/-4.0% | $94.49 | -5.51% | 107 | 72 | Waiting for a signal |
 | C25 | Follow #1 best | $124.06 | +24.06% | 153 | 112 | Waiting for a signal |
@@ -78,6 +78,8 @@ All 72 crypto accounts: **$7,386.86** (+186.86, +2.60%) | 7253 plays finished
 | C72 | Strength (within 4.0% of 24h high) · +1.5%/-4.0% | $104.99 | +4.99% | 39 | 32 | Waiting for a signal |
 
 **Latest plays:**
+- C05 LTC/USD: -4.02% ($-3.93), sold 03:22 AM ET
+- C22 LTC/USD: -4.91% ($-4.44), sold 03:22 AM ET
 - C06 XRP/USD: -3.89% ($-3.25), sold 02:22 AM ET
 - C07 DOT/USD: -5.51% ($-5.51), sold 02:10 AM ET
 - C30 DOT/USD: -4.99% ($-4.97), sold 02:10 AM ET
@@ -86,8 +88,6 @@ All 72 crypto accounts: **$7,386.86** (+186.86, +2.60%) | 7253 plays finished
 - C28 DOT/USD: -5.13% ($-5.12), sold 02:10 AM ET
 - C60 DOT/USD: -5.93% ($-5.91), sold 02:10 AM ET
 - C56 LTC/USD: -4.00% ($-3.96), sold 02:03 AM ET
-- C15 LTC/USD: -4.00% ($-2.91), sold 02:03 AM ET
-- C18 LTC/USD: -2.87% ($-1.71), sold 01:44 AM ET
 
 **Best accounts so far** (3+ plays):
 - C36 LTC only · Dip RSI<35 · +1.5%/-2.5%: +0.93% avg, 20 plays, 85% wins
@@ -111,17 +111,17 @@ All 72 crypto accounts: **$7,386.86** (+186.86, +2.60%) | 7253 plays finished
 - C60 Follow #6 best win rate: copying C36 (LTC only · Dip RSI<35 · +1.5%/-2.5%): #6 best by win rate, +0.93% avg over 20 plays, 85% wins
 
 **What's working** (plays since 2026-11-13):
-- Trigger met: 9288 plays, 80% wins, +0.44% avg
+- Trigger met: 9290 plays, 80% wins, +0.44% avg
 - Trigger not met (closest coin): 1429 plays, 74% wins, -0.03% avg
 - Stop -1.0%: 228 plays, 50% wins, -0.27% avg
 - Stop -1.5%: 214 plays, 30% wins, -0.29% avg
 - Stop -2.0%: 5652 plays, 78% wins, +0.35% avg
-- Stop -2.5%: 2213 plays, 83% wins, +0.70% avg
+- Stop -2.5%: 2214 plays, 83% wins, +0.70% avg
 - Stop -3.0%: 1520 plays, 86% wins, +0.23% avg
-- Stop -4.0%: 861 plays, 79% wins, +0.30% avg
+- Stop -4.0%: 862 plays, 79% wins, +0.29% avg
 - Coin specialists (C31-C54): 4951 plays, 80% wins, +0.57% avg
-- Momentum: 5729 plays, 80% wins, +0.55% avg
-- Dip: 3211 plays, 73% wins, +0.03% avg
+- Momentum: 5730 plays, 80% wins, +0.55% avg
+- Dip: 3212 plays, 73% wins, +0.03% avg
 - Strength: 1777 plays, 87% wins, +0.45% avg
 Every play with why it bought and sold: trades.csv in the crypto folder of the trading-data branch.
 

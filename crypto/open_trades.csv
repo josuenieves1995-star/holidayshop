@@ -1,3 +1,1 @@
 Account,Strategy,Coin,Bought,$ in,Value now (after fee),Change,Why bought
-C05,Momentum 0.15% · +1.5%/-2.5%,LTC/USD,2026-12-27 08:05 PM,97.71,95.34,-2.43%,"trigger met - momentum: +0.23% in 15 min (trigger 0.15%, skipped above 0.5%), above its 1h average"
-C22,Dip RSI<30 · +1.5%/-4.0%,LTC/USD,2026-12-27 03:52 PM,90.53,87.51,-3.33%,"trigger met - dip: 5-minute RSI 29 (trigger <30), -0.70% in 15 min"
