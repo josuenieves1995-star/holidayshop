@@ -33,11 +33,11 @@ Rank,Strategy,Rules,Account,Group return,Finished trades,Win rate,Avg gain per t
 32,Follow #5 best,"copies the #5 best account by average return (its trigger, take profit and stop)",C29,+17.29%,158,80%,+0.16%,126,22.72,,YES - profitable after fees
 33,AVAX+DOT only · Momentum 0.15% · +1.5%/-2.0%,"buys when up 0.15%+ in 15 min, above its 1h average (only AVAX, DOT); take profit +1.5%, stop -2.0% (after fees); take profit waits at Alpaca",C54,+7.66%,70,69%,+0.16%,47,14.21,,YES - profitable after fees
 34,Follow #2 best win rate,"copies the #2 best account by win rate (its trigger, take profit and stop)",C56,+9.10%,75,80%,+0.16%,60,8.12,,YES - profitable after fees
-35,Momentum 0.30% · +1.5%/-2.5%,"buys when up 0.30%+ in 15 min, above its 1h average; take profit +1.5%, stop -2.5% (after fees); take profit waits at Alpaca",C06,-17.92%,96,68%,+0.13%,66,7.85,yes,YES - profitable after fees
-36,Follow #6 best win rate,"copies the #6 best account by win rate (its trigger, take profit and stop)",C60,-7.39%,11,91%,+0.11%,10,-1.1,,too early (11/30 trades)
-37,Dip RSI<40 · +1.5%/-2.5%,"buys when 5-minute RSI below 40; take profit +1.5%, stop -2.5% (after fees); take profit waits at Alpaca",C20,-13.36%,103,70%,+0.11%,73,7.03,,YES - profitable after fees
-38,Follow #2 best,"copies the #2 best account by average return (its trigger, take profit and stop)",C26,+10.21%,120,76%,+0.09%,91,11.4,,YES - profitable after fees
-39,Strength (within 4.0% of 24h high) · +0.8%/-2.0%,"buys when within 4.0% of its 24h high, hourly trend rising, hourly RSI > 50, BTC not down 1.3%+ in 24h; take profit +0.8%, stop -2.0% (after fees); take profit waits at Alpaca",C63,-52.09%,111,81%,+0.08%,90,4.92,,YES - profitable after fees
+35,Follow #6 best win rate,"copies the #6 best account by win rate (its trigger, take profit and stop)",C60,-7.39%,11,91%,+0.11%,10,-1.1,,too early (11/30 trades)
+36,Dip RSI<40 · +1.5%/-2.5%,"buys when 5-minute RSI below 40; take profit +1.5%, stop -2.5% (after fees); take profit waits at Alpaca",C20,-13.36%,103,70%,+0.11%,73,7.03,,YES - profitable after fees
+37,Follow #2 best,"copies the #2 best account by average return (its trigger, take profit and stop)",C26,+10.21%,120,76%,+0.09%,91,11.4,,YES - profitable after fees
+38,Strength (within 4.0% of 24h high) · +0.8%/-2.0%,"buys when within 4.0% of its 24h high, hourly trend rising, hourly RSI > 50, BTC not down 1.3%+ in 24h; take profit +0.8%, stop -2.0% (after fees); take profit waits at Alpaca",C63,-52.09%,111,81%,+0.08%,90,4.92,,YES - profitable after fees
+39,Momentum 0.30% · +1.5%/-2.5%,"buys when up 0.30%+ in 15 min, above its 1h average; take profit +1.5%, stop -2.5% (after fees); take profit waits at Alpaca",C06,-19.51%,97,67%,+0.08%,66,4.6,,YES - profitable after fees
 40,Momentum 0.30% · +0.8%/-2.0%,"buys when up 0.30%+ in 15 min, above its 1h average; take profit +0.8%, stop -2.0% (after fees); take profit waits at Alpaca",C02,-12.98%,156,78%,+0.08%,122,8.71,,YES - profitable after fees
 41,Dip RSI<25 · +0.8%/-3.0%,"buys when 5-minute RSI below 25; take profit +0.8%, stop -3.0% (after fees); take profit waits at Alpaca",C13,-3.28%,109,84%,+0.07%,92,5.83,,YES - profitable after fees
 42,Follow #1 best win rate,"copies the #1 best account by win rate (its trigger, take profit and stop)",C55,+4.05%,62,73%,+0.06%,48,1.76,,YES - profitable after fees
