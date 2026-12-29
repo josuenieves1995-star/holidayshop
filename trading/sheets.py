@@ -88,6 +88,8 @@ def _strategy_label(t) -> str:
     """Group name for a finished trade; trades from before the current test say so."""
     if t.opened_at and t.opened_at.astimezone(ET).date().isoformat() < STRATEGY_START:
         return f"Earlier test (before {STRATEGY_START})"
+    if t.opened_at:
+        return strategies.name_at(t.account, t.opened_at.astimezone(ET).date().isoformat())
     return strategies.for_account(t.account).name
 
 
@@ -213,7 +215,8 @@ def write(book: Ledger, prices: dict, out_dir: str):
         sym = h.symbol
         px = prices.get(sym, h.avg_price)
         opens.append({
-            "Account": h.account, "Strategy": strategies.for_account(h.account).name,
+            "Account": h.account, "Strategy": strategies.name_at(
+                h.account, h.opened_at.astimezone(ET).date().isoformat()) if h.opened_at else strategies.for_account(h.account).name,
             "Bot": h.agent, "Symbol": sym, "Bought": _t(h.opened_at),
             "$ in": round(h.cost, 2), "Buy price": round(h.avg_price, 4), "Price now": round(px, 4),
             "Value now": round(h.qty * px, 2), "Change": _pct(px / h.avg_price - 1),

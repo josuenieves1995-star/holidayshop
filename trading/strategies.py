@@ -173,6 +173,14 @@ DEEP_DIP = Entry(rsi5m_max=30, today_max=0.0)
 DIP_SINCE = "2026-12-02"
 NEWS_SINCE = "2026-12-14"
 NEWS2_SINCE = "2026-12-21"
+NEWS3_SINCE = "2026-12-30"
+# Names of rules an account used to run, so its older trades keep their own label on the sheet:
+# account -> [(first day of the next rules, old name)].
+PAST_NAMES = {
+    **{f"A{n}": [(NEWS3_SINCE, "News: bounce after bad news")] for n in range(81, 85)},
+    **{f"A{n}": [(NEWS3_SINCE, "News: crash bounce, bad news")] for n in range(85, 88)},
+    **{f"A{n}": [(NEWS3_SINCE, "News: crash bounce, any news")] for n in range(88, 91)},
+}
 
 STRATEGIES = [
     # ---- Regular stocks (main bot), A01-A30 + A43-A60 ----
@@ -204,13 +212,16 @@ STRATEGIES = [
              protected_only=False, since=NEWS_SINCE),
     Strategy("N5", "News: strong news, price confirms", _accts(77, 80), {"news": Exits(0.02, 0.04, 2)},
              protected_only=False, since=NEWS_SINCE),
-    Strategy("N6", "News: bounce after bad news", _accts(81, 84), {"news": Exits(0.04, 0.06, 3)},
-             protected_only=False, since=NEWS_SINCE),
-    # ---- News part 2 (from Dec 21), A85-A96: the rules the 120-day news replay supported ----
-    Strategy("N7", "News: crash bounce, bad news", _accts(85, 87), {"news": Exits(0.05, 0.10, 5)},
-             protected_only=False, since=NEWS2_SINCE),
-    Strategy("N8", "News: crash bounce, any news", _accts(88, 90), {"news": Exits(0.08, 1.00, 3)},
-             protected_only=False, since=NEWS2_SINCE),
+    # ---- News part 3 (from Dec 30), A81-A90: the bounce rules (N6-N8) lost live - Dec 15-29,
+    # 18 trades, 17% wins, -$47 - while the rules that wait for the price to confirm good news
+    # made money (N5 strong news + price up: 11 trades, 73% wins, +$15; N3 analyst upgrade +$8;
+    # N10 overnight gap-up +$7). These accounts now test variants of those. ----
+    Strategy("N11", "News: strong news, price confirms, wider exits", _accts(81, 84),
+             {"news": Exits(0.03, 0.06, 3)}, protected_only=False, since=NEWS3_SINCE),
+    Strategy("N12", "News: analyst upgrade, price confirms", _accts(85, 87),
+             {"news": Exits(0.02, 0.04, 3)}, protected_only=False, since=NEWS3_SINCE),
+    Strategy("N13", "News: overnight good news, gap up 3-15%, held up to 2 days", _accts(88, 90),
+             {"news": Exits(0.03, 0.06, 2)}, protected_only=False, since=NEWS3_SINCE),
     Strategy("N9", "News: overnight gap up 8%+", _accts(91, 93), {"news": Exits(0.08, 1.00, 0)},
              protected_only=False, since=NEWS2_SINCE),
     Strategy("N10", "News: overnight good news, gap up 3-15%", _accts(94, 96), {"news": Exits(0.03, 0.06, 0)},
@@ -277,6 +288,14 @@ def et_minutes() -> int:
     """Minutes after midnight, New York time."""
     n = datetime.now(ZoneInfo("America/New_York"))
     return n.hour * 60 + n.minute
+
+
+def name_at(account_id: str, day: str) -> str:
+    """The rules' name an account was running on `day` (YYYY-MM-DD)."""
+    for until, old in PAST_NAMES.get(account_id, []):
+        if day < until:
+            return old
+    return for_account(account_id).name
 
 
 def for_account(account_id: str) -> Strategy:
