@@ -59,8 +59,10 @@ FEE = 0.0025
 # (Dec 3-6: 98 trades, about -$118; Dec 6 alone 54% wins, -$26 while the rest won 85%).
 # BCH dropped Dec 12: the only losing coin Dec 6-12 (207 trades, 69% wins, -$4; Dec 10 alone
 # 29% wins, -$48). Open BCH trades still exit normally.
+# XRP dropped Dec 30: the weakest coin again (Dec 27-29: 35 trades, 20% wins, -$74; since Dec 20
+# +$8 over 153 trades while DOT, AVAX and LTC each made $50-75). Open XRP trades still exit normally.
 UNIVERSE = [
-    "XRP/USD", "AVAX/USD", "LTC/USD", "DOT/USD",
+    "AVAX/USD", "LTC/USD", "DOT/USD",
 ]
 
 

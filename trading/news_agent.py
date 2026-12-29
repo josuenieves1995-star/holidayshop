@@ -21,6 +21,13 @@ From Dec 21, four groups of three accounts test the rules the 120-day news repla
                buy at 10:00, -8% stop, sell before the close
   N10 A94-A96  overnight good news, stock opened 3-15% higher: buy at 10:00, -3%/+6%, same day
 
+From Dec 30, the bounce groups (N6 A81-A84, N7 A85-A87, N8 A88-A90: 18 live trades, 17% wins,
+-$47) were replaced by variants of the rules that wait for the price to confirm good news:
+
+  N11 A81-A84  strong good news (2+ signals), stock up 1%-8% today: -3%/+6%, up to 3 days
+  N12 A85-A87  analyst upgrade, stock up 1%-8% today: -2%/+4%, up to 3 days
+  N13 A88-A90  overnight good news, stock opened 3-15% higher: buy at 10:00, -3%/+6%, up to 2 days
+
 Freshness matters: N1-N5, N7 and N8 only act on stories under 15 minutes old (N6 under 60), so
 a trade isn't late to the news. Overnight groups act once, between 10:00 and 10:30.
 Each story is used once per group. Long only, like the other bots.
@@ -121,9 +128,9 @@ RULES = {
     "N3": NewsRule(kinds=("analyst",)),
     "N4": NewsRule(kinds=("deal", "approval")),
     "N5": NewsRule(min_score=2, today_min=0.01, today_max=0.08),
-    "N6": NewsRule(bad_news=True, today_min=None, today_max=-0.05, max_age_min=60),
-    "N7": NewsRule(bad_news=True, today_max=-0.05, min_price=5),
-    "N8": NewsRule(any_news=True, today_max=-0.05, min_price=5),
+    "N11": NewsRule(min_score=2, today_min=0.01, today_max=0.08),
+    "N12": NewsRule(kinds=("analyst",), today_min=0.01, today_max=0.08),
+    "N13": NewsRule(overnight=True, today_max=None, gap_min=0.03, gap_max=0.15),
     "N9": NewsRule(any_news=True, overnight=True, today_max=None, gap_min=0.08),
     "N10": NewsRule(overnight=True, today_max=None, gap_min=0.03, gap_max=0.15),
 }
