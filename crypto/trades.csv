@@ -1,4 +1,5 @@
 Account,Strategy,Coin,Bought,$ in,Sold,$ out,Gain/Loss $,Gain/Loss %,Held (hours),Account balance after,Why bought,Why sold
+C15,Dip RSI<35 · +0.8%/-3.0%,XRP/USD,2026-12-29 02:02 AM,70.66,2026-12-29 11:21 AM,68.6,-2.06,-2.92%,9.3,68.94,"trigger met - dip: 5-minute RSI 34 (trigger <35), -0.21% in 15 min","stop loss hit (-3.01% after fees, limit -3.0%)"
 C11,Dip RSI<35 · +0.8%/-2.0%,XRP/USD,2026-12-29 02:43 AM,99.17,2026-12-29 10:22 AM,96.69,-2.48,-2.50%,7.7,116.83,"trigger met - dip: 5-minute RSI 17 (trigger <35), -0.54% in 15 min","stop loss hit (-2.07% after fees, limit -2.0%)"
 C17,Dip RSI<25 · +1.5%/-2.5%,XRP/USD,2026-12-29 02:29 AM,61.14,2026-12-29 10:22 AM,59.44,-1.7,-2.78%,7.9,59.68,"trigger met - dip: 5-minute RSI 25 (trigger <25), -0.16% in 15 min","stop loss hit (-2.50% after fees, limit -2.5%)"
 C12,Dip RSI<40 · +0.8%/-2.0%,XRP/USD,2026-12-29 02:53 AM,78.94,2026-12-29 10:21 AM,77.24,-1.69,-2.15%,7.5,77.65,"trigger met - dip: 5-minute RSI 30 (trigger <40), -0.20% in 15 min","stop loss hit (-2.04% after fees, limit -2.0%)"
