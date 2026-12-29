@@ -1,6 +1,6 @@
-# Crypto $100 accounts - updated Tue Dec 29, 04:13 PM ET
+# Crypto $100 accounts - updated Tue Dec 29, 05:13 PM ET
 
-All 72 crypto accounts: **$7,375.02** (+175.02, +2.43%) | 7405 plays finished
+All 72 crypto accounts: **$7,374.33** (+174.33, +2.42%) | 7405 plays finished
 
 | Account | Rule | Balance | Gain | Plays | Wins | Now |
 |---|---|---|---|---|---|---|
@@ -10,7 +10,7 @@ All 72 crypto accounts: **$7,375.02** (+175.02, +2.43%) | 7405 plays finished
 | C04 | Momentum 0.30% · +0.8%/-3.0% | $76.77 | -23.23% | 165 | 127 | Waiting for a signal |
 | C05 | Momentum 0.15% · +1.5%/-2.5% | $92.62 | -7.38% | 158 | 95 | Waiting for a signal |
 | C06 | Momentum 0.30% · +1.5%/-2.5% | $80.53 | -19.47% | 136 | 77 | Holding LTC/USD (-1.42%) |
-| C07 | Momentum 0.15% · +1.5%/-4.0% | $123.60 | +23.60% | 114 | 81 | Holding DOT/USD (-1.36%) |
+| C07 | Momentum 0.15% · +1.5%/-4.0% | $123.48 | +23.48% | 114 | 81 | Holding DOT/USD (-1.48%) |
 | C08 | Momentum 0.30% · +1.5%/-4.0% | $110.83 | +10.83% | 88 | 62 | Holding LTC/USD (-1.42%) | fresh $100 start 2026-11-11 after a bookkeeping bug |
 | C09 | Dip RSI<25 · +0.8%/-2.0% | $74.74 | -25.26% | 167 | 116 | Waiting for a signal |
 | C10 | Dip RSI<30 · +0.8%/-2.0% | $75.84 | -24.16% | 192 | 132 | Waiting for a signal |
@@ -19,13 +19,13 @@ All 72 crypto accounts: **$7,375.02** (+175.02, +2.43%) | 7405 plays finished
 | C13 | Dip RSI<25 · +0.8%/-3.0% | $93.78 | -6.22% | 135 | 104 | Waiting for a signal |
 | C14 | Dip RSI<30 · +0.8%/-3.0% | $109.27 | +9.27% | 120 | 99 | Waiting for a signal |
 | C15 | Dip RSI<35 · +0.8%/-3.0% | $68.94 | -31.06% | 137 | 95 | Waiting for a signal |
-| C16 | Dip RSI<40 · +0.8%/-3.0% | $71.07 | -28.93% | 151 | 112 | Holding XRP/USD (-1.90%) |
+| C16 | Dip RSI<40 · +0.8%/-3.0% | $71.05 | -28.95% | 151 | 112 | Holding XRP/USD (-1.93%) |
 | C17 | Dip RSI<25 · +1.5%/-2.5% | $59.68 | -40.32% | 101 | 47 | Waiting for a signal |
-| C18 | Dip RSI<30 · +1.5%/-2.5% | $58.79 | -41.21% | 151 | 77 | Holding XRP/USD (-1.48%) |
+| C18 | Dip RSI<30 · +1.5%/-2.5% | $58.77 | -41.23% | 151 | 77 | Holding XRP/USD (-1.52%) |
 | C19 | Dip RSI<35 · +1.5%/-2.5% | $58.60 | -41.40% | 150 | 79 | Waiting for a signal |
 | C20 | Dip RSI<40 · +1.5%/-2.5% | $85.33 | -14.67% | 141 | 82 | Waiting for a signal |
-| C21 | Dip RSI<25 · +1.5%/-4.0% | $55.00 | -45.00% | 74 | 41 | Holding XRP/USD (-2.44%) |
-| C22 | Dip RSI<30 · +1.5%/-4.0% | $87.34 | -12.66% | 92 | 62 | Holding XRP/USD (-1.48%) |
+| C21 | Dip RSI<25 · +1.5%/-4.0% | $54.99 | -45.01% | 74 | 41 | Holding XRP/USD (-2.47%) |
+| C22 | Dip RSI<30 · +1.5%/-4.0% | $87.31 | -12.69% | 92 | 62 | Holding XRP/USD (-1.52%) |
 | C23 | Dip RSI<35 · +1.5%/-4.0% | $80.03 | -19.97% | 95 | 59 | Holding AVAX/USD (-2.59%) |
 | C24 | Dip RSI<40 · +1.5%/-4.0% | $93.16 | -6.84% | 108 | 73 | Holding AVAX/USD (-2.86%) |
 | C25 | Follow #1 best | $127.03 | +27.03% | 155 | 114 | Waiting for a signal |
@@ -37,7 +37,7 @@ All 72 crypto accounts: **$7,375.02** (+175.02, +2.43%) | 7405 plays finished
 | C31 | DOT only · Dip RSI<35 · +0.8%/-2.0% | $143.20 | +43.20% | 105 | 94 | Waiting for a signal |
 | C32 | DOT only · Dip RSI<35 · +1.5%/-2.5% | $103.63 | +3.63% | 40 | 29 | Waiting for a signal |
 | C33 | DOT only · Momentum 0.15% · +0.8%/-2.0% | $203.14 | +103.14% | 170 | 160 | Waiting for a signal |
-| C34 | DOT only · Momentum 0.15% · +1.5%/-2.5% | $161.44 | +61.44% | 85 | 72 | Holding DOT/USD (-1.41%) |
+| C34 | DOT only · Momentum 0.15% · +1.5%/-2.5% | $161.32 | +61.32% | 85 | 72 | Holding DOT/USD (-1.54%) |
 | C35 | LTC only · Dip RSI<35 · +0.8%/-2.0% | $94.59 | -5.41% | 31 | 22 | Waiting for a signal |
 | C36 | LTC only · Dip RSI<35 · +1.5%/-2.5% | $111.13 | +11.13% | 25 | 19 | Waiting for a signal |
 | C37 | LTC only · Momentum 0.15% · +0.8%/-2.0% | $104.17 | +4.17% | 64 | 50 | Waiting for a signal |
@@ -49,7 +49,7 @@ All 72 crypto accounts: **$7,375.02** (+175.02, +2.43%) | 7405 plays finished
 | C43 | AVAX+DOT only · Dip RSI<35 · +0.8%/-2.0% | $96.14 | -3.86% | 55 | 44 | Waiting for a signal |
 | C44 | AVAX+DOT only · Dip RSI<35 · +1.5%/-2.5% | $85.99 | -14.01% | 25 | 16 | Waiting for a signal |
 | C45 | AVAX+DOT only · Momentum 0.15% · +0.8%/-2.0% | $150.48 | +50.48% | 144 | 133 | Waiting for a signal |
-| C46 | AVAX+DOT only · Momentum 0.15% · +1.5%/-2.5% | $129.06 | +29.06% | 55 | 44 | Holding DOT/USD (-1.19%) |
+| C46 | AVAX+DOT only · Momentum 0.15% · +1.5%/-2.5% | $128.94 | +28.94% | 55 | 44 | Holding DOT/USD (-1.31%) |
 | C47 | DOT only · Momentum 0.15% · +1.0%/-2.0% | $99.49 | -0.51% | 25 | 19 | Waiting for a signal | fresh $100 start 2026-12-22 after a bookkeeping bug |
 | C48 | DOT only · Momentum 0.15% · +1.5%/-2.0% | $90.68 | -9.32% | 17 | 10 | Waiting for a signal | fresh $100 start 2026-12-22 after a bookkeeping bug |
 | C49 | LTC only · Momentum 0.15% · +1.0%/-2.0% | $104.84 | +4.84% | 90 | 61 | Waiting for a signal |
@@ -57,13 +57,13 @@ All 72 crypto accounts: **$7,375.02** (+175.02, +2.43%) | 7405 plays finished
 | C51 | AVAX only · Momentum 0.15% · +1.0%/-2.0% | $54.92 | -45.08% | 68 | 49 | Waiting for a signal |
 | C52 | AVAX only · Momentum 0.15% · +1.5%/-2.0% | $82.06 | -17.94% | 65 | 38 | Waiting for a signal |
 | C53 | AVAX+DOT only · Momentum 0.15% · +1.0%/-2.0% | $134.59 | +34.59% | 91 | 74 | Waiting for a signal |
-| C54 | AVAX+DOT only · Momentum 0.15% · +1.5%/-2.0% | $106.47 | +6.47% | 70 | 48 | Holding DOT/USD (-1.20%) |
+| C54 | AVAX+DOT only · Momentum 0.15% · +1.5%/-2.0% | $106.34 | +6.34% | 70 | 48 | Holding DOT/USD (-1.32%) |
 | C55 | Follow #1 best win rate | $100.47 | +0.47% | 64 | 46 | Waiting for a signal |
 | C56 | Follow #2 best win rate | $105.41 | +5.41% | 76 | 60 | Waiting for a signal |
 | C57 | Follow #3 best win rate | $96.98 | -3.02% | 64 | 51 | Holding AVAX/USD (-2.60%) |
-| C58 | Follow #4 best win rate | $113.58 | +13.58% | 72 | 61 | Holding XRP/USD (-1.09%) |
-| C59 | Follow #5 best win rate | $162.13 | +62.13% | 13 | 8 | Holding XRP/USD (-1.91%) | fresh $100 start 2026-12-22 after a bookkeeping bug |
-| C60 | Follow #6 best win rate | $93.66 | -6.34% | 14 | 13 | Holding XRP/USD (-1.74%) | fresh $100 start 2026-12-22 after a bookkeeping bug |
+| C58 | Follow #4 best win rate | $113.55 | +13.55% | 72 | 61 | Holding XRP/USD (-1.13%) |
+| C59 | Follow #5 best win rate | $162.09 | +62.09% | 13 | 8 | Holding XRP/USD (-1.95%) | fresh $100 start 2026-12-22 after a bookkeeping bug |
+| C60 | Follow #6 best win rate | $93.63 | -6.37% | 14 | 13 | Holding XRP/USD (-1.78%) | fresh $100 start 2026-12-22 after a bookkeeping bug |
 | C61 | Strength (within 1.5% of 24h high) · +0.8%/-2.0% | $126.07 | +26.07% | 128 | 108 | Waiting for a signal |
 | C62 | Strength (within 2.5% of 24h high) · +0.8%/-2.0% | $68.48 | -31.52% | 128 | 107 | Waiting for a signal |
 | C63 | Strength (within 4.0% of 24h high) · +0.8%/-2.0% | $49.76 | -50.24% | 116 | 95 | Waiting for a signal |
