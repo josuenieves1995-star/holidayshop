@@ -59,15 +59,15 @@ C57,Follow #3 best win rate,99.55,100.0,-0.45,-0.45%,64,51,13,80%,+1.50%,-4.65%,
 C58,Follow #4 best win rate,111.94,100.0,11.94,+11.94%,66,56,10,85%,+1.50%,-4.65%,Waiting for a signal
 C59,Follow #5 best win rate,162.44,100.0,62.44,+62.44%,11,6,5,55%,+1.50%,-4.66%,Waiting for a signal | fresh $100 start 2026-12-22 after a bookkeeping bug
 C60,Follow #6 best win rate,92.61,100.0,-7.39,-7.39%,11,10,1,91%,+1.50%,-5.93%,Waiting for a signal | fresh $100 start 2026-12-22 after a bookkeeping bug
-C61,Strength (within 1.5% of 24h high) · +0.8%/-2.0%,126.9,100.0,26.9,+26.90%,126,107,19,85%,+0.80%,-4.50%,Waiting for a signal
-C62,Strength (within 2.5% of 24h high) · +0.8%/-2.0%,65.94,100.0,-34.06,-34.06%,123,102,21,83%,+0.91%,-4.51%,Waiting for a signal
-C63,Strength (within 4.0% of 24h high) · +0.8%/-2.0%,47.91,100.0,-52.09,-52.09%,111,90,21,81%,+0.80%,-4.43%,Waiting for a signal
-C64,Strength (within 1.5% of 24h high) · +0.8%/-3.0%,125.82,100.0,25.82,+25.82%,108,92,16,85%,+0.80%,-4.21%,Waiting for a signal
-C65,Strength (within 2.5% of 24h high) · +0.8%/-3.0%,128.85,100.0,28.85,+28.85%,102,91,11,89%,+0.80%,-4.14%,Waiting for a signal
-C66,Strength (within 4.0% of 24h high) · +0.8%/-3.0%,118.38,100.0,18.38,+18.38%,90,80,10,89%,+0.80%,-3.60%,Waiting for a signal
-C67,Strength (within 1.5% of 24h high) · +1.5%/-2.5%,121.2,100.0,21.2,+21.20%,55,37,18,67%,+1.50%,-4.47%,Waiting for a signal
-C68,Strength (within 2.5% of 24h high) · +1.5%/-2.5%,100.01,100.0,0.01,+0.01%,60,41,19,68%,+1.50%,-4.49%,Waiting for a signal
-C69,Strength (within 4.0% of 24h high) · +1.5%/-2.5%,97.19,100.0,-2.81,-2.81%,54,37,17,69%,+1.50%,-4.46%,Waiting for a signal
-C70,Strength (within 1.5% of 24h high) · +1.5%/-4.0%,103.5,100.0,3.5,+3.50%,41,32,9,78%,+1.50%,-5.27%,Waiting for a signal
-C71,Strength (within 2.5% of 24h high) · +1.5%/-4.0%,98.22,100.0,-1.78,-1.78%,43,32,11,74%,+1.50%,-6.33%,Waiting for a signal
-C72,Strength (within 4.0% of 24h high) · +1.5%/-4.0%,104.99,100.0,4.99,+4.99%,39,32,7,82%,+1.50%,-6.39%,Waiting for a signal
+C61,Strength (within 1.5% of 24h high) · +0.8%/-2.0%,126.2,100.0,26.2,+26.20%,126,107,19,85%,+0.80%,-4.50%,Holding AVAX/USD (-0.70%)
+C62,Strength (within 2.5% of 24h high) · +0.8%/-2.0%,65.62,100.0,-34.38,-34.38%,123,102,21,83%,+0.91%,-4.51%,Holding DOT/USD (-0.49%)
+C63,Strength (within 4.0% of 24h high) · +0.8%/-2.0%,47.57,100.0,-52.43,-52.43%,111,90,21,81%,+0.80%,-4.43%,Holding AVAX/USD (-0.70%)
+C64,Strength (within 1.5% of 24h high) · +0.8%/-3.0%,125.13,100.0,25.13,+25.13%,108,92,16,85%,+0.80%,-4.21%,Holding AVAX/USD (-0.70%)
+C65,Strength (within 2.5% of 24h high) · +0.8%/-3.0%,129.01,100.0,29.01,+29.01%,103,92,11,89%,+0.80%,-4.14%,Holding AVAX/USD (-0.63%)
+C66,Strength (within 4.0% of 24h high) · +0.8%/-3.0%,117.73,100.0,17.73,+17.73%,90,80,10,89%,+0.80%,-3.60%,Holding AVAX/USD (-0.65%)
+C67,Strength (within 1.5% of 24h high) · +1.5%/-2.5%,120.55,100.0,20.55,+20.55%,55,37,18,67%,+1.50%,-4.47%,Holding AVAX/USD (-0.65%)
+C68,Strength (within 2.5% of 24h high) · +1.5%/-2.5%,99.34,100.0,-0.66,-0.66%,60,41,19,68%,+1.50%,-4.49%,Holding AVAX/USD (-0.67%)
+C69,Strength (within 4.0% of 24h high) · +1.5%/-2.5%,96.55,100.0,-3.45,-3.45%,54,37,17,69%,+1.50%,-4.46%,Holding AVAX/USD (-0.67%)
+C70,Strength (within 1.5% of 24h high) · +1.5%/-4.0%,102.84,100.0,2.84,+2.84%,41,32,9,78%,+1.50%,-5.27%,Holding AVAX/USD (-0.67%)
+C71,Strength (within 2.5% of 24h high) · +1.5%/-4.0%,97.56,100.0,-2.44,-2.44%,43,32,11,74%,+1.50%,-6.33%,Holding AVAX/USD (-0.67%)
+C72,Strength (within 4.0% of 24h high) · +1.5%/-4.0%,104.32,100.0,4.32,+4.32%,39,32,7,82%,+1.50%,-6.39%,Holding AVAX/USD (-0.67%)
