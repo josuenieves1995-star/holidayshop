@@ -1,8 +1,6 @@
 Account,Strategy,Coin,Bought,$ in,Value now (after fee),Change,Why bought
-C16,Dip RSI<40 · +0.8%/-3.0%,XRP/USD,2026-12-29 02:44 AM,72.09,71.06,-1.43%,"trigger met - dip: 5-minute RSI 17 (trigger <40), -0.55% in 15 min"
-C18,Dip RSI<30 · +1.5%/-2.5%,XRP/USD,2026-12-29 05:45 AM,59.28,58.68,-1.01%,"trigger met - dip: 5-minute RSI 28 (trigger <30), -0.48% in 15 min"
-C21,Dip RSI<25 · +1.5%/-4.0%,XRP/USD,2026-12-29 02:29 AM,56.14,55.04,-1.97%,"trigger met - dip: 5-minute RSI 25 (trigger <25), -0.16% in 15 min"
-C22,Dip RSI<30 · +1.5%/-4.0%,XRP/USD,2026-12-29 05:45 AM,88.06,87.17,-1.01%,"trigger met - dip: 5-minute RSI 28 (trigger <30), -0.48% in 15 min"
-C58,Follow #4 best win rate,XRP/USD,2026-12-29 07:07 AM,99.41,98.8,-0.61%,"trigger met - dip: 5-minute RSI 35 (trigger <35), -0.30% in 15 min (copying C23 (Dip RSI<35 · +1.5%/-4.0%): #4 best by win rate, +0.77% avg over 20 plays, 90% wins)"
-C59,Follow #5 best win rate,XRP/USD,2026-12-29 03:21 AM,99.58,98.15,-1.44%,"trigger met - dip: 5-minute RSI 37 (trigger <40), +0.38% in 15 min (copying C16 (Dip RSI<40 · +0.8%/-3.0%): #5 best by win rate, +0.42% avg over 20 plays, 90% wins)"
-C60,Follow #6 best win rate,XRP/USD,2026-12-29 05:40 AM,94.94,93.74,-1.27%,"trigger met - dip: 5-minute RSI 34 (trigger <35), -0.18% in 15 min (copying C15 (Dip RSI<35 · +0.8%/-3.0%): #6 best by win rate, +0.28% avg over 20 plays, 90% wins)"
+C18,Dip RSI<30 · +1.5%/-2.5%,XRP/USD,2026-12-29 05:45 AM,59.28,59.03,-0.42%,"trigger met - dip: 5-minute RSI 28 (trigger <30), -0.48% in 15 min"
+C22,Dip RSI<30 · +1.5%/-4.0%,XRP/USD,2026-12-29 05:45 AM,88.06,87.69,-0.42%,"trigger met - dip: 5-minute RSI 28 (trigger <30), -0.48% in 15 min"
+C58,Follow #4 best win rate,XRP/USD,2026-12-29 07:07 AM,99.41,99.39,-0.02%,"trigger met - dip: 5-minute RSI 35 (trigger <35), -0.30% in 15 min (copying C23 (Dip RSI<35 · +1.5%/-4.0%): #4 best by win rate, +0.77% avg over 20 plays, 90% wins)"
+C59,Follow #5 best win rate,XRP/USD,2026-12-29 03:21 AM,99.58,98.74,-0.85%,"trigger met - dip: 5-minute RSI 37 (trigger <40), +0.38% in 15 min (copying C16 (Dip RSI<40 · +0.8%/-3.0%): #5 best by win rate, +0.42% avg over 20 plays, 90% wins)"
+C60,Follow #6 best win rate,XRP/USD,2026-12-29 05:40 AM,94.94,94.3,-0.68%,"trigger met - dip: 5-minute RSI 34 (trigger <35), -0.18% in 15 min (copying C15 (Dip RSI<35 · +0.8%/-3.0%): #6 best by win rate, +0.28% avg over 20 plays, 90% wins)"
