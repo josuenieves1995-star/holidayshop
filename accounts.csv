@@ -1,12 +1,12 @@
 Account,Strategy,Balance,Started with,Gain/Loss $,Gain/Loss %,Trades done,Wins,Losses,Win rate,Best trade,Worst trade,Max trade size,Status
-A01,Stocks control (old baseline),92.62,100.0,-7.38,-7.38%,55,24,31,44%,+6.75%,-11.26%,100.0,Trading DK
-A02,Stocks control (old baseline),72.99,100.0,-27.01,-27.01%,59,24,35,41%,+10.53%,-7.25%,100.0,Trading NFLX
-A03,Stocks control (old baseline),41.07,100.0,-58.93,-58.93%,58,16,42,28%,+7.39%,-13.72%,100.0,Trading AMD
-A04,Stocks control (old baseline),57.38,100.0,-42.62,-42.62%,44,16,28,36%,+7.82%,-7.93%,100.0,Trading INTC
+A01,Stocks control (old baseline),92.72,100.0,-7.28,-7.28%,55,24,31,44%,+6.75%,-11.26%,100.0,Trading DK
+A02,Stocks control (old baseline),72.39,100.0,-27.61,-27.61%,59,24,35,41%,+10.53%,-7.25%,100.0,Trading NFLX
+A03,Stocks control (old baseline),41.22,100.0,-58.78,-58.78%,58,16,42,28%,+7.39%,-13.72%,100.0,Trading AMD
+A04,Stocks control (old baseline),57.16,100.0,-42.84,-42.84%,44,16,28,36%,+7.82%,-7.93%,100.0,Trading INTC
 A05,Stocks control (old baseline),66.92,100.0,-33.08,-33.08%,60,23,37,38%,+9.61%,-8.64%,100.0,Waiting for a signal
-A06,Stocks control (old baseline),51.96,100.0,-48.04,-48.04%,58,17,41,29%,+13.38%,-7.23%,100.0,Trading SOFI
-A07,Stocks deep intraday dip,53.92,100.0,-46.08,-46.08%,14,4,10,29%,+5.81%,-29.85%,100.0,Trading SOFI
-A08,Stocks deep intraday dip,75.83,100.0,-24.17,-24.17%,14,5,9,36%,+12.46%,-9.87%,100.0,Trading NFLX
+A06,Stocks control (old baseline),51.64,100.0,-48.36,-48.36%,58,17,41,29%,+13.38%,-7.23%,100.0,Trading SOFI
+A07,Stocks deep intraday dip,53.6,100.0,-46.4,-46.40%,14,4,10,29%,+5.81%,-29.85%,100.0,Trading SOFI
+A08,Stocks deep intraday dip,75.24,100.0,-24.76,-24.76%,14,5,9,36%,+12.46%,-9.87%,100.0,Trading NFLX
 A09,Stocks deep intraday dip,61.43,100.0,-38.57,-38.57%,14,3,11,21%,+5.92%,-11.83%,100.0,Waiting for a signal
 A10,Stocks deep intraday dip,126.39,100.0,26.39,+26.39%,14,7,7,50%,+19.70%,-6.67%,100.0,Waiting for a signal
 A11,Stocks deep intraday dip,105.86,100.0,5.86,+5.86%,14,7,7,50%,+11.64%,-9.79%,100.0,Waiting for a signal
@@ -15,16 +15,16 @@ A13,"Stocks deep intraday dip, wide exits",74.23,100.0,-25.77,-25.77%,23,6,17,26
 A14,"Stocks deep intraday dip, wide exits",83.42,100.0,-16.58,-16.58%,23,5,18,22%,+14.06%,-9.09%,100.0,Waiting for a signal
 A15,"Stocks deep intraday dip, wide exits",94.83,100.0,-5.17,-5.17%,23,8,15,35%,+9.93%,-6.76%,100.0,Waiting for a signal
 A16,"Stocks deep intraday dip, wide exits",71.75,100.0,-28.25,-28.25%,23,4,19,17%,+9.40%,-6.52%,100.0,Waiting for a signal
-A17,"Stocks deep intraday dip, wide exits",80.18,100.0,-19.82,-19.82%,22,6,16,27%,+12.57%,-7.40%,100.0,Trading SOFI
-A18,"Stocks deep intraday dip, wide exits",64.78,100.0,-35.22,-35.22%,22,4,18,18%,+11.61%,-8.29%,100.0,Trading NFLX
-A19,Stocks wide targets,87.81,100.0,-12.19,-12.19%,15,5,10,33%,+9.86%,-7.32%,100.0,Trading SOFI
-A20,Stocks wide targets,86.79,100.0,-13.21,-13.21%,15,5,10,33%,+9.98%,-6.90%,100.0,Trading NFLX
+A17,"Stocks deep intraday dip, wide exits",79.69,100.0,-20.31,-20.31%,22,6,16,27%,+12.57%,-7.40%,100.0,Trading SOFI
+A18,"Stocks deep intraday dip, wide exits",64.19,100.0,-35.81,-35.81%,22,4,18,18%,+11.61%,-8.29%,100.0,Trading NFLX
+A19,Stocks wide targets,87.32,100.0,-12.68,-12.68%,15,5,10,33%,+9.86%,-7.32%,100.0,Trading SOFI
+A20,Stocks wide targets,86.2,100.0,-13.8,-13.80%,15,5,10,33%,+9.98%,-6.90%,100.0,Trading NFLX
 A21,Stocks wide targets,119.2,100.0,19.2,+19.20%,15,5,10,33%,+19.98%,-8.23%,100.0,Waiting for a signal
-A22,Stocks wide targets,81.3,100.0,-18.7,-18.70%,14,5,9,36%,+8.06%,-9.56%,100.0,Trading NU
-A23,Stocks wide targets,73.61,100.0,-26.39,-26.39%,14,4,10,29%,+11.61%,-7.65%,100.0,Trading INTC
+A22,Stocks wide targets,80.76,100.0,-19.24,-19.24%,15,5,10,33%,+8.06%,-9.56%,100.0,Waiting for a signal
+A23,Stocks wide targets,73.38,100.0,-26.62,-26.62%,14,4,10,29%,+11.61%,-7.65%,100.0,Trading INTC
 A24,Stocks wide targets,89.58,100.0,-10.42,-10.42%,15,6,9,40%,+7.25%,-9.52%,100.0,Waiting for a signal
 A25,Stocks oversold,74.31,100.0,-25.69,-25.69%,22,6,16,27%,+8.08%,-7.02%,100.0,Waiting for a signal
-A26,Stocks oversold,68.6,100.0,-31.4,-31.40%,21,5,16,24%,+5.99%,-7.93%,100.0,Trading PFE
+A26,Stocks oversold,68.99,100.0,-31.01,-31.01%,21,5,16,24%,+5.99%,-7.93%,100.0,Trading PFE
 A27,Stocks oversold,76.59,100.0,-23.41,-23.41%,21,4,17,19%,+21.31%,-9.36%,100.0,Waiting for a signal
 A28,Stocks oversold,71.49,100.0,-28.51,-28.51%,21,6,15,29%,+7.91%,-9.19%,100.0,Waiting for a signal
 A29,Stocks oversold,67.84,100.0,-32.16,-32.16%,21,5,16,24%,+10.53%,-7.72%,100.0,Waiting for a signal
@@ -46,7 +46,7 @@ A44,"Stocks deep dip, afternoon",105.31,100.0,5.31,+5.31%,1,1,0,100%,+6.04%,+6.0
 A45,"Stocks deep dip, afternoon",97.19,100.0,-2.81,-2.81%,1,0,1,0%,-2.99%,-2.99%,100.0,Waiting for a signal
 A46,"Stocks deep dip, afternoon",109.78,100.0,9.78,+9.78%,1,1,0,100%,+9.68%,+9.68%,100.0,Waiting for a signal
 A47,"Stocks deep dip, afternoon",100.08,100.0,0.08,+0.08%,1,1,0,100%,+0.10%,+0.10%,100.0,Waiting for a signal
-A48,"Stocks deep dip, afternoon",99.84,100.0,-0.16,-0.16%,0,0,0,,,,100.0,Trading NFLX
+A48,"Stocks deep dip, afternoon",99.25,100.0,-0.75,-0.75%,0,0,0,,,,100.0,Trading NFLX
 A49,Stocks big 5-day drop,109.78,100.0,9.78,+9.78%,1,1,0,100%,+9.68%,+9.68%,100.0,Waiting for a signal
 A50,Stocks big 5-day drop,105.72,100.0,5.72,+5.72%,1,1,0,100%,+6.04%,+6.04%,100.0,Waiting for a signal
 A51,Stocks big 5-day drop,98.34,100.0,-1.66,-1.66%,1,0,1,0%,-3.04%,-3.04%,100.0,Waiting for a signal
@@ -59,22 +59,22 @@ A57,"Stocks big 5-day drop, wide exits",107.71,100.0,7.71,+7.71%,1,1,0,100%,+8.1
 A58,"Stocks big 5-day drop, wide exits",98.35,100.0,-1.65,-1.65%,1,0,1,0%,-3.02%,-3.02%,100.0,Waiting for a signal
 A59,"Stocks big 5-day drop, wide exits",100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
 A60,"Stocks big 5-day drop, wide exits",100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
-A61,News: any good headline,93.14,100.0,-6.86,-6.86%,5,1,4,20%,+1.27%,-3.88%,100.0,Trading ACIW
-A62,News: any good headline,99.46,100.0,-0.54,-0.54%,11,5,6,45%,+6.88%,-5.32%,100.0,Trading CRTO
-A63,News: any good headline,98.34,100.0,-1.66,-1.66%,6,3,3,50%,+2.97%,-2.57%,100.0,Trading SGRY
-A64,News: any good headline,103.91,100.0,3.91,+3.91%,5,3,2,60%,+2.92%,-2.02%,100.0,Trading ARES
+A61,News: any good headline,93.1,100.0,-6.9,-6.90%,5,1,4,20%,+1.27%,-3.88%,100.0,Trading ACIW
+A62,News: any good headline,99.54,100.0,-0.46,-0.46%,11,5,6,45%,+6.88%,-5.32%,100.0,Trading CRTO
+A63,News: any good headline,98.43,100.0,-1.57,-1.57%,6,3,3,50%,+2.97%,-2.57%,100.0,Trading SGRY
+A64,News: any good headline,103.49,100.0,3.49,+3.49%,5,3,2,60%,+2.92%,-2.02%,100.0,Trading ARES
 A65,News: earnings beat / raised guidance,102.21,100.0,2.21,+2.21%,1,1,0,100%,+2.21%,+2.21%,100.0,Waiting for a signal
 A66,News: earnings beat / raised guidance,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
 A67,News: earnings beat / raised guidance,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
 A68,News: earnings beat / raised guidance,100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
-A69,News: analyst upgrade,85.8,100.0,-14.2,-14.20%,8,1,7,12%,+3.95%,-5.32%,100.0,Trading MS
-A70,News: analyst upgrade,94.56,100.0,-5.44,-5.44%,8,3,5,38%,+4.21%,-5.07%,100.0,Waiting for a signal
-A71,News: analyst upgrade,109.78,100.0,9.78,+9.78%,5,3,2,60%,+4.31%,-3.13%,100.0,Trading GDDY
-A72,News: analyst upgrade,119.71,100.0,19.71,+19.71%,9,7,2,78%,+7.37%,-2.13%,100.0,Waiting for a signal
-A73,News: deal or approval,97.27,100.0,-2.73,-2.73%,2,0,2,0%,-0.37%,-2.19%,100.0,Trading ACIW
-A74,News: deal or approval,100.2,100.0,0.2,+0.20%,2,1,1,50%,+0.91%,-0.65%,100.0,Trading ARES
-A75,News: deal or approval,96.89,100.0,-3.11,-3.11%,2,0,2,0%,-1.27%,-1.67%,100.0,Trading LMT
-A76,News: deal or approval,108.05,100.0,8.05,+8.05%,2,1,1,50%,+10.53%,-2.03%,100.0,Trading SGRY
+A69,News: analyst upgrade,85.45,100.0,-14.55,-14.55%,8,1,7,12%,+3.95%,-5.32%,100.0,Trading MS
+A70,News: analyst upgrade,94.51,100.0,-5.49,-5.49%,8,3,5,38%,+4.21%,-5.07%,100.0,Trading EMA
+A71,News: analyst upgrade,110.0,100.0,10.0,+10.00%,5,3,2,60%,+4.31%,-3.13%,100.0,Trading GDDY
+A72,News: analyst upgrade,121.22,100.0,21.22,+21.22%,9,7,2,78%,+7.37%,-2.13%,100.0,Trading ANT
+A73,News: deal or approval,97.23,100.0,-2.77,-2.77%,2,0,2,0%,-0.37%,-2.19%,100.0,Trading ACIW
+A74,News: deal or approval,99.77,100.0,-0.23,-0.23%,2,1,1,50%,+0.91%,-0.65%,100.0,Trading ARES
+A75,News: deal or approval,98.13,100.0,-1.87,-1.87%,2,0,2,0%,-1.27%,-1.67%,100.0,Trading LMT
+A76,News: deal or approval,108.14,100.0,8.14,+8.14%,2,1,1,50%,+10.53%,-2.03%,100.0,Trading SGRY
 A77,"News: strong news, price confirms",102.41,100.0,2.41,+2.41%,3,2,1,67%,+4.01%,-1.99%,100.0,Waiting for a signal
 A78,"News: strong news, price confirms",110.29,100.0,10.29,+10.29%,3,3,0,100%,+4.69%,+2.63%,100.0,Waiting for a signal
 A79,"News: strong news, price confirms",104.35,100.0,4.35,+4.35%,3,2,1,67%,+4.50%,-2.08%,100.0,Waiting for a signal
@@ -82,11 +82,11 @@ A80,"News: strong news, price confirms",97.93,100.0,-2.07,-2.07%,2,1,1,50%,+0.19
 A81,"News: strong news, price confirms, wider exits",87.2,100.0,-12.8,-12.80%,4,1,3,25%,+8.42%,-9.37%,100.0,Waiting for a signal
 A82,"News: strong news, price confirms, wider exits",90.88,100.0,-9.12,-9.12%,4,1,3,25%,+5.57%,-6.82%,100.0,Waiting for a signal
 A83,"News: strong news, price confirms, wider exits",92.53,100.0,-7.47,-7.47%,4,1,3,25%,+3.84%,-5.12%,100.0,Waiting for a signal
-A84,"News: strong news, price confirms, wider exits",91.16,100.0,-8.84,-8.84%,2,0,2,0%,-0.18%,-6.29%,100.0,Trading DAVE
+A84,"News: strong news, price confirms, wider exits",90.05,100.0,-9.95,-9.95%,3,0,3,0%,-0.18%,-6.29%,100.0,Waiting for a signal
 A85,"News: analyst upgrade, price confirms",98.5,100.0,-1.5,-1.50%,1,0,1,0%,-1.50%,-1.50%,100.0,Waiting for a signal
-A86,"News: analyst upgrade, price confirms",97.45,100.0,-2.55,-2.55%,0,0,0,,,,100.0,Trading DAVE
-A87,"News: analyst upgrade, price confirms",100.0,100.0,0.0,+0.00%,0,0,0,,,,100.0,Waiting for a signal
-A88,"News: overnight good news, gap up 3-15%, held up to 2 days",94.34,100.0,-5.66,-5.66%,1,0,1,0%,-3.19%,-3.19%,100.0,Trading DAVE
+A86,"News: analyst upgrade, price confirms",96.26,100.0,-3.74,-3.74%,1,0,1,0%,-3.74%,-3.74%,100.0,Waiting for a signal
+A87,"News: analyst upgrade, price confirms",100.4,100.0,0.4,+0.40%,0,0,0,,,,100.0,Trading ANT
+A88,"News: overnight good news, gap up 3-15%, held up to 2 days",93.19,100.0,-6.81,-6.81%,2,0,2,0%,-3.19%,-3.74%,100.0,Waiting for a signal
 A89,"News: overnight good news, gap up 3-15%, held up to 2 days",95.54,100.0,-4.46,-4.46%,1,0,1,0%,-4.46%,-4.46%,100.0,Waiting for a signal
 A90,"News: overnight good news, gap up 3-15%, held up to 2 days",98.47,100.0,-1.53,-1.53%,1,0,1,0%,-1.53%,-1.53%,100.0,Waiting for a signal
 A91,News: overnight gap up 8%+,107.25,100.0,7.25,+7.25%,2,1,1,50%,+8.54%,-1.14%,100.0,Waiting for a signal
@@ -95,4 +95,4 @@ A93,News: overnight gap up 8%+,99.83,100.0,-0.17,-0.17%,2,1,1,50%,+0.24%,-0.43%,
 A94,"News: overnight good news, gap up 3-15%",102.97,100.0,2.97,+2.97%,3,2,1,67%,+4.05%,-3.14%,100.0,Waiting for a signal
 A95,"News: overnight good news, gap up 3-15%",102.39,100.0,2.39,+2.39%,2,2,0,100%,+2.43%,+0.05%,100.0,Waiting for a signal
 A96,"News: overnight good news, gap up 3-15%",101.29,100.0,1.29,+1.29%,2,1,1,50%,+5.65%,-4.42%,100.0,Waiting for a signal
-TOTAL,,8930.44,9600.0,-669.56,-6.97%,895,303,592,34%,,,,
+TOTAL,,8924.36,9600.0,-675.64,-7.04%,899,303,596,34%,,,,
