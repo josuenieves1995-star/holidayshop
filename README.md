@@ -1,4 +1,4 @@
-# $100 accounts - updated Thu Dec 31, 03:58 PM ET
+# $100 accounts - updated Thu Dec 31, 04:09 PM ET
 
 **Leading strategy:** M1 Stocks deep intraday dip - 13 trades, 69% wins, $+25.42 | trailing: Q1 Penny pullback $-24.32
 
