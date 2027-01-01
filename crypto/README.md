@@ -1,6 +1,6 @@
-# Crypto $100 accounts - updated Fri Jan 01, 02:13 AM ET
+# Crypto $100 accounts - updated Fri Jan 01, 03:13 AM ET
 
-All 72 crypto accounts: **$7,370.23** (+170.23, +2.36%) | 8037 plays finished
+All 72 crypto accounts: **$7,375.42** (+175.42, +2.44%) | 8039 plays finished
 
 | Account | Rule | Balance | Gain | Plays | Wins | Now |
 |---|---|---|---|---|---|---|
@@ -9,9 +9,9 @@ All 72 crypto accounts: **$7,370.23** (+170.23, +2.36%) | 8037 plays finished
 | C03 | Momentum 0.15% · +0.8%/-3.0% | $107.79 | +7.79% | 209 | 165 | Waiting for a signal |
 | C04 | Momentum 0.30% · +0.8%/-3.0% | $79.83 | -20.17% | 176 | 137 | Waiting for a signal |
 | C05 | Momentum 0.15% · +1.5%/-2.5% | $92.60 | -7.40% | 165 | 100 | Holding LTC/USD (-1.23%) |
-| C06 | Momentum 0.30% · +1.5%/-2.5% | $81.52 | -18.48% | 145 | 83 | Holding AVAX/USD (-1.39%) |
+| C06 | Momentum 0.30% · +1.5%/-2.5% | $81.80 | -18.20% | 145 | 83 | Holding AVAX/USD (-1.05%) |
 | C07 | Momentum 0.15% · +1.5%/-4.0% | $127.01 | +27.01% | 121 | 87 | Holding LTC/USD (-1.23%) |
-| C08 | Momentum 0.30% · +1.5%/-4.0% | $109.74 | +9.74% | 95 | 67 | Holding AVAX/USD (-1.39%) | fresh $100 start 2026-11-11 after a bookkeeping bug |
+| C08 | Momentum 0.30% · +1.5%/-4.0% | $110.09 | +10.09% | 95 | 67 | Holding AVAX/USD (-1.05%) | fresh $100 start 2026-11-11 after a bookkeeping bug |
 | C09 | Dip RSI<25 · +0.8%/-2.0% | $76.47 | -23.53% | 174 | 122 | Waiting for a signal |
 | C10 | Dip RSI<30 · +0.8%/-2.0% | $78.58 | -21.42% | 202 | 141 | Waiting for a signal |
 | C11 | Dip RSI<35 · +0.8%/-2.0% | $131.92 | +31.92% | 228 | 166 | Waiting for a signal |
@@ -37,7 +37,7 @@ All 72 crypto accounts: **$7,370.23** (+170.23, +2.36%) | 8037 plays finished
 | C31 | DOT only · Dip RSI<35 · +0.8%/-2.0% | $149.55 | +49.55% | 123 | 110 | Waiting for a signal |
 | C32 | DOT only · Dip RSI<35 · +1.5%/-2.5% | $108.03 | +8.03% | 49 | 36 | Waiting for a signal |
 | C33 | DOT only · Momentum 0.15% · +0.8%/-2.0% | $207.42 | +107.42% | 184 | 172 | Waiting for a signal |
-| C34 | DOT only · Momentum 0.15% · +1.5%/-2.5% | $163.01 | +63.01% | 92 | 77 | Holding DOT/USD (-0.91%) |
+| C34 | DOT only · Momentum 0.15% · +1.5%/-2.5% | $165.42 | +65.42% | 93 | 78 | Waiting for a signal |
 | C35 | LTC only · Dip RSI<35 · +0.8%/-2.0% | $98.15 | -1.85% | 39 | 29 | Waiting for a signal |
 | C36 | LTC only · Dip RSI<35 · +1.5%/-2.5% | $108.27 | +8.27% | 28 | 21 | Holding LTC/USD (-1.11%) |
 | C37 | LTC only · Momentum 0.15% · +0.8%/-2.0% | $106.05 | +6.05% | 71 | 56 | Waiting for a signal |
@@ -49,21 +49,21 @@ All 72 crypto accounts: **$7,370.23** (+170.23, +2.36%) | 8037 plays finished
 | C43 | AVAX+DOT only · Dip RSI<35 · +0.8%/-2.0% | $103.58 | +3.58% | 81 | 68 | Waiting for a signal |
 | C44 | AVAX+DOT only · Dip RSI<35 · +1.5%/-2.5% | $85.62 | -14.38% | 31 | 21 | Waiting for a signal |
 | C45 | AVAX+DOT only · Momentum 0.15% · +0.8%/-2.0% | $149.64 | +49.64% | 154 | 141 | Waiting for a signal |
-| C46 | AVAX+DOT only · Momentum 0.15% · +1.5%/-2.5% | $133.48 | +33.48% | 64 | 51 | Holding AVAX/USD (-1.21%) |
+| C46 | AVAX+DOT only · Momentum 0.15% · +1.5%/-2.5% | $133.83 | +33.83% | 64 | 51 | Holding AVAX/USD (-0.87%) |
 | C47 | DOT only · Momentum 0.15% · +1.0%/-2.0% | $104.14 | +4.14% | 38 | 30 | Waiting for a signal | fresh $100 start 2026-12-22 after a bookkeeping bug |
-| C48 | DOT only · Momentum 0.15% · +1.5%/-2.0% | $89.31 | -10.69% | 25 | 16 | Holding DOT/USD (-0.91%) | fresh $100 start 2026-12-22 after a bookkeeping bug |
+| C48 | DOT only · Momentum 0.15% · +1.5%/-2.0% | $90.77 | -9.23% | 26 | 17 | Waiting for a signal | fresh $100 start 2026-12-22 after a bookkeeping bug |
 | C49 | LTC only · Momentum 0.15% · +1.0%/-2.0% | $107.56 | +7.56% | 97 | 67 | Waiting for a signal |
 | C50 | LTC only · Momentum 0.15% · +1.5%/-2.0% | $86.59 | -13.41% | 92 | 52 | Holding LTC/USD (-1.12%) |
-| C51 | AVAX only · Momentum 0.15% · +1.0%/-2.0% | $53.49 | -46.51% | 77 | 56 | Holding AVAX/USD (-1.20%) |
-| C52 | AVAX only · Momentum 0.15% · +1.5%/-2.0% | $81.10 | -18.90% | 69 | 40 | Holding AVAX/USD (-0.19%) |
+| C51 | AVAX only · Momentum 0.15% · +1.0%/-2.0% | $53.50 | -46.50% | 77 | 56 | Holding AVAX/USD (-0.85%) |
+| C52 | AVAX only · Momentum 0.15% · +1.5%/-2.0% | $81.13 | -18.87% | 69 | 40 | Holding AVAX/USD (+0.16%) |
 | C53 | AVAX+DOT only · Momentum 0.15% · +1.0%/-2.0% | $134.45 | +34.45% | 100 | 81 | Holding DOT/USD (-0.63%) |
 | C54 | AVAX+DOT only · Momentum 0.15% · +1.5%/-2.0% | $106.59 | +6.59% | 72 | 49 | Holding DOT/USD (-0.30%) |
 | C55 | Follow #1 best win rate | $103.35 | +3.35% | 73 | 53 | Waiting for a signal |
-| C56 | Follow #2 best win rate | $107.77 | +7.77% | 78 | 62 | Holding AVAX/USD (-0.09%) |
+| C56 | Follow #2 best win rate | $107.77 | +7.77% | 78 | 62 | Holding AVAX/USD (+0.26%) |
 | C57 | Follow #3 best win rate | $102.23 | +2.23% | 73 | 56 | Holding DOT/USD (+0.03%) |
 | C58 | Follow #4 best win rate | $118.75 | +18.75% | 78 | 65 | Holding DOT/USD (+0.19%) |
 | C59 | Follow #5 best win rate | $165.59 | +65.59% | 19 | 12 | Waiting for a signal | fresh $100 start 2026-12-22 after a bookkeeping bug |
-| C60 | Follow #6 best win rate | $92.11 | -7.89% | 23 | 18 | Holding AVAX/USD (-2.31%) | fresh $100 start 2026-12-22 after a bookkeeping bug |
+| C60 | Follow #6 best win rate | $92.43 | -7.57% | 23 | 18 | Holding AVAX/USD (-1.97%) | fresh $100 start 2026-12-22 after a bookkeeping bug |
 | C61 | Strength (within 1.5% of 24h high) · +0.8%/-2.0% | $127.38 | +27.38% | 137 | 116 | Waiting for a signal |
 | C62 | Strength (within 2.5% of 24h high) · +0.8%/-2.0% | $66.77 | -33.23% | 140 | 116 | Waiting for a signal |
 | C63 | Strength (within 4.0% of 24h high) · +0.8%/-2.0% | $48.17 | -51.83% | 129 | 105 | Waiting for a signal |
@@ -78,6 +78,8 @@ All 72 crypto accounts: **$7,370.23** (+170.23, +2.36%) | 8037 plays finished
 | C72 | Strength (within 4.0% of 24h high) · +1.5%/-4.0% | $101.33 | +1.33% | 41 | 33 | Waiting for a signal |
 
 **Latest plays:**
+- C48 DOT/USD: +0.71% ($+0.64), sold 02:31 AM ET by its take profit
+- C34 DOT/USD: +1.50% ($+1.50), sold 02:31 AM ET by its take profit
 - C45 AVAX/USD: +0.80% ($+0.80), sold 07:50 PM ET by its take profit
 - C41 AVAX/USD: +0.80% ($+0.80), sold 07:50 PM ET by its take profit
 - C42 AVAX/USD: +1.50% ($+1.49), sold 07:22 PM ET by its take profit
@@ -86,8 +88,6 @@ All 72 crypto accounts: **$7,370.23** (+170.23, +2.36%) | 8037 plays finished
 - C44 AVAX/USD: +1.50% ($+1.26), sold 07:22 PM ET by its take profit
 - C40 AVAX/USD: +1.50% ($+1.50), sold 07:22 PM ET by its take profit
 - C23 AVAX/USD: +1.50% ($+1.22), sold 07:22 PM ET by its take profit
-- C22 AVAX/USD: +1.50% ($+1.36), sold 07:22 PM ET by its take profit
-- C20 AVAX/USD: +1.50% ($+1.22), sold 07:22 PM ET by its take profit
 
 **Best accounts so far** (3+ plays):
 - C36 LTC only · Dip RSI<35 · +1.5%/-2.5%: +0.62% avg, 20 plays, 80% wins
@@ -111,16 +111,16 @@ All 72 crypto accounts: **$7,370.23** (+170.23, +2.36%) | 8037 plays finished
 - C60 Follow #6 best win rate: copying C14 (Dip RSI<30 · +0.8%/-3.0%): #6 best by win rate, +0.31% avg over 20 plays, 90% wins
 
 **What's working** (plays since 2026-11-13):
-- Trigger met: 10461 plays, 80% wins, +0.43% avg
+- Trigger met: 10463 plays, 80% wins, +0.43% avg
 - Trigger not met (closest coin): 1429 plays, 74% wins, -0.03% avg
 - Stop -1.0%: 228 plays, 50% wins, -0.27% avg
 - Stop -1.5%: 214 plays, 30% wins, -0.29% avg
-- Stop -2.0%: 6321 plays, 80% wins, +0.36% avg
-- Stop -2.5%: 2384 plays, 82% wins, +0.65% avg
+- Stop -2.0%: 6322 plays, 80% wins, +0.36% avg
+- Stop -2.5%: 2385 plays, 82% wins, +0.65% avg
 - Stop -3.0%: 1754 plays, 86% wins, +0.23% avg
 - Stop -4.0%: 960 plays, 79% wins, +0.31% avg
-- Coin specialists (C31-C54): 5409 plays, 80% wins, +0.56% avg
-- Momentum: 6148 plays, 80% wins, +0.54% avg
+- Coin specialists (C31-C54): 5411 plays, 80% wins, +0.56% avg
+- Momentum: 6150 plays, 80% wins, +0.54% avg
 - Dip: 3669 plays, 74% wins, +0.07% avg
 - Strength: 2073 plays, 87% wins, +0.43% avg
 Every play with why it bought and sold: trades.csv in the crypto folder of the trading-data branch.
