@@ -1,6 +1,6 @@
-# Crypto $100 accounts - updated Fri Jan 01, 12:13 PM ET
+# Crypto $100 accounts - updated Fri Jan 01, 01:13 PM ET
 
-All 72 crypto accounts: **$7,389.94** (+189.94, +2.64%) | 8044 plays finished
+All 72 crypto accounts: **$7,400.28** (+200.28, +2.78%) | 8050 plays finished
 
 | Account | Rule | Balance | Gain | Plays | Wins | Now |
 |---|---|---|---|---|---|---|
@@ -8,9 +8,9 @@ All 72 crypto accounts: **$7,389.94** (+189.94, +2.64%) | 8044 plays finished
 | C02 | Momentum 0.30% · +0.8%/-2.0% | $89.30 | -10.70% | 224 | 161 | Waiting for a signal |
 | C03 | Momentum 0.15% · +0.8%/-3.0% | $107.79 | +7.79% | 209 | 165 | Waiting for a signal |
 | C04 | Momentum 0.30% · +0.8%/-3.0% | $79.83 | -20.17% | 176 | 137 | Waiting for a signal |
-| C05 | Momentum 0.15% · +1.5%/-2.5% | $93.05 | -6.95% | 165 | 100 | Holding LTC/USD (-0.75%) |
+| C05 | Momentum 0.15% · +1.5%/-2.5% | $95.16 | -4.84% | 166 | 101 | Waiting for a signal |
 | C06 | Momentum 0.30% · +1.5%/-2.5% | $83.90 | -16.10% | 146 | 84 | Waiting for a signal |
-| C07 | Momentum 0.15% · +1.5%/-4.0% | $127.49 | +27.49% | 121 | 87 | Holding LTC/USD (-0.75%) |
+| C07 | Momentum 0.15% · +1.5%/-4.0% | $129.02 | +29.02% | 122 | 88 | Waiting for a signal |
 | C08 | Momentum 0.30% · +1.5%/-4.0% | $112.29 | +12.29% | 96 | 68 | Waiting for a signal | fresh $100 start 2026-11-11 after a bookkeeping bug |
 | C09 | Dip RSI<25 · +0.8%/-2.0% | $76.47 | -23.53% | 174 | 122 | Waiting for a signal |
 | C10 | Dip RSI<30 · +0.8%/-2.0% | $78.58 | -21.42% | 202 | 141 | Waiting for a signal |
@@ -28,7 +28,7 @@ All 72 crypto accounts: **$7,389.94** (+189.94, +2.64%) | 8044 plays finished
 | C22 | Dip RSI<30 · +1.5%/-4.0% | $92.34 | -7.66% | 101 | 69 | Waiting for a signal |
 | C23 | Dip RSI<35 · +1.5%/-4.0% | $82.80 | -17.20% | 102 | 64 | Waiting for a signal |
 | C24 | Dip RSI<40 · +1.5%/-4.0% | $93.80 | -6.20% | 113 | 76 | Waiting for a signal |
-| C25 | Follow #1 best | $125.62 | +25.62% | 158 | 116 | Holding LTC/USD (-0.63%) |
+| C25 | Follow #1 best | $127.74 | +27.74% | 159 | 117 | Waiting for a signal |
 | C26 | Follow #2 best | $109.07 | +9.07% | 129 | 98 | Waiting for a signal | fresh $100 start 2026-11-13 after a bookkeeping bug |
 | C27 | Follow #3 best | $84.61 | -15.39% | 149 | 101 | Waiting for a signal |
 | C28 | Follow #4 best | $101.69 | +1.69% | 185 | 134 | Waiting for a signal |
@@ -39,9 +39,9 @@ All 72 crypto accounts: **$7,389.94** (+189.94, +2.64%) | 8044 plays finished
 | C33 | DOT only · Momentum 0.15% · +0.8%/-2.0% | $207.42 | +107.42% | 184 | 172 | Waiting for a signal |
 | C34 | DOT only · Momentum 0.15% · +1.5%/-2.5% | $165.42 | +65.42% | 93 | 78 | Waiting for a signal |
 | C35 | LTC only · Dip RSI<35 · +0.8%/-2.0% | $98.15 | -1.85% | 39 | 29 | Waiting for a signal |
-| C36 | LTC only · Dip RSI<35 · +1.5%/-2.5% | $108.74 | +8.74% | 28 | 21 | Holding LTC/USD (-0.63%) |
+| C36 | LTC only · Dip RSI<35 · +1.5%/-2.5% | $110.00 | +10.00% | 29 | 22 | Waiting for a signal |
 | C37 | LTC only · Momentum 0.15% · +0.8%/-2.0% | $106.05 | +6.05% | 71 | 56 | Waiting for a signal |
-| C38 | LTC only · Momentum 0.15% · +1.5%/-2.5% | $112.48 | +12.48% | 52 | 37 | Holding LTC/USD (-0.65%) |
+| C38 | LTC only · Momentum 0.15% · +1.5%/-2.5% | $114.62 | +14.62% | 53 | 38 | Waiting for a signal |
 | C39 | AVAX only · Dip RSI<35 · +0.8%/-2.0% | $107.61 | +7.61% | 29 | 25 | Waiting for a signal | fresh $100 start 2026-12-22 after a bookkeeping bug |
 | C40 | AVAX only · Dip RSI<35 · +1.5%/-2.5% | $114.18 | +14.18% | 52 | 41 | Waiting for a signal |
 | C41 | AVAX only · Momentum 0.15% · +0.8%/-2.0% | $153.25 | +53.25% | 128 | 116 | Waiting for a signal |
@@ -53,7 +53,7 @@ All 72 crypto accounts: **$7,389.94** (+189.94, +2.64%) | 8044 plays finished
 | C47 | DOT only · Momentum 0.15% · +1.0%/-2.0% | $104.14 | +4.14% | 38 | 30 | Waiting for a signal | fresh $100 start 2026-12-22 after a bookkeeping bug |
 | C48 | DOT only · Momentum 0.15% · +1.5%/-2.0% | $90.77 | -9.23% | 26 | 17 | Waiting for a signal | fresh $100 start 2026-12-22 after a bookkeeping bug |
 | C49 | LTC only · Momentum 0.15% · +1.0%/-2.0% | $107.56 | +7.56% | 97 | 67 | Waiting for a signal |
-| C50 | LTC only · Momentum 0.15% · +1.5%/-2.0% | $87.01 | -12.99% | 92 | 52 | Holding LTC/USD (-0.65%) |
+| C50 | LTC only · Momentum 0.15% · +1.5%/-2.0% | $88.18 | -11.82% | 93 | 53 | Waiting for a signal |
 | C51 | AVAX only · Momentum 0.15% · +1.0%/-2.0% | $53.50 | -46.50% | 77 | 56 | Waiting for a signal |
 | C52 | AVAX only · Momentum 0.15% · +1.5%/-2.0% | $81.11 | -18.89% | 69 | 40 | Waiting for a signal |
 | C53 | AVAX+DOT only · Momentum 0.15% · +1.0%/-2.0% | $134.46 | +34.46% | 100 | 81 | Waiting for a signal |
@@ -78,26 +78,26 @@ All 72 crypto accounts: **$7,389.94** (+189.94, +2.64%) | 8044 plays finished
 | C72 | Strength (within 4.0% of 24h high) · +1.5%/-4.0% | $101.33 | +1.33% | 41 | 33 | Waiting for a signal |
 
 **Latest plays:**
+- C07 LTC/USD: +0.78% ($+0.78), sold 12:30 PM ET by its take profit
+- C05 LTC/USD: +1.50% ($+1.41), sold 12:30 PM ET by its take profit
+- C38 LTC/USD: +1.50% ($+1.50), sold 12:30 PM ET by its take profit
+- C50 LTC/USD: +0.69% ($+0.60), sold 12:30 PM ET by its take profit
+- C36 LTC/USD: +0.63% ($+0.63), sold 12:30 PM ET by its take profit
+- C25 LTC/USD: +1.50% ($+1.50), sold 12:30 PM ET by its take profit
 - C21 DOT/USD: +1.50% ($+0.86), sold 06:46 AM ET by its take profit
 - C60 AVAX/USD: +0.62% ($+0.57), sold 06:31 AM ET by its take profit
 - C08 AVAX/USD: +1.17% ($+1.16), sold 06:31 AM ET by its take profit
 - C06 AVAX/USD: +1.50% ($+1.24), sold 06:31 AM ET by its take profit
-- C46 AVAX/USD: +1.50% ($+1.49), sold 06:31 AM ET by its take profit
-- C48 DOT/USD: +0.71% ($+0.64), sold 02:31 AM ET by its take profit
-- C34 DOT/USD: +1.50% ($+1.50), sold 02:31 AM ET by its take profit
-- C45 AVAX/USD: +0.80% ($+0.80), sold 07:50 PM ET by its take profit
-- C41 AVAX/USD: +0.80% ($+0.80), sold 07:50 PM ET by its take profit
-- C42 AVAX/USD: +1.50% ($+1.49), sold 07:22 PM ET by its take profit
 
 **Best accounts so far** (3+ plays):
-- C36 LTC only · Dip RSI<35 · +1.5%/-2.5%: +0.62% avg, 20 plays, 80% wins
+- C36 LTC only · Dip RSI<35 · +1.5%/-2.5%: +0.57% avg, 20 plays, 80% wins
 - C11 Dip RSI<35 · +0.8%/-2.0%: +0.56% avg, 20 plays, 95% wins
 - C39 AVAX only · Dip RSI<35 · +0.8%/-2.0%: +0.55% avg, 20 plays, 95% wins
 - C15 Dip RSI<35 · +0.8%/-3.0%: +0.51% avg, 20 plays, 95% wins
 - C24 Dip RSI<40 · +1.5%/-4.0%: +0.47% avg, 20 plays, 80% wins
 
 **Followers now:**
-- C25 Follow #1 best: copying C36 (LTC only · Dip RSI<35 · +1.5%/-2.5%): #1 best by average, +0.62% avg over 20 plays, 80% wins
+- C25 Follow #1 best: copying C36 (LTC only · Dip RSI<35 · +1.5%/-2.5%): #1 best by average, +0.57% avg over 20 plays, 80% wins
 - C26 Follow #2 best: copying C11 (Dip RSI<35 · +0.8%/-2.0%): #2 best by average, +0.56% avg over 20 plays, 95% wins
 - C27 Follow #3 best: copying C39 (AVAX only · Dip RSI<35 · +0.8%/-2.0%): #3 best by average, +0.55% avg over 20 plays, 95% wins
 - C28 Follow #4 best: copying C15 (Dip RSI<35 · +0.8%/-3.0%): #4 best by average, +0.51% avg over 20 plays, 95% wins
@@ -111,17 +111,17 @@ All 72 crypto accounts: **$7,389.94** (+189.94, +2.64%) | 8044 plays finished
 - C60 Follow #6 best win rate: copying C14 (Dip RSI<30 · +0.8%/-3.0%): #6 best by win rate, +0.31% avg over 20 plays, 90% wins
 
 **What's working** (plays since 2026-11-13):
-- Trigger met: 10470 plays, 80% wins, +0.43% avg
+- Trigger met: 10476 plays, 80% wins, +0.43% avg
 - Trigger not met (closest coin): 1429 plays, 74% wins, -0.03% avg
 - Stop -1.0%: 228 plays, 50% wins, -0.27% avg
 - Stop -1.5%: 214 plays, 30% wins, -0.29% avg
-- Stop -2.0%: 6323 plays, 80% wins, +0.36% avg
-- Stop -2.5%: 2387 plays, 82% wins, +0.65% avg
+- Stop -2.0%: 6324 plays, 80% wins, +0.36% avg
+- Stop -2.5%: 2391 plays, 82% wins, +0.66% avg
 - Stop -3.0%: 1756 plays, 86% wins, +0.23% avg
-- Stop -4.0%: 962 plays, 79% wins, +0.31% avg
-- Coin specialists (C31-C54): 5413 plays, 80% wins, +0.56% avg
-- Momentum: 6154 plays, 80% wins, +0.54% avg
-- Dip: 3672 plays, 74% wins, +0.07% avg
+- Stop -4.0%: 963 plays, 79% wins, +0.31% avg
+- Coin specialists (C31-C54): 5417 plays, 80% wins, +0.56% avg
+- Momentum: 6158 plays, 80% wins, +0.54% avg
+- Dip: 3674 plays, 74% wins, +0.07% avg
 - Strength: 2073 plays, 87% wins, +0.43% avg
 Every play with why it bought and sold: trades.csv in the crypto folder of the trading-data branch.
 
